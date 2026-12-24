@@ -69,6 +69,7 @@ test('首頁回傳 200 與繁體中文頁面', async () => {
   assert.equal(response.status, 200);
   assert.match(html, /<html[^>]+lang="zh-Hant-TW"/);
   assert.match(html, /工地有板模，網站有版模。/);
+  assert.match(html, /href="https:\/\/github\.com\/MrPippi\/banmo"/);
 });
 
 for (const path of ['/no-such-page', '/templates/no-such-template/', '/a/b/c.html']) {
