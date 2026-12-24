@@ -68,7 +68,8 @@
 | 同時建置 | 6 個 |
 
 - 不需要 Worker 程式，也不需要 Astro 的 Cloudflare adapter。
-- `wrangler.jsonc` 只設定靜態檔目錄 `./dist` 與 `not_found_handling: "404-page"`。
+- `wrangler.jsonc` 只設定靜態檔目錄 `./dist`、`not_found_handling: "404-page"`，以及分支預覽要求的空白 `previews` 區塊。
+- 分支預覽（`wrangler preview`）仍是公開測試版。實測預覽網址會回傳 404 狀態，但不顯示自訂 404 頁；正式站正常。
 - Workers Builds 預設 npm 是 10.9.2，因此在 `package.json` 的 `packageManager` 欄位鎖定 npm 版本，並以 `.nvmrc` 指定 Node 24。
 
 設計用量遠低於免費方案上限，付費方案不影響架構。
@@ -141,7 +142,8 @@ banmo/
 ### 離線限制
 
 - 只用相對路徑，不用 `/` 開頭的路徑。
-- 不放 `<script>`、表單、外部 CSS、外部字型、外部圖片或地圖嵌入。
+- 不放 `<script>`、行內事件（例如 `onclick`）、表單、`<iframe>`（包含地圖嵌入）、外部 CSS、外部字型或外部圖片。
+- 只能放 `.html`、`.css`、`.txt`、圖片和 `.woff2` 字型檔。
 - 可以放外部連結，例如 Google 地圖、LINE 和 `tel:`。
 
 ### 修改標示
@@ -256,8 +258,9 @@ wrangler deploy          ← ⑥ 推送到 main 後由 Workers Builds 執行
 | `npm run dev` | 執行 ①～④，再啟動開發伺服器 |
 | `npm run check` | 只執行 ① |
 | `npm run build` | 執行 ①～⑤ |
-| `npm test` | 執行單元測試 |
-| `npm run e2e` | 執行端對端測試 |
+| `npm test` | 執行單元測試，覆蓋率低於 80% 會失敗 |
+| `npm run test:routes` | 建置後測試路由；設定 `BASE_URL` 可直接測線上網址 |
+| `npm run e2e` | 執行端對端測試（階段 4 加入） |
 
 - 每次打包前先清空產生的資料夾，避免留下已刪除模板的檔案。
 - `CREDITS.txt` 由 `assets` 自動產生，授權資料只維護一份。
@@ -284,9 +287,9 @@ banmo-corner-diner.zip
 | 類別 | 檢查 |
 |---|---|
 | 資料 | 缺欄位、未知欄位、型別或日期錯誤、授權不在清單 |
-| 檔案 | 缺必備檔、命名不合規、縮圖過大、ZIP 超過 10 MB |
-| 離線 | 引用的檔案不存在、大小寫不符、使用絕對路徑或外部資源、含 `<script>` |
-| 授權 | 圖片或字型沒有登記，或登記了卻找不到檔案 |
+| 檔案 | 缺必備檔、命名不合規、檔案類型不支援、縮圖過大、ZIP 超過 10 MB |
+| 離線 | 引用的檔案不存在、大小寫不符、使用絕對路徑或外部資源、含 `<script>` 等禁用標籤 |
+| 授權 | 圖片或字型沒有登記、重複登記、類型不符，或登記了卻找不到檔案 |
 | 標示 | `index.html` 沒有任何「【修改】」、缺 `charset` 或 `lang` |
 
 ZIP 的 10 MB 是自訂上限，低於 Cloudflare 的單檔 25 MiB。
@@ -320,7 +323,7 @@ templates/noodle-shop/site/images/dish-3.jpg
 
 ## 7. 預覽方式
 
-詳情頁用 iframe 載入 `/preview/<slug>/`。它是獨立文件，兩邊 CSS 不會互相影響，模板的 RWD 斷點依 iframe 寬度觸發。
+詳情頁用 iframe 載入 `/preview/<slug>/index.html`。它是獨立文件，兩邊 CSS 不會互相影響，模板的 RWD 斷點依 iframe 寬度觸發。
 
 | 模式 | iframe 寬度 | 顯示 |
 |---|---|---|
@@ -330,7 +333,8 @@ templates/noodle-shop/site/images/dish-3.jpg
 - 切換與縮放使用外殼的一小段 JavaScript，不修改模板。
 - 小螢幕預設手機模式，並提供「開新分頁看完整預覽」。
 - iframe 設定 `sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox"`，不開放執行腳本。
-- 開發伺服器可能不會把 `/preview/<slug>/` 對應到 `index.html`，階段 2 要確認。最終驗收以 `wrangler dev` 為準。
+- 外殼頁面一律連到 `/preview/<slug>/index.html`。實測開發伺服器不認 `/preview/<slug>/`；正式站會把 `index.html` 轉址到 `/preview/<slug>/`，兩邊都能用。
+- 最終驗收以 `wrangler dev` 為準。
 
 ## 8. 中文字型
 

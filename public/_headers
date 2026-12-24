@@ -6,6 +6,10 @@
 /_astro/*
   Cache-Control: public, max-age=31556952, immutable
 
+# 預覽是示範內容，不讓搜尋引擎收錄
+/preview/*
+  X-Robots-Tag: noindex
+
 # workers.dev 只供開發與預覽，不讓搜尋引擎收錄
 https://:version.:subdomain.workers.dev/*
   X-Robots-Tag: noindex
