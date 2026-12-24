@@ -15,15 +15,19 @@
     "deploy": "npm run build && wrangler deploy",
     "test": "node --test --experimental-test-coverage --test-coverage-include=scripts/lib/** --test-coverage-include=src/lib/** --test-coverage-lines=80 --test-coverage-branches=80 --test-coverage-functions=80 \"tests/unit/**/*.test.mjs\"",
     "test:routes": "npm run build && node --test tests/routes.test.mjs",
-    "e2e": "npm run build && playwright test"
+    "test:templates": "playwright test --config playwright.templates.config.ts --project edge --project firefox",
+    "e2e": "npm run build && playwright test",
+    "images": "node scripts/template-images.mjs"
   },
   "dependencies": {
     "astro": "7.5.3"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@playwright/test": "1.66.1",
     "fflate": "0.8.4",
     "parse5": "8.1.1",
+    "sharp": "0.35.6",
     "wrangler": "4.177.0"
   }
 }

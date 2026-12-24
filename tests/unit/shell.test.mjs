@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { fitPreview, defaultMode } from '../../src/lib/preview-fit.ts';
-import { formatDate, sortByNewest, templateLinks } from '../../src/lib/template-info.ts';
+import { formatDate, groupByCategory, sortByNewest, templateLinks } from '../../src/lib/template-info.ts';
 
 test('templateLinks 由代號推得所有網址', () => {
   assert.deepEqual(templateLinks('corner-diner', 'https://github.com/MrPippi/banmo'), {
@@ -18,6 +18,15 @@ test('sortByNewest 新的在前，同一天依代號排序，而且不改動原�
   const entries = [entry('b', '2026-01-01'), entry('c', '2026-02-01'), entry('a', '2026-01-01')];
   assert.deepEqual(sortByNewest(entries).map(({ id }) => id), ['c', 'a', 'b']);
   assert.deepEqual(entries.map(({ id }) => id), ['b', 'c', 'a']);
+});
+
+test('groupByCategory 款數多的分類在前，款數相同時維持原本順序', () => {
+  const entry = (id, category) => ({ id, data: { category } });
+  const groups = groupByCategory([entry('a', '旅遊'), entry('b', '餐飲'), entry('c', '美容'), entry('d', '餐飲')]);
+  assert.deepEqual(
+    groups.map(({ category, entries }) => [category, entries.map(({ id }) => id)]),
+    [['餐飲', ['b', 'd']], ['旅遊', ['a']], ['美容', ['c']]],
+  );
 });
 
 test('formatDate 轉成中文日期，不受時區影響', () => {
