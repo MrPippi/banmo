@@ -16,6 +16,9 @@ export const REQUIRED_SITE_FILES = ['index.html', 'css/style.css'];
 /** 打包時加入的檔案。模板不能使用相同檔名（不分大小寫）。 */
 export const GENERATED_FILES = ['README.txt', 'LICENSE.txt', 'CREDITS.txt'];
 
+/** ZIP 檔名和解壓縮後的資料夾名稱。 */
+export const packageName = (slug) => `banmo-${slug}`;
+
 export const ASSET_EXTENSIONS = {
   image: ['.jpg', '.jpeg', '.png', '.webp', '.avif', '.gif', '.svg', '.ico'],
   font: ['.woff2'],

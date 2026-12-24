@@ -1,0 +1,37 @@
+---
+// 板模是「負」，灌出來的成品是「正」，所以兩行顏色相反、逐字對齊。
+import SloganSite from '../assets/slogan-site.svg';
+import SloganWeb from '../assets/slogan-web.svg';
+import { site } from '../site.config';
+---
+
+<h1>
+  <span class="visually-hidden">{site.slogan}</span>
+  <span class="mould"><SloganSite aria-hidden="true" /></span>
+  <span class="cast"><SloganWeb aria-hidden="true" /></span>
+</h1>
+
+<style>
+  .mould,
+  .cast {
+    display: block;
+    padding-inline: var(--side);
+  }
+
+  .mould {
+    padding-block: 1.5vw;
+    background: var(--color-safety);
+  }
+
+  .cast {
+    padding-block: 1.8vw;
+    background: var(--color-ink);
+    color: var(--color-safety);
+  }
+
+  /* 矮螢幕縮小標語，讓按鈕留在第一個畫面 */
+  svg {
+    width: min(100%, max(60%, (100svh - 230px) * 2.4));
+    height: auto;
+  }
+</style>

@@ -1,7 +1,7 @@
 import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { unzipSync, zipSync } from 'fflate';
-import { COVER_FILE, LICENSES, SITE_DIR, ZIP_MAX_BYTES } from './constants.mjs';
+import { COVER_FILE, LICENSES, packageName, SITE_DIR, ZIP_MAX_BYTES } from './constants.mjs';
 
 /** 固定時間，讓相同內容產生相同的 ZIP。使用本地時間，結果不受時區影響。 */
 const ZIP_TIME = new Date(2026, 0, 1);
@@ -60,7 +60,7 @@ async function verifyZip(zipFile, previewDir, folder) {
 }
 
 async function packageTemplate(rootDir, publicDir, template) {
-  const folder = `banmo-${template.slug}`;
+  const folder = packageName(template.slug);
   const previewDir = await writePreview(rootDir, publicDir, template);
   const files = await readTree(previewDir);
   const zip = zipSync(Object.fromEntries(files.map(({ name, content }) => [`${folder}/${name}`, content])), {

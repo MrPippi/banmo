@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
 import { site } from '../site.config';
 
 interface Props {
@@ -21,8 +23,11 @@ const pageTitle = title ? `${title}｜${site.name}` : `${site.name}｜免費繁�
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body>
-    <main>
+    <a class="skip-link" href="#main">跳到主要內容</a>
+    <SiteHeader />
+    <main id="main">
       <slot />
     </main>
+    <SiteFooter />
   </body>
 </html>

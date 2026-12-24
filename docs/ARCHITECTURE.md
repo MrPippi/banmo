@@ -81,8 +81,10 @@ banmo/
 ├─ src/                          # 網站外殼
 │  ├─ content.config.ts          # 讀取 templates/*/template.json
 │  ├─ site.config.ts             # 站名、網域、GitHub 網址
+│  ├─ assets/                    # 標語與 Logo 的 SVG
 │  ├─ layouts/
 │  ├─ components/
+│  ├─ lib/                       # 網址、排序、預覽縮放
 │  ├─ styles/
 │  └─ pages/
 │     ├─ index.astro
@@ -261,7 +263,7 @@ wrangler deploy          ← ⑥ 推送到 main 後由 Workers Builds 執行
 | `npm run build` | 執行 ①～⑤ |
 | `npm test` | 執行單元測試，覆蓋率低於 80% 會失敗 |
 | `npm run test:routes` | 建置後測試路由；設定 `BASE_URL` 可直接測線上網址 |
-| `npm run e2e` | 執行端對端測試（階段 4 加入） |
+| `npm run e2e` | 建置後以 Edge、Firefox、WebKit 執行端對端測試；設定 `BASE_URL` 可直接測線上網址 |
 
 - 每次打包前先清空產生的資料夾，避免留下已刪除模板的檔案。
 - `CREDITS.txt` 由 `assets` 自動產生，授權資料只維護一份。
@@ -331,7 +333,7 @@ templates/noodle-shop/site/images/dish-3.jpg
 | 手機 | 390 px | 原尺寸，空間不足時縮小 |
 | 桌面 | 1280 px | 等比例縮小到容器寬度 |
 
-- 切換與縮放使用外殼的一小段 JavaScript，不修改模板。
+- 切換與縮放使用外殼的一小段 JavaScript，不修改模板。關閉 JavaScript 時顯示手機寬度，仍可下載。
 - 小螢幕預設手機模式，並提供「開新分頁看完整預覽」。
 - iframe 設定 `sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox"`，不開放執行腳本。
 - 外殼頁面一律連到 `/preview/<slug>/index.html`。實測開發伺服器不認 `/preview/<slug>/`；正式站會把 `index.html` 轉址到 `/preview/<slug>/`，兩邊都能用。

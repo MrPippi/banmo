@@ -1,0 +1,45 @@
+---
+import Wordmark from '../assets/wordmark.svg';
+import { site } from '../site.config';
+---
+
+<header>
+  <a class="home" href="/" aria-label={`${site.name}首頁`}><Wordmark aria-hidden="true" /></a>
+  <nav aria-label="主選單">
+    <a href="/#templates">模板</a>
+    <a href="/#how">怎麼用</a>
+    <a href={site.repoUrl}>GitHub</a>
+  </nav>
+</header>
+
+<style>
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem var(--side);
+    background: var(--color-safety);
+  }
+
+  .home svg {
+    width: auto;
+    height: 2.25rem;
+  }
+
+  nav {
+    display: flex;
+    gap: clamp(1rem, 3vw, 2.5rem);
+  }
+
+  nav a {
+    padding-block: 0.5rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  nav a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+  }
+</style>
