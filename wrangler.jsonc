@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "banmo",
+  "compatibility_date": "2026-12-24",
+  // 只有靜態檔，沒有 Worker 程式（main），所以請求不會計費
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

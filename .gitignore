@@ -1,0 +1,22 @@
+node_modules/
+dist/
+.astro/
+.wrangler/
+
+# 打包腳本產生的檔案
+public/preview/
+public/downloads/
+public/covers/
+
+# Blender 工作檔（只留在本機，需自行備份）
+blender/
+
+# 機密與本機設定
+.env
+.env.*
+.dev.vars*
+.claude/settings.local.json
+
+# 測試產物
+test-results/
+playwright-report/
