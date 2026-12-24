@@ -1,0 +1,23 @@
+{
+  "name": "街角小館",
+  "summary": "給小餐館、麵店和咖啡店的一頁式網站，菜單與營業時間一眼就看到。",
+  "industry": "餐廳／小店家",
+  "sections": ["店名與主圖", "關於我們", "招牌料理", "菜單與價格", "營業時間", "地址與電話"],
+  "publishedAt": "2026-12-25",
+  "assets": [
+    {
+      "files": [
+        "images/hero.jpg",
+        "images/about.jpg",
+        "images/dish-1.jpg",
+        "images/dish-2.jpg",
+        "images/dish-3.jpg",
+        "images/dish-4.jpg"
+      ],
+      "type": "image",
+      "author": "版模",
+      "source": "self",
+      "license": "CC0-1.0"
+    }
+  ]
+}
