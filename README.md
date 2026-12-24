@@ -14,7 +14,9 @@
 |---|---|
 | `npm install` | 安裝套件 |
 | `npm run dev` | 啟動開發伺服器 |
-| `npm test` | 建置並測試路由 |
+| `npm run check` | 檢查所有模板，不產生檔案 |
+| `npm test` | 執行單元測試 |
+| `npm run test:routes` | 建置並測試路由 |
 | `npm run preview` | 以 Cloudflare 的路由規則在本機預覽 |
 
 架構說明見 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。
