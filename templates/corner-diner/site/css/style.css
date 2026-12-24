@@ -354,6 +354,7 @@ a:focus-visible {
 @media (max-width: 1000px) {
   .hero-info {
     grid-template-columns: 1fr auto;
+    gap: 16px 24px;
   }
 
   .lead {
