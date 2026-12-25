@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<!--
+  怎麼改這個網頁
+  1. 用文字編輯器打開這個檔案，搜尋「【修改】」，逐一換成你的內容。
+  2. 照片放在 images 資料夾，用相同檔名覆蓋就會換掉。
+  3. 顏色在 css/style.css 最上面。
+  4. 不需要的區塊，從 <section> 刪到對應的 </section>。
+  5. 植物依照「需要多少光線」分成五段；一段裡的植物，一行 <li> 就是一種，複製就能增加。
+-->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- 【修改】店名（共 4 處，這是第 1 處）：顯示在瀏覽器分頁和搜尋結果 -->
+  <title>綠角植栽</title>
+
+  <!-- 【修改】店名（共 4 處，這是第 2 處）和一句話介紹：顯示在搜尋結果 -->
+  <meta name="description" content="綠角植栽在台南，依家裡的光線挑植物，每種都標示澆水頻率、價格和對貓狗是否安全，也提供換盆服務。">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========== 店名與日照刻度 ========== -->
+  <header class="hero">
+    <div class="intro">
+      <!-- 【修改】賣什麼：一句話，25 個字以內 -->
+      <p class="lead">你家窗邊有多少太陽？依光線挑植物，不用猜。</p>
+
+      <!-- 【修改】營業時間（共 2 處，這是第 1 處）、地址（共 2 處，這是第 1 處） -->
+      <p>台南市中西區綠角街 9 號<br>週二到週日 10:00–19:00，週一公休</p>
+
+      <!-- 【修改】電話（共 3 處，這是第 1 處）：改 tel: 後面的號碼 -->
+      <a class="button" href="tel:060000000">打電話問植物</a>
+    </div>
+
+    <svg class="leaf" viewBox="0 0 600 800" aria-hidden="true" focusable="false">
+      <path class="blade" d="M300 790C70 610 30 250 300 14C570 250 530 610 300 790Z"/>
+      <path class="vein" d="M300 790V90M300 650L170 540M300 650L430 540M300 520L150 400M300 520L450 400M300 390L170 270M300 390L430 270M300 270L210 170M300 270L390 170"/>
+    </svg>
+
+    <!-- 【修改】店名（共 4 處，這是第 3 處）：2 到 8 個字都可以，直排顯示在葉子上 -->
+    <h1>綠角植栽</h1>
+
+    <!-- 日照刻度：從最亮排到最暗，點一段就跳到那一段的植物 -->
+    <nav class="scale" aria-label="依光線找植物">
+      <a class="sun1" href="#sun-1"><b>全日照</b> <span>每天直射 6 小時以上</span></a>
+      <a class="sun2" href="#sun-2"><b>半日照</b> <span>每天直射 3 到 5 小時</span></a>
+      <a class="sun3" href="#sun-3"><b>明亮散射光</b> <span>很亮，但曬不到太陽</span></a>
+      <a class="sun4" href="#sun-4"><b>一般室內光</b> <span>離窗戶 2 到 3 公尺</span></a>
+      <a class="sun5" href="#sun-5"><b>耐陰</b> <span>只有日光燈也能活</span></a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ========== 日照一：全日照 ========== -->
+    <!-- 【修改】每一段：標題、光線說明、植物清單。植物一行 <li>：名稱、澆水頻率、價格、對貓狗是否安全。
+         對貓狗不安全的植物，把 class="pet" 改成 class="pet warn"，並把文字換成「誤食會不適」 -->
+    <section class="band sun1" id="sun-1">
+      <div class="label">
+        <h2>全日照</h2>
+        <p>陽台、頂樓或朝南的窗邊，每天曬得到 6 小時以上的直射陽光。</p>
+      </div>
+      <ul class="plants">
+        <li><h3>石蓮花</h3><span>約 10 到 14 天，土乾透再澆</span><b>180 元</b><i class="pet">貓狗安全</i></li>
+        <li><h3>迷迭香</h3><span>土表乾了就澆，夏天約每週 3 次</span><b>150 元</b><i class="pet">貓狗安全</i></li>
+        <li><h3>蘆薈</h3><span>約 2 週，冬天可拉長到 3 週</span><b>120 元</b><i class="pet warn">誤食會不適</i></li>
+      </ul>
+      <!-- 【修改】植物照片：用同檔名覆蓋 images/plant-1.jpg，建議 800×1000 -->
+      <img src="images/plant-1.jpg" alt="擺在陽台欄杆上曬太陽的石蓮花" width="800" height="1000" loading="lazy">
+    </section>
+
+    <!-- ========== 日照二：半日照 ========== -->
+    <section class="band sun2" id="sun-2">
+      <div class="label">
+        <h2>半日照</h2>
+        <p>東向或西向的窗邊，早上或下午各曬到幾個小時的太陽。</p>
+      </div>
+      <ul class="plants">
+        <li><h3>酒瓶蘭</h3><span>約 2 週，莖幹會儲水</span><b>450 元</b><i class="pet">貓狗安全</i></li>
+        <li><h3>球蘭</h3><span>約 10 天，葉片變軟再澆</span><b>280 元</b><i class="pet">貓狗安全</i></li>
+        <li><h3>水塔花</h3><span>每週 1 次，葉心保持有一點水</span><b>320 元</b><i class="pet">貓狗安全</i></li>
+      </ul>
+      <!-- 【修改】小提醒：沒有照片的段落，放一段使用建議 -->
+      <p class="tip">夏天的西曬很強，半日照的植物也可能曬傷，中午前後把它往室內挪一點。</p>
+    </section>
+
+    <!-- ========== 日照三：明亮散射光 ========== -->
+    <section class="band sun3" id="sun-3">
+      <div class="label">
+        <h2>明亮散射光</h2>
+        <p>窗邊很亮，但有窗簾或遮雨棚擋住直射的太陽。</p>
+      </div>
+      <ul class="plants">
+        <li><h3>鏡面草</h3><span>每週 1 次，轉動盆子讓葉片均勻</span><b>200 元</b><i class="pet">貓狗安全</i></li>
+        <li><h3>波士頓腎蕨</h3><span>每 3 到 4 天，土要保持微濕</span><b>260 元</b><i class="pet">貓狗安全</i></li>
+        <li><h3>鹿角蕨</h3><span>每週 1 到 2 次，整個泡水 10 分鐘</span><b>680 元</b><i class="pet">貓狗安全</i></li>
+      </ul>
+      <img src="images/plant-2.jpg" alt="放在明亮窗邊的鏡面草" width="800" height="1000" loading="lazy">
+    </section>
+
+    <!-- ========== 日照四：一般室內光 ========== -->
+    <section class="band sun4" id="sun-4">
+      <div class="label">
+        <h2>一般室內光</h2>
+        <p>客廳或書房，白天不開燈也看得清楚書上的字。</p>
+      </div>
+      <ul class="plants">
+        <li><h3>吊蘭</h3><span>每週 1 次，夏天可增加</span><b>120 元</b><i class="pet">貓狗安全</i></li>
+        <li><h3>孔雀竹芋</h3><span>每 4 到 5 天，最好用過濾水</span><b>350 元</b><i class="pet">貓狗安全</i></li>
+        <li><h3>黃金葛</h3><span>每週 1 次，葉片垂下來就是渴了</span><b>100 元</b><i class="pet warn">誤食會不適</i></li>
+      </ul>
+      <p class="tip">家裡有貓狗的話，標示「誤食會不適」的植物請掛高一點，或選旁邊標示「貓狗安全」的種類。</p>
+    </section>
+
+    <!-- ========== 日照五：耐陰 ========== -->
+    <section class="band sun5" id="sun-5">
+      <div class="label">
+        <h2>耐陰</h2>
+        <p>走道、浴室或辦公室的角落，只靠日光燈和一點點窗外的光。</p>
+      </div>
+      <ul class="plants">
+        <li><h3>蜘蛛抱蛋</h3><span>每 10 天，很不容易澆太少</span><b>300 元</b><i class="pet">貓狗安全</i></li>
+        <li><h3>袖珍椰子</h3><span>每週 1 次，葉尖變褐就多噴水</span><b>250 元</b><i class="pet">貓狗安全</i></li>
+        <li><h3>虎尾蘭</h3><span>約 2 到 3 週，寧可少澆</span><b>200 元</b><i class="pet warn">誤食會不適</i></li>
+      </ul>
+      <img src="images/plant-3.jpg" alt="放在書架旁的蜘蛛抱蛋" width="800" height="1000" loading="lazy">
+    </section>
+
+    <!-- ========== 換盆服務與盆器尺寸 ========== -->
+    <section class="repot" id="repot">
+      <div class="repot-top">
+        <!-- 【修改】店內照片：用同檔名覆蓋 images/shop.jpg，建議 1200×800 -->
+        <img src="images/shop.jpg" alt="擺滿綠色植物的店內" width="1200" height="800" loading="lazy">
+        <div class="repot-text">
+          <h2>換盆與盆器尺寸</h2>
+          <!-- 【修改】換盆說明 -->
+          <p>植物的根長滿盆子、水澆下去很快就流光，就是該換盆的時候。在店裡買的植物，第一次換盆工資減 20 元；自己帶來的植物也可以換。</p>
+          <p>一般以春天和秋天換盆最適合，每盆約需 20 分鐘，土和排水層的費用已經包含在內。</p>
+        </div>
+      </div>
+
+      <!-- 【修改】盆器尺寸：一行 <li> 是一種大小，圓圈會依尺寸自動變大 -->
+      <ul class="pots">
+        <li><i></i><h3>3 吋</h3><p>直徑約 9 公分<br>小型多肉</p><b>換盆 50 元</b></li>
+        <li><i></i><h3>4 吋</h3><p>直徑約 12 公分<br>桌上小盆栽</p><b>換盆 60 元</b></li>
+        <li><i></i><h3>6 吋</h3><p>直徑約 18 公分<br>中型觀葉植物</p><b>換盆 80 元</b></li>
+        <li><i></i><h3>8 吋</h3><p>直徑約 24 公分<br>落地的大盆栽</p><b>換盆 150 元</b></li>
+        <li><i></i><h3>10 吋</h3><p>直徑約 30 公分<br>大型植物</p><b>換盆 250 元</b></li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- ========== 來店 ========== -->
+  <footer class="visit" id="visit">
+    <!-- 【修改】店名（共 4 處，這是第 4 處） -->
+    <p class="shop">綠角植栽</p>
+    <address>
+      <!-- 【修改】營業時間（共 2 處，這是第 2 處）、地址（共 2 處，這是第 2 處） -->
+      <p>台南市中西區綠角街 9 號<br>週二到週日 10:00–19:00，週一公休</p>
+      <!-- 【修改】電話（共 3 處，這是第 2、3 處）：tel: 後面和顯示的號碼都要改 -->
+      <a class="phone" href="tel:060000000">06-000-0000</a>
+    </address>
+    <!-- 【修改】Google 地圖連結：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
+    <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
+  </footer>
+
+</body>
+</html>

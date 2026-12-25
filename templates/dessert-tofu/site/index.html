@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<!--
+  怎麼改這個網頁
+  1. 用文字編輯器打開這個檔案，搜尋「【修改】」，逐一換成你的內容。
+  2. 照片放在 images 資料夾，用相同檔名覆蓋就會換掉。
+  3. 顏色在 css/style.css 最上面。
+  4. 不需要的區塊，從 <section> 刪到對應的 </section>。
+-->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- 【修改】店名（共 4 處，這是第 1 處）：顯示在瀏覽器分頁和搜尋結果 -->
+  <title>阿嬤豆花</title>
+
+  <!-- 【修改】店名（共 4 處，這是第 2 處）和一句話介紹：顯示在搜尋結果 -->
+  <meta name="description" content="阿嬤豆花賣手工豆花、夏天的冰品和冬天的熱甜湯，配料可以自己選。">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========== 店名與豆花碗 ========== -->
+  <header class="hero">
+    <nav class="nav" aria-label="主選單">
+      <a href="#toppings">自己配一碗</a>
+      <a href="#seasons">冰品與熱品</a>
+      <a href="#visit">營業時間</a>
+    </nav>
+
+    <!-- 【修改】店名（共 4 處，這是第 3 處）：
+         不是 4 個字的話，也要改 css/style.css 最上面的「店名字數」 -->
+    <h1>阿嬤豆花</h1>
+
+    <div class="hero-info">
+      <!-- 【修改】賣什麼：一句話，18 個字以內 -->
+      <p class="lead">每天現做的手工豆花，配料自己選</p>
+
+      <!-- 【修改】營業時間（共 2 處，這是第 1 處）、地址（共 2 處，這是第 1 處） -->
+      <p>每天 11:00–22:00<br>台南市豆花街 6 號</p>
+
+      <!-- 【修改】電話（共 3 處，這是第 1 處）：改 tel: 後面的號碼 -->
+      <a class="button" href="tel:060000000">打電話訂豆花</a>
+    </div>
+
+    <!-- 【修改】豆花照片：用同檔名覆蓋 images/bowl.jpg，建議 800×800，從正上方拍一碗豆花；alt 寫照片內容 -->
+    <img class="bowl" src="images/bowl.jpg" alt="從上方拍的一碗豆花" width="800" height="800">
+  </header>
+
+  <main>
+
+    <!-- ========== 店的故事 ========== -->
+    <section class="story">
+      <!-- 【修改】店面照片：用同檔名覆蓋 images/shop.jpg，建議 1200×800 -->
+      <img src="images/shop.jpg" alt="店門口的木桌和招牌" width="1200" height="800" loading="lazy">
+
+      <div class="story-text">
+        <!-- 【修改】店的故事：標題和兩段介紹 -->
+        <h2>豆漿現磨，<br>豆花現點</h2>
+        <p>每天清晨磨豆漿，煮開後點成豆花，一鍋一鍋慢慢蒸。做到下午賣完為止，所以有時傍晚會提早收攤。</p>
+        <p>糖水用黑糖和二砂熬成，配料也都是自己煮的。坐下來慢慢吃，也可以外帶回家。</p>
+      </div>
+    </section>
+
+    <!-- ========== 自己配一碗 ========== -->
+    <section class="toppings" id="toppings">
+      <h2>自己配一碗</h2>
+      <p class="intro">先選一碗豆花，再挑喜歡的配料，每樣加價不同。</p>
+
+      <!-- 【修改】配料：一個 <li> 是一種配料，複製就能增加，不賣就刪掉。
+           第一個是基本款價格，圓形大小和顏色會自動排列 -->
+      <ul class="dots">
+        <li><b>一碗豆花</b> <span>50 元</span></li>
+        <li><b>花生</b> <span>+10 元</span></li>
+        <li><b>紅豆</b> <span>+10 元</span></li>
+        <li><b>綠豆</b> <span>+10 元</span></li>
+        <li><b>芋圓</b> <span>+15 元</span></li>
+        <li><b>地瓜圓</b> <span>+15 元</span></li>
+        <li><b>薏仁</b> <span>+10 元</span></li>
+        <li><b>粉圓</b> <span>+10 元</span></li>
+        <li><b>仙草</b> <span>+10 元</span></li>
+        <li><b>湯圓</b> <span>+15 元</span></li>
+        <li><b>愛玉</b> <span>+15 元</span></li>
+        <li><b>蜜豆</b> <span>+10 元</span></li>
+        <li><b>燕麥</b> <span>+10 元</span></li>
+      </ul>
+    </section>
+
+    <!-- ========== 冰品與熱品 ========== -->
+    <section class="seasons" id="seasons">
+      <h2>夏天吃冰，冬天吃熱</h2>
+
+      <div class="pair">
+        <!-- 【修改】夏季冰品：一個 <li> 是一項，價格寫在 <b> 裡 -->
+        <article class="summer">
+          <h3>夏季冰品</h3>
+          <p>每年 4 月到 10 月</p>
+          <ul>
+            <li><span>冰豆花</span> <b>55 元</b></li>
+            <li><span>四果冰</span> <b>60 元</b></li>
+            <li><span>紅豆牛奶冰</span> <b>65 元</b></li>
+            <li><span>綠豆沙</span> <b>50 元</b></li>
+            <li><span>檸檬愛玉</span> <b>55 元</b></li>
+            <li><span>仙草蜜</span> <b>50 元</b></li>
+          </ul>
+        </article>
+
+        <!-- 【修改】冬季熱品 -->
+        <article class="winter">
+          <h3>冬季熱品</h3>
+          <p>每年 11 月到隔年 3 月</p>
+          <ul>
+            <li><span>熱豆花</span> <b>55 元</b></li>
+            <li><span>薑汁豆花</span> <b>60 元</b></li>
+            <li><span>花生湯</span> <b>55 元</b></li>
+            <li><span>紅豆湯圓</span> <b>60 元</b></li>
+            <li><span>芝麻糊</span> <b>55 元</b></li>
+            <li><span>熱豆漿</span> <b>30 元</b></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========== 營業時間與地址 ========== -->
+    <section class="visit" id="visit">
+      <!-- 【修改】營業時間（共 2 處，這是第 2 處）：圓裡的字，每行一項 -->
+      <div class="hours">
+        <h2>營業時間</h2>
+        <p>每天</p>
+        <p class="time">11:00–22:00</p>
+        <p>每月第一個週二公休</p>
+      </div>
+
+      <div class="contact">
+        <!-- 【修改】地址（共 2 處，這是第 2 處） -->
+        <p class="address">台南市豆花街 6 號</p>
+
+        <!-- 【修改】電話（共 3 處，這是第 2、3 處）：tel: 後面和顯示的號碼都要改 -->
+        <a class="phone" href="tel:060000000">06-000-0000</a>
+
+        <!-- 【修改】交通方式：停車或附近明顯的地標 -->
+        <p>在豆花街和市場路口，紅色遮陽棚下就是。店前可停機車，汽車請停市場旁的停車場。</p>
+
+        <!-- 【修改】Google 地圖連結：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
+        <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== 頁尾 ========== -->
+  <footer class="footer">
+    <!-- 【修改】店名（共 4 處，這是第 4 處） -->
+    <p>阿嬤豆花</p>
+  </footer>
+
+</body>
+</html>

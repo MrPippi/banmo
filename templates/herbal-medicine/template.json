@@ -1,0 +1,17 @@
+{
+  "name": "百草中醫診所",
+  "summary": "給中醫診所的一頁式網站，首屏是一整面中藥百子櫃，門診表與看診流程一目了然。",
+  "category": "診所與健康",
+  "industry": "中醫診所",
+  "sections": ["店名與藥櫃", "門診表", "看診流程", "看診項目", "醫師", "地址與電話"],
+  "publishedAt": "2026-12-25",
+  "assets": [
+    {
+      "files": ["images/doctor.jpg", "images/herbs.jpg"],
+      "type": "image",
+      "author": "版模",
+      "source": "self",
+      "license": "CC0-1.0"
+    }
+  ]
+}

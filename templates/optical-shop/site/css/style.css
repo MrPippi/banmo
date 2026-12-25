@@ -1,0 +1,456 @@
+@charset "utf-8";
+
+/* ==================================================
+   【修改】顏色
+   改冒號後面的值就好，整個網頁會一起變。
+   ================================================== */
+:root {
+  --page: #ffffff;      /* 網頁底色、深色區塊上的字 */
+  --ink: #111111;       /* 文字、視力表、深色區塊 */
+  --button: #111111;    /* 按鈕底色 */
+  --green: #1fa36b;     /* 重點色：價格、時間、頁尾（上面放黑字） */
+}
+
+/* ==================================================
+   以下是版面設定，不熟 CSS 可以不用改
+   ================================================== */
+
+/* ---------- 共用 ---------- */
+:root {
+  --side: clamp(20px, 3vw, 48px);     /* 左右留白 */
+  --gap: clamp(72px, 9vw, 140px);     /* 區塊間距 */
+  --title: clamp(36px, 5vw, 72px);
+  --large: clamp(22px, 2vw, 28px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC",
+    "Noto Sans CJK TC", system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+h1, h2, h3, p, ul, ol {
+  margin: 0;
+  padding: 0;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+h2 {
+  font-size: var(--title);
+  line-height: 1.2;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+h3 {
+  font-size: var(--large);
+  line-height: 1.3;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.button {
+  display: inline-block;
+  padding: 14px 28px;
+  background: var(--button);
+  color: var(--page);
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: var(--green);
+  color: var(--ink);
+}
+
+/* ---------- 視力表首屏 ---------- */
+.hero {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: var(--side);
+}
+
+/* 每一行的字越來越小；右邊的 0.1 到 1.0 是用 CSS 加上去的 */
+.chart {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-evenly;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-right: 64px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.chart h1 {
+  display: contents;
+  font-size: inherit;
+}
+
+.chart span,
+.chart p {
+  position: relative;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  line-height: 1.1;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.chart span::after,
+.chart p::after {
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  width: max-content;
+  white-space: nowrap;
+  margin-left: 16px;
+  transform: translateY(-50%);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1;
+  text-align: left;
+}
+
+.chart span:nth-child(1) { font-size: min(22vh, 38vw); }
+.chart span:nth-child(2) { font-size: min(13vh, 22vw); }
+.chart span:nth-child(3) { font-size: min(8.5vh, 16vw); }
+.chart p:nth-of-type(1) { font-size: max(16px, min(5.4vh, 6.2vw)); }
+.chart p:nth-of-type(2) { font-size: max(16px, min(3.8vh, 4.2vw)); }
+.chart p:nth-of-type(3) { font-size: max(16px, min(2.8vh, 3.8vw)); }
+.chart p:nth-of-type(4) { font-size: clamp(16px, 2.2vh, 20px); font-weight: 400; }
+
+.chart span:nth-child(1)::after { content: "0.1"; }
+.chart span:nth-child(2)::after { content: "0.2"; }
+.chart span:nth-child(3)::after { content: "0.3"; }
+.chart p:nth-of-type(1)::after { content: "0.5"; }
+.chart p:nth-of-type(2)::after { content: "0.7"; }
+.chart p:nth-of-type(3)::after { content: "0.9"; }
+.chart p:nth-of-type(4)::after { content: "1.0"; }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 32px;
+  padding-top: 20px;
+}
+
+.actions a:not(.button) {
+  padding: 8px 0;
+  font-weight: 700;
+}
+
+/* ---------- 鏡框 ---------- */
+.frames {
+  display: grid;
+  gap: 40px;
+  padding: var(--gap) var(--side) 0;
+}
+
+.wall {
+  aspect-ratio: 21 / 9;
+}
+
+.frame-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 32px var(--side);
+}
+
+.frame-list img {
+  aspect-ratio: 4 / 3;
+  margin-bottom: 16px;
+}
+
+/* ---------- 鏡片種類與價格 ---------- */
+.lenses {
+  padding: var(--gap) var(--side);
+}
+
+.lens-list {
+  margin: 40px 0 24px;
+}
+
+.lens-list li {
+  display: grid;
+  grid-template-columns: 5fr 6fr auto;
+  gap: 8px 32px;
+  align-items: center;
+  padding: 24px 0;
+  border-top: 4px solid var(--ink);
+}
+
+.lens-list b {
+  font-size: var(--large);
+  line-height: 1.2;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* 鏡片名稱由上到下越來越小，像視力表；超過六項時，後面的維持最小 */
+.lens-list li:nth-child(1) b { font-size: clamp(36px, 5.4vw, 80px); }
+.lens-list li:nth-child(2) b { font-size: clamp(30px, 4.2vw, 62px); }
+.lens-list li:nth-child(3) b { font-size: clamp(26px, 3.2vw, 48px); }
+.lens-list li:nth-child(4) b { font-size: clamp(24px, 2.4vw, 36px); }
+.lens-list li:nth-child(5) b { font-size: clamp(22px, 2vw, 30px); }
+
+.lens-list em {
+  padding: 6px 16px;
+  background: var(--green);
+  font-size: var(--large);
+  font-style: normal;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ---------- 驗光流程與時間 ---------- */
+/* 兩個圓形鏡框，一左一右，中間用鼻樑架連起來 */
+.glasses {
+  display: flex;
+  gap: 32px;
+  align-self: start;
+  grid-row: 2;
+  grid-column: 1;
+}
+
+.glasses p {
+  position: relative;
+  display: grid;
+  flex: 1;
+  place-content: center;
+  max-width: 280px;
+  aspect-ratio: 1;
+  padding: 12px;
+  border: 10px solid var(--green);
+  border-radius: 50%;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.glasses p + p::before {
+  content: "";
+  position: absolute;
+  top: 44%;
+  left: -42px;
+  width: 32px;
+  height: 10px;
+  background: var(--green);
+}
+
+.glasses b {
+  display: block;
+  font-size: clamp(26px, 2.6vw, 38px);
+}
+
+.process {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 24px var(--side);
+  padding: var(--gap) var(--side);
+  background: var(--ink);
+  color: var(--page);
+}
+
+.process h2 {
+  grid-row: 1;
+}
+
+.steps {
+  grid-row: 1 / 3;
+  grid-column: 2;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: minmax(120px, 0.45fr) 1fr;
+  gap: 16px 24px;
+  align-items: baseline;
+  padding: 20px 0;
+}
+
+.steps b {
+  color: var(--green);
+  font-size: var(--large);
+  line-height: 1.3;
+}
+
+.process > p {
+  grid-column: 2;
+  font-weight: 700;
+}
+
+/* ---------- 營業時間與地址 ---------- */
+.visit {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 40px var(--side);
+  padding: var(--gap) var(--side);
+}
+
+.visit-info {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+  max-width: 34em;
+}
+
+.visit-info h2 {
+  margin-bottom: 8px;
+}
+
+.address {
+  font-size: var(--large);
+  font-weight: 700;
+}
+
+.contact {
+  display: grid;
+  gap: 24px;
+  align-content: end;
+  justify-items: start;
+}
+
+.phone {
+  font-size: var(--title);
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.phone:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 4px;
+}
+
+/* ---------- 頁尾 ---------- */
+.footer {
+  padding: 32px var(--side);
+  background: var(--green);
+  font-size: var(--large);
+  font-weight: 700;
+}
+
+/* ---------- 平板 ---------- */
+@media (max-width: 1000px) {
+  .process,
+  .visit {
+    grid-template-columns: 1fr;
+  }
+
+  .process h2,
+  .steps,
+  .glasses,
+  .process > p {
+    grid-row: auto;
+    grid-column: auto;
+  }
+
+  .lens-list li {
+    grid-template-columns: 1fr auto;
+  }
+
+  .lens-list span {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+/* ---------- 手機 ---------- */
+@media (max-width: 700px) {
+  .hero {
+    padding: 16px;
+  }
+
+  .chart {
+    padding-right: 48px;
+  }
+
+  .chart span::after,
+  .chart p::after {
+    margin-left: 8px;
+    font-size: 16px;
+  }
+
+  .actions .button {
+    width: 100%;
+  }
+
+  .wall {
+    aspect-ratio: 4 / 3;
+  }
+
+  .lens-list li {
+    grid-template-columns: 1fr;
+  }
+
+  .lens-list em {
+    justify-self: start;
+  }
+
+  .lens-list span {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .steps li {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .glasses {
+    gap: 24px;
+  }
+
+  .glasses p {
+    border-width: 8px;
+  }
+
+  .glasses p + p::before {
+    left: -32px;
+    width: 24px;
+    height: 8px;
+  }
+
+  .glasses b {
+    font-size: 24px;
+  }
+}

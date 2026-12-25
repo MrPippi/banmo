@@ -1,0 +1,20 @@
+{
+  "name": "亮晶晶居家清潔",
+  "summary": "給居家清潔公司的一頁式網站，擦亮的磁磚首屏、坪數計價階梯表與包含項目對照。",
+  "category": "居家服務",
+  "industry": "居家清潔",
+  "sections": ["店名與首屏", "坪數與價格", "單次、定期與大掃除", "包含與不包含", "聯絡與預約須知"],
+  "publishedAt": "2026-12-25",
+  "assets": [
+    {
+      "files": [
+        "images/room.jpg",
+        "images/kit.jpg"
+      ],
+      "type": "image",
+      "author": "版模",
+      "source": "self",
+      "license": "CC0-1.0"
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<!--
+  怎麼改這個網頁
+  1. 用文字編輯器打開這個檔案，搜尋「【修改】」，逐一換成你的內容。
+  2. 照片放在 images 資料夾，用相同檔名覆蓋就會換掉。
+  3. 顏色在 css/style.css 最上面。
+  4. 不需要的區塊，從 <section> 刪到對應的 </section>。
+-->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- 【修改】店名（共 4 處，這是第 1 處）：顯示在瀏覽器分頁和搜尋結果 -->
+  <title>穩穩搬家｜住家、套房搬家，先估價再簽約</title>
+
+  <!-- 【修改】店名（共 4 處，這是第 2 處）和一句話介紹：顯示在搜尋結果 -->
+  <meta name="description" content="穩穩搬家提供住家與套房搬家，小貨車到 6.5 噸都有，價格、流程和搬家前的準備清單都寫清楚。">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="pile">
+
+  <!-- ========== 店名與電話 ========== -->
+  <header class="box hero">
+    <div class="hero-text">
+      <!-- 【修改】店名（共 4 處，這是第 3 處）：2 到 8 個字都可以 -->
+      <h1>穩穩搬家</h1>
+
+      <!-- 【修改】賣什麼：一句話，30 個字以內 -->
+      <p class="lead">住家、套房、小型辦公室搬家。先估價，說好再簽約，當天不亂加價。</p>
+
+      <!-- 【修改】電話（共 2 處，這是第 1 處）：改 tel: 後面的號碼，和按鈕上顯示的號碼 -->
+      <a class="call" href="tel:0200000000"><span>預約估價</span>02-0000-0000</a>
+
+      <nav class="tabs" aria-label="主選單">
+        <a href="#trucks">車型與價格</a>
+        <a href="#flow">搬家流程</a>
+        <a href="#week">搬家前一週</a>
+        <a href="#contact">聯絡我們</a>
+      </nav>
+    </div>
+
+    <figure class="photo">
+      <!-- 【修改】主圖：用同檔名覆蓋 images/truck.jpg，建議 1600×900；alt 寫照片內容 -->
+      <img src="images/truck.jpg" alt="停在大樓前的搬家貨車" width="1600" height="900">
+      <figcaption class="fragile">易碎品<br>小心輕放</figcaption>
+    </figure>
+  </header>
+
+  <main>
+
+    <!-- ========== 車型與價格 ========== -->
+    <section class="box trucks" id="trucks">
+      <h2>三種車，挑一台剛好的</h2>
+      <p class="intro">下面三個長方形是車斗，照真實比例畫，可以直接比較大小。價格是基本車趟費，實際金額以現場估價為準。</p>
+
+      <!-- 【修改】車型：一個 <li> 是一種車。車斗畫多大由 css/style.css 最上面的公尺數決定 -->
+      <ul class="truck-list">
+        <li>
+          <div class="truck-info">
+            <h3>小貨車</h3>
+            <p>套房、一房一廳，約 15 坪以內的家當。</p>
+            <p class="price">2,500 元起</p>
+            <p>含司機和搬運師傅共 2 位、3 小時。</p>
+          </div>
+          <div class="bed-scale">
+            <div class="bed"><span>車斗</span></div>
+            <p>車斗長約 3.0 公尺、寬約 1.6 公尺</p>
+          </div>
+        </li>
+        <li>
+          <div class="truck-info">
+            <h3>3.5 噸貨車</h3>
+            <p>兩房一廳，約 25 坪以內的家當。</p>
+            <p class="price">4,500 元起</p>
+            <p>含司機和搬運師傅共 3 位、3 小時。</p>
+          </div>
+          <div class="bed-scale">
+            <div class="bed"><span>車斗</span></div>
+            <p>車斗長約 4.2 公尺、寬約 1.9 公尺</p>
+          </div>
+        </li>
+        <li>
+          <div class="truck-info">
+            <h3>6.5 噸貨車</h3>
+            <p>三房以上的住家，或小型辦公室。</p>
+            <p class="price">7,500 元起</p>
+            <p>含司機和搬運師傅共 4 位、3 小時。</p>
+          </div>
+          <div class="bed-scale">
+            <div class="bed"><span>車斗</span></div>
+            <p>車斗長約 6.2 公尺、寬約 2.1 公尺</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ========== 搬家流程 ========== -->
+    <section class="box flow" id="flow">
+      <h2>從估價到擺好，怎麼進行</h2>
+
+      <!-- 【修改】流程：一個 <li> 是一個步驟，複製就能增加 -->
+      <ul class="step-list">
+        <li><h3>先估價</h3><p>傳家裡的照片，或約時間到府看，當天就能給你書面估價單。</p></li>
+        <li><h3>確認日期</h3><p>確定日期、車型和上下樓的狀況，簽名後預約才算成立。</p></li>
+        <li><h3>打包裝箱</h3><p>自己打包，或請師傅前一天來打包，我們提供紙箱和膠帶。</p></li>
+        <li><h3>搬運上車</h3><p>家具用毯子包好、固定在車上，大型家具會先拆再搬。</p></li>
+        <li><h3>擺放驗收</h3><p>照你指定的位置擺放，請你確認物品後才算完成。</p></li>
+      </ul>
+    </section>
+
+    <!-- ========== 計價方式與打包 ========== -->
+    <section class="box rates" id="rates">
+      <div class="rate-text">
+        <h2>除了車趟費，還會怎麼加？</h2>
+        <!-- 【修改】加價項目：一個 <li> 是一項，左邊寫項目，右邊寫金額 -->
+        <ul class="rate-list">
+          <li><span>超過 3 小時，每小時</span><b>600 元</b></li>
+          <li><span>多請 1 位師傅</span><b>1,200 元</b></li>
+          <li><span>無電梯，2 樓起每多一層</span><b>300 元</b></li>
+          <li><span>鋼琴、保險櫃等大型物品</span><b>1,500 元起</b></li>
+          <li><span>搬運距離超過 20 公里，每公里</span><b>40 元</b></li>
+          <li><span>紙箱，每個</span><b>40 元</b></li>
+        </ul>
+        <!-- 【修改】計價備註 -->
+        <p>週六、週日和國定假日，每趟加收 500 元。以上都會寫在估價單上，當天不會再多收。</p>
+      </div>
+
+      <!-- 【修改】打包照片：用同檔名覆蓋 images/pack.jpg，建議 800×600 -->
+      <img src="images/pack.jpg" alt="整齊堆放的搬家紙箱" width="800" height="600" loading="lazy">
+    </section>
+
+    <!-- ========== 搬家前一週清單 ========== -->
+    <section class="box week" id="week">
+      <h2>搬家前一週，一天做一件事</h2>
+
+      <!-- 【修改】清單：一個 <li> 是一天，時間和內容都可以改 -->
+      <ul class="check-list">
+        <li><h3>前 7 天</h3><p>確認日期和車型，拿到書面估價單。通知大樓管理室，預約電梯和上下貨的時間。</p></li>
+        <li><h3>前 6 天</h3><p>整理不要的東西，該丟的丟、該送的送，搬得少就花得少。</p></li>
+        <li><h3>前 5 天</h3><p>開始打包不常用的物品，例如書、換季衣物和裝飾品。箱子外面寫上房間和內容。</p></li>
+        <li><h3>前 4 天</h3><p>預約冷氣拆裝、網路遷移這類需要別的師傅的工作。</p></li>
+        <li><h3>前 3 天</h3><p>通知水、電、瓦斯和郵局辦理遷移，確認新家的停車位置和動線。</p></li>
+        <li><h3>前 2 天</h3><p>把冰箱裡的食物吃完或帶走，洗衣機把水排乾。</p></li>
+        <li><h3>前 1 天</h3><p>冰箱斷電，讓冷凍庫的冰融化後擦乾。證件、現金、珠寶和貴重物品放進隨身的包包。</p></li>
+      </ul>
+
+      <!-- 【修改】不搬的物品 -->
+      <p class="warn">瓦斯桶、噴霧罐、油漆和其他易燃物品，師傅不能運送，請自行處理。</p>
+    </section>
+
+    <!-- ========== 聯絡方式 ========== -->
+    <section class="box contact" id="contact">
+      <h2>想知道多少錢，先打電話</h2>
+
+      <!-- 【修改】電話（共 2 處，這是第 2 處）：tel: 後面和顯示的號碼都要改 -->
+      <a class="call" href="tel:0200000000"><span>預約估價</span>02-0000-0000</a>
+
+      <div class="contact-info">
+        <!-- 【修改】服務範圍、接聽時間、LINE 和地圖連結 -->
+        <p>服務範圍：台北市、新北市和桃園市。其他地區請先來電。</p>
+        <p>接聽時間：每天 08:00–20:00。倉庫地址：新北市示範路 66 號。</p>
+        <p class="links">
+          <a class="button" href="https://line.me/ti/p/example" target="_blank" rel="noopener">用 LINE 傳照片估價</a>
+          <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
+        </p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ========== 頁尾 ========== -->
+<footer class="footer">
+  <!-- 【修改】店名（共 4 處，這是第 4 處） -->
+  <p>穩穩搬家</p>
+</footer>
+
+</body>
+</html>

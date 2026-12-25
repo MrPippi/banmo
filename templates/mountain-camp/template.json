@@ -1,0 +1,17 @@
+{
+  "name": "雲海營地",
+  "summary": "給露營區的一頁式網站，用營位平面圖看分區，列出帳數、地面、海拔和價格。",
+  "category": "住宿與旅遊",
+  "industry": "露營區",
+  "sections": ["店名與山形", "營區照片", "營位地圖", "各區價格", "裝備租借", "天氣與退費", "地址與電話"],
+  "publishedAt": "2026-12-25",
+  "assets": [
+    {
+      "files": ["images/view.jpg", "images/site.jpg"],
+      "type": "image",
+      "author": "版模",
+      "source": "self",
+      "license": "CC0-1.0"
+    }
+  ]
+}

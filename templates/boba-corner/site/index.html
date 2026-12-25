@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<!--
+  怎麼改這個網頁
+  1. 用文字編輯器打開這個檔案，搜尋「【修改】」，逐一換成你的內容。
+  2. 照片放在 images 資料夾，用相同檔名覆蓋就會換掉。
+  3. 顏色在 css/style.css 最上面。
+  4. 不需要的區塊，從 <section> 刪到對應的 </section>。
+-->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- 【修改】店名（共 4 處，這是第 1 處）：顯示在瀏覽器分頁和搜尋結果 -->
+  <title>好搖手搖飲</title>
+
+  <!-- 【修改】店名（共 4 處，這是第 2 處）和一句話介紹：顯示在搜尋結果 -->
+  <meta name="description" content="好搖手搖飲賣現泡茶、鮮奶茶和手煮珍珠，甜度冰量可以自己選，滿額外送。">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========== 店名與杯子剖面 ========== -->
+  <header class="hero">
+    <div class="intro">
+      <!-- 【修改】店名（共 4 處，這是第 3 處） -->
+      <h1>好搖手搖飲</h1>
+
+      <!-- 【修改】賣什麼：一句話，30 個字以內 -->
+      <p class="lead">茶現泡，珍珠現煮，從杯底到杯口，每一層都看得見。</p>
+
+      <div class="actions">
+        <!-- 【修改】電話（共 3 處，這是第 1 處）：改 tel: 後面的號碼 -->
+        <a class="button" href="tel:070000000">打電話訂飲料</a>
+        <a class="button alt" href="#sweet">甜度冰量怎麼選</a>
+      </div>
+      <!-- 【修改】外送條件（共 2 處，這是第 1 處） -->
+      <p class="deliver">外送滿 300 元免運費，3 公里內都送</p>
+    </div>
+
+    <div class="cutaway">
+      <!-- 杯子圖案：裝飾用，不必修改 -->
+      <svg class="cup" viewBox="0 -70 300 534" aria-hidden="true">
+        <defs>
+          <clipPath id="glass"><path d="M0 0H300L260 464H40Z"/></clipPath>
+          <pattern id="pearls" width="46" height="40" patternUnits="userSpaceOnUse">
+            <circle class="pearl" cx="14" cy="14" r="13"/>
+            <circle class="pearl" cx="37" cy="33" r="13"/>
+          </pattern>
+        </defs>
+        <rect class="straw" x="176" y="-70" width="22" height="430" rx="4" transform="rotate(7 187 0)"/>
+        <g clip-path="url(#glass)">
+          <rect class="l-ice" x="0" y="0" width="300" height="116"/>
+          <rect class="l-milk" x="0" y="116" width="300" height="116"/>
+          <rect class="l-tea" x="0" y="232" width="300" height="116"/>
+          <rect class="l-pearl" x="0" y="348" width="300" height="116"/>
+          <rect x="0" y="348" width="300" height="116" fill="url(#pearls)"/>
+          <rect class="cube" x="30" y="16" width="62" height="62" rx="10" transform="rotate(-10 61 47)"/>
+          <rect class="cube" x="120" y="30" width="58" height="58" rx="10" transform="rotate(12 149 59)"/>
+          <rect class="cube" x="206" y="12" width="60" height="60" rx="10" transform="rotate(-6 236 42)"/>
+          <rect class="cube" x="70" y="62" width="40" height="40" rx="8" transform="rotate(20 90 82)"/>
+        </g>
+        <path class="outline" d="M0 0H300L260 464H40Z"/>
+        <rect class="lid" x="-10" y="-22" width="320" height="24" rx="8"/>
+      </svg>
+
+      <!-- 【修改】四層說明：由上到下是冰、奶、茶、珍珠；加料也可以換成配料（仙草、芋圓） -->
+      <ul class="notes">
+        <li class="n-ice"><div><b>冰塊</b><p>現打方塊冰，融得慢，喝到最後一口還是涼的。</p></div></li>
+        <li class="n-milk"><div><b>鮮奶</b><p>用鮮奶調和，濃但不膩，加 10 元可以換燕麥奶。</p></div></li>
+        <li class="n-tea"><div><b>茶</b><p>每天現泡，泡好兩小時內賣完，沒賣完就倒掉。</p></div></li>
+        <li class="n-pearl"><div><b>珍珠</b><p>每兩小時現煮一鍋，Q 彈帶黑糖香氣。</p></div></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ========== 甜度與冰量 ========== -->
+    <section class="levels" id="sweet">
+      <h2>甜度冰量，自己決定</h2>
+
+      <!-- 【修改】甜度：class 的 lv5 到 lv0 是格子裡的色塊高度，lv5 全滿、lv0 全空 -->
+      <div class="level-row">
+        <h3>甜度</h3>
+        <ul>
+          <li class="lv5"><i></i><b>全糖</b><span>10 分</span></li>
+          <li class="lv4"><i></i><b>少糖</b><span>8 分</span></li>
+          <li class="lv3"><i></i><b>半糖</b><span>5 分</span></li>
+          <li class="lv2"><i></i><b>微糖</b><span>3 分</span></li>
+          <li class="lv0"><i></i><b>無糖</b><span>0 分</span></li>
+        </ul>
+      </div>
+
+      <!-- 【修改】冰量：最後一格「熱飲」用 class="hot" 顯示成橘色滿格 -->
+      <div class="level-row">
+        <h3>冰量</h3>
+        <ul>
+          <li class="lv5"><i></i><b>正常冰</b><span>滿杯冰</span></li>
+          <li class="lv4"><i></i><b>少冰</b><span>冰塊減半</span></li>
+          <li class="lv3"><i></i><b>微冰</b><span>只放幾顆</span></li>
+          <li class="lv0"><i></i><b>去冰</b><span>常溫飲用</span></li>
+          <li class="hot"><i></i><b>熱飲</b><span>可加 5 元</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== 飲料單 ========== -->
+    <section class="menu" id="menu">
+      <h2>飲料單</h2>
+
+      <!-- 【修改】飲料單：一行 <li> 是一杯，兩個 <b> 依序是中杯、大杯價格（元）。
+           整類不要就刪掉一整個 <div class="menu-group"> -->
+      <div class="menu-wall">
+        <div class="menu-group">
+          <h3>純茶 <span>中杯</span><span>大杯</span></h3>
+          <ul>
+            <li>四季春青茶 <b>30</b> <b>40</b></li>
+            <li>錫蘭紅茶 <b>30</b> <b>40</b></li>
+            <li>焙香烏龍 <b>35</b> <b>45</b></li>
+            <li>桂花烏龍 <b>40</b> <b>50</b></li>
+            <li>無糖綠茶 <b>30</b> <b>40</b></li>
+            <li>冬瓜檸檬 <b>45</b> <b>55</b></li>
+          </ul>
+        </div>
+
+        <div class="menu-group">
+          <h3>奶茶 <span>中杯</span><span>大杯</span></h3>
+          <ul>
+            <li>珍珠奶茶 <b>50</b> <b>60</b></li>
+            <li>鮮奶紅茶 <b>55</b> <b>65</b></li>
+            <li>烏龍鮮奶茶 <b>60</b> <b>70</b></li>
+            <li>黑糖珍珠鮮奶 <b>65</b> <b>75</b></li>
+            <li>芋頭鮮奶 <b>70</b> <b>80</b></li>
+            <li>奶蓋四季春 <b>55</b> <b>65</b></li>
+          </ul>
+        </div>
+
+        <div class="menu-group">
+          <h3>鮮果 <span>中杯</span><span>大杯</span></h3>
+          <ul>
+            <li>檸檬愛玉 <b>50</b> <b>60</b></li>
+            <li>百香雙響炮 <b>55</b> <b>65</b></li>
+            <li>鮮橙綠茶 <b>60</b> <b>70</b></li>
+            <li>金桔檸檬 <b>50</b> <b>60</b></li>
+            <li>芒果冰沙 <b>70</b> <b>80</b></li>
+            <li>葡萄柚綠茶 <b>65</b> <b>75</b></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 【修改】加料與備註：沒有就刪掉這一行 -->
+      <p class="note">加料每樣 10 元：珍珠、小芋圓、仙草凍、愛玉、椰果。價格單位是元。</p>
+    </section>
+
+    <!-- ========== 外送 ========== -->
+    <section class="delivery" id="delivery">
+      <!-- 【修改】飲料照片：用同檔名覆蓋 images/drink.jpg，建議 800×1000 -->
+      <img src="images/drink.jpg" alt="一杯剛做好的珍珠奶茶" width="800" height="1000" loading="lazy">
+
+      <div class="delivery-body">
+        <h2>滿 300 元，外送到家</h2>
+        <!-- 【修改】外送條件（共 2 處，這是第 2 處） -->
+        <p>外送範圍是店面 3 公里內，滿 300 元免運費，未滿收 40 元。辦公室團購請在 11:00 前訂，下午 2 點前送到。</p>
+
+        <!-- 【修改】電話（共 3 處，這是第 2、3 處）：tel: 後面和顯示的號碼都要改 -->
+        <a class="phone" href="tel:070000000">07-000-0000</a>
+
+        <!-- 【修改】LINE 連結：貼上你的官方帳號網址 -->
+        <a class="button" href="https://line.me" target="_blank" rel="noopener">用 LINE 訂飲料</a>
+      </div>
+    </section>
+
+    <!-- ========== 門市 ========== -->
+    <section class="shop" id="shop">
+      <!-- 【修改】店面照片：用同檔名覆蓋 images/shop.jpg，建議 1200×800 -->
+      <img src="images/shop.jpg" alt="店門口和點餐櫃台" width="1200" height="800" loading="lazy">
+
+      <div class="shop-body">
+        <h2>來店裡喝</h2>
+        <!-- 【修改】營業時間和地址 -->
+        <p class="hours">每天 10:30–21:30</p>
+        <p>高雄市好搖路 88 號</p>
+        <p>捷運站走路五分鐘，門口有三張小桌可以坐。</p>
+        <!-- 【修改】Google 地圖連結：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
+        <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== 頁尾 ========== -->
+  <footer class="footer">
+    <!-- 【修改】店名（共 4 處，這是第 4 處） -->
+    <p>好搖手搖飲</p>
+  </footer>
+
+</body>
+</html>

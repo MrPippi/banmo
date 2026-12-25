@@ -1,0 +1,304 @@
+@charset "utf-8";
+
+/* ==================================================
+   【修改】顏色
+   改冒號後面的值就好，整個網頁會一起變。
+   ================================================== */
+:root {
+  --page: #f0f0ec;    /* 網頁底色 */
+  --text: #2b2620;    /* 文字、時刻表的底色 */
+  --accent: #6b5a2e;  /* 價目分類標頭、預訂區底色 */
+  --yellow: #f6c945;  /* 時間數字、按鈕、聯絡區底色 */
+}
+
+/* ==================================================
+   以下是版面設定，不熟 CSS 可以不用改
+   ================================================== */
+
+/* ---------- 共用 ---------- */
+:root {
+  --side: clamp(20px, 4vw, 64px);    /* 左右留白 */
+  --gap: clamp(72px, 9vw, 130px);    /* 區塊間距 */
+  --title: clamp(36px, 4.6vw, 68px);
+  --large: clamp(22px, 2.2vw, 30px);
+  --sans: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Noto Sans CJK TC", system-ui, sans-serif;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, "PingFang TC", "Microsoft JhengHei", monospace;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC",
+    "Noto Sans CJK TC", system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+
+h2 {
+  font-size: var(--title);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+p { text-wrap: pretty; }
+a { color: inherit; }
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
+}
+
+.time {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.button {
+  display: inline-block;
+  padding: 14px 28px;
+  border: 3px solid var(--text);
+  background: var(--yellow);
+  color: var(--text);
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.button:hover { background: var(--text); color: var(--yellow); }
+.button.alt { background: var(--page); }
+.button.alt:hover { background: var(--text); color: var(--page); }
+.button.dark { background: var(--text); color: var(--yellow); }
+.button.dark:hover { background: var(--page); color: var(--text); }
+
+/* ---------- 店名與出爐時刻表 ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  min-height: 100svh;
+}
+
+.board-side {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 20px;
+  padding: 32px var(--side);
+}
+
+.board-side h1 {
+  font-size: clamp(52px, 6.6vw, 104px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.lead { max-width: 24em; font-size: var(--large); font-weight: 700; line-height: 1.5; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.board {
+  width: 100%;
+  margin-top: 8px;
+  padding: 8px clamp(16px, 2vw, 32px);
+  background: var(--text);
+  color: var(--page);
+}
+
+.board li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 8px clamp(16px, 2.4vw, 40px);
+  padding: 4px 0;
+  border-bottom: 3px solid var(--accent);
+}
+
+.board li:last-child { border-bottom: 0; }
+
+.board .time {
+  color: var(--yellow);
+  font-size: clamp(36px, 3.8vw, 56px);
+  line-height: 1.2;
+}
+
+.board b { font-size: clamp(22px, 2.2vw, 32px); line-height: 1.3; }
+
+.tag {
+  padding: 2px 14px;
+  border: 3px solid var(--yellow);
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.oven { height: 100%; min-height: 0; }
+
+/* ---------- 分類價目 ---------- */
+.prices { padding: var(--gap) var(--side); }
+
+.prices-head {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  align-items: end;
+  gap: 32px var(--side);
+}
+
+.prices-head div { display: grid; gap: 24px; max-width: 28em; }
+.prices-head img { aspect-ratio: 16 / 7; }
+
+.cats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px var(--side);
+  margin-top: 64px;
+}
+
+.cat h3 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 12px 20px;
+  background: var(--accent);
+  color: var(--page);
+  font-size: var(--large);
+  line-height: 1.3;
+}
+
+.cat h3 span {
+  font-family: var(--mono);
+  font-size: 18px;
+  white-space: nowrap;
+}
+
+.cat li {
+  display: grid;
+  grid-template-columns: 4em 1fr auto;
+  align-items: baseline;
+  gap: 8px 16px;
+  padding: 14px 20px;
+  border-bottom: 3px solid var(--text);
+  font-size: 20px;
+  line-height: 1.35;
+}
+
+.cat li .time { color: var(--accent); font-size: 20px; }
+.cat li b { font-size: 22px; white-space: nowrap; }
+
+/* ---------- 預訂方式 ---------- */
+.reserve {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  background: var(--accent);
+  color: var(--page);
+}
+
+.reserve img { height: 100%; min-height: 420px; }
+
+.reserve-body {
+  display: grid;
+  align-content: center;
+  gap: 32px;
+  padding: var(--gap) var(--side);
+}
+
+.deadline { display: grid; gap: 4px; }
+
+.deadline li {
+  display: grid;
+  grid-template-columns: 12ch 1fr;
+  font-family: var(--mono);
+  font-size: clamp(30px, 3.2vw, 46px);
+  align-items: baseline;
+  gap: 4px clamp(16px, 3vw, 48px);
+  padding: 16px 0;
+  border-bottom: 3px solid var(--yellow);
+}
+
+.deadline b {
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.deadline span { font-family: var(--sans); font-size: 20px; line-height: 1.6; }
+
+/* ---------- 地址與電話 ---------- */
+.contact {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 32px var(--side);
+  padding: var(--gap) var(--side);
+  background: var(--yellow);
+}
+
+.contact > div:first-child { display: grid; gap: 20px; }
+.contact-call { display: grid; justify-items: start; gap: 20px; }
+
+.phone {
+  font-family: var(--mono);
+  font-size: clamp(36px, 5vw, 76px);
+  font-weight: 700;
+  line-height: 1.1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* ---------- 頁尾 ---------- */
+.footer {
+  padding: 32px var(--side);
+  background: var(--text);
+  color: var(--page);
+  font-size: var(--title);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* ---------- 平板 ---------- */
+@media (max-width: 1000px) {
+  .hero { grid-template-columns: 1fr; min-height: 0; }
+  .oven { aspect-ratio: 16 / 10; }
+  .prices-head, .cats, .reserve, .contact { grid-template-columns: 1fr; }
+  .reserve img { min-height: 0; aspect-ratio: 16 / 10; }
+  .contact { align-items: start; }
+}
+
+/* ---------- 手機 ---------- */
+@media (max-width: 700px) {
+  body { font-size: 17px; }
+  .board-side h1 { font-size: min(72px, 16vw); }
+  .actions { width: 100%; }
+  .actions .button { flex: 1 1 100%; }
+  .board li { grid-template-columns: auto 1fr; gap: 0 14px; }
+  .board .time { grid-row: span 2; font-size: 36px; }
+  .board b { font-size: 22px; }
+  .tag { justify-self: start; padding: 0 10px; margin-bottom: 4px; font-size: 16px; }
+  .cat li { grid-template-columns: 3.4em 1fr auto; gap: 8px 12px; padding: 12px; font-size: 19px; }
+  .cat li .time { font-size: 18px; }
+  .cat h3 { padding: 12px; }
+  .deadline li { grid-template-columns: 1fr; font-size: 34px; }
+  .contact .button, .contact-call { justify-self: stretch; }
+}

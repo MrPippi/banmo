@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<!--
+  怎麼改這個網頁
+  1. 用文字編輯器打開這個檔案，搜尋「【修改】」，逐一換成你的內容。
+  2. 照片放在 images 資料夾，用相同檔名覆蓋就會換掉。
+  3. 顏色在 css/style.css 最上面，髮束色票的顏色也在那裡。
+  4. 不需要的區塊，從 <section> 刪到對應的 </section>。
+-->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- 【修改】店名（共 4 處，這是第 1 處）：顯示在瀏覽器分頁和搜尋結果 -->
+  <title>剪影髮廊</title>
+
+  <!-- 【修改】店名（共 4 處，這是第 2 處）和一句話介紹：顯示在搜尋結果 -->
+  <meta name="description" content="剪影髮廊提供剪髮、染髮、燙髮和護髮，採預約制，由三位設計師輪流駐店。">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========== 店名與髮束色票 ========== -->
+  <header class="hero">
+    <nav class="nav" aria-label="主選單">
+      <a href="#price">價目表</a>
+      <a href="#stylists">設計師</a>
+      <a href="#booking">預約</a>
+    </nav>
+
+    <!-- 【修改】髮束色票：一個 <li> 是一束頭髮，b 是色名，span 是色調說明（8 字以內）。
+         顏色在 css/style.css 最上面改；多加一束就複製一個 <li>，不要的就刪掉 -->
+    <ul class="swatches">
+      <li><b>自然黑</b><span>沉穩顯白</span></li>
+      <li><b>深可可</b><span>低調的暖棕</span></li>
+      <li><b>焦糖棕</b><span>日常好整理</span></li>
+      <li><b>亞麻金</b><span>明亮柔和</span></li>
+      <li><b>霧灰</b><span>冷調質感</span></li>
+      <li><b>粉棕</b><span>帶一點玫瑰</span></li>
+    </ul>
+
+    <div class="tape">
+      <!-- 【修改】店名（共 4 處，這是第 3 處） -->
+      <h1>剪影髮廊</h1>
+
+      <div class="tape-row">
+        <!-- 【修改】賣什麼：一句話，20 個字以內 -->
+        <p class="lead">剪髮、染髮、燙髮、護髮，全程預約制</p>
+
+        <div class="actions">
+          <!-- 【修改】LINE 連結（共 2 處，這是第 1 處）：換成你的 LINE 官方帳號網址 -->
+          <a class="button" href="https://line.me/ti/p/example">LINE 預約</a>
+
+          <!-- 【修改】電話（共 3 處，這是第 1 處）：改 tel: 後面的號碼 -->
+          <a class="button alt" href="tel:0200000000">打電話</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ========== 關於本店 ========== -->
+    <section class="about">
+      <!-- 【修改】店內照片：用同檔名覆蓋 images/hero.jpg，建議 1200×800 -->
+      <img src="images/hero.jpg" alt="髮廊店內的鏡子與座位" width="1200" height="800" loading="lazy">
+
+      <div class="about-text">
+        <!-- 【修改】關於本店：標題和兩段介紹 -->
+        <h2><span>先聊聊你的頭髮，</span><span>再決定怎麼剪</span></h2>
+        <p>每位客人都會先花十分鐘討論髮質、日常整理習慣和想要的感覺，再開始動手。染髮前也會先看過頭髮目前的狀態，告訴你適合的色階。</p>
+        <p>店裡一次只服務四位客人，不趕時間。請事先預約，我們會替你保留完整的時段。</p>
+      </div>
+    </section>
+
+    <!-- ========== 價目表 ========== -->
+    <section class="price" id="price">
+      <h2>價目表</h2>
+
+      <!-- 【修改】價目：一個 <tr> 是一項服務，依髮長由短到長填四個價格。
+           標題列的髮長說明可以改，但手機版的「短髮、中髮…」字樣在 css/style.css 的「價目表」段落 -->
+      <table>
+        <thead>
+          <tr>
+            <th>服務項目<small>價格單位：新台幣元</small></th>
+            <th>短髮<small>耳下以上</small></th>
+            <th>中髮<small>肩膀上下</small></th>
+            <th>長髮<small>肩胛骨</small></th>
+            <th>特長<small>胸口以下</small></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">剪髮（含洗吹）</th><td>800</td><td>900</td><td>1,000</td><td>1,200</td></tr>
+          <tr><th scope="row">單色染髮</th><td>2,200</td><td>2,800</td><td>3,400</td><td>4,200</td></tr>
+          <tr><th scope="row">挑染或漸層</th><td>3,200</td><td>3,900</td><td>4,800</td><td>5,800</td></tr>
+          <tr><th scope="row">燙髮</th><td>2,600</td><td>3,200</td><td>3,900</td><td>4,800</td></tr>
+          <tr><th scope="row">深層護髮</th><td>800</td><td>1,000</td><td>1,200</td><td>1,500</td></tr>
+        </tbody>
+      </table>
+
+      <!-- 【修改】價目備註：沒有就刪掉這一行 -->
+      <p class="note">價格單位為新台幣元。實際費用依髮量、原有髮色與設計需求調整，到店諮詢後會先報價，你同意再開始。</p>
+    </section>
+
+    <!-- ========== 設計師 ========== -->
+    <section class="stylists" id="stylists">
+      <h2>設計師</h2>
+
+      <!-- 【修改】三位設計師：照片 images/stylist-1.jpg 到 stylist-3.jpg，建議 800×1000；
+           姓名、擅長項目和可預約日都在這裡改 -->
+      <ul class="team">
+        <li>
+          <img src="images/stylist-1.jpg" alt="設計師周亦安" width="800" height="1000" loading="lazy">
+          <h3>周亦安</h3>
+          <p>擅長短髮造型與男女皆宜的俐落剪裁，會依臉型和髮流調整長度。</p>
+          <p class="days">可預約：<span>週二、週四、週六</span></p>
+        </li>
+        <li>
+          <img src="images/stylist-2.jpg" alt="設計師林芷晴" width="800" height="1000" loading="lazy">
+          <h3>林芷晴</h3>
+          <p>擅長霧灰、亞麻等冷調染髮，以及挑染與自然的漸層色。</p>
+          <p class="days">可預約：<span>週三、週五、週日</span></p>
+        </li>
+        <li>
+          <img src="images/stylist-3.jpg" alt="設計師陳子睿" width="800" height="1000" loading="lazy">
+          <h3>陳子睿</h3>
+          <p>擅長長髮的燙髮與護髮，捲度做得自然、好整理。</p>
+          <p class="days">可預約：<span>週二、週五、週六</span></p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ========== 預約與地址 ========== -->
+    <section class="booking" id="booking">
+      <div class="booking-main">
+        <h2>預約請先傳 LINE</h2>
+        <!-- 【修改】預約方式：說明怎麼預約、需要提供什麼 -->
+        <p>傳訊息時請告訴我們想做的項目、頭髮目前的長度和染燙紀錄，並附上一張照片，我們會在營業時間內回覆你可預約的時段。</p>
+
+        <!-- 【修改】LINE 連結（共 2 處，這是第 2 處） -->
+        <a class="button" href="https://line.me/ti/p/example">用 LINE 預約</a>
+      </div>
+
+      <dl class="info">
+        <div>
+          <dt>營業時間</dt>
+          <!-- 【修改】營業時間 -->
+          <dd>週二至週日 11:00–20:00<br>週一公休</dd>
+        </div>
+        <div>
+          <dt>電話</dt>
+          <!-- 【修改】電話（共 3 處，這是第 2、3 處）：tel: 後面和顯示的號碼都要改 -->
+          <dd><a href="tel:0200000000">02-0000-0000</a></dd>
+        </div>
+        <div>
+          <dt>地址</dt>
+          <!-- 【修改】地址：縣市、路名、門牌和樓層 -->
+          <dd>台北市剪影路 38 號 2 樓<br>捷運站 2 號出口步行三分鐘</dd>
+        </div>
+        <div>
+          <dt>地圖</dt>
+          <!-- 【修改】Google 地圖連結：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
+          <dd><a href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a></dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+
+  <!-- ========== 頁尾 ========== -->
+  <footer class="footer">
+    <!-- 【修改】店名（共 4 處，這是第 4 處） -->
+    <p>剪影髮廊</p>
+  </footer>
+
+</body>
+</html>

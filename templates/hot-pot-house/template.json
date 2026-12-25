@@ -1,0 +1,17 @@
+{
+  "name": "山城火鍋",
+  "summary": "給火鍋店的一頁式網站，首屏是紅白對分的鴛鴦鍋，湯底、盤子價目和訂位規則都清楚。",
+  "category": "餐飲小吃",
+  "industry": "火鍋店",
+  "sections": ["店名與鴛鴦鍋", "湯底與辣度", "盤子價目", "用餐須知與訂位"],
+  "publishedAt": "2026-12-25",
+  "assets": [
+    {
+      "files": ["images/pot.jpg", "images/meat.jpg", "images/veg.jpg"],
+      "type": "image",
+      "author": "版模",
+      "source": "self",
+      "license": "CC0-1.0"
+    }
+  ]
+}

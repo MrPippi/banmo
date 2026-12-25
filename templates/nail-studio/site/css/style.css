@@ -1,0 +1,463 @@
+@charset "utf-8";
+
+/* ==================================================
+   【修改】顏色
+   改冒號後面的值就好，整個網頁會一起變。
+   ================================================== */
+:root {
+  --page: #f2ecee;      /* 網頁底色 */
+  --text: #33222a;      /* 文字、深色甲片 */
+  --berry: #c23b5a;     /* 按鈕、莓果色甲片 */
+  --peach: #f0a9a0;     /* 蜜桃色甲片、色卡 */
+  --paper: #ffffff;     /* 色卡紙、卡片 */
+  --on-berry: #ffffff;  /* 莓果色上的字 */
+}
+
+/* ==================================================
+   以下是版面設定，不熟 CSS 可以不用改
+   ================================================== */
+
+/* ---------- 共用 ---------- */
+:root {
+  --side: clamp(20px, 4vw, 64px);     /* 左右留白 */
+  --gap: clamp(72px, 9vw, 140px);     /* 區塊間距 */
+  --title: clamp(34px, 4.4vw, 64px);
+  /* 甲片形狀：上方是圓弧的長橢圓 */
+  --nail: 999px 999px 22px 22px;
+  --arch: 240px 240px 22px 22px;      /* 寬的拱形（照片、地址卡） */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC",
+    "Noto Sans CJK TC", system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.75;
+}
+
+h1, h2, h3, p, ul {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+h1, h2, h3 {
+  line-height: 1.2;
+  text-wrap: balance;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+h2 {
+  font-size: var(--title);
+}
+
+p {
+  text-wrap: pretty;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
+}
+
+.button {
+  display: inline-block;
+  padding: 14px 30px;
+  border: 2px solid var(--berry);
+  border-radius: 999px;
+  background: var(--berry);
+  color: var(--on-berry);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.button:hover {
+  border-color: var(--text);
+  background: var(--text);
+}
+
+.button.alt {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--text);
+}
+
+.button.alt:hover {
+  background: var(--text);
+  color: var(--page);
+}
+
+/* ---------- 店名與甲片 ---------- */
+.hero {
+  --hand: min(68vh, 620px);          /* 手的高度 */
+  display: grid;
+  grid-template-columns: 4fr 7fr;
+  align-items: center;
+  gap: var(--side);
+  min-height: 100vh;
+  padding: 40px var(--side);
+}
+
+.hero-text {
+  display: grid;
+  justify-items: start;
+  gap: 22px;
+}
+
+h1 {
+  font-size: clamp(56px, 6.4vw, 104px);
+  letter-spacing: 0.04em;
+  color: var(--berry);
+}
+
+.lead {
+  font-size: clamp(22px, 2.2vw, 30px);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+/* 五片甲片排成一隻手：指尖高低錯落，中指最高 */
+.hand {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: end;
+  gap: clamp(8px, 1.4vw, 20px);
+  height: var(--hand);
+}
+
+.hand li {
+  display: grid;
+  place-items: end center;
+  overflow: hidden;
+  border-radius: var(--nail);
+  background: var(--paper);
+}
+
+.hand b {
+  padding: 0 0 18px;
+  font-size: clamp(16px, 1.4vw, 20px);
+  letter-spacing: 0.1em;
+  writing-mode: vertical-rl;
+}
+
+.n1 { height: calc(var(--hand) * 0.52); margin-bottom: 0; }
+.n2 { height: calc(var(--hand) * 0.64); margin-bottom: calc(var(--hand) * 0.26); }
+.n3 { height: calc(var(--hand) * 0.68); margin-bottom: calc(var(--hand) * 0.32); }
+.n4 { height: calc(var(--hand) * 0.62); margin-bottom: calc(var(--hand) * 0.24); }
+.n5 { height: calc(var(--hand) * 0.5);  margin-bottom: calc(var(--hand) * 0.1); }
+
+.hand .solid-a { background: var(--peach); }
+.hand .solid-b { background: var(--berry); color: var(--on-berry); }
+.hand .solid-c { background: var(--text); color: var(--page); }
+
+/* ---------- 款式色卡價目 ---------- */
+.menu {
+  padding: var(--gap) var(--side);
+  background: var(--peach);
+}
+
+.intro {
+  margin-top: 16px;
+  font-size: 20px;
+}
+
+/* 每個款式是一片甲片色卡，底部有穿環的小洞 */
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 64px 32px;
+  margin: 56px 0 40px;
+}
+
+.swatches li {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  min-height: 380px;
+  padding: 96px 22px 64px;
+  border-radius: var(--nail);
+  background: var(--paper);
+  text-align: center;
+}
+
+.swatches li:nth-child(3n + 2) {
+  background: var(--text);
+  color: var(--page);
+}
+
+.swatches li:nth-child(3n) {
+  background: var(--berry);
+  color: var(--on-berry);
+}
+
+.swatches li::after {
+  content: "";
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  width: 22px;
+  height: 22px;
+  margin-left: -11px;
+  border: 4px solid var(--peach);
+  border-radius: 50%;
+}
+
+.swatches h3 {
+  font-size: 26px;
+}
+
+.swatches p {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.swatches b {
+  margin-top: 8px;
+  font-size: 28px;
+  white-space: nowrap;
+}
+
+.swatches small {
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.note {
+  font-weight: 700;
+}
+
+/* ---------- 預約須知 ---------- */
+.rules {
+  padding: var(--gap) var(--side);
+}
+
+/* 三張須知也是甲片形，高低錯落 */
+.rule-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: end;
+  gap: var(--side);
+  margin-top: 64px;
+}
+
+.rule-list li {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  padding: 88px 32px 48px;
+  text-align: center;  /* 上面是圓弧，置中才不會碰到邊 */
+  border-radius: var(--nail);
+  background: var(--paper);
+}
+
+.rule-list li:nth-child(2) {
+  padding-top: 120px;
+  background: var(--peach);
+}
+
+.rule-list li:nth-child(3) {
+  padding-top: 72px;
+}
+
+.rule-list h3 {
+  font-size: 28px;
+  color: var(--berry);
+}
+
+.rule-list li:nth-child(2) h3 {
+  color: var(--text);
+}
+
+/* ---------- 店內環境 ---------- */
+.room {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  align-items: center;
+  gap: var(--side);
+  padding: 0 var(--side) var(--gap);
+}
+
+.room img {
+  aspect-ratio: 3 / 2;
+  height: auto;
+  border-radius: var(--arch);
+}
+
+.room-text {
+  display: grid;
+  gap: 20px;
+}
+
+/* ---------- 地址與預約 ---------- */
+.visit {
+  padding: 0 var(--side) var(--gap);
+}
+
+.visit-card {
+  display: grid;
+  justify-items: start;
+  gap: 22px;
+  padding: clamp(120px, 12vw, 150px) clamp(24px, 9vw, 140px) clamp(40px, 6vw, 80px);
+  border-radius: var(--arch);
+  background: var(--berry);
+  color: var(--on-berry);
+}
+
+.visit-card h2 {
+  font-size: clamp(28px, 3.6vw, 52px);
+}
+
+.visit-card h2 span {
+  display: inline-block;
+}
+
+.visit-card .phone {
+  font-size: var(--title);
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.visit-card p {
+  max-width: 30em;
+}
+
+.visit-card .button {
+  border-color: var(--paper);
+  background: var(--paper);
+  color: var(--text);
+}
+
+.visit-card .button:hover {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--paper);
+}
+
+/* ---------- 頁尾 ---------- */
+.footer {
+  padding: 32px var(--side);
+  background: var(--text);
+  color: var(--page);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+/* ---------- 平板 ---------- */
+@media (max-width: 1000px) {
+  .hero {
+    --hand: min(46vh, 420px);
+    grid-template-columns: 1fr;
+    min-height: 0;
+    padding-top: 48px;
+  }
+
+  .hand {
+    margin-top: 16px;
+  }
+
+  .rule-list {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .rule-list li,
+  .rule-list li:nth-child(2),
+  .rule-list li:nth-child(3) {
+    padding: 72px 32px 40px;
+  }
+
+  .room {
+    grid-template-columns: 1fr;
+  }
+
+  .swatches {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ---------- 手機 ---------- */
+@media (max-width: 700px) {
+  .hero {
+    --hand: 300px;
+    gap: 20px;
+    padding-top: 32px;
+  }
+
+  h1 {
+    font-size: clamp(48px, 15vw, 64px);
+  }
+
+  .actions .button {
+    flex: 1;
+    text-align: center;
+  }
+
+  .hand b {
+    font-size: 15px;
+  }
+
+  .swatches {
+    gap: 40px 12px;
+  }
+
+  .swatches li {
+    min-height: 360px;
+    padding: 80px 14px 60px;
+  }
+
+  .swatches h3 {
+    font-size: 22px;
+  }
+
+  .swatches b {
+    font-size: 24px;
+  }
+
+  .rule-list li,
+  .rule-list li:nth-child(2),
+  .rule-list li:nth-child(3) {
+    padding: 64px 24px 36px;
+  }
+
+  .visit-card {
+    --arch: 160px 160px 22px 22px;
+    padding: 96px 24px 40px;
+  }
+}

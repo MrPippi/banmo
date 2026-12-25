@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<!--
+  怎麼改這個網頁
+  1. 用文字編輯器打開這個檔案，搜尋「【修改】」，逐一換成你的內容。
+  2. 照片放在 images 資料夾，用相同檔名覆蓋就會換掉。
+  3. 顏色在 css/style.css 最上面。
+  4. 不需要的區塊，從 <section> 刪到對應的 </section>。
+  5. 畫面上的小圓弧線是「門」，只是裝飾，不用改。
+-->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- 【修改】店名（共 4 處，這是第 1 處）：顯示在瀏覽器分頁和搜尋結果 -->
+  <title>留白室內設計</title>
+
+  <!-- 【修改】店名（共 4 處，這是第 2 處）和一句話介紹：顯示在搜尋結果 -->
+  <meta name="description" content="留白室內設計承接住宅設計與監工，從丈量、設計到交屋，費用先講清楚。">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav class="nav" aria-label="主選單">
+    <a href="#works">完工作品</a>
+    <a href="#process">流程與收費</a>
+    <a href="#contact">聯絡我們</a>
+  </nav>
+
+  <main>
+
+    <!-- ========== 平面圖首屏 ========== -->
+    <!-- 每一格是一個房間。不要的房間可以整個 <div class="room …"> 刪掉，但要保留 study（書房）和 hall（玄關） -->
+    <header class="plan home">
+
+      <!-- 【修改】客廳照片：用同檔名覆蓋 images/living.jpg，建議 800×600；alt 寫照片內容 -->
+      <div class="room living">
+        <img src="images/living.jpg" alt="完工的客廳，木地板與白牆" width="800" height="600">
+        <p class="name">客廳｜作品照</p>
+      </div>
+
+      <div class="room study">
+        <div>
+          <!-- 【修改】店名（共 4 處，這是第 3 處）和一句話介紹 -->
+          <h1>留白室內設計</h1>
+          <p>住家的設計與監工，從丈量、畫圖到交屋，一間一間慢慢做。</p>
+        </div>
+        <p class="name">書房</p>
+        <svg class="door d-study" viewBox="0 0 56 68" aria-hidden="true"><path d="M0 62h56"/><path d="M1.5 1v55M1.5 1a55 55 0 0 1 55 55"/></svg>
+      </div>
+
+      <div class="room hall">
+        <div class="calls">
+          <p>先打電話或傳 LINE，約個時間到您家丈量。</p>
+          <!-- 【修改】電話（共 2 處，這是第 1 處）：改 tel: 後面的號碼，也改畫面上的號碼 -->
+          <a class="button" href="tel:0200000000"><b>02-0000-0000</b>電話預約丈量</a>
+          <!-- 【修改】LINE 連結：貼上你的 LINE 官方帳號網址 -->
+          <a class="button line" href="https://line.me/ti/p/~example">用 LINE 約時間</a>
+        </div>
+        <p class="name">玄關</p>
+        <svg class="door d-hall2" viewBox="0 0 56 68" aria-hidden="true"><path d="M0 62h56"/><path d="M1.5 1v55M1.5 1a55 55 0 0 1 55 55"/></svg>
+        <svg class="door d-hall" viewBox="0 0 56 68" aria-hidden="true"><path d="M0 62h56"/><path d="M1.5 1v55M1.5 1a55 55 0 0 1 55 55"/></svg>
+      </div>
+
+      <!-- 【修改】臥室、廚房、浴室：寫你承接的項目，一句話就好 -->
+      <div class="room bed">
+        <h2>臥室</h2>
+        <p>收納床架、衣櫃與間接照明，睡得安穩。</p>
+        <svg class="fixture" viewBox="0 0 90 120" aria-hidden="true"><rect x="2" y="2" width="86" height="116"/><rect x="10" y="10" width="30" height="20"/><rect x="50" y="10" width="30" height="20"/><path d="M2 48h86"/></svg>
+        <svg class="door d-bed" viewBox="0 0 56 68" aria-hidden="true"><path d="M0 62h56"/><path d="M1.5 1v55M1.5 1a55 55 0 0 1 55 55"/></svg>
+      </div>
+      <div class="room kitchen">
+        <h2>廚房</h2>
+        <p>訂製廚具與電器櫃。</p>
+        <svg class="fixture" viewBox="0 0 90 40" aria-hidden="true"><rect x="2" y="2" width="86" height="36"/><circle cx="22" cy="20" r="9"/><circle cx="48" cy="20" r="9"/><rect x="64" y="10" width="16" height="20"/></svg>
+        <svg class="door d-kit" viewBox="0 0 56 68" aria-hidden="true"><path d="M0 62h56"/><path d="M1.5 1v55M1.5 1a55 55 0 0 1 55 55"/></svg>
+      </div>
+      <div class="room bath">
+        <h2>浴室</h2>
+        <p>防水工程與衛浴更新。</p>
+        <svg class="fixture" viewBox="0 0 90 40" aria-hidden="true"><rect x="2" y="2" width="56" height="36" rx="12"/><circle cx="76" cy="20" r="9"/></svg>
+        <svg class="door d-bath" viewBox="0 0 56 68" aria-hidden="true"><path d="M0 62h56"/><path d="M1.5 1v55M1.5 1a55 55 0 0 1 55 55"/></svg>
+      </div>
+    </header>
+
+    <!-- ========== 完工作品 ========== -->
+    <section class="works" id="works">
+      <h2>三個完工的家</h2>
+
+      <!-- 【修改】作品：照片 images/work-1.jpg（1600×900）、work-2.jpg 和 work-3.jpg（1200×800）；
+           每件寫標題、坪數、屋齡和做了什麼 -->
+      <ul class="plan sheet">
+        <li class="work wide">
+          <img src="images/work-1.jpg" alt="三房老公寓改成兩房加書房後的客餐廳" width="1600" height="900" loading="lazy">
+          <div class="info">
+            <h3>老公寓，三房改兩房</h3>
+            <dl>
+              <div><dt>坪數</dt><dd>32 坪</dd></div>
+              <div><dt>屋齡</dt><dd>38 年</dd></div>
+              <div><dt>施作</dt><dd>拆除隔間、全室水電管線更新、訂製櫃體與木地板。</dd></div>
+            </dl>
+          </div>
+        </li>
+        <li class="work">
+          <img src="images/work-2.jpg" alt="十八坪小宅的開放式客廳與廚房" width="1200" height="800" loading="lazy">
+          <div class="info">
+            <h3>小宅不加隔間</h3>
+            <dl>
+              <div><dt>坪數</dt><dd>18 坪</dd></div>
+              <div><dt>屋齡</dt><dd>12 年</dd></div>
+              <div><dt>施作</dt><dd>客廳與廚房打通、床架與收納整合。</dd></div>
+            </dl>
+          </div>
+        </li>
+        <li class="work">
+          <img src="images/work-3.jpg" alt="新成屋的主臥室與更衣區" width="1200" height="800" loading="lazy">
+          <div class="info">
+            <h3>新成屋從客變開始</h3>
+            <dl>
+              <div><dt>坪數</dt><dd>45 坪</dd></div>
+              <div><dt>屋齡</dt><dd>3 年</dd></div>
+              <div><dt>施作</dt><dd>客變階段配管、系統櫃與全室燈光規劃。</dd></div>
+            </dl>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ========== 流程與收費 ========== -->
+    <section class="process" id="process">
+      <h2>流程與收費參考</h2>
+
+      <!-- 【修改】流程：一個 <li> 是一個房間，也是一個步驟；每坪價格改成你的收費。
+           第一個步驟不要放門的圖（<svg>），其他步驟保留。 -->
+      <ol class="plan steps">
+        <li class="step">
+          <h3>丈量</h3>
+          <p class="price">免費</p>
+          <p>到府量尺寸、看管線，聽您怎麼生活，約一個下午。</p>
+        </li>
+        <li class="step">
+          <svg class="door" viewBox="0 0 56 68" aria-hidden="true"><path d="M0 62h56"/><path d="M1.5 1v55M1.5 1a55 55 0 0 1 55 55"/></svg>
+          <h3>設計</h3>
+          <p class="price">每坪 3,500 元起</p>
+          <p>平面配置、立面圖與報價單，提案兩次，約三到五週。</p>
+        </li>
+        <li class="step">
+          <svg class="door" viewBox="0 0 56 68" aria-hidden="true"><path d="M0 62h56"/><path d="M1.5 1v55M1.5 1a55 55 0 0 1 55 55"/></svg>
+          <h3>監工</h3>
+          <p class="price">每坪 2,500 元起</p>
+          <p>每週到現場看進度，工班與材料都由我們對帳。</p>
+        </li>
+        <li class="step">
+          <svg class="door" viewBox="0 0 56 68" aria-hidden="true"><path d="M0 62h56"/><path d="M1.5 1v55M1.5 1a55 55 0 0 1 55 55"/></svg>
+          <h3>交屋</h3>
+          <p class="price">保固一年</p>
+          <p>一起驗收，之後一年內的施工問題免費回來處理。</p>
+        </li>
+      </ol>
+
+      <!-- 【修改】收費說明 -->
+      <p class="note">以上是設計費與監工費的參考價。工程費依材料與工法另計，一般住宅每坪約 6 萬到 9 萬元，丈量後會給您逐項報價。</p>
+    </section>
+
+    <!-- ========== 聯絡與地址 ========== -->
+    <section class="contact" id="contact">
+      <div class="plan visit">
+        <div class="room address">
+          <h2>歡迎先來聊聊</h2>
+          <!-- 【修改】地址與營業時間 -->
+          <p>台北市留白路 88 號 3 樓<br>週二到週六 10:00–18:00，週日、週一休息</p>
+          <a class="button line" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
+        </div>
+        <div class="room phone">
+          <!-- 【修改】電話（共 2 處，這是第 2 處）：tel: 後面和顯示的號碼都要改 -->
+          <a class="tel" href="tel:0200000000">02-0000-0000</a>
+          <p>到府丈量請先預約，我們會回電確認時間。</p>
+          <svg class="door d-in" viewBox="0 0 56 68" aria-hidden="true"><path d="M0 62h56"/><path d="M1.5 1v55M1.5 1a55 55 0 0 1 55 55"/></svg>
+          <svg class="door d-main" viewBox="0 0 56 68" aria-hidden="true"><path d="M0 62h56"/><path d="M1.5 1v55M1.5 1a55 55 0 0 1 55 55"/></svg>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== 頁尾 ========== -->
+  <footer class="footer">
+    <!-- 【修改】店名（共 4 處，這是第 4 處） -->
+    <p>留白室內設計</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "慢讀書店",
+  "summary": "給獨立書店和小型書房的一頁式網站，首屏是一整排書背，選書、活動與營業時間一眼就看到。",
+  "category": "選物與手作",
+  "industry": "獨立書店",
+  "sections": ["書背首屏", "本月選書", "活動時間表", "營業時間", "地址與聯絡"],
+  "publishedAt": "2026-12-25",
+  "assets": [
+    {
+      "files": ["images/inside.jpg", "images/reading.jpg"],
+      "type": "image",
+      "author": "版模",
+      "source": "self",
+      "license": "CC0-1.0"
+    }
+  ]
+}

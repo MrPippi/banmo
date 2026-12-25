@@ -1,0 +1,17 @@
+{
+  "name": "看清楚眼鏡行",
+  "summary": "給眼鏡行的一頁式網站，首屏把店名、服務和地址排成視力檢查表，往下是鏡框、鏡片價格與驗光流程。",
+  "category": "診所與健康",
+  "industry": "眼鏡行",
+  "sections": ["視力表首屏", "鏡框", "鏡片種類與價格", "驗光流程與時間", "營業時間與地址"],
+  "publishedAt": "2026-12-25",
+  "assets": [
+    {
+      "files": ["images/frames.jpg", "images/frame-1.jpg", "images/frame-2.jpg", "images/frame-3.jpg"],
+      "type": "image",
+      "author": "版模",
+      "source": "self",
+      "license": "CC0-1.0"
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<!--
+  怎麼改這個網頁
+  1. 用文字編輯器打開這個檔案，搜尋「【修改】」，逐一換成你的內容。
+  2. 照片放在 images 資料夾，用相同檔名覆蓋就會換掉。
+  3. 顏色在 css/style.css 最上面。
+  4. 不需要的區塊，從 <section> 刪到對應的 </section>。
+-->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- 【修改】店名（共 4 處，這是第 1 處）：顯示在瀏覽器分頁和搜尋結果 -->
+  <title>百草中醫診所</title>
+
+  <!-- 【修改】店名（共 4 處，這是第 2 處）和一句話介紹：顯示在搜尋結果 -->
+  <meta name="description" content="百草中醫診所在台中市西區，提供中醫內科、針灸與傷科門診，週一到週六看診。">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========== 店名與藥櫃 ==========
+       前三格是診所資訊，後面每一格 <li> 是一個藥櫃抽屜，
+       抽屜上的藥名可以隨意換成別的，多或少幾格都可以 -->
+  <header class="hero">
+    <ul class="cabinet">
+      <li class="cell-name">
+        <!-- 【修改】店名（共 4 處，這是第 3 處） -->
+        <h1>百草中醫診所</h1>
+        <!-- 【修改】賣什麼：一句話；地址（共 2 處，這是第 1 處） -->
+        <p>中醫內科、針灸、傷科門診<br>台中市百草路 168 號</p>
+      </li>
+      <li class="cell-call">
+        <!-- 【修改】電話（共 2 處，這是第 1 處）：tel: 後面和顯示的號碼都要改 -->
+        <a class="phone" href="tel:0400000000">04-0000-0000</a>
+        <a class="map" href="https://www.google.com/maps" target="_blank" rel="noopener">地圖</a>
+      </li>
+      <!-- 【修改】門診時間（共 2 處，這是第 1 處） -->
+      <li class="cell-time">
+        <p><b>週一到週六</b><br>上午 09:00–12:00<br>下午 14:00–17:30</p>
+        <p><b>週一、三、五</b><br>晚上 18:30–21:00</p>
+        <p>週日休診</p>
+      </li>
+      <li><span>當歸</span></li>
+      <li><span>黃耆</span></li>
+      <li><span>枸杞</span></li>
+      <li><span>川芎</span></li>
+      <li><span>白芍</span></li>
+      <li><span>熟地</span></li>
+      <li><span>茯苓</span></li>
+      <li><span>白朮</span></li>
+      <li><span>甘草</span></li>
+      <li><span>黨參</span></li>
+      <li><span>紅棗</span></li>
+      <li><span>桂枝</span></li>
+      <li><span>陳皮</span></li>
+      <li><span>麥冬</span></li>
+      <li><span>杜仲</span></li>
+      <li><span>丹參</span></li>
+      <li><span>薄荷</span></li>
+      <li><span>菊花</span></li>
+      <li><span>山藥</span></li>
+      <li><span>蓮子</span></li>
+      <li><span>薏仁</span></li>
+      <li><span>肉桂</span></li>
+      <li><span>黃精</span></li>
+      <li><span>決明子</span></li>
+    </ul>
+  </header>
+
+  <main>
+
+    <!-- ========== 門診表 ==========
+         【修改】門診時間（共 2 處，這是第 2 處）：
+         每個 <li> 是一天，裡面三格是上午、下午、晚上。沒有看診的格子，
+         把醫師姓名換成 <span class="off">休診</span> 的寫法 -->
+    <section class="schedule" id="hours">
+      <h2>門診表</h2>
+      <p class="times"><span>上午 09:00–12:00</span>　<span>下午 14:00–17:30</span>　<span>晚上 18:30–21:00</span></p>
+      <ul class="week">
+        <li><b>週一</b><span><em>上午</em>王醫師</span><span><em>下午</em>王醫師</span><span><em>晚上</em>王醫師</span></li>
+        <li><b>週二</b><span><em>上午</em>李醫師</span><span><em>下午</em>李醫師</span><span class="off"><em>晚上</em>休診</span></li>
+        <li><b>週三</b><span><em>上午</em>王醫師</span><span><em>下午</em>王醫師</span><span><em>晚上</em>王醫師</span></li>
+        <li><b>週四</b><span><em>上午</em>李醫師</span><span><em>下午</em>李醫師</span><span class="off"><em>晚上</em>休診</span></li>
+        <li><b>週五</b><span><em>上午</em>王醫師</span><span><em>下午</em>王醫師</span><span><em>晚上</em>王醫師</span></li>
+        <li><b>週六</b><span><em>上午</em>王醫師</span><span><em>下午</em>李醫師</span><span class="off"><em>晚上</em>休診</span></li>
+        <li class="rest"><b>週日</b><span class="off"><em>上午</em>休診</span><span class="off"><em>下午</em>休診</span><span class="off"><em>晚上</em>休診</span></li>
+      </ul>
+      <p>亮起來的抽屜是有醫師看診的時段。看診採現場掛號，也可以先打電話詢問。</p>
+    </section>
+
+    <!-- ========== 看診流程 ==========
+         【修改】一個 <li> 是一個步驟，可以增減 -->
+    <section class="steps">
+      <h2>第一次來，這樣看診</h2>
+      <ol class="drawers">
+        <li><h3>掛號填表</h3><p>帶健保卡到櫃台掛號，填寫初診表，寫下目前的不舒服、正在吃的藥和過去的病史。</p></li>
+        <li><h3>醫師問診</h3><p>醫師會詢問你的飲食、睡眠與作息，並看舌頭、把脈，花的時間比一般門診長一些。</p></li>
+        <li><h3>開立處方</h3><p>依醫師評估，可能開立科學中藥、水藥，或安排針灸、傷科處置，開藥前會先說明。</p></li>
+        <li><h3>領藥與回診</h3><p>藥師會說明怎麼吃、什麼時候吃。有疑問可以打電話問，是否回診由醫師依狀況建議。</p></li>
+      </ol>
+    </section>
+
+    <!-- ========== 看診項目 ==========
+         【修改】三個項目的內容與費用；右下角的照片用同檔名覆蓋 images/herbs.jpg，建議 800×800 -->
+    <section class="services">
+      <h2>看診項目</h2>
+      <div class="service-grid">
+        <article>
+          <h3>內科</h3>
+          <p>以問診、把脈為主，適合想了解自己的體質，或想調整飲食與作息的人。</p>
+          <p class="fee"><b>掛號費 150 元</b> <b>每次約 15 分鐘</b></p>
+        </article>
+        <article>
+          <h3>針灸</h3>
+          <p>由醫師評估後進行，使用一次性的無菌針具，第一次也可以先請醫師說明再決定。</p>
+          <p class="fee"><b>自費 800 元起</b> <b>每次約 20 分鐘</b></p>
+        </article>
+        <article>
+          <h3>傷科</h3>
+          <p>跌打扭傷、筋骨痠痛的檢查與處置，會視狀況建議是否需要先做影像檢查。</p>
+          <p class="fee"><b>自費 600 元起</b> <b>每次約 20 分鐘</b></p>
+        </article>
+        <img src="images/herbs.jpg" alt="攤在竹篩上的各種中藥材" width="800" height="800" loading="lazy">
+      </div>
+      <!-- 【修改】費用備註：沒有就刪掉這一行 -->
+      <p>以上費用為範例，內科以健保給付為主，部分負擔依規定收取。</p>
+    </section>
+
+    <!-- ========== 醫師 ========== -->
+    <section class="doctor">
+      <!-- 【修改】照片：用同檔名覆蓋 images/doctor.jpg，建議 1200×800 -->
+      <img src="images/doctor.jpg" alt="王明德醫師在診間" width="1200" height="800" loading="lazy">
+      <div class="doctor-text">
+        <!-- 【修改】醫師姓名與介紹。不要寫真實的學校或醫院名稱，也不要寫療效 -->
+        <h2>王明德醫師</h2>
+        <p>領有中醫師證書，從事中醫門診二十年。看診時會花時間聽你說，也會用比較容易懂的話解釋處方。</p>
+        <ul>
+          <li>請告訴醫師你正在吃的西藥、保健食品，以及是否懷孕。</li>
+          <li>中藥也要依醫師指示服用，不建議自行增減。</li>
+          <li>服藥後如果覺得不舒服，請停藥並盡快聯絡診所。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== 地址與電話 ========== -->
+    <section class="visit" id="visit">
+      <h2>來診所</h2>
+      <div class="visit-body">
+        <!-- 【修改】電話（共 2 處，這是第 2 處）：tel: 後面和顯示的號碼都要改 -->
+        <a class="phone" href="tel:0400000000">04-0000-0000</a>
+        <!-- 【修改】地址（共 2 處，這是第 2 處）和交通方式 -->
+        <p>台中市百草路 168 號。門口有招牌，旁邊是一間老式書店。附近有收費停車場，騎機車可停騎樓。</p>
+        <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== 頁尾 ========== -->
+  <footer class="footer">
+    <!-- 【修改】店名（共 4 處，這是第 4 處） -->
+    <p>百草中醫診所</p>
+  </footer>
+
+</body>
+</html>

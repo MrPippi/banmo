@@ -1,0 +1,21 @@
+{
+  "name": "老樹咖啡",
+  "summary": "給咖啡店與烘豆坊的一頁式網站，首屏像咖啡豆袋上的標籤，今日豆單和飲品價目一目了然。",
+  "category": "餐飲小吃",
+  "industry": "咖啡店",
+  "sections": ["店名與豆袋標籤", "今日豆單", "店內空間", "飲品與甜點價目", "營業時間與地址"],
+  "publishedAt": "2026-12-25",
+  "assets": [
+    {
+      "files": [
+        "images/hero.jpg",
+        "images/space.jpg",
+        "images/cake.jpg"
+      ],
+      "type": "image",
+      "author": "版模",
+      "source": "self",
+      "license": "CC0-1.0"
+    }
+  ]
+}

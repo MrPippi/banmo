@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<!--
+  怎麼改這個網頁
+  1. 用文字編輯器打開這個檔案，搜尋「【修改】」，逐一換成你的內容。
+  2. 照片放在 images 資料夾，用相同檔名覆蓋就會換掉。
+  3. 顏色在 css/style.css 最上面。
+  4. 不需要的區塊，從 <section> 刪到對應的 </section>。
+-->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- 【修改】店名（共 4 處，這是第 1 處）：顯示在瀏覽器分頁和搜尋結果 -->
+  <title>日日便當</title>
+
+  <!-- 【修改】店名（共 4 處，這是第 2 處）和一句話介紹：顯示在搜尋結果 -->
+  <meta name="description" content="日日便當每天現做主菜加三樣配菜，週一到週五供應，十個以上可以外送到公司。">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========== 店名與今日便當：整個首屏就是一個便當盒 ========== -->
+  <header class="box">
+
+    <!-- 【修改】主菜照片：用同檔名覆蓋 images/main.jpg，建議 1200×800；alt 寫照片內容 -->
+    <img class="cell main" src="images/main.jpg" alt="今天的主菜便當" width="1200" height="800">
+
+    <div class="cell name">
+      <!-- 【修改】店名（共 4 處，這是第 3 處）：2 到 8 個字都可以 -->
+      <h1>日日便當</h1>
+      <!-- 【修改】賣什麼：一句話，20 個字以內 -->
+      <p>每天現做，熱飯熱菜裝好就送</p>
+    </div>
+
+    <!-- 【修改】今日菜色：一行 <li> 是一道菜，每天換。多幾道或少幾道都可以 -->
+    <div class="cell today">
+      <h2>今日菜色</h2>
+      <ul>
+        <li>蔥爆雞腿排</li>
+        <li>滷蛋</li>
+        <li>炒高麗菜</li>
+        <li>涼拌黑木耳</li>
+      </ul>
+    </div>
+
+    <!-- 【修改】配菜照片：用同檔名覆蓋 images/side-1.jpg 和 side-2.jpg，建議 800×800 -->
+    <img class="cell side" src="images/side-1.jpg" alt="炒青菜配菜" width="800" height="800">
+    <img class="cell side" src="images/side-2.jpg" alt="滷蛋和豆干配菜" width="800" height="800">
+
+    <!-- 【修改】價格：便當名稱和價格 -->
+    <p class="cell price"><span>主菜便當</span><b>100 元</b></p>
+
+    <!-- 【修改】電話（共 3 處，這是第 1 處）：改 tel: 後面的號碼 -->
+    <a class="cell call" href="tel:070000000">打電話訂便當</a>
+  </header>
+
+  <main>
+
+    <!-- ========== 本週菜色 ========== -->
+    <section class="week" id="week">
+      <h2>本週菜色</h2>
+
+      <!-- 【修改】週一到週五的菜色：每個 <li> 是一天，第一行是主菜，後面是配菜。一週五天，不用增減 -->
+      <ul class="days">
+        <li>
+          <h3>週一</h3>
+          <p class="dish">蔥爆雞腿排</p>
+          <p>滷蛋、炒高麗菜、涼拌黑木耳</p>
+        </li>
+        <li>
+          <h3>週二</h3>
+          <p class="dish">古早味排骨</p>
+          <p>溏心蛋、炒青江菜、滷豆干</p>
+        </li>
+        <li>
+          <h3>週三</h3>
+          <p class="dish">三杯雞</p>
+          <p>玉子燒、炒花椰菜、蘿蔔乾</p>
+        </li>
+        <li>
+          <h3>週四</h3>
+          <p class="dish">紅燒肉</p>
+          <p>滷蛋、炒四季豆、涼拌小黃瓜</p>
+        </li>
+        <li>
+          <h3>週五</h3>
+          <p class="dish">香煎鯖魚</p>
+          <p>玉子燒、炒空心菜、滷海帶</p>
+        </li>
+      </ul>
+
+      <!-- 【修改】菜單備註：沒有就刪掉這一行 -->
+      <p class="note">每天的菜色可能依市場食材微調。白飯可以換成十穀米，不另外加價；素食便當請提前一天告訴我們。</p>
+    </section>
+
+    <!-- ========== 團體訂購 ========== -->
+    <section class="group" id="group">
+      <h2>公司和團體訂購</h2>
+
+      <!-- 【修改】訂購條件：前三格分別是數量、訂購時間、送達時間，後兩格是說明和 LINE。
+           整組像便當盒的格子，格子數量固定，只改文字 -->
+      <ul class="rules">
+        <li><b>10 個</b><span>以上就可以外送，免運費</span></li>
+        <li><b>前一天 15:00</b><span>以前訂好，隔天一定準備好</span></li>
+        <li><b>11:30</b><span>以前送到，趕在午休開始前</span></li>
+        <!-- 【修改】訂購說明：外送範圍、付款方式等 -->
+        <li><p>外送範圍是店面三公里內，超過範圍請先來電詢問。付款可以現金，也可以月結。</p></li>
+        <!-- 【修改】LINE 連結：到 LINE 官方帳號複製加好友網址貼上 -->
+        <li><a href="https://line.me/" target="_blank" rel="noopener">用 LINE 傳訂單</a></li>
+      </ul>
+
+    </section>
+
+    <!-- ========== 地址與營業時間 ========== -->
+    <section class="shop" id="address">
+      <!-- 【修改】營業時間和地址 -->
+      <div class="shop-info">
+        <h2>週一到週五 10:00–19:00</h2>
+        <p>高雄市日日路 15 號。週六日公休，國定假日請看門口公告。</p>
+
+        <!-- 【修改】Google 地圖連結：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
+        <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
+      </div>
+
+      <!-- 【修改】電話（共 3 處，這是第 2、3 處）：tel: 後面和顯示的號碼都要改 -->
+      <a class="phone" href="tel:070000000">07-000-0000</a>
+    </section>
+  </main>
+
+  <!-- ========== 頁尾 ========== -->
+  <footer class="footer">
+    <!-- 【修改】店名（共 4 處，這是第 4 處） -->
+    <p>日日便當</p>
+  </footer>
+
+</body>
+</html>

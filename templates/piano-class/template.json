@@ -1,0 +1,17 @@
+{
+  "name": "琴鍵音樂教室",
+  "summary": "給音樂教室的一頁式網站，首屏就是一排能按的琴鍵，每個琴鍵連到一種課程與學費。",
+  "category": "教室與運動",
+  "industry": "音樂教室",
+  "sections": ["店名與琴鍵", "課程介紹", "學費", "老師與教室", "地址與聯絡"],
+  "publishedAt": "2026-12-25",
+  "assets": [
+    {
+      "files": ["images/room.jpg", "images/teacher.jpg"],
+      "type": "image",
+      "author": "版模",
+      "source": "self",
+      "license": "CC0-1.0"
+    }
+  ]
+}

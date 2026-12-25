@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<!--
+  怎麼改這個網頁
+  1. 用文字編輯器打開這個檔案，搜尋「【修改】」，逐一換成你的內容。
+  2. 照片放在 images 資料夾，用相同檔名覆蓋就會換掉。
+  3. 顏色在 css/style.css 最上面。
+  4. 不需要的區塊，從 <section> 刪到對應的 </section>。
+-->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- 【修改】店名（共 4 處，這是第 1 處）：顯示在瀏覽器分頁和搜尋結果 -->
+  <title>果園直送</title>
+
+  <!-- 【修改】店名（共 4 處，這是第 2 處）和一句話介紹：顯示在搜尋結果 -->
+  <meta name="description" content="果園直送依產季寄送芒果、鳳梨、文旦、柿子等當季水果，採收後直接包裝出貨。">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========== 店名與貼紙 ========== -->
+  <header class="hero">
+
+    <!-- 【修改】主圖：用同檔名覆蓋 images/orchard.jpg，建議 1600×900；alt 寫照片內容 -->
+    <img class="orchard" src="images/orchard.jpg" alt="種滿果樹的山坡果園" width="1600" height="900">
+
+    <!-- 水果箱上的貼紙：橢圓形，印著果園名 -->
+    <div class="sticker">
+      <!-- 【修改】店名（共 4 處，這是第 3 處） -->
+      <h1>果園直送</h1>
+      <!-- 【修改】賣什麼：一句話，25 個字以內 -->
+      <p class="lead">當季的水果，採收後直接裝箱寄到你家</p>
+    </div>
+
+    <!-- 【修改】小圖：用同檔名覆蓋 images/fruit.jpg，建議 800×800，會裁成圓形 -->
+    <img class="round" src="images/fruit.jpg" alt="剛採下的水果" width="800" height="800">
+
+    <div class="hero-info">
+      <!-- 【修改】地址（共 2 處，這是第 1 處）和出貨說明 -->
+      <p>台南市玉井區文旦路 18 號<br>每週二、週四採收出貨</p>
+      <div class="links">
+        <!-- 【修改】電話（共 3 處，這是第 1 處）：改 tel: 後面的號碼 -->
+        <a class="button" href="tel:060000000">打電話訂水果</a>
+        <a class="button ghost" href="#calendar">看產季月曆</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ========== 產季月曆 ========== -->
+    <section class="calendar" id="calendar">
+      <h2>這個月，吃什麼水果</h2>
+      <p class="note">色條是這種水果的產季，數字是月份。每種水果的下面寫著一箱的重量和價格，一台斤是 600 公克。</p>
+
+      <!-- 【修改】產季：一個 <li> 是一種水果，不賣就刪掉一行。
+           色條的月份用 class 換，例如 from-5 to-8 是 5 月到 8 月；
+           跨年的水果（例如 11 月到隔年 2 月）寫兩個色條：from-11 to-12 和 from-1 to-2。
+           色條裡的數字也要一起改 -->
+      <ul class="cal">
+        <li class="head" aria-hidden="true"><b></b><span>1 月</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></li>
+        <li><b>椪柑<small>10 台斤 700 元</small></b><i class="from-1 to-2">1–2</i><i class="from-11 to-12">11–12</i></li>
+        <li><b>蓮霧<small>5 台斤 700 元</small></b><i class="from-1 to-4">1–4</i></li>
+        <li><b>枇杷<small>3 台斤 900 元</small></b><i class="from-2 to-4">2–4</i></li>
+        <li><b>鳳梨<small>10 台斤 600 元</small></b><i class="from-3 to-7">3–7</i></li>
+        <li><b>芒果<small>10 台斤 1,200 元</small></b><i class="from-5 to-8">5–8</i></li>
+        <li><b>荔枝<small>5 台斤 900 元</small></b><i class="from-5 to-7">5–7</i></li>
+        <li><b>火龍果<small>10 台斤 800 元</small></b><i class="from-6 to-11">6–11</i></li>
+        <li><b>龍眼<small>10 台斤 900 元</small></b><i class="from-7 to-9">7–9</i></li>
+        <li><b>釋迦<small>5 台斤 750 元</small></b><i class="from-8 to-12">8–12</i></li>
+        <li><b>文旦<small>10 台斤 700 元</small></b><i class="from-8 to-10">8–10</i></li>
+        <li><b>甜柿<small>5 台斤 800 元</small></b><i class="from-9 to-11">9–11</i></li>
+      </ul>
+    </section>
+
+    <!-- ========== 箱裝與寄送 ========== -->
+    <section class="ship" id="ship">
+      <h2>箱裝與寄送</h2>
+
+      <!-- 【修改】照片：用同檔名覆蓋 images/box.jpg，建議 1200×800 -->
+      <img src="images/box.jpg" alt="裝好水果、貼上貼紙的紙箱" width="1200" height="800" loading="lazy">
+
+      <!-- 【修改】箱裝規格：一個 <li> 是一種箱子，圓形貼紙 -->
+      <ul class="sizes">
+        <li><b>3</b><span>台斤 小箱</span><em>約 1.8 公斤</em></li>
+        <li><b>5</b><span>台斤 中箱</span><em>約 3 公斤</em></li>
+        <li><b>10</b><span>台斤 大箱</span><em>約 6 公斤</em></li>
+      </ul>
+
+      <div class="ship-text">
+        <!-- 【修改】出貨日：有出貨的日子加 class="on" -->
+        <ul class="days" aria-label="每週出貨日">
+          <li>週一</li><li class="on">週二</li><li>週三</li><li class="on">週四</li><li>週五</li><li>週六</li><li>週日</li>
+        </ul>
+        <p>採收後當天包裝，每週二、週四出貨，全台宅配約一到兩天到貨。週六、週日不出貨，避免水果在運送途中放太久。</p>
+        <!-- 【修改】運費與注意事項 -->
+        <dl>
+          <dt>運費</dt><dd>每箱 150 元，一次訂兩箱以上免運費。</dd>
+          <dt>下單</dt><dd>請在出貨日的前一天中午前訂購，並告訴我們想要的熟度。</dd>
+          <dt>收貨</dt><dd>水果是自然熟成，個頭和色澤會有些差異。收到請先打開紙箱通風，盡快吃完。</dd>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ========== 訂購電話 ========== -->
+    <section class="order" id="order">
+      <a class="phone" href="tel:060000000">
+        <!-- 【修改】電話（共 3 處，這是第 2、3 處）：tel: 後面和顯示的號碼都要改 -->
+        <span>訂購專線</span>
+        <b>06-000-0000</b>
+      </a>
+
+      <div class="order-text">
+        <h2>歡迎來果園看看</h2>
+        <!-- 【修改】地址（共 2 處，這是第 2 處）和交通方式 -->
+        <p>台南市玉井區文旦路 18 號。從玉井市區開車約十分鐘，路口有紅色的水果箱招牌。到果園請先打電話，我們會帶你到園裡。</p>
+        <div class="links">
+          <!-- 【修改】LINE 連結：貼上你的官方帳號連結 -->
+          <a class="button" href="https://line.me/" target="_blank" rel="noopener">用 LINE 訂水果</a>
+          <!-- 【修改】Google 地圖連結：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
+          <a class="button ghost" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== 頁尾 ========== -->
+  <footer class="footer">
+    <!-- 【修改】店名（共 4 處，這是第 4 處） -->
+    <p>果園直送</p>
+  </footer>
+
+</body>
+</html>

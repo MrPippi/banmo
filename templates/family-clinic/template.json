@@ -1,0 +1,20 @@
+{
+  "name": "安心家醫科",
+  "summary": "給家醫科診所的一頁式網站，首屏是叫號燈面板，列出看診時段與常見問題。",
+  "category": "診所與健康",
+  "industry": "家醫科診所",
+  "sections": ["叫號燈", "常見就診問題", "緊急狀況", "看診流程與環境", "門診時間與地址"],
+  "publishedAt": "2026-12-25",
+  "assets": [
+    {
+      "files": [
+        "images/front.jpg",
+        "images/room.jpg"
+      ],
+      "type": "image",
+      "author": "版模",
+      "source": "self",
+      "license": "CC0-1.0"
+    }
+  ]
+}

@@ -1,0 +1,465 @@
+@charset "utf-8";
+
+/* ==================================================
+   【修改】顏色
+   改冒號後面的值就好，整個網頁會一起變。
+   ================================================== */
+:root {
+  --paper: #ffffff;   /* 房間的底色、網頁底色 */
+  --ink: #161616;     /* 牆線、文字、按鈕 */
+  --sand: #d9d3c7;    /* 書房、玄關、電話房間的底色 */
+}
+
+/* ==================================================
+   以下是版面設定，不熟 CSS 可以不用改
+   ================================================== */
+
+/* ---------- 共用 ---------- */
+:root {
+  --side: clamp(16px, 2.6vw, 40px);   /* 左右留白 */
+  --wall: 12px;                       /* 牆的粗細（門的圖也是照這個尺寸畫的，不要改） */
+  --gap: clamp(72px, 9vw, 130px);     /* 區塊間距 */
+  --title: clamp(32px, 4vw, 56px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC",
+    "Noto Sans CJK TC", system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+h1, h2, h3, p, ul, ol, dl, dd {
+  margin: 0;
+  padding: 0;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+h1, h2, h3 {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+h2 {
+  font-size: var(--title);
+  line-height: 1.2;
+}
+
+h3 {
+  font-size: 28px;
+  line-height: 1.3;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.button {
+  display: block;
+  padding: 12px 20px;
+  background: var(--ink);
+  border: 3px solid var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+}
+
+.button b {
+  display: block;
+  font-size: 24px;
+  white-space: nowrap;
+}
+
+.button.line {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.button:hover {
+  background: var(--sand);
+  color: var(--ink);
+}
+
+/* ---------- 選單 ---------- */
+.nav {
+  display: flex;
+  justify-content: flex-end;
+  gap: clamp(16px, 3vw, 40px);
+  height: 56px;
+  padding: 0 var(--side);
+  align-items: center;
+  font-weight: 700;
+}
+
+.nav a {
+  white-space: nowrap;
+}
+
+/* ---------- 平面圖：牆是格子之間的黑色縫隙 ---------- */
+.plan {
+  display: grid;
+  gap: var(--wall);
+  padding: var(--wall);
+  background: var(--ink);
+}
+
+.room {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 28px;
+  background: var(--paper);
+}
+
+.name {
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* 門：一段牆上的開口加一道圓弧。每道門的位置在各自的 d- 開頭設定裡 */
+.door {
+  position: absolute;
+  z-index: 2;
+  width: 56px;
+  height: 68px;
+  overflow: visible;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+  transform-origin: 0 0;
+}
+
+.door path:first-child {
+  stroke: var(--paper);
+  stroke-width: var(--wall);
+}
+
+.fixture {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+
+/* ---------- 平面圖首屏 ---------- */
+.home {
+  --home-height: max(640px, calc(100svh - 72px));
+  height: var(--home-height);
+  margin: 0 var(--side);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1.25fr) minmax(0, 1fr) auto;
+  grid-template-areas:
+    "living living study study"
+    "living living hall bed"
+    "kitchen bath hall bed";
+}
+
+.living { grid-area: living; padding: 0; }
+.study { grid-area: study; background: var(--sand); padding: 32px 32px 32px 88px; }
+.hall { grid-area: hall; background: var(--sand); }
+.bed { grid-area: bed; justify-content: flex-start; padding-left: 28px; }
+.kitchen { grid-area: kitchen; padding-top: 66px; justify-content: flex-start; }
+.bath { grid-area: bath; padding-top: 66px; justify-content: flex-start; }
+
+.living img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+
+.living .name {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  padding: 8px 20px;
+  background: var(--paper);
+}
+
+.study h1 {
+  font-size: clamp(40px, 5.2vw, 76px);
+  line-height: 1.1;
+  margin-bottom: 14px;
+}
+
+.study p:not(.name) {
+  max-width: 24em;
+  font-size: clamp(18px, 1.6vw, 22px);
+}
+
+.calls {
+  display: grid;
+  gap: 12px;
+  margin-top: 84px;
+}
+
+.room h2 {
+  font-size: 24px;
+  line-height: 1.3;
+}
+
+.fixture {
+  position: absolute;
+  right: 24px;
+  bottom: 20px;
+  width: 90px;
+  height: 40px;
+}
+
+.bed .fixture {
+  height: 120px;
+  bottom: 24px;
+}
+
+/* 爐具和浴缸放在右上角，不壓到下面的說明 */
+.kitchen .fixture,
+.bath .fixture {
+  top: 24px;
+  bottom: auto;
+}
+
+.d-study { left: 0; top: calc(100% - 124px); transform: translateX(56px) rotate(90deg); }
+.d-hall2 { left: 0; top: 20px; transform: translateX(56px) rotate(90deg); }
+.d-hall { left: calc(100% - 110px); top: calc(100% - 56px); }
+.d-bed { left: 0; top: 190px; transform: translateX(56px) rotate(90deg); }
+.d-kit { left: 20px; top: 0; transform: translateY(56px) scaleY(-1); }
+.d-bath { left: 20px; top: 0; transform: translateY(56px) scaleY(-1); }
+
+/* ---------- 完工作品 ---------- */
+.works,
+.process,
+.contact {
+  padding: var(--gap) var(--side) 0;
+}
+
+.works h2,
+.process h2 {
+  margin-bottom: 32px;
+}
+
+.sheet {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.work {
+  display: grid;
+  grid-column: span 3;
+  gap: var(--wall);
+  background: var(--ink);
+}
+
+.work.wide {
+  grid-column: span 6;
+  grid-template-columns: 2fr 1fr;
+}
+
+.work img {
+  height: 100%;
+  min-height: 0;
+  aspect-ratio: 3 / 2;
+}
+
+.work.wide img {
+  aspect-ratio: 16 / 9;
+}
+
+.info {
+  padding: 28px;
+  background: var(--paper);
+}
+
+.info h3 {
+  margin-bottom: 16px;
+}
+
+.info dl div {
+  display: grid;
+  grid-template-columns: 3.5em 1fr;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 3px solid var(--ink);
+}
+
+.info dt {
+  font-weight: 700;
+}
+
+/* ---------- 流程與收費：每一步是一個房間，房間之間有門 ---------- */
+.steps {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.step {
+  position: relative;
+  padding: 28px 28px 96px;
+  background: var(--paper);
+}
+
+.step:nth-child(even) {
+  background: var(--sand);
+}
+
+.step .door {
+  left: 0;
+  top: calc(100% - 70px);
+  transform: translateX(56px) rotate(90deg);
+}
+
+.price {
+  margin: 8px 0 12px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.note {
+  max-width: 40em;
+  margin-top: 24px;
+}
+
+/* ---------- 聯絡我們 ---------- */
+.visit {
+  grid-template-columns: 1fr 1fr;
+}
+
+.visit .room {
+  justify-content: center;
+  gap: 20px;
+  padding: 40px;
+}
+
+.visit .button {
+  align-self: flex-start;
+}
+
+.phone {
+  background: var(--sand);
+  padding: 40px 80px 100px 40px;
+}
+
+.tel {
+  font-size: clamp(36px, 4.4vw, 64px);
+  font-weight: 700;
+  line-height: 1.1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.d-in { left: 0; top: calc(100% - 70px); transform: translateX(56px) rotate(90deg); }
+.d-main { left: calc(100% - 56px); top: 160px; transform: rotate(-90deg); }
+
+/* ---------- 頁尾 ---------- */
+.footer {
+  margin-top: var(--gap);
+  padding: 28px var(--side);
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ---------- 平板 ---------- */
+@media (max-width: 1000px) {
+  /* 疊成一欄後，這扇門會壓到電話，所以不顯示 */
+  .phone .d-in { display: none; }
+
+  .home {
+    height: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
+    grid-template-areas:
+      "study study"
+      "hall hall"
+      "living living"
+      "bed kitchen"
+      "bed bath";
+  }
+
+  .study { padding: 28px 24px 64px; }
+  .living { aspect-ratio: 4 / 3; }
+  .hall { padding: 24px 80px 70px 24px; }
+  .calls { margin-top: 0; }
+  .hall .name { align-self: flex-end; }
+  .bed, .kitchen, .bath { padding: 66px 20px 24px; min-height: 150px; }
+  .fixture { display: none; }
+  .bed .fixture { display: block; position: static; margin: 16px 0 0 auto; }
+
+  .d-study { left: calc(100% - 100px); top: calc(100% - 56px); transform: none; }
+  .d-hall2 { left: 24px; top: calc(100% - 56px); transform: none; }
+  .d-hall { left: calc(100% - 56px); top: 140px; transform: rotate(-90deg); }
+  .d-bed { left: 20px; top: 0; transform: translateY(56px) scaleY(-1); }
+  .d-kit { left: 20px; top: 0; }
+  .d-bath { left: 20px; top: 0; }
+
+  .sheet { grid-template-columns: 1fr; }
+  .work, .work.wide { grid-column: auto; grid-template-columns: 1fr; }
+  .work.wide img, .work img { aspect-ratio: 3 / 2; }
+
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .step { padding-bottom: 36px; }
+  .step .door { left: 20px; top: 0; transform: translateY(56px) scaleY(-1); }
+  .step:nth-child(2) .door { left: 0; top: calc(100% - 70px); transform: translateX(56px) rotate(90deg); }
+}
+
+/* 螢幕較矮時，大門會壓到 LINE 按鈕，所以不顯示 */
+@media (min-width: 1001px) and (max-height: 860px) {
+  .d-hall { display: none; }
+}
+
+/* ---------- 手機 ---------- */
+@media (max-width: 640px) {
+  body { font-size: 17px; }
+  .nav { justify-content: space-between; gap: 8px; }
+
+  .bed { grid-area: bed; }
+  .home { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bed, .kitchen, .bath { padding: 66px 16px 20px; }
+  .kitchen h2, .bath h2, .bed h2 { font-size: 22px; }
+
+  .steps, .visit { grid-template-columns: 1fr; }
+  .step, .step:nth-child(2) { padding: 28px 24px 36px; }
+  .step .price { white-space: normal; }
+  .step:nth-child(n) .door { left: calc(100% - 100px); top: 0; transform: translateY(56px) scaleY(-1); }
+  .step h3 { padding-right: 90px; }
+
+  .visit .room { padding: 28px 24px; }
+  .phone { padding: 96px 24px 76px; }
+  .d-in { left: 24px; top: 0; transform: translateY(56px) scaleY(-1); }
+  .d-main { left: calc(100% - 100px); top: calc(100% - 56px); transform: none; }
+  .tel { font-size: 32px; }
+}

@@ -1,0 +1,464 @@
+@charset "utf-8";
+
+/* ==================================================
+   【修改】顏色
+   改冒號後面的值就好，整個網頁會一起變。
+   ================================================== */
+:root {
+  --soft: #dfe9ec;    /* 網頁底色、乾淨磁磚的縫 */
+  --ink: #17333b;     /* 文字、深色區塊 */
+  --teal: #00b4ac;    /* 擦亮的邊、按鈕、價格 */
+  --white: #ffffff;   /* 乾淨的磁磚 */
+  --dirt: #b4c8ce;    /* 還沒擦的灰磁磚 */
+  --stain: #a3b9c0;   /* 灰磁磚的縫與污漬 */
+}
+
+/* ==================================================
+   以下是版面設定，不熟 CSS 可以不用改
+   ================================================== */
+
+/* ---------- 共用 ---------- */
+:root {
+  --side: clamp(16px, 3vw, 44px);       /* 左右留白 */
+  --gap: clamp(72px, 9vw, 130px);       /* 區塊間距 */
+  --title: clamp(32px, 4.2vw, 60px);
+  --tile: 96px;                         /* 一塊磁磚的大小 */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--soft);
+  color: var(--ink);
+  font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC",
+    "Noto Sans CJK TC", system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+h1, h2, h3, p, ul, figure {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+h1, h2, h3 {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+h2 {
+  margin-bottom: 36px;
+  font-size: var(--title);
+  line-height: 1.2;
+}
+
+h3 {
+  font-size: 28px;
+  line-height: 1.3;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.button {
+  display: inline-block;
+  padding: 14px 26px;
+  background: var(--teal);
+  border: 3px solid var(--ink);
+  color: var(--ink);
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.button.line {
+  background: var(--white);
+}
+
+.button:hover {
+  background: var(--ink);
+  color: var(--white);
+}
+
+/* 磁磚：用兩組硬邊的線畫出格子，縫的顏色由 --grout 決定 */
+.hero,
+.contact,
+.clean {
+  background-image:
+    linear-gradient(var(--grout) 3px, transparent 3px),
+    linear-gradient(90deg, var(--grout) 3px, transparent 3px);
+  background-size: var(--tile) var(--tile);
+}
+
+/* ---------- 店名與首屏：灰磁磚被斜斜擦出一道亮的 ---------- */
+.hero {
+  --grout: var(--stain);
+  position: relative;
+  min-height: max(640px, 100svh);
+  overflow: hidden;
+  background-color: var(--dirt);
+}
+
+.wipe,
+.clean {
+  position: absolute;
+  inset: 0;
+}
+
+.wipe {
+  background: var(--teal);
+  clip-path: polygon(0 0, 62% 0, 46% 100%, 0 100%);
+}
+
+.clean {
+  --grout: var(--soft);
+  background-color: var(--white);
+  clip-path: polygon(0 0, 59% 0, 43% 100%, 0 100%);
+}
+
+/* 灰磁磚上的污漬 */
+.dirt i {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--stain);
+}
+
+.dirt i:nth-child(1) { right: 8%; top: 12%; width: 120px; height: 90px; }
+.dirt i:nth-child(2) { right: 30%; bottom: 10%; width: 70px; height: 70px; }
+.dirt i:nth-child(3) { right: 4%; bottom: 14%; width: 150px; height: 100px; }
+.dirt i:nth-child(4) { right: 22%; top: 6%; width: 50px; height: 40px; }
+
+.star {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  fill: var(--teal);
+}
+
+.s1 { left: 38%; top: 84%; }
+.s2 { left: 63%; top: 12%; width: 24px; height: 24px; fill: var(--white); }
+
+.hero-in {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(38vw, 560px);
+  grid-template-rows: auto 1fr;
+  gap: 0 var(--side);
+  min-height: inherit;
+  padding: 0 var(--side) 40px;
+}
+
+.nav {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 28px;
+  padding: 20px 0;
+  font-weight: 700;
+}
+
+.nav a {
+  white-space: nowrap;
+}
+
+.hero-text {
+  align-self: center;
+}
+
+.hero h1 {
+  font-size: clamp(44px, 6.2vw, 96px);
+  line-height: 1.1;
+}
+
+.lead {
+  max-width: 22em;
+  margin: 20px 0 32px;
+  font-size: clamp(18px, 1.7vw, 24px);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero-photo {
+  align-self: center;
+  border: 12px solid var(--white);
+  aspect-ratio: 16 / 9;
+}
+
+/* ---------- 坪數與價格：階梯表 ---------- */
+.prices,
+.plans,
+.scope {
+  padding: var(--gap) var(--side) 0;
+}
+
+.stairs {
+  display: grid;
+  gap: 8px;
+}
+
+.stairs li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: center;
+  width: var(--w, 100%);
+  background: var(--white);
+}
+
+.stairs li:nth-child(1) { --w: 56%; }
+.stairs li:nth-child(2) { --w: 64%; }
+.stairs li:nth-child(3) { --w: 72%; }
+.stairs li:nth-child(4) { --w: 80%; }
+.stairs li:nth-child(5) { --w: 90%; }
+
+.stairs b {
+  padding: 16px 24px;
+  font-size: 24px;
+}
+
+.stairs span {
+  padding: 16px 0;
+}
+
+.stairs strong {
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  min-width: 160px;
+  padding: 16px 24px;
+  background: var(--teal);
+  font-size: 24px;
+  white-space: nowrap;
+}
+
+.note {
+  max-width: 40em;
+  margin-top: 24px;
+}
+
+/* ---------- 單次、定期、大掃除 ---------- */
+.plan-list,
+.compare {
+  display: grid;
+  gap: 8px;
+  padding: 8px;
+  background: var(--dirt);
+}
+
+.plan-list {
+  grid-template-columns: 1fr 1.3fr 1fr;
+}
+
+.plan-list li {
+  padding: 36px 32px 44px;
+  background: var(--white);
+}
+
+.plan-list li:nth-child(2) {
+  background: var(--teal);
+}
+
+.plan-list li:nth-child(3) {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.plan-list h3 {
+  margin-bottom: 14px;
+}
+
+/* ---------- 包含與不包含 ---------- */
+.compare {
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.compare > * {
+  background: var(--white);
+}
+
+.kit figcaption {
+  padding: 16px 20px 20px;
+}
+
+.kit img {
+  aspect-ratio: 1;
+}
+
+.yes,
+.no {
+  padding: 32px;
+}
+
+.no {
+  background: var(--soft);
+}
+
+.yes h3,
+.no h3 {
+  margin-bottom: 18px;
+}
+
+.yes li,
+.no li {
+  position: relative;
+  padding: 8px 0 8px 30px;
+}
+
+.yes li::before,
+.no li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.9em;
+  width: 16px;
+  height: 16px;
+  background: var(--teal);
+}
+
+.no li::before {
+  background: none;
+  border: 3px solid var(--ink);
+}
+
+/* ---------- 聯絡與預約須知 ---------- */
+.contact {
+  --grout: var(--stain);
+  position: relative;
+  margin-top: var(--gap);
+  background-color: var(--dirt);
+}
+
+.contact .wipe { clip-path: polygon(0 0, 67% 0, 55% 100%, 0 100%); }
+.contact .clean { clip-path: polygon(0 0, 64% 0, 52% 100%, 0 100%); }
+
+.contact-in {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 420px;
+  gap: 0 var(--side);
+  padding: var(--gap) var(--side) 48px;
+}
+
+.contact-main p {
+  max-width: 26em;
+  margin-bottom: 24px;
+}
+
+.phone {
+  display: block;
+  margin-bottom: 24px;
+  font-size: clamp(40px, 5vw, 72px);
+  font-weight: 700;
+  line-height: 1.1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.contact-side {
+  align-self: center;
+}
+
+.contact-side h3 {
+  margin-bottom: 12px;
+}
+
+.contact-side li {
+  padding: 4px 0;
+}
+
+.footer {
+  position: relative;
+  padding: 0 var(--side) 32px;
+  font-weight: 700;
+  text-align: right;
+}
+
+/* ---------- 平板 ---------- */
+@media (max-width: 900px) {
+  .hero-in {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr auto;
+    gap: 24px;
+    padding-bottom: 24px;
+  }
+
+  .hero-text { align-self: start; }
+  .hero-photo { max-width: 400px; }
+  .star { display: none; }
+
+  .wipe { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 350px), 0 calc(100% - 290px)); }
+  .clean { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 380px), 0 calc(100% - 320px)); }
+  .dirt i:nth-child(n) { top: auto; bottom: 30px; left: auto; right: 4%; }
+  .dirt i:nth-child(2), .dirt i:nth-child(4) { display: none; }
+
+  .plan-list { grid-template-columns: 1fr; }
+  .compare { grid-template-columns: 1fr 1fr; }
+  .kit { grid-column: 1 / -1; display: grid; grid-template-columns: 200px 1fr; align-items: center; }
+
+  .contact-in { grid-template-columns: 1fr; gap: 40px; padding-bottom: 170px; }
+  .contact .wipe { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 150px), 0 calc(100% - 90px)); }
+  .contact .clean { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 180px), 0 calc(100% - 120px)); }
+  .contact-in { padding-bottom: 200px; }
+  .footer { position: absolute; left: 0; right: 0; bottom: 0; padding-bottom: 28px; text-align: center; }
+}
+
+/* ---------- 手機 ---------- */
+@media (max-width: 640px) {
+  body { font-size: 17px; }
+  .nav { gap: 20px; }
+  .buttons { flex-direction: column; }
+
+  .stairs li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    width: calc(80% + var(--n, 5) * 4%);
+  }
+
+  .stairs li:nth-child(1) { --n: 0; }
+  .stairs li:nth-child(2) { --n: 1; }
+  .stairs li:nth-child(3) { --n: 2; }
+  .stairs li:nth-child(4) { --n: 3; }
+  .stairs li:nth-child(5) { --n: 4; }
+  .stairs b { padding: 14px 16px 0; font-size: 22px; }
+  .stairs span { grid-column: 1; padding: 0 16px 14px; }
+  .stairs strong { grid-column: 2; grid-row: 1 / 3; min-width: 112px; padding: 12px; font-size: 22px; }
+
+  .compare { grid-template-columns: 1fr; }
+  .kit { grid-template-columns: 1fr; }
+  .kit img { aspect-ratio: 16 / 9; }
+  .plan-list li { padding: 28px 24px 32px; }
+  .yes, .no { padding: 28px 24px; }
+}

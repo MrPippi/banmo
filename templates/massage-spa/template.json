@@ -1,0 +1,17 @@
+{
+  "name": "舒筋推拿館",
+  "summary": "給按摩舒壓店的一頁式網站，用橫條長度表示時間，項目、價格和師傅班表一眼看懂。",
+  "category": "美容保養",
+  "industry": "按摩舒壓",
+  "sections": ["店名與主圖", "時間與價格", "師傅班表", "預約須知", "地址與預約"],
+  "publishedAt": "2026-12-25",
+  "assets": [
+    {
+      "files": ["images/hero.jpg", "images/foot.jpg"],
+      "type": "image",
+      "author": "版模",
+      "source": "self",
+      "license": "CC0-1.0"
+    }
+  ]
+}

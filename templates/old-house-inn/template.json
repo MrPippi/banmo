@@ -1,0 +1,22 @@
+{
+  "name": "窗花老屋旅店",
+  "summary": "給老屋民宿和小旅店的一頁式網站，用鐵窗花當窗框，房間依樓層由下往上排列。",
+  "category": "住宿與旅遊",
+  "industry": "老屋民宿",
+  "sections": ["店名與窗景", "老屋故事", "樓層房間", "住宿須知", "交通與訂房"],
+  "publishedAt": "2026-12-25",
+  "assets": [
+    {
+      "files": [
+        "images/house.jpg",
+        "images/room-1.jpg",
+        "images/room-2.jpg",
+        "images/room-3.jpg"
+      ],
+      "type": "image",
+      "author": "版模",
+      "source": "self",
+      "license": "CC0-1.0"
+    }
+  ]
+}

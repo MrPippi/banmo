@@ -1,0 +1,17 @@
+{
+  "name": "清楚記帳士事務所",
+  "summary": "給記帳士和會計事務所的一頁式網站，首屏是一頁帳簿，附全年報稅行事曆和資料清單。",
+  "category": "工作室與專業",
+  "industry": "記帳士／會計事務所",
+  "sections": ["店名與帳簿", "全年報稅行事曆", "需要準備的資料", "地址與聯絡"],
+  "publishedAt": "2026-12-25",
+  "assets": [
+    {
+      "files": ["images/desk.jpg"],
+      "type": "image",
+      "author": "版模",
+      "source": "self",
+      "license": "CC0-1.0"
+    }
+  ]
+}

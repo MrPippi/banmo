@@ -1,0 +1,23 @@
+{
+  "name": "聽海民宿",
+  "summary": "給海邊民宿的一頁式網站，房型依看海程度排列，附房價、早餐與交通。",
+  "category": "住宿與旅遊",
+  "industry": "海邊民宿",
+  "sections": ["店名與海平線", "海景照片", "房型", "早餐", "交通與入住"],
+  "publishedAt": "2026-12-25",
+  "assets": [
+    {
+      "files": [
+        "images/sea.jpg",
+        "images/room-1.jpg",
+        "images/room-2.jpg",
+        "images/room-3.jpg",
+        "images/breakfast.jpg"
+      ],
+      "type": "image",
+      "author": "版模",
+      "source": "self",
+      "license": "CC0-1.0"
+    }
+  ]
+}

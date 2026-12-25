@@ -1,0 +1,464 @@
+@charset "utf-8";
+
+/* ==================================================
+   【修改】顏色
+   改冒號後面的值就好，整個網頁會一起變。
+   ================================================== */
+:root {
+  --page: #2f3b35;      /* 網頁底色 */
+  --text: #f1efe8;      /* 文字 */
+  --gold: #d9a441;      /* 按鈕、橫條 */
+  --on-gold: #2a2418;   /* 金色上的字 */
+  --sage: #5a7566;      /* 橫條、班表 */
+  --on-sage: #ffffff;   /* 灰綠色上的字（如果換淺色，這個要改成深色） */
+  --cream: #f1efe8;     /* 米色橫條 */
+  --on-cream: #26302b;  /* 米色上的字 */
+}
+
+/* ==================================================
+   橫條的長度
+   長度 = 分鐘數 ÷ 120，不用自己算：
+   在 HTML 的 <li> 加 class="min-90"（90 分鐘），橫條就自動照比例變長。
+   可用 min-10 到 min-120，每 10 分鐘一格。
+   ================================================== */
+
+/* 時間格子（不用改） */
+.min-10 { --m: 10; }
+.min-20 { --m: 20; }
+.min-30 { --m: 30; }
+.min-40 { --m: 40; }
+.min-50 { --m: 50; }
+.min-60 { --m: 60; }
+.min-70 { --m: 70; }
+.min-80 { --m: 80; }
+.min-90 { --m: 90; }
+.min-100 { --m: 100; }
+.min-110 { --m: 110; }
+.min-120 { --m: 120; }
+
+/* ==================================================
+   以下是版面設定，不熟 CSS 可以不用改
+   ================================================== */
+
+/* ---------- 共用 ---------- */
+:root {
+  --side: clamp(20px, 4vw, 64px);     /* 左右留白 */
+  --gap: clamp(72px, 9vw, 130px);     /* 區塊間距 */
+  --title: clamp(34px, 4.4vw, 64px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC",
+    "Noto Sans CJK TC", system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.75;
+}
+
+h1, h2, h3, p, ul {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+h1, h2, h3 {
+  line-height: 1.25;
+  text-wrap: balance;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+h2 {
+  font-size: var(--title);
+}
+
+p {
+  text-wrap: pretty;
+}
+
+time, b {
+  white-space: nowrap;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.button {
+  display: inline-block;
+  padding: 14px 30px;
+  border: 2px solid var(--gold);
+  background: var(--gold);
+  color: var(--on-gold);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.button:hover {
+  background: transparent;
+  color: var(--gold);
+}
+
+.button.alt {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--text);
+}
+
+.button.alt:hover {
+  background: var(--text);
+  color: var(--page);
+}
+
+.intro {
+  margin-top: 12px;
+  font-size: 20px;
+}
+
+/* ---------- 店名與主圖 ---------- */
+.hero {
+  display: grid;
+  grid-template-rows: minmax(200px, 44vh) auto;
+  min-height: 100vh;
+}
+
+.hero > img {
+  height: 100%;
+}
+
+.hero-text {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 32px var(--side);
+  padding: 40px var(--side);
+}
+
+.slogan {
+  font-size: clamp(56px, 9vw, 150px);
+  font-weight: 900;
+  line-height: 1.05;
+  color: var(--gold);
+}
+
+.hero-info {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+  max-width: 24em;
+}
+
+h1 {
+  font-size: clamp(34px, 3.6vw, 52px);
+  letter-spacing: 0.06em;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+/* ---------- 時間與價格 ---------- */
+.menu,
+.roster {
+  padding: var(--gap) var(--side) 0;
+}
+
+/* 時間尺：四格是 30、60、90、120 分鐘 */
+.ruler {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 48px;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: right;
+}
+
+.ruler span {
+  padding: 0 8px 6px 0;
+  border-right: 4px solid var(--text);
+}
+
+/* 橫條：長度 = 分鐘數 ÷ 120 */
+.bars {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.bars li {
+  --bar: var(--gold);
+  --on-bar: var(--on-gold);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-content: center;
+  gap: 4px 20px;
+  width: calc(var(--m) / 120 * 100%);
+  min-height: 150px;
+  padding: 20px 24px;
+  background: var(--bar);
+  color: var(--on-bar);
+}
+
+.bars li:nth-child(4n + 2) {
+  --bar: var(--sage);
+  --on-bar: var(--on-sage);
+}
+
+.bars li:nth-child(4n + 3) {
+  --bar: var(--cream);
+  --on-bar: var(--on-cream);
+}
+
+.bars li:nth-child(4n) {
+  --bar: var(--gold);
+  --on-bar: var(--on-gold);
+}
+
+.bars time {
+  grid-column: 1 / -1;
+  font-weight: 700;
+}
+
+.bars h3 {
+  font-size: clamp(24px, 2.4vw, 32px);
+}
+
+.bars b {
+  grid-column: 1 / -1;
+  font-size: clamp(24px, 2.4vw, 32px);
+}
+
+.bars p {
+  grid-column: 1 / -1;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.note {
+  margin-top: 24px;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+/* ---------- 師傅班表 ---------- */
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+  margin-top: 40px;
+}
+
+.week li {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  min-height: 190px;
+  padding: 16px 14px;
+  background: var(--sage);
+  color: var(--on-sage);
+}
+
+.week b {
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.week span {
+  display: grid;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.week small {
+  font-size: 16px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.week .closed {
+  background: transparent;
+  color: var(--text);
+  outline: 3px solid var(--sage);
+  outline-offset: -3px;
+}
+
+/* ---------- 預約須知 ---------- */
+.rules {
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  align-items: center;
+  gap: var(--side);
+  padding: var(--gap) var(--side) 0;
+}
+
+.rules img {
+  aspect-ratio: 4 / 3;
+  height: auto;
+}
+
+.rules-text {
+  display: grid;
+  gap: 24px;
+}
+
+.rules-text li + li {
+  margin-top: 14px;
+}
+
+.rules-text li {
+  padding-left: 20px;
+  border-left: 6px solid var(--gold);
+}
+
+/* ---------- 地址與預約 ---------- */
+.visit {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px var(--side);
+  margin-top: var(--gap);
+  padding: var(--gap) var(--side);
+  background: var(--gold);
+  color: var(--on-gold);
+}
+
+.visit h2 span {
+  display: inline-block;
+}
+
+.visit-info {
+  display: grid;
+  justify-items: start;
+  gap: 18px;
+}
+
+.phone {
+  font-size: var(--title);
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.visit .button {
+  border-color: var(--on-gold);
+  background: var(--on-gold);
+  color: var(--gold);
+}
+
+.visit .button:hover {
+  background: transparent;
+  color: var(--on-gold);
+}
+
+/* ---------- 頁尾 ---------- */
+.footer {
+  padding: 28px var(--side);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+/* ---------- 平板 ---------- */
+@media (max-width: 1000px) {
+  .hero {
+    min-height: 0;
+  }
+
+  .hero-text {
+    grid-template-columns: 1fr;
+  }
+
+  /* 橫條改成：文字在上、下面一條照比例的長條 */
+  .ruler {
+    display: none;
+  }
+
+  .bars {
+    gap: 36px;
+  }
+
+  .bars li {
+    width: 100%;
+    min-height: 0;
+    padding: 0;
+    background: none;
+    color: var(--text);
+  }
+
+  .bars li::after {
+    content: "";
+    grid-column: 1 / -1;
+    width: calc(var(--m) / 120 * 100%);
+    height: 28px;
+    margin-top: 8px;
+    background: var(--bar);
+  }
+
+  .week {
+    grid-template-columns: 1fr;
+  }
+
+  .week li {
+    grid-template-columns: 4em 1fr 1fr;
+    align-items: baseline;
+    min-height: 0;
+  }
+
+  .rules,
+  .visit {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- 手機 ---------- */
+@media (max-width: 700px) {
+  .hero {
+    grid-template-rows: 220px auto;
+  }
+
+  .hero-text {
+    padding: 28px var(--side) 40px;
+  }
+
+  .actions .button {
+    flex: 1;
+    text-align: center;
+  }
+
+  .week li {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .week b {
+    grid-column: 1 / -1;
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "果園直送",
+  "summary": "給果園與水果農場的一頁式網站，用十二個月的產季月曆和箱裝貼紙，讓人知道什麼時候吃什麼。",
+  "category": "烘焙與農產",
+  "industry": "果園農場",
+  "sections": ["店名與貼紙", "產季月曆", "箱裝與寄送", "訂購電話"],
+  "publishedAt": "2026-12-25",
+  "assets": [
+    {
+      "files": ["images/orchard.jpg", "images/box.jpg", "images/fruit.jpg"],
+      "type": "image",
+      "author": "版模",
+      "source": "self",
+      "license": "CC0-1.0"
+    }
+  ]
+}

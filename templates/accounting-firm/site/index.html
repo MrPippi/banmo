@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<!--
+  怎麼改這個網頁
+  1. 用文字編輯器打開這個檔案，搜尋「【修改】」，逐一換成你的內容。
+  2. 照片放在 images 資料夾，用相同檔名覆蓋就會換掉。
+  3. 顏色在 css/style.css 最上面。
+  4. 不需要的區塊，從 <section> 刪到對應的 </section>。
+-->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- 【修改】店名（共 4 處，這是第 1 處）：顯示在瀏覽器分頁和搜尋結果 -->
+  <title>清楚記帳士事務所</title>
+
+  <!-- 【修改】店名（共 4 處，這是第 2 處）和一句話介紹：顯示在搜尋結果 -->
+  <meta name="description" content="清楚記帳士事務所在桃園中壢，幫小店家和公司記帳、報稅，每月費用寫得清清楚楚。">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========== 店名與帳簿 ========== -->
+  <header class="hero">
+    <div class="intro">
+      <!-- 【修改】店名（共 4 處，這是第 3 處）和一句話介紹 -->
+      <h1><span>清楚記帳士</span><span>事務所</span></h1>
+      <p class="lead">幫小店家和公司記帳、報稅。每個月收多少錢，先寫在帳上。</p>
+      <!-- 【修改】地址（共 2 處，這是第 1 處） -->
+      <p>桃園市帳本路 120 號 5 樓<br>週一至週五 09:00–18:00</p>
+      <!-- 【修改】電話（共 3 處，這是第 1 處）：改 tel: 後面的號碼 -->
+      <a class="button" href="tel:030000000">打電話問記帳費用</a>
+      <!-- 【修改】照片：用同檔名覆蓋 images/desk.jpg，建議 1200×800；alt 寫照片內容 -->
+      <img src="images/desk.jpg" alt="事務所桌上的帳本與計算機" width="1200" height="800">
+    </div>
+
+    <!-- 【修改】服務與費用：一個 <tr> 是一項服務，複製就能增加。
+         最下面「合計」那一列是電話，不用改成金額 -->
+    <table class="ledger">
+      <caption>每月服務與費用</caption>
+      <thead>
+        <tr><th scope="col">項目</th><th scope="col">金額</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">商號記帳（含營業稅申報）<small>行號、小店都可以</small></th><td>每月 1,500 元</td></tr>
+        <tr><th scope="row">公司記帳（含營業稅申報）<small>每月對帳，月底交簡易報表</small></th><td>每月 3,000 元</td></tr>
+        <tr><th scope="row">薪資扣繳與扣繳憑單申報<small>十人以下的店家</small></th><td>每月 800 元</td></tr>
+        <tr><th scope="row">營利事業所得稅結算申報<small>每年五月前完成</small></th><td>每年 5,000 元</td></tr>
+        <tr><th scope="row">新設立登記<small>商號或公司，不含政府規費</small></th><td>一次 3,000 元</td></tr>
+      </tbody>
+      <tfoot>
+        <!-- 【修改】電話（共 3 處，這是第 2 處）：tel: 後面和顯示的號碼都要改 -->
+        <tr><th scope="row">合計　來電估價</th><td><a href="tel:030000000">03-000-0000</a></td></tr>
+      </tfoot>
+    </table>
+  </header>
+
+  <main>
+
+    <!-- ========== 全年報稅行事曆 ========== -->
+    <section class="year" id="year">
+      <h2>全年報稅行事曆</h2>
+      <!-- 【修改】行事曆：一個 <li> 是一個月。只寫確定的項目，沒有的月份寫「本月沒有固定申報」。
+           報稅日期每年可能微調，請隨時對照國稅局公告 -->
+      <p class="legend"><span class="tax">營業稅</span> <span class="inc">所得稅</span> <span class="pay">扣繳憑單</span></p>
+      <ol class="months">
+        <li><b>1 月</b><ul><li class="tax">15 日前：營業稅（11、12 月）</li><li class="pay">31 日前：各類所得扣繳憑單申報</li></ul></li>
+        <li><b>2 月</b><ul><li class="rest">本月沒有固定申報，我們做年度帳務整理。</li></ul></li>
+        <li><b>3 月</b><ul><li class="tax">15 日前：營業稅（1、2 月）</li></ul></li>
+        <li><b>4 月</b><ul><li class="rest">本月沒有固定申報，我們整理第一季帳務。</li></ul></li>
+        <li><b>5 月</b><ul><li class="inc">整個月：綜合所得稅結算申報</li><li class="inc">整個月：營利事業所得稅結算申報</li><li class="tax">15 日前：營業稅（3、4 月）</li></ul></li>
+        <li><b>6 月</b><ul><li class="rest">本月沒有固定申報，我們做上半年月結對帳。</li></ul></li>
+        <li><b>7 月</b><ul><li class="tax">15 日前：營業稅（5、6 月）</li></ul></li>
+        <li><b>8 月</b><ul><li class="rest">本月沒有固定申報，我們檢查帳務有沒有漏單。</li></ul></li>
+        <li><b>9 月</b><ul><li class="inc">整個月：營利事業所得稅暫繳申報</li><li class="tax">15 日前：營業稅（7、8 月）</li></ul></li>
+        <li><b>10 月</b><ul><li class="rest">本月沒有固定申報，我們整理第三季帳務。</li></ul></li>
+        <li><b>11 月</b><ul><li class="tax">15 日前：營業稅（9、10 月）</li></ul></li>
+        <li><b>12 月</b><ul><li class="rest">本月沒有固定申報，我們開始準備年度結算。</li></ul></li>
+      </ol>
+      <p class="note">以上是常見的申報時程，實際日期遇假日會順延，各年度也可能調整，請以國稅局公告為準。</p>
+    </section>
+
+    <!-- ========== 需要準備的資料 ========== -->
+    <section class="prep" id="prep">
+      <h2>要準備的資料</h2>
+      <!-- 【修改】資料清單：左邊是要準備什麼，右邊是什麼時候交給我們 -->
+      <table class="ledger">
+        <caption>資料與交件時間</caption>
+        <thead><tr><th scope="col">資料</th><th scope="col">交件時間</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">銷項發票存根、收銀機或電子發票明細</th><td>單月 5 日前</td></tr>
+          <tr><th scope="row">進貨與費用的發票、收據</th><td>單月 5 日前</td></tr>
+          <tr><th scope="row">銀行存摺影本或對帳單</th><td>每月 5 日前</td></tr>
+          <tr><th scope="row">員工名冊、薪資表和勞健保資料</th><td>每月 5 日前</td></tr>
+          <tr><th scope="row">租賃契約、設備採購憑證</th><td>簽約後一週內</td></tr>
+          <tr><th scope="row">營業登記文件、上一年度的報稅資料</th><td>第一次來時</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ========== 地址與聯絡 ========== -->
+    <section class="contact" id="contact">
+      <h2>來事務所坐坐</h2>
+      <!-- 【修改】電話（共 3 處，這是第 3 處）：tel: 後面和顯示的號碼都要改 -->
+      <a class="phone" href="tel:030000000">03-000-0000</a>
+      <!-- 【修改】地址（共 2 處，這是第 2 處）和交通方式 -->
+      <p>桃園市帳本路 120 號 5 樓。大樓有電梯，旁邊有收費停車場，第一次來請先電話預約。</p>
+      <div class="links">
+        <!-- 【修改】Google 地圖連結：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
+        <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
+        <!-- 【修改】LINE 連結：貼上你的官方帳號連結 -->
+        <a class="button" href="https://line.me/" target="_blank" rel="noopener">LINE 傳帳單照片</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== 頁尾 ========== -->
+  <footer class="footer">
+    <!-- 【修改】店名（共 4 處，這是第 4 處） -->
+    <p>清楚記帳士事務所</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "好搖手搖飲",
+  "summary": "給手搖飲店的一頁式網站，首屏是飲料杯剖面，甜度冰量用色塊格子一眼看懂，附外送資訊。",
+  "category": "餐飲小吃",
+  "industry": "飲料店",
+  "sections": ["店名與杯子剖面", "甜度與冰量", "飲料單", "外送", "門市"],
+  "publishedAt": "2026-12-25",
+  "assets": [
+    {
+      "files": ["images/drink.jpg", "images/shop.jpg"],
+      "type": "image",
+      "author": "版模",
+      "source": "self",
+      "license": "CC0-1.0"
+    }
+  ]
+}

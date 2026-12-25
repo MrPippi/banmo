@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<!--
+  怎麼改這個網頁
+  1. 用文字編輯器打開這個檔案，搜尋「【修改】」，逐一換成你的內容。
+  2. 照片放在 images 資料夾，用相同檔名覆蓋就會換掉。
+  3. 顏色在 css/style.css 最上面。
+  4. 不需要的區塊，從 <section> 刪到對應的 </section>。
+-->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- 【修改】店名（共 4 處，這是第 1 處）：顯示在瀏覽器分頁和搜尋結果 -->
+  <title>呼吸瑜伽</title>
+
+  <!-- 【修改】店名（共 4 處，這是第 2 處）和一句話介紹：顯示在搜尋結果 -->
+  <meta name="description" content="呼吸瑜伽是高雄左營的小班瑜伽教室，每週有流動、哈達與陰瑜伽課程，新朋友可以先預約體驗課。">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========== 店名與呼吸的圓 ========== -->
+  <header class="hero">
+    <div class="hero-info">
+      <nav aria-label="主選單">
+        <a href="#classes">每週課表</a>
+        <a href="#prices">體驗與課卡</a>
+        <a href="#teacher">老師</a>
+      </nav>
+      <!-- 【修改】地址（共 2 處，這是第 1 處）、電話（共 2 處，這是第 1 處）：改 tel: 後面的號碼 -->
+      <p>高雄市呼吸路 66 號 3 樓<br>每週一到週日上課</p>
+      <a class="phone" href="tel:070000000">07-000-0000</a>
+    </div>
+
+    <!-- 中間的橘色圓會慢慢放大縮小，像呼吸；訪客設定「減少動態效果」時會停住 -->
+    <div class="sun">
+      <!-- 【修改】店名（共 4 處，這是第 3 處）：8 個字以內，字太多會自動換行 -->
+      <h1>呼吸瑜伽</h1>
+      <!-- 【修改】賣什麼：一句話，15 個字以內 -->
+      <p>小班瑜伽教室，從吸氣開始</p>
+      <!-- 【修改】LINE 連結：換成你的 LINE 官方帳號網址 -->
+      <a class="button" href="https://line.me/" target="_blank" rel="noopener">LINE 預約體驗課</a>
+    </div>
+
+    <!-- 【修改】主圖：用同檔名覆蓋 images/class.jpg，建議 1600×900，會裁成圓形；alt 寫照片內容 -->
+    <img class="hero-photo" src="images/class.jpg" alt="學員在教室裡一起做瑜伽伸展" width="1600" height="900">
+  </header>
+
+  <main>
+
+    <!-- ========== 每週課表 ==========
+         【修改】一個外層 <li> 是一天，裡面一個 <li> 是一堂課。
+         強度：● 輕鬆、●● 中等、●●● 較強。沒有課的那天，把裡面換成 <li class="empty">休息</li> -->
+    <section class="classes" id="classes">
+      <h2>每週課表</h2>
+      <p class="intro">每班最多 12 人，第一次上課請提早 10 分鐘到，老師會先簡單說明。</p>
+      <ul class="week">
+        <li>
+          <h3>週一</h3>
+          <ul>
+            <li><time>07:30</time> <b>晨間流動瑜伽</b> <span>雅婷老師</span> <span class="level">●● 中等</span></li>
+            <li><time>19:30</time> <b>肩頸舒展</b> <span>雅婷老師</span> <span class="level">● 輕鬆</span></li>
+            <li><time>20:45</time> <b>陰瑜伽</b> <span>佳穎老師</span> <span class="level">● 輕鬆</span></li>
+          </ul>
+        </li>
+        <li>
+          <h3>週二</h3>
+          <ul>
+            <li><time>10:00</time> <b>基礎入門</b> <span>柏宇老師</span> <span class="level">● 輕鬆</span></li>
+            <li><time>19:30</time> <b>哈達瑜伽</b> <span>柏宇老師</span> <span class="level">●● 中等</span></li>
+          </ul>
+        </li>
+        <li>
+          <h3>週三</h3>
+          <ul>
+            <li><time>07:30</time> <b>晨間流動瑜伽</b> <span>佳穎老師</span> <span class="level">●● 中等</span></li>
+            <li><time>19:30</time> <b>核心力量瑜伽</b> <span>雅婷老師</span> <span class="level">●●● 較強</span></li>
+            <li><time>20:45</time> <b>睡前放鬆</b> <span>佳穎老師</span> <span class="level">● 輕鬆</span></li>
+          </ul>
+        </li>
+        <li>
+          <h3>週四</h3>
+          <ul>
+            <li><time>10:00</time> <b>基礎入門</b> <span>雅婷老師</span> <span class="level">● 輕鬆</span></li>
+            <li><time>19:30</time> <b>流動瑜伽</b> <span>柏宇老師</span> <span class="level">●● 中等</span></li>
+          </ul>
+        </li>
+        <li>
+          <h3>週五</h3>
+          <ul>
+            <li><time>07:30</time> <b>晨間哈達</b> <span>柏宇老師</span> <span class="level">●● 中等</span></li>
+            <li><time>19:30</time> <b>陰瑜伽</b> <span>佳穎老師</span> <span class="level">● 輕鬆</span></li>
+          </ul>
+        </li>
+        <li>
+          <h3>週六</h3>
+          <ul>
+            <li><time>09:00</time> <b>流動瑜伽</b> <span>雅婷老師</span> <span class="level">●● 中等</span></li>
+            <li><time>11:00</time> <b>親子伸展</b> <span>佳穎老師</span> <span class="level">● 輕鬆</span></li>
+          </ul>
+        </li>
+        <li>
+          <h3>週日</h3>
+          <ul>
+            <li><time>09:30</time> <b>陰瑜伽與靜坐</b> <span>佳穎老師</span> <span class="level">● 輕鬆</span></li>
+            <li><time>16:00</time> <b>力量流動</b> <span>柏宇老師</span> <span class="level">●●● 較強</span></li>
+          </ul>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ========== 體驗課與課卡 ==========
+         【修改】每個圓是一種方案：名稱、價格，圓下面是一句說明。可以增減 -->
+    <section class="prices" id="prices">
+      <h2>體驗課與課卡</h2>
+      <ul class="coins">
+        <li>
+          <div><b>體驗課</b><strong>350 元</strong></div>
+          <p>新朋友限買一次，可以選任何一堂課，墊子免費借用。</p>
+        </li>
+        <li>
+          <div><b>單堂</b><strong>450 元</strong></div>
+          <p>每堂約 75 分鐘，不需要預先購買課卡。</p>
+        </li>
+        <li>
+          <div><b>10 堂卡</b><strong>3,800 元</strong></div>
+          <p>有效期限 4 個月，每堂平均 380 元。</p>
+        </li>
+        <li>
+          <div><b>月方案</b><strong>2,800 元</strong></div>
+          <p>購買當月不限堂數，月底到期，到期再自行購買。</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ========== 老師 ========== -->
+    <section class="teacher" id="teacher">
+      <!-- 【修改】老師照片：用同檔名覆蓋 images/teacher.jpg，建議 800×1000，會裁成圓形 -->
+      <img src="images/teacher.jpg" alt="瑜伽老師陳雅婷" width="800" height="1000" loading="lazy">
+      <div class="teacher-text">
+        <!-- 【修改】老師姓名與介紹。不要寫真實的學校或機構名稱 -->
+        <h2>陳雅婷老師</h2>
+        <p>完成兩百小時瑜伽師資訓練，教學超過八年。上課會把動作拆得很細，每個姿勢都有輕鬆和進階兩種做法，身體僵硬的人也能跟上。</p>
+        <p>教室只收小班，老師叫得出每位學員的名字，也會在課前問大家今天身體的狀況。</p>
+      </div>
+    </section>
+
+    <!-- ========== 上課須知與地點 ========== -->
+    <section class="visit" id="visit">
+      <div class="notes">
+        <h2>第一次上課</h2>
+        <!-- 【修改】上課須知：一個 <li> 是一項 -->
+        <ul>
+          <li>穿方便伸展的衣服，帶一條毛巾和水，墊子教室有提供。</li>
+          <li>飯後約兩小時再上課，身體會比較舒服。</li>
+          <li>懷孕、受傷或有慢性疾病，請先詢問醫師，並在上課前告訴老師。</li>
+          <li>課程不是醫療行為，覺得不舒服隨時可以休息。</li>
+          <li>開課後 10 分鐘不能進教室，請提早到；要取消請在開課前 3 小時告訴我們。</li>
+        </ul>
+      </div>
+      <div class="contact">
+        <!-- 【修改】電話（共 2 處，這是第 2 處）：tel: 後面和顯示的號碼都要改 -->
+        <a class="phone" href="tel:070000000">07-000-0000</a>
+        <!-- 【修改】地址（共 2 處，這是第 2 處）和交通方式 -->
+        <p>高雄市呼吸路 66 號 3 樓。大樓有電梯，捷運站步行約 6 分鐘，機車可停騎樓。</p>
+        <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== 頁尾 ========== -->
+  <footer class="footer">
+    <!-- 【修改】店名（共 4 處，這是第 4 處） -->
+    <p>呼吸瑜伽</p>
+  </footer>
+
+</body>
+</html>

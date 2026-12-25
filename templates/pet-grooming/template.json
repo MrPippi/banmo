@@ -1,0 +1,21 @@
+{
+  "name": "泡泡寵物美容",
+  "summary": "給寵物美容店的一頁式網站，用由小到大的狗貓剪影排出體型與價格。",
+  "category": "美容保養",
+  "industry": "寵物美容",
+  "sections": ["店名與泡泡", "體型與價目", "三種服務", "寄放規則與疫苗證明", "店面與聯絡"],
+  "publishedAt": "2026-12-25",
+  "assets": [
+    {
+      "files": [
+        "images/dog.jpg",
+        "images/cat.jpg",
+        "images/shop.jpg"
+      ],
+      "type": "image",
+      "author": "版模",
+      "source": "self",
+      "license": "CC0-1.0"
+    }
+  ]
+}
