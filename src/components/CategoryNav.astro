@@ -1,0 +1,87 @@
+---
+interface Props {
+  groups: { category: string; entries: readonly unknown[] }[];
+}
+
+const { groups } = Astro.props;
+---
+
+<nav aria-label="模板分類" data-category-nav>
+  {
+    groups.map(({ category, entries }) => (
+      <a href={`#${category}`}>
+        {category} <span>{entries.length}</span>
+        <span class="visually-hidden">款</span>
+      </a>
+    ))
+  }
+</nav>
+
+<script>
+  // 標出目前捲到的分類。沒有 JavaScript 時仍是一般的頁內連結。
+  const nav = document.querySelector<HTMLElement>('[data-category-nav]')!;
+  const links = new Map(
+    [...nav.querySelectorAll('a')].map((link) => [decodeURIComponent(link.hash.slice(1)), link]),
+  );
+
+  function markCurrent(id: string) {
+    const current = links.get(id)!;
+    links.forEach((link) => link.removeAttribute('aria-current'));
+    current.setAttribute('aria-current', 'true');
+    nav.scrollTo({ left: current.offsetLeft - (nav.clientWidth - current.offsetWidth) / 2 });
+  }
+
+  // 只看畫面上方 30% 的一條線，所以同時只會有一個分類碰到
+  const observer = new IntersectionObserver(
+    (entries) => entries.filter((entry) => entry.isIntersecting).forEach(({ target }) => markCurrent(target.id)),
+    { rootMargin: '-30% 0px -70% 0px' },
+  );
+  links.forEach((_, id) => observer.observe(document.getElementById(id)!));
+</script>
+
+<style>
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    overflow-x: auto;
+    padding-inline: calc(var(--side) - 1rem);
+    background: var(--color-ink);
+    color: var(--color-safety);
+    scrollbar-width: none;
+  }
+
+  a {
+    flex: none;
+    padding: 1rem;
+    font-weight: 700;
+    line-height: 1.5;
+    text-decoration: none;
+    transition: background-color var(--move), color var(--move);
+  }
+
+  a:hover {
+    background: var(--color-white);
+    color: var(--color-ink);
+  }
+
+  a[aria-current] {
+    background: var(--color-safety);
+    color: var(--color-ink);
+  }
+
+  a:focus-visible {
+    outline-offset: -5px;
+  }
+
+  span {
+    font-weight: 400;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    nav {
+      scroll-behavior: smooth;
+    }
+  }
+</style>

@@ -1,0 +1,88 @@
+---
+// 同一個板模的三種狀態：空的、灌到一半、拆掉後的成品。
+interface Props {
+  /** 混凝土高度，0 到 160 */
+  fill?: number;
+  /** 板模還在不在 */
+  form?: boolean;
+  label?: string;
+}
+
+const { fill = 0, form = true, label } = Astro.props;
+const HOLES = [
+  [84, 64],
+  [236, 64],
+  [84, 176],
+  [236, 176],
+];
+---
+
+<svg viewBox="0 0 320 200" aria-hidden="true">
+  {fill > 0 && <rect class:list={['concrete', { wet: form }]} x="60" y={200 - fill} width="200" height={fill} />}
+  {
+    form ? (
+      <g class="form">
+        <rect x="36" y="24" width="24" height="176" />
+        <rect x="260" y="24" width="24" height="176" />
+        <rect x="16" y="56" width="20" height="20" />
+        <rect x="16" y="140" width="20" height="20" />
+        <rect x="284" y="56" width="20" height="20" />
+        <rect x="284" y="140" width="20" height="20" />
+      </g>
+    ) : (
+      HOLES.map(([cx, cy]) => <circle class="hole" cx={cx} cy={cy} r="5" />)
+    )
+  }
+  {
+    label && (
+      <text x="160" y="137" text-anchor="middle">
+        {label}
+      </text>
+    )
+  }
+</svg>
+
+<style>
+  svg {
+    width: 100%;
+    shape-rendering: crispEdges;
+  }
+
+  .concrete {
+    fill: var(--color-concrete);
+  }
+
+  .hole {
+    shape-rendering: auto;
+    fill: var(--color-concrete-dark);
+  }
+
+  .form {
+    fill: var(--color-ink);
+  }
+
+  text {
+    fill: var(--color-ink);
+    font-size: 46px;
+    font-weight: 700;
+  }
+
+  /* 捲到這裡時混凝土慢慢灌上來；不支援的瀏覽器直接顯示灌好的樣子 */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .wet {
+        transform-box: fill-box;
+        transform-origin: bottom;
+        animation: fill linear both;
+        animation-timeline: view();
+        animation-range: entry 50% cover 50%;
+      }
+
+      @keyframes fill {
+        from {
+          transform: scaleY(0);
+        }
+      }
+    }
+  }
+</style>

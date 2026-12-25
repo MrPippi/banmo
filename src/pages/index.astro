@@ -1,8 +1,10 @@
 ---
 import { getCollection } from 'astro:content';
+import CategoryNav from '../components/CategoryNav.astro';
 import Slogan from '../components/Slogan.astro';
 import Steps from '../components/Steps.astro';
 import TemplateCard from '../components/TemplateCard.astro';
+import TemplateWall from '../components/TemplateWall.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { groupByCategory, sortByNewest } from '../lib/template-info';
 
@@ -12,31 +14,26 @@ const groups = groupByCategory(templates);
 
 <BaseLayout>
   <Slogan />
-  <div class="intro">
-    <p>免費繁體中文網頁模板。下載後改掉文字，就是你店裡的網站。</p>
-    <a class="button" href="#templates">挑一款模板</a>
-  </div>
 
   <section id="templates" class="templates">
-    <h2>挑一款模板</h2>
-    <nav aria-label="模板分類">
-      {
-        groups.map(({ category, entries }) => (
-          <a href={`#${category}`}>
-            {category} <span>{entries.length} 款</span>
-          </a>
-        ))
-      }
-    </nav>
+    <div class="intro">
+      <h2>{templates.length}&nbsp;款免費網頁模板</h2>
+      <p>繁體中文，不用安裝。下載後改掉文字，就是你店裡的網站。</p>
+    </div>
+    <CategoryNav groups={groups} />
     {
       groups.map(({ category, entries }) => (
         <section id={category}>
-          <h3>{category}</h3>
-          <ul>
+          <TemplateWall count={entries.length}>
+            <h3 class="panel">
+              <span class="panel-text">
+                {category} <span class="panel-count">{entries.length} 款</span>
+              </span>
+            </h3>
             {entries.map((template) => (
               <TemplateCard template={template} />
             ))}
-          </ul>
+          </TemplateWall>
         </section>
       ))
     }
@@ -51,76 +48,59 @@ const groups = groupByCategory(templates);
     <div>
       <h2>該改的地方，都標好了</h2>
       <p>
-        模板只有 HTML 和 CSS，沒有看不懂的程式。每個該換的地方，上面都有一行中文說明，改下面那行字就好。
+        模板只有 HTML 和 CSS，沒有看不懂的程式。每個該換的地方，上面都有一行中文說明，改黃色那幾個字就好。
       </p>
     </div>
-    <pre><code>{`<!-- 【修改】店名 -->
-<h1>街角小館</h1>
+    <pre><code>&lt;!-- 【修改】店名 --&gt;
+&lt;h1&gt;<mark>街角小館</mark>&lt;/h1&gt;
 
-<!-- 【修改】賣什麼：一句話 -->
-<p>滷肉飯、湯麵和當日小菜</p>`}</code></pre>
+&lt;!-- 【修改】賣什麼：一句話 --&gt;
+&lt;p&gt;<mark>滷肉飯、湯麵和當日小菜</mark>&lt;/p&gt;</code></pre>
   </section>
 </BaseLayout>
 
 <style>
+  .templates {
+    padding-bottom: var(--gap);
+  }
+
   .intro {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
+    align-items: end;
     justify-content: space-between;
-    gap: 1.25rem 3rem;
-    padding: 1.75rem var(--side);
-    font-size: var(--text-large);
-    font-weight: 700;
-    line-height: 1.5;
+    gap: 0.75rem 3rem;
+    padding: clamp(1.5rem, 2.2vw, 2.25rem) var(--side);
   }
 
-  .intro .button {
-    font-size: 1.125rem;
+  .intro h2 {
+    font-size: clamp(2rem, 3.6vw, 3.5rem);
   }
 
-  .templates {
-    padding: calc(var(--gap) * 0.6) var(--side) var(--gap);
-  }
-
-  .templates nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-top: 2rem;
-  }
-
-  .templates nav a {
-    padding: 0.625rem 1.25rem;
-    background: var(--color-white);
-    font-weight: 700;
-    text-decoration: none;
-  }
-
-  .templates nav a:hover {
-    background: var(--color-safety);
-  }
-
-  .templates nav span {
-    font-weight: 400;
+  .intro p {
+    font-size: clamp(1.125rem, 1.5vw, 1.375rem);
   }
 
   .templates section {
-    padding-top: 4rem;
+    padding: clamp(0.5rem, 1vw, 1rem) var(--side) 0;
+    /* 分類列會蓋住最上面這一段 */
+    scroll-margin-top: 3.5rem;
   }
 
-  .templates ul {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
-    gap: var(--side);
-    margin-top: 1.5rem;
+  .templates section + section {
+    padding-top: clamp(2rem, 4vw, 4rem);
+    scroll-margin-top: calc(3.5rem - clamp(1.25rem, 3vw, 3rem));
   }
 
   .how {
     display: grid;
-    gap: 3.5rem;
-    padding: calc(var(--gap) * 0.75) var(--side);
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+    padding-top: calc(var(--gap) * 0.75);
     background: var(--color-safety);
+  }
+
+  .how h2 {
+    padding-inline: var(--side);
   }
 
   .marks {
@@ -152,6 +132,13 @@ const groups = groupByCategory(templates);
 
   code {
     font-family: Consolas, Menlo, var(--font-sans);
+  }
+
+  mark {
+    padding: 0.125em 0.25em;
+    background: var(--color-safety);
+    color: var(--color-ink);
+    box-decoration-break: clone;
   }
 
   @media (max-width: 900px) {

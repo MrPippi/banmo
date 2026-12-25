@@ -30,4 +30,4 @@
 
 程式碼採 [MIT 授權](LICENSE)。圖片與字型不在 MIT 範圍內，來源和授權會記錄在各模板的 `template.json`。
 
-`src/assets/` 的標語和 Logo 由 [Noto Sans TC](https://fonts.google.com/noto/specimen/Noto+Sans+TC) Black 轉成外框，字型採 [SIL Open Font License 1.1](https://openfontlicense.org/)。
+`src/assets/` 的標語和 Logo，以及用它們拼成的 `public/og.png`，由 [Noto Sans TC](https://fonts.google.com/noto/specimen/Noto+Sans+TC) Black 轉成外框，字型採 [SIL Open Font License 1.1](https://openfontlicense.org/)。

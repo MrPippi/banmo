@@ -1,26 +1,48 @@
 ---
+import Mould from '../components/Mould.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout title="找不到頁面">
   <div class="missing">
-    <h1>找不到這個頁面</h1>
-    <p>這裡還沒蓋東西。網址可能打錯了，或是頁面已經拆掉。</p>
-    <a class="button" href="/">回首頁</a>
+    <div class="text">
+      <h1>找不到這個頁面</h1>
+      <p>這裡還沒蓋東西。網址可能打錯了，或是頁面已經拆掉。</p>
+      <a class="button" href="/#templates">挑一款模板</a>
+    </div>
+    <Mould />
   </div>
 </BaseLayout>
 
 <style>
+  /* 空的板模直接站在頁尾上 */
   .missing {
     display: grid;
-    align-content: center;
+    grid-template-columns: 7fr 5fr;
+    align-items: end;
+    gap: 3rem var(--side);
+    min-height: 60svh;
+    padding: var(--gap) var(--side) 0;
+  }
+
+  .text {
+    display: grid;
     justify-items: start;
     gap: 1.5rem;
-    min-height: 60vh;
-    padding: var(--gap) var(--side);
+    padding-bottom: var(--gap);
   }
 
   h1 {
-    font-size: clamp(2.5rem, 9vw, 8rem);
+    font-size: clamp(2.5rem, 7vw, 6.5rem);
+  }
+
+  @media (max-width: 900px) {
+    .missing {
+      grid-template-columns: 1fr;
+    }
+
+    .text {
+      padding-bottom: 0;
+    }
   }
 </style>
