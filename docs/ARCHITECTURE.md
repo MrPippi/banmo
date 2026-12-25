@@ -138,6 +138,7 @@ banmo/
 | `cover.webp` | 1200×750，200 KB 以內 |
 | `site/index.html` | 含 `<meta charset="utf-8">` 與 `lang="zh-Hant-TW"` |
 | `site/css/style.css` | 顏色等設定集中在最上方的 CSS 變數 |
+| `site/images/icon.svg` | 分頁圖示；由 `npm run test:templates` 檢查 |
 
 ### 命名規則
 
@@ -168,6 +169,13 @@ banmo/
 - 同一項資料出現多次時，註明總數與順序。
 - CSS 變數同樣以「【修改】」標示。
 
+### 手機操作與動畫
+
+- 手機上有一條貼在畫面底部的聯絡列（電話、LINE 或地圖），捲到聯絡區塊就讓開。電腦不顯示。
+- 手機上每個連結至少 44×44px，整頁高度不超過 6000px。
+- 動畫只用 CSS，自動播放的部分 5 秒內停下；系統設定「減少動態效果」時全部關閉。
+- 以上由 `npm run test:templates` 檢查，寫法見 [ADDING-A-TEMPLATE.md](ADDING-A-TEMPLATE.md)。
+
 ### 圖片位置與 Blender 素材
 
 所有模板先放占位圖，之後以 Blender 算圖替換。占位圖與正式素材使用相同檔名、格式和比例，替換時不必改 HTML 或 CSS。
@@ -181,7 +189,7 @@ banmo/
 | `images/dish-1.jpg` 至 `dish-4.jpg` | 800×600 | 4:3 | 150 KB | 招牌料理 |
 
 - 使用 JPG，因為使用者手機照片多半也是 JPG，可以直接同名覆蓋。
-- 占位圖是自製的純色圖，標出用途與尺寸，由 `npm run images -- <slug>` 依 `<img>` 的 `alt`、`width`、`height` 產生。已經存在的圖片不會被覆蓋。
+- 占位圖是自製的純色圖，標出用途與尺寸，由 `npm run images -- <slug>` 依 `<img>` 的 `alt`、`width`、`height` 產生，文字會避開被裁切和被蓋住的地方。已經存在的圖片不會被覆蓋；加 `--redraw` 時只重畫帶有占位圖記號（EXIF）的檔案。
 - `<img>` 都要寫 `width` 與 `height`，CSS 使用 `object-fit: cover`，換上不同比例的照片也不會變形。
 - Blender 場景若用到第三方模型、貼圖或 HDRI，只使用 CC0 素材，算圖成品才能登記為自製。
 - 主圖在電腦上接近完整顯示；在手機上是直式裁切，只看得到中間約三成寬度，主體要放在正中央。
@@ -271,8 +279,8 @@ wrangler deploy          ← ⑥ 推送到 main 後由 Workers Builds 執行
 | `npm run check` | 只執行 ① |
 | `npm run build` | 執行 ①～⑤ |
 | `npm test` | 執行單元測試，覆蓋率低於 80% 會失敗 |
-| `npm run test:templates` | 以 Edge、Firefox 離線打開每款模板，檢查版面、標題斷行、對比、範例電話和修改標示 |
-| `npm run images -- <slug>` | 產生缺少的占位圖，重新截取縮圖 |
+| `npm run test:templates` | 以 Edge、Firefox 離線打開每款模板，檢查版面、標題斷行、對比、範例電話、修改標示、手機操作和動畫 |
+| `npm run images -- <slug>` | 產生缺少的占位圖，重新截取縮圖；`--redraw` 重畫占位圖 |
 | `npm run test:routes` | 建置後測試路由；設定 `BASE_URL` 可直接測線上網址 |
 | `npm run e2e` | 建置後以 Edge、Firefox、WebKit 執行端對端測試；設定 `BASE_URL` 可直接測線上網址 |
 
