@@ -7,7 +7,7 @@
   "publishedAt": "2026-12-25",
   "assets": [
     {
-      "files": ["images/class.jpg", "images/teacher.jpg"],
+      "files": ["images/class.jpg", "images/teacher.jpg", "images/icon.svg"],
       "type": "image",
       "author": "版模",
       "source": "self",

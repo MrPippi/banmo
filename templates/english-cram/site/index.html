@@ -18,11 +18,14 @@
   <!-- 【修改】店名（共 4 處，這是第 2 處）和一句話介紹：顯示在搜尋結果 -->
   <meta name="description" content="開口英文是國小到國中的英文補習班，小班制，每堂課每個孩子都有開口說的時間。">
 
+  <!-- 分頁上的小圖示：可以用自己的標誌覆蓋 images/icon.svg -->
+  <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <main>
-    <ol class="chat">
+    <ol class="chat top">
 
       <!-- ========== 店名與主圖：第一問 ========== -->
       <li class="ask first"><h2>孩子敢<wbr>開口了嗎？</h2></li>
@@ -33,7 +36,7 @@
         <p class="big">敢。每班最多 8 人，每堂課每個孩子都輪得到說。</p>
         <!-- 【修改】地址（共 2 處，這是第 1 處） -->
         <p>台北市開口街 21 號 3 樓｜國小一年級到國中三年級</p>
-        <!-- 【修改】電話（共 3 處，這是第 1 處）：改 tel: 後面的號碼 -->
+        <!-- 【修改】電話（共 4 處，這是第 1 處）：改 tel: 後面的號碼 -->
         <a class="button" href="tel:0200000000">打電話預約試聽</a>
       </li>
 
@@ -92,14 +95,26 @@
         <p>小圓桌一桌四個人，老師可以坐在孩子旁邊聽。</p>
       </li>
 
+    </ol>
+
+    <!-- ========== 手機底部的聯絡列 ==========
+         只在手機出現：往下捲時貼在畫面底部，捲到地址就讓開。不需要就刪掉整段 <nav> -->
+    <nav class="quick" aria-label="快速聯絡">
+      <!-- 【修改】電話（共 4 處，這是第 2 處） -->
+      <a href="tel:0200000000">打電話預約試聽</a>
+      <!-- 【修改】地圖連結（共 2 處，這是第 1 處）：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
+      <a href="https://www.google.com/maps" target="_blank" rel="noopener">看地圖</a>
+    </nav>
+
+    <ol class="chat end">
       <!-- ========== 地址與電話 ========== -->
       <li class="ask"><h2>要怎麼過去？</h2></li>
       <li class="reply">
-        <!-- 【修改】電話（共 3 處，這是第 2、3 處）：tel: 後面和顯示的號碼都要改 -->
+        <!-- 【修改】電話（共 4 處，這是第 3、4 處）：tel: 後面和顯示的號碼都要改 -->
         <a class="phone" href="tel:0200000000">02-0000-0000</a>
         <!-- 【修改】地址（共 2 處，這是第 2 處）和交通方式 -->
         <p>台北市開口街 21 號 3 樓。捷運開口站 1 號出口走路 3 分鐘，一樓是文具店，搭電梯上來就是。</p>
-        <!-- 【修改】Google 地圖連結：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
+        <!-- 【修改】地圖連結（共 2 處，這是第 2 處） -->
         <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
       </li>
     </ol>

@@ -21,6 +21,7 @@
   --side: clamp(20px, 3.4vw, 56px);     /* 左右留白 */
   --gap: clamp(72px, 9vw, 140px);       /* 區塊間距 */
   --title: clamp(32px, 4.4vw, 64px);
+  --move: 180ms ease-out;               /* 滑過、按下的變化速度 */
 }
 
 * {
@@ -87,7 +88,11 @@ a:focus-visible {
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
+  transition: background var(--move), color var(--move), transform var(--move);
 }
+
+.button:active,
+.quick a:active { transform: translateY(2px); }
 
 .button.alt {
   background: var(--cyan);
@@ -244,13 +249,13 @@ a:focus-visible {
 
 figcaption {
   margin-top: 12px;
-  font-size: 16px;
+  font-size: 18px;
   line-height: 1.5;
 }
 
 figcaption b {
   display: block;
-  font-size: 20px;
+  font-size: 22px;
 }
 
 /* ---------- 合作流程 ---------- */
@@ -273,6 +278,10 @@ figcaption b {
 .step-list li:nth-child(4n + 2) { border-color: var(--magenta); }
 .step-list li:nth-child(4n + 3) { border-color: var(--yellow); }
 .step-list li:nth-child(4n) { border-color: var(--ink); }
+
+.step-list p {
+  font-size: 19px;
+}
 
 .step-list h3 {
   margin-bottom: 8px;
@@ -318,11 +327,13 @@ figcaption b {
 
 .quote p {
   grid-column: 1 / -1;
+  font-size: 20px;
   max-width: 40em;
 }
 
 .note {
   padding: 24px var(--side) 0;
+  font-size: 19px;
 }
 
 /* ---------- 聯絡方式 ---------- */
@@ -337,6 +348,8 @@ figcaption b {
 }
 
 .phone {
+  padding: 4px 0;
+  transition: color var(--move);
   color: var(--yellow);
   font-size: clamp(44px, 9vw, 140px);
   font-weight: 700;
@@ -347,6 +360,11 @@ figcaption b {
 
 .phone:hover {
   color: var(--cyan);
+}
+
+/* ---------- 手機底部的聯絡列（電腦不顯示） ---------- */
+.quick {
+  display: none;
 }
 
 /* ---------- 頁尾 ---------- */
@@ -436,8 +454,33 @@ figcaption b {
     width: 100%;
   }
 
-  .sheets .poster {
-    grid-row: 1 / 3;
+  .sheets {
+    align-items: end;
+  }
+
+  /* 名片放第二列，圖在左、說明在右，不會落單 */
+  .sheets .card {
+    display: flex;
+    grid-column: 1 / -1;
+    align-items: flex-end;
+    gap: 24px;
+  }
+
+  .sheets .card img {
+    flex: none;
+    width: 55%;
+  }
+
+  .sheets .card figcaption {
+    margin-top: 0;
+  }
+
+  .sheets figcaption {
+    font-size: 16px;
+  }
+
+  .sheets figcaption b {
+    font-size: 20px;
   }
 
   .sheets figure::after {
@@ -453,4 +496,62 @@ figcaption b {
   .step-list {
     gap: 28px;
   }
+
+  .intro .button {
+    min-height: 48px;
+  }
+
+  /* 校色條：貼在畫面底部，上緣一條洋紅 */
+  .quick {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    border-top: 6px solid var(--magenta);
+  }
+
+  .quick a {
+    display: grid;
+    place-items: center;
+    min-height: 58px;
+    background: var(--ink);
+    color: var(--yellow);
+    font-weight: 700;
+    text-decoration: none;
+    transition: background var(--move), color var(--move), transform var(--move);
+  }
+
+  .quick a + a {
+    background: var(--cyan);
+    color: var(--ink);
+  }
+
+  .quick a:hover {
+    background: var(--yellow);
+    color: var(--ink);
+  }
+}
+
+/* ---------- 動畫：不要的話整段刪掉 ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  /* 四色版套準：色塊從偏掉的位置滑進定位，重疊的地方才混出顏色 */
+  .blocks i {
+    animation: register 700ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+
+  .blocks i:nth-child(1) { --from: -45%, 35%; }
+  .blocks i:nth-child(2) { --from: 45%, -40%; animation-delay: 100ms; }
+  .blocks i:nth-child(3) { --from: -30%, 50%; animation-delay: 200ms; }
+  .blocks i:nth-child(4) { --from: 0, -60%; animation-delay: 300ms; }
+
+  @keyframes register {
+    from { transform: translate(var(--from)); }
+  }
+
+  /* 滑鼠經過作品，紙張往左上抬起一點 */
+  .sheets img { transition: transform var(--move); }
+  .sheets figure:hover img { transform: translate(-4px, -4px); }
 }

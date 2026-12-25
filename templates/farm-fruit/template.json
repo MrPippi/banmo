@@ -7,7 +7,7 @@
   "publishedAt": "2026-12-25",
   "assets": [
     {
-      "files": ["images/orchard.jpg", "images/box.jpg", "images/fruit.jpg"],
+      "files": ["images/orchard.jpg", "images/box.jpg", "images/fruit.jpg", "images/icon.svg"],
       "type": "image",
       "author": "版模",
       "source": "self",

@@ -17,6 +17,9 @@
   <!-- 【修改】店名（共 4 處，這是第 2 處）和一句話介紹：顯示在搜尋結果 -->
   <meta name="description" content="解題數學是台中南屯的數理家教班，國小高年級到高中，一班最多六人，每一題都講到會算為止。">
 
+  <!-- 分頁上的小圖示：可以用自己的標誌覆蓋 images/icon.svg -->
+  <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -29,7 +32,7 @@
     <dl class="fields">
       <div class="field"><dt>地址</dt><dd>台中市解題路 88 號 2 樓</dd></div>
       <div class="field"><dt>電話</dt>
-        <!-- 【修改】電話（共 3 處，這是第 1 處）：改 tel: 後面的號碼，顯示的號碼也要改 -->
+        <!-- 【修改】電話（共 4 處，這是第 1 處）：改 tel: 後面的號碼，顯示的號碼也要改 -->
         <dd><a href="tel:0400000000">04-0000-0000</a></dd>
       </div>
       <div class="field"><dt>時間</dt><dd>週一至週六 18:30–21:00</dd></div>
@@ -70,7 +73,7 @@
       <figcaption>附圖：教室一角，一張桌子最多坐六位同學。</figcaption>
     </figure>
 
-    <!-- 【修改】電話（共 3 處，這是第 2 處）：改 tel: 後面的號碼 -->
+    <!-- 【修改】電話（共 4 處，這是第 2 處）：改 tel: 後面的號碼 -->
     <a class="button" href="tel:0400000000">打電話預約試聽</a>
   </header>
 
@@ -88,7 +91,7 @@
         <li><b>列式</b> 3<i>x</i> ＋ 2<i>y</i> ＝ 130 ……①<br><i>x</i> ＋ <i>y</i> ＝ 55 ……②</li>
         <li><b>消去</b> ②× 2 得 2<i>x</i> ＋ 2<i>y</i> ＝ 110 ……③<br>①－③得 <i>x</i> ＝ 20</li>
         <li><b>代入</b> 20 ＋ <i>y</i> ＝ 55，<i>y</i> ＝ 35</li>
-        <li><b>驗算</b> 3 × 20 ＋ 2 × 35 ＝ 60 ＋ 70 ＝ 130　✓</li>
+        <li><b>驗算</b> 3 × 20 ＋ 2 × 35 ＝ 60 ＋ 70 ＝&nbsp;130&nbsp;✓</li>
       </ol>
       <p class="answer">答：筆每枝 20 元，筆記本每本 35 元。</p>
     </section>
@@ -135,16 +138,25 @@
       <p class="note">請假請在上課前一天告知，當月內可以補課一次。段考前兩週，週六下午加開自習。</p>
     </section>
 
+    <!-- ========== 手機底部的聯絡列 ==========
+         只在手機出現：往下捲時貼在畫面底部，捲到簽名欄就讓開。不需要就刪掉整段 <nav> -->
+    <nav class="quick" aria-label="快速聯絡">
+      <!-- 【修改】電話（共 4 處，這是第 3 處）：改 tel: 後面的號碼 -->
+      <a href="tel:0400000000">打電話預約試聽</a>
+      <!-- 【修改】地圖連結（共 2 處，這是第 1 處）：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
+      <a href="https://www.google.com/maps" target="_blank" rel="noopener">看地圖</a>
+    </nav>
+
     <!-- ========== 聯絡 ========== -->
     <section class="part sign" id="contact">
       <h2>家長簽名欄</h2>
 
       <div class="sign-box">
-        <!-- 【修改】電話（共 3 處，這是第 3 處）：tel: 後面和顯示的號碼都要改 -->
+        <!-- 【修改】電話（共 4 處，這是第 4 處）：tel: 後面和顯示的號碼都要改 -->
         <a class="phone" href="tel:0400000000">04-0000-0000</a>
         <!-- 【修改】交通方式：停車或附近明顯的地標 -->
         <p>在解題路的轉角，一樓是文具行，從旁邊的樓梯上二樓。附近可以停機車，汽車請停巷口的停車場。</p>
-        <!-- 【修改】Google 地圖連結：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
+        <!-- 【修改】地圖連結（共 2 處，這是第 2 處） -->
         <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
       </div>
     </section>

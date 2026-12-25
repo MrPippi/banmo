@@ -21,15 +21,12 @@
   --gap: clamp(72px, 9vw, 128px);     /* 區塊間距 */
   --title: clamp(32px, 4.4vw, 64px);
   --hero-h: max(640px, 100vh);
+  --move: 180ms ease-out;             /* 滑過、按下的變化速度 */
 }
 
 * { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-}
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
 body {
   margin: 0;
@@ -71,16 +68,25 @@ a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
   color: var(--page);
   font-weight: 700;
   text-decoration: none;
+  transition: background var(--move), color var(--move), transform var(--move);
 }
 
 .button:hover { background: var(--page); color: var(--ink); }
 
+.button:active,
+.quick a:active { transform: translateY(2px); }
+
 .phone {
+  display: inline-block;
+  min-height: 44px;
   font-size: clamp(28px, 2.6vw, 40px);
   font-weight: 700;
   line-height: 1.2;
   text-decoration: none;
   white-space: nowrap;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  transition: text-decoration-thickness var(--move);
 }
 
 .phone:hover { text-decoration: underline; text-decoration-thickness: 3px; }
@@ -107,7 +113,12 @@ a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
   font-weight: 700;
 }
 
-.hero-info nav a { text-decoration: none; }
+.hero-info nav a {
+  min-width: 44px;
+  text-decoration: none;
+  text-underline-offset: 6px;
+  transition: text-decoration-thickness var(--move);
+}
 
 .hero-info nav a:hover {
   text-decoration: underline;
@@ -146,23 +157,6 @@ a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
 /* 外面的圓環，和實心的圓一個變大、一個變小 */
 .sun::after { border: 6px solid var(--page); transform: scale(1.06); }
-
-@keyframes inhale {
-  0%, 100% { transform: scale(0.9); }
-  50% { transform: scale(1); }
-}
-
-@keyframes ring {
-  0%, 100% { transform: scale(1.02); }
-  50% { transform: scale(1.1); }
-}
-
-/* 只有訪客沒有設定「減少動態效果」才會動；停住時是最大的圓，版面一樣完整 */
-@media (prefers-reduced-motion: no-preference) {
-  .sun::before { animation: inhale 8s ease-in-out infinite; }
-
-  .sun::after { animation: ring 8s ease-in-out infinite; }
-}
 
 .hero-photo {
   justify-self: end;
@@ -284,6 +278,9 @@ a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
 .contact .phone { font-size: clamp(36px, 4.4vw, 68px); }
 
+/* ---------- 手機底部的聯絡列（電腦不顯示） ---------- */
+.quick { display: none; }
+
 /* ---------- 頁尾 ---------- */
 .footer {
   padding: 32px var(--side);
@@ -346,15 +343,63 @@ a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
   .sun .button { padding: 10px 20px; }
 
-  .hero-info nav { grid-auto-flow: column; justify-content: space-between; font-size: 18px; }
+  /* 選單：三個圓角的按鈕，各自有間隔，好按 */
+  .hero-info nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 18px;
+  }
 
-  .week > li { grid-template-columns: 64px 1fr; gap: 12px; }
+  .hero-info nav a {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding: 6px 18px;
+    border: 3px solid var(--ink);
+    border-radius: 999px;
+  }
 
-  .week h3 { width: 64px; font-size: 20px; }
+  /* 課表：每天一欄，兩天並排 */
+  .week { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
 
-  .week ul { grid-template-columns: 1fr; }
+  .week > li { grid-template-columns: 1fr; gap: 10px; }
 
-  .week ul li { padding: 12px 16px; }
+  .week h3 { width: 56px; font-size: 20px; }
+
+  .week ul { grid-template-columns: 1fr; gap: 8px; }
+
+  .week ul li { padding: 12px; }
+
+  .week time { font-size: 18px; }
+
+  .week b { font-size: 20px; }
+
+  /* 底部聯絡列：深色底，兩顆圓角按鈕 */
+  .quick {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 8px;
+    padding: 8px 12px;
+    background: var(--ink);
+  }
+
+  .quick a {
+    display: grid;
+    place-items: center;
+    min-height: 56px;
+    border-radius: 999px;
+    background: var(--sun);
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: none;
+    transition: background var(--move), color var(--move), transform var(--move);
+  }
+
+  .quick a + a { background: var(--page); }
 
   .coins { gap: 28px 16px; }
 
@@ -367,4 +412,43 @@ a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
   .coins strong { font-size: 26px; }
 
   .coins p { font-size: 16px; }
+}
+
+/* ---------- 動畫：不要的話整段刪掉 ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* 打開網頁時，大圓吸一口氣、吐一口氣，然後停在原本的大小 */
+  .sun::before {
+    animation: breathe 4500ms ease-in-out;
+  }
+
+  .sun::after {
+    animation: breathe-ring 4500ms ease-in-out;
+  }
+
+  @keyframes breathe {
+    0% { transform: scale(0.88); }
+    40% { transform: scale(1.04); }
+    80% { transform: scale(0.92); }
+    100% { transform: scale(1); }
+  }
+
+  @keyframes breathe-ring {
+    0% { transform: scale(1.12); }
+    40% { transform: scale(1.02); }
+    80% { transform: scale(1.1); }
+    100% { transform: scale(1.06); }
+  }
+
+  /* 滑鼠經過課卡的圓，輕輕脹起來，像吸一口氣 */
+  .coins div {
+    transition: transform var(--move);
+  }
+
+  .coins li:hover div {
+    transform: scale(1.05);
+  }
 }

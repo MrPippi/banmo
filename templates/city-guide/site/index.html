@@ -17,6 +17,9 @@
   <!-- 【修改】店名（共 4 處，這是第 2 處）和一句話介紹：顯示在搜尋結果 -->
   <meta name="description" content="巷弄散步導覽在高雄鹽埕帶你走老街、市場和夜間的巷弄，每團最多 10 人。">
 
+  <!-- 分頁上的小圖示：可以用自己的標誌覆蓋 images/icon.svg -->
+  <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -41,7 +44,7 @@
         <p>集合：高雄市鹽埕區老街口土地公廟前</p>
 
         <div class="actions">
-          <!-- 【修改】電話（共 3 處，這是第 1 處）：改 tel: 後面的號碼 -->
+          <!-- 【修改】電話（共 4 處，這是第 1 處）：改 tel: 後面的號碼 -->
           <a class="button" href="tel:070000000">打電話報名</a>
           <!-- 【修改】LINE 連結：換成你的 LINE 官方帳號網址 -->
           <a class="button plain" href="https://line.me" target="_blank" rel="noopener">LINE 問行程</a>
@@ -147,19 +150,31 @@
         </dl>
       </li>
 
+    </ol>
+
+    <!-- ========== 手機底部的聯絡列 ==========
+         只在手機出現：往下捲時貼在畫面底部，捲到報名就讓開。不需要就刪掉整段 <nav> -->
+    <nav class="quick" aria-label="快速聯絡">
+      <!-- 【修改】電話（共 4 處，這是第 2 處） -->
+      <a href="tel:070000000">打電話報名</a>
+      <!-- 【修改】地圖連結（共 2 處，這是第 1 處）：在 Google 地圖找到集合點，按「分享」複製連結貼上 -->
+      <a href="https://www.google.com/maps" target="_blank" rel="noopener">看集合點地圖</a>
+    </nav>
+
+    <ol class="route">
       <!-- ========== 報名 ========== -->
-      <li class="stop" id="signup">
+      <li class="stop end" id="signup">
         <div class="text">
           <h2>終點：報名出發</h2>
           <!-- 【修改】地址（共 2 處，這是第 2 處） -->
           <p class="address">高雄市鹽埕區老街口土地公廟前</p>
           <!-- 【修改】報名方式、付款方式 -->
           <p>出發前一天晚上 8 點以前，打電話或用 LINE 告訴我們日期、路線和人數。當天現場付現就可以，不用先匯款。</p>
-          <!-- 【修改】Google 地圖連結：在 Google 地圖找到集合點，按「分享」複製連結貼上 -->
+          <!-- 【修改】地圖連結（共 2 處，這是第 2 處） -->
           <a class="button plain" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖看集合點</a>
         </div>
         <div class="side call">
-          <!-- 【修改】電話（共 3 處，這是第 2、3 處）：tel: 後面和顯示的號碼都要改 -->
+          <!-- 【修改】電話（共 4 處，這是第 3、4 處）：tel: 後面和顯示的號碼都要改 -->
           <a class="phone" href="tel:070000000">07-000-0000</a>
           <p>每天上午 9 點到晚上 8 點可以接電話。</p>
         </div>

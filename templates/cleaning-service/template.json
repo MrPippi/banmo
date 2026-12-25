@@ -9,7 +9,8 @@
     {
       "files": [
         "images/room.jpg",
-        "images/kit.jpg"
+        "images/kit.jpg",
+        "images/icon.svg"
       ],
       "type": "image",
       "author": "版模",

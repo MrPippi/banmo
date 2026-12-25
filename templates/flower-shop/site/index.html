@@ -17,6 +17,9 @@
   <!-- 【修改】店名（共 4 處，這是第 2 處）和一句話介紹：顯示在搜尋結果 -->
   <meta name="description" content="花時間花店在台中，依季節挑花，提供花束、婚禮捧花與花籃，可預訂也可外送。">
 
+  <!-- 分頁上的小圖示：可以用自己的標誌覆蓋 images/icon.svg -->
+  <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -34,7 +37,7 @@
       <p>台中市西區花園路 28 號<br>週二到週日 9:00–19:00，週一公休</p>
 
       <div class="actions">
-        <!-- 【修改】電話（共 3 處，這是第 1 處）：改 tel: 後面的號碼 -->
+        <!-- 【修改】電話（共 4 處，這是第 1 處）：改 tel: 後面的號碼 -->
         <a class="button" href="tel:0400000000">打電話訂花</a>
         <!-- 【修改】LINE 連結：貼上你的 LINE 官方帳號網址 -->
         <a class="button light" href="https://line.me/R/ti/p/@example" target="_blank" rel="noopener">LINE 預訂</a>
@@ -88,19 +91,22 @@
       </div>
 
       <div class="size-body">
-        <!-- 【修改】三種花束：名稱、價格、約幾枝花、尺寸；色塊越高代表花束越大 -->
+        <!-- 【修改】三種花束：名稱、價格、約幾枝花、尺寸；色塊越高、花束圖越大，代表花束越大；花束圖是裝飾，不用改 -->
         <ul class="steps">
           <li>
+            <svg class="bunch" viewBox="0 0 100 120" aria-hidden="true"><circle cx="50" cy="28" r="12"/><circle cx="32" cy="42" r="12"/><circle cx="68" cy="42" r="12"/><path d="M30 60 50 116M50 60V116M70 60 50 116"/><path d="M26 68h48L50 116Z"/></svg>
             <h3>小束</h3>
             <p class="price">450 元</p>
             <p>約 7 枝花<br>高 30 公分</p>
           </li>
           <li>
+            <svg class="bunch" viewBox="0 0 100 120" aria-hidden="true"><circle cx="50" cy="20" r="10"/><circle cx="30" cy="32" r="10"/><circle cx="70" cy="32" r="10"/><circle cx="40" cy="50" r="10"/><circle cx="60" cy="50" r="10"/><path d="M30 60 50 116M50 60V116M70 60 50 116"/><path d="M26 68h48L50 116Z"/></svg>
             <h3>中束</h3>
             <p class="price">850 元</p>
             <p>約 15 枝花<br>高 40 公分</p>
           </li>
           <li>
+            <svg class="bunch" viewBox="0 0 100 120" aria-hidden="true"><circle cx="50" cy="14" r="9"/><circle cx="30" cy="22" r="9"/><circle cx="70" cy="22" r="9"/><circle cx="16" cy="40" r="9"/><circle cx="84" cy="40" r="9"/><circle cx="38" cy="38" r="9"/><circle cx="62" cy="38" r="9"/><circle cx="50" cy="56" r="9"/><path d="M30 60 50 116M50 60V116M70 60 50 116"/><path d="M26 68h48L50 116Z"/></svg>
             <h3>大束</h3>
             <p class="price">1,500 元</p>
             <p>約 30 枝花<br>高 55 公分</p>
@@ -135,6 +141,15 @@
       </ul>
     </section>
 
+    <!-- ========== 手機底部的聯絡列 ==========
+         只在手機出現：往下捲時貼在畫面底部，捲到外送與取花就讓開。不需要就刪掉整段 <nav> -->
+    <nav class="quick" aria-label="快速聯絡">
+      <!-- 【修改】電話（共 4 處，這是第 2 處） -->
+      <a href="tel:0400000000">打電話訂花</a>
+      <!-- 【修改】地圖連結（共 2 處，這是第 1 處）：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
+      <a href="https://www.google.com/maps" target="_blank" rel="noopener">看地圖</a>
+    </nav>
+
     <!-- ========== 外送範圍與店面 ========== -->
     <section class="delivery" id="delivery">
       <!-- 【修改】店面照片：用同檔名覆蓋 images/shop.jpg，建議 1200×800 -->
@@ -157,9 +172,9 @@
         <address>
           <!-- 【修改】營業時間（共 2 處，這是第 2 處）、地址（共 2 處，這是第 2 處） -->
           <p>台中市西區花園路 28 號<br>週二到週日 9:00–19:00，週一公休</p>
-          <!-- 【修改】電話（共 3 處，這是第 2、3 處）：tel: 後面和顯示的號碼都要改 -->
+          <!-- 【修改】電話（共 4 處，這是第 3、4 處）：tel: 後面和顯示的號碼都要改 -->
           <a class="phone" href="tel:0400000000">04-0000-0000</a>
-          <!-- 【修改】Google 地圖連結：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
+          <!-- 【修改】地圖連結（共 2 處，這是第 2 處） -->
           <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
         </address>
       </div>

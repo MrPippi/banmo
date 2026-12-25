@@ -16,7 +16,7 @@
    ================================================== */
 
 /* ---------- 共用 ---------- */
-:root { --side: clamp(16px, 3.4vw, 48px);   /* 左右留白 */ --hand: "DFKai-SB", "BiauKai", "Kaiti TC", "KaiTi", "Noto Serif TC", serif; /* 紅筆手寫字 */ }
+:root { --move: 180ms ease-out;   /* 滑過、按下的變化速度 */ --side: clamp(16px, 3.4vw, 48px);   /* 左右留白 */ --hand: "DFKai-SB", "BiauKai", "Kaiti TC", "KaiTi", "Noto Serif TC", serif; /* 紅筆手寫字 */ }
 
 * { box-sizing: border-box; }
 
@@ -69,9 +69,13 @@ a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
+  transition: background var(--move), transform var(--move);
 }
 
 .button:hover { background: var(--ink); }
+
+.button:active,
+.quick a:active { transform: translateY(2px); }
 
 .paper {
   max-width: 1240px;
@@ -109,7 +113,17 @@ a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
 .field dd { font-size: 22px; font-weight: 700; line-height: 1.4; }
 
-.field dd a { color: var(--pen); white-space: nowrap; }
+.field dd a {
+  display: inline-block;
+  padding: 8px 0;
+  color: var(--pen);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+  white-space: nowrap;
+  transition: text-decoration-thickness var(--move);
+}
+
+.field dd a:hover { text-decoration-thickness: 3px; }
 
 .title { grid-area: title; padding: 28px var(--side) 12px; }
 
@@ -255,6 +269,7 @@ h1 { font-size: clamp(72px, 10.5vw, 148px); letter-spacing: 0.02em; }
 }
 
 .choices li {
+  transition: transform var(--move);
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -262,6 +277,8 @@ h1 { font-size: clamp(72px, 10.5vw, 148px); letter-spacing: 0.02em; }
   border: 4px solid var(--ink);
   counter-increment: c;
 }
+
+.choices li:hover { transform: translateY(-4px); }
 
 .choices h3 { font-size: 32px; }
 
@@ -316,7 +333,9 @@ h1 { font-size: clamp(72px, 10.5vw, 148px); letter-spacing: 0.02em; }
 }
 
 .phone {
-  padding-bottom: 8px;
+  display: inline-block;
+  padding: 4px 0 8px;
+  transition: color var(--move), transform var(--move);
   border-bottom: 4px solid var(--pen);
   color: var(--pen);
   font-family: var(--hand);
@@ -327,7 +346,14 @@ h1 { font-size: clamp(72px, 10.5vw, 148px); letter-spacing: 0.02em; }
   white-space: nowrap;
 }
 
+.phone:hover { color: var(--ink); }
+
+.phone:active { transform: translateY(2px); }
+
 .sign-box p { grid-column: 2; grid-row: 1; }
+
+/* ---------- 手機底部的聯絡列（電腦不顯示） ---------- */
+.quick { display: none; }
 
 .sign-box .button { justify-self: start; }
 
@@ -415,7 +441,7 @@ h1 { font-size: clamp(52px, 15vw, 80px); }
 
 .part { padding: 36px var(--side); }
 
-.steps { font-size: 22px; }
+.steps { font-size: 20px; }
 
 .steps li { padding-left: 0; }
 
@@ -428,4 +454,74 @@ h1 { font-size: clamp(52px, 15vw, 80px); }
 .sum { font-size: 18px; }
 
 .sum b { font-size: 26px; }
+
+.head .button { min-height: 56px; display: grid; place-items: center; }
+
+.sign-box .button { min-height: 56px; }
+
+/* 聯絡列：像考卷上的兩格作答欄，紅色是打電話，白底黑框是地圖 */
+.quick {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 8px;
+  padding: 8px var(--side);
+  background: var(--paper);
+  border-top: 4px solid var(--ink);
+}
+
+.quick a {
+  display: grid;
+  place-items: center;
+  min-height: 56px;
+  background: var(--pen);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background var(--move), transform var(--move);
+}
+
+.quick a + a {
+  background: var(--paper);
+  border: 4px solid var(--ink);
+  color: var(--ink);
+}
+}
+
+/* ---------- 動畫：不要的話整段刪掉 ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  /* 播放途中超出畫面的部分不顯示，頁面才不會左右滑 */
+  .paper { overflow-x: clip; }
+
+  /* 打開網頁時，「訂正到會」的印章從上面蓋下來 */
+  .stamp { animation: stamp 400ms cubic-bezier(0.3, 1.4, 0.5, 1) 300ms backwards; }
+
+  @keyframes stamp {
+    from { transform: rotate(-12deg) scale(2.6); opacity: 0; }
+  }
+
+  /* 紅筆寫的答案，由左到右一題一題寫出來 */
+  .ans { animation: write 600ms ease-out backwards; }
+  .quiz li:nth-child(1) .ans { animation-delay: 500ms; }
+  .quiz li:nth-child(2) .ans { animation-delay: 1000ms; }
+  .quiz li:nth-child(3) .ans { animation-delay: 1500ms; }
+  .quiz li:nth-child(4) .ans { animation-delay: 2000ms; }
+
+  @keyframes write {
+    from { clip-path: inset(0 100% 0 0); }
+    to   { clip-path: inset(0 0 0 0); }
+  }
+
+  /* 解題示範的紅筆步驟：捲到時一行一行寫出來 */
+  @supports (animation-timeline: view()) {
+    .steps li {
+      animation: write linear backwards;
+      animation-timeline: view();
+      animation-range: entry 10% entry 80%;
+    }
+  }
 }

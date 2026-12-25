@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- 一片葉子。換顏色就改 fill、stroke 後面的色碼 -->
+  <rect width="64" height="64" fill="#f4d35e"/>
+  <path fill="#2d6a4f" d="M32 60C10 45 8 20 32 4c24 16 22 41 0 56Z"/>
+  <path fill="none" stroke="#f4d35e" stroke-width="5" stroke-linecap="round" d="M32 58V18"/>
+</svg>

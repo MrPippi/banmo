@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- 一滴水。換顏色就改 fill 後面的色碼 -->
+  <rect width="64" height="64" fill="#4f7168"/>
+  <path fill="#f2d8c9" d="M32 7C26 17 15 28 15 40a17 17 0 0 0 34 0C49 28 38 17 32 7Z"/>
+  <path fill="#ffffff" d="M22 40a10 10 0 0 0 10 10v-5a5 5 0 0 1-5-5Z"/>
+</svg>

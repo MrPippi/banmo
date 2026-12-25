@@ -17,6 +17,9 @@
   <!-- 【修改】店名（共 4 處，這是第 2 處）和一句話介紹：顯示在搜尋結果 -->
   <meta name="description" content="老派理髮廳提供剪髮、修容、染黑和洗頭，現場排隊、不接受預約，週二到週日營業。">
 
+  <!-- 分頁上的小圖示：可以用自己的標誌覆蓋 images/icon.svg -->
+  <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -42,10 +45,10 @@
       <p class="lead"><span>剪髮、修容、染黑、洗頭。</span> <span>現場排隊，不用預約。</span></p>
 
       <div class="actions">
-        <!-- 【修改】電話（共 3 處，這是第 1 處）：改 tel: 後面的號碼 -->
+        <!-- 【修改】電話（共 4 處，這是第 1 處）：改 tel: 後面的號碼 -->
         <a class="button" href="tel:0400000000">打電話問排隊</a>
 
-        <!-- 【修改】Google 地圖連結：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
+        <!-- 【修改】地圖連結（共 2 處，這是第 1 處）：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
         <a class="button alt" href="https://www.google.com/maps" target="_blank" rel="noopener">看地圖</a>
       </div>
     </header>
@@ -129,16 +132,25 @@
         <img src="images/tools.jpg" alt="剪刀、梳子和剃刀" width="800" height="600" loading="lazy">
       </section>
 
+      <!-- ========== 手機底部的聯絡列 ==========
+           只在手機出現：往下捲時貼在畫面底部，捲到地址就讓開。不需要就刪掉整段 <nav> -->
+      <nav class="quick" aria-label="快速聯絡">
+        <!-- 【修改】電話（共 4 處，這是第 2 處） -->
+        <a href="tel:0400000000">打電話問排隊</a>
+        <!-- 【修改】地圖連結（共 2 處，這是第 2 處） -->
+        <a href="https://www.google.com/maps" target="_blank" rel="noopener">看地圖</a>
+      </nav>
+
       <!-- ========== 地址與電話 ========== -->
       <section class="address" id="address">
         <!-- 【修改】地址：縣市路名放上面，門牌號碼放下面 -->
         <h2>
-          <span>台中市中正路</span>
+          <span>台中市老派路</span>
           <b>27 號</b>
         </h2>
 
         <div class="contact">
-          <!-- 【修改】電話（共 3 處，這是第 2、3 處）：tel: 後面和顯示的號碼都要改 -->
+          <!-- 【修改】電話（共 4 處，這是第 3、4 處）：tel: 後面和顯示的號碼都要改 -->
           <a class="phone" href="tel:0400000000">04-0000-0000</a>
 
           <!-- 【修改】交通方式：停車或附近明顯的地標 -->

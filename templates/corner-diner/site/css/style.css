@@ -27,6 +27,7 @@
   --gap: clamp(80px, 11vw, 168px);    /* 區塊間距 */
   --title: clamp(36px, 5vw, 72px);
   --large: clamp(24px, 2.4vw, 34px);
+  --move: 180ms ease-out;             /* 滑過、按下的變化速度 */
 }
 
 * {
@@ -92,11 +93,17 @@ a:focus-visible {
   color: var(--sign-text);
   font-weight: 700;
   text-decoration: none;
+  transition: background var(--move), color var(--move), transform var(--move);
 }
 
 .button:hover {
   background: var(--text);
   color: var(--page);
+}
+
+.button:active,
+.quick a:active {
+  transform: translateY(2px);
 }
 
 /* ---------- 店名與主圖 ---------- */
@@ -128,6 +135,7 @@ a:focus-visible {
 }
 
 .nav a {
+  min-width: 44px;
   padding: 8px 0;
   font-weight: 700;
   text-decoration: none;
@@ -330,14 +338,21 @@ a:focus-visible {
 }
 
 .phone {
+  padding: 4px 0;
   font-size: var(--title);
   font-weight: 700;
   line-height: 1.2;
   text-decoration: none;
+  transition: color var(--move);
 }
 
 .phone:hover {
   color: var(--sign);
+}
+
+/* ---------- 手機底部的聯絡列（電腦不顯示） ---------- */
+.quick {
+  display: none;
 }
 
 /* ---------- 頁尾 ---------- */
@@ -444,5 +459,54 @@ a:focus-visible {
 
   .about-text {
     padding: 0 var(--side);
+  }
+
+  .quick {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+  }
+
+  .quick a {
+    display: grid;
+    place-items: center;
+    min-height: 60px;
+    background: var(--sign);
+    color: var(--sign-text);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .quick a + a {
+    background: var(--plate);
+    color: var(--plate-text);
+  }
+}
+
+/* ---------- 動畫：不要的話整段刪掉 ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* 打開網頁時，招牌從上面掛下來 */
+  .sign {
+    animation: hang 700ms cubic-bezier(0.2, 1.1, 0.4, 1) both;
+  }
+
+  @keyframes hang {
+    from { transform: translateY(-100%); }
+  }
+
+  /* 滑鼠經過菜單，紙條像被風吹動 */
+  .menu-group li {
+    transform-origin: top;
+    transition: transform 400ms ease-out;
+  }
+
+  .menu-group li:hover {
+    transform: rotate(1.6deg);
   }
 }

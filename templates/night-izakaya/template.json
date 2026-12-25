@@ -10,7 +10,8 @@
       "files": [
         "images/hero.jpg",
         "images/skewer.jpg",
-        "images/sake.jpg"
+        "images/sake.jpg",
+        "images/icon.svg"
       ],
       "type": "image",
       "author": "版模",

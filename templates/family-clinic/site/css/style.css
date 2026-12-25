@@ -22,7 +22,7 @@
   --side: clamp(20px, 4vw, 64px);       /* 左右留白 */
   --gap: clamp(72px, 9vw, 130px);       /* 區塊間距 */
   --title: clamp(30px, 4vw, 56px);
-  --digits: ui-monospace, "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+  --move: 180ms ease-out;               /* 滑過、按下的變化速度 */
 }
 
 * { box-sizing: border-box; }
@@ -85,6 +85,16 @@ a:focus-visible {
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
+  transition: background var(--move), color var(--move), transform var(--move);
+}
+
+.button:hover {
+  background: var(--page);
+}
+
+.button:active,
+.quick a:active {
+  transform: translateY(2px);
 }
 
 .button.ghost {
@@ -92,6 +102,11 @@ a:focus-visible {
   padding: 11px 25px;
   background: none;
   color: var(--amber);
+}
+
+.button.ghost:hover {
+  background: var(--amber);
+  color: var(--ink);
 }
 
 /* ---------- 叫號燈 ---------- */
@@ -174,10 +189,10 @@ a:focus-visible {
 
 .time {
   color: var(--amber);
-  font-family: var(--digits);
+  font-variant-numeric: tabular-nums;
   font-size: clamp(38px, 5.2vw, 80px);
   line-height: 1.15;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
   white-space: nowrap;
 }
 
@@ -223,11 +238,11 @@ a:focus-visible {
 }
 
 .urgent-no {
-  font-family: var(--digits);
+  font-variant-numeric: tabular-nums;
   font-size: clamp(88px, 15vw, 220px);
   font-weight: 700;
   line-height: 1;
-  letter-spacing: -0.06em;
+  letter-spacing: -0.03em;
 }
 
 .urgent h2 { margin-bottom: 12px; }
@@ -310,7 +325,7 @@ a:focus-visible {
 
 .week span {
   color: var(--amber);
-  font-family: var(--digits);
+  font-variant-numeric: tabular-nums;
   font-size: 1.25em;
   font-weight: 700;
   white-space: nowrap;
@@ -318,14 +333,18 @@ a:focus-visible {
 
 .week .closed span {
   color: var(--page);
-  font-family: inherit;
   font-size: 1em;
 }
 
 .where {
   display: grid;
+  align-content: center;
   justify-items: start;
   gap: 16px;
+  align-self: stretch;
+  padding: clamp(24px, 3.4vw, 52px);
+  border-radius: 24px;
+  background: var(--paper);
 }
 
 .addr {
@@ -335,12 +354,22 @@ a:focus-visible {
 }
 
 .phone {
-  font-family: var(--digits);
+  font-variant-numeric: tabular-nums;
   font-size: clamp(34px, 3.8vw, 54px);
   font-weight: 700;
   white-space: nowrap;
   text-decoration: none;
   border-bottom: 8px solid var(--red);
+  transition: border-color var(--move), color var(--move);
+}
+
+.phone:hover {
+  border-color: var(--ink);
+}
+
+/* ---------- 手機底部的聯絡列（電腦不顯示） ---------- */
+.quick {
+  display: none;
 }
 
 .footer {
@@ -348,6 +377,8 @@ a:focus-visible {
   background: var(--ink);
   color: var(--page);
   text-align: center;
+  font-size: 24px;
+  font-weight: 700;
 }
 
 /* ---------- 平板 ---------- */
@@ -390,5 +421,81 @@ a:focus-visible {
 
   .slots li { padding: 16px 18px; }
 
+  /* 手機底部的聯絡列：像叫號燈的操作面板 */
+  .quick {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 8px;
+    padding: 8px;
+    background: var(--ink);
+  }
+
+  .quick a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 56px;
+    border: 3px solid var(--amber);
+    border-radius: 12px;
+    background: var(--amber);
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: none;
+    transition: background var(--move), color var(--move), transform var(--move);
+  }
+
+  .quick a:first-child::before {
+    content: "";
+    width: 14px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--red);
+  }
+
+  .quick a + a {
+    background: none;
+    color: var(--amber);
+  }
+
   .week span { font-size: 1.1em; }
+}
+
+/* ---------- 動畫：不要的話整段刪掉 ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* 打開網頁時，叫號燈三個時段依序亮起，紅燈閃兩下後恆亮 */
+  .slots li {
+    animation: light 400ms ease-out both;
+  }
+
+  .slots li::after {
+    animation: blink 800ms steps(1, end) both;
+  }
+
+  .slots li:nth-child(2) { animation-delay: 450ms; }
+  .slots li:nth-child(3) { animation-delay: 900ms; }
+
+  .slots li::after { animation-delay: 150ms; }
+  .slots li:nth-child(2)::after { animation-delay: 600ms; }
+  .slots li:nth-child(3)::after { animation-delay: 1050ms; }
+
+  @keyframes light {
+    from { opacity: 0.25; }
+    to { opacity: 1; }
+  }
+
+  @keyframes blink {
+    0% { opacity: 0; }
+    25% { opacity: 1; }
+    50% { opacity: 0; }
+    75% { opacity: 1; }
+    100% { opacity: 1; }
+  }
 }

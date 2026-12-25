@@ -22,6 +22,7 @@
   --gap: clamp(72px, 9vw, 128px);   /* 區塊間距 */
   --title: clamp(32px, 4.4vw, 64px);
   --hero-h: max(640px, 100vh);
+  --move: 180ms ease-out;           /* 滑過、按下的變化速度 */
   --serif: "Songti TC", "Noto Serif TC", "Noto Serif CJK TC", "PMingLiU", serif;
 }
 
@@ -74,9 +75,14 @@ a:focus-visible { outline: 3px solid var(--gold); outline-offset: -6px; }
   color: var(--cream);
   font-weight: 700;
   text-decoration: none;
+  transition: background var(--move), color var(--move), transform var(--move);
 }
 
 .button:hover { background: var(--green); }
+
+.button:active,
+.map:active,
+.quick a:active { transform: translateY(2px); }
 
 /* ---------- 店名與藥櫃 ---------- */
 .cabinet {
@@ -108,6 +114,17 @@ a:focus-visible { outline: 3px solid var(--gold); outline-offset: -6px; }
   font-weight: 700;
   line-height: 1.5;
   white-space: nowrap;
+}
+
+/* 滑過抽屜，往外拉出一點 */
+.cabinet li:nth-child(n+4) {
+  position: relative;
+  transition: transform var(--move);
+}
+
+.cabinet li:nth-child(n+4):hover {
+  z-index: 1;
+  transform: translateY(8px);
 }
 
 /* 圓形拉環 */
@@ -160,12 +177,26 @@ a:focus-visible { outline: 3px solid var(--gold); outline-offset: -6px; }
   line-height: 1.2;
   text-decoration: none;
   white-space: nowrap;
+  transition: text-decoration-thickness var(--move);
+}
+
+.phone {
+  display: inline-block;
+  padding: 6px 0;
 }
 
 .phone:hover { text-decoration: underline; text-decoration-thickness: 3px; }
 
+.map:hover { background: var(--green); }
+
 .map {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
   padding: 8px 24px;
+  transition: background var(--move), color var(--move), transform var(--move);
   background: var(--wood);
   color: var(--cream);
   font-weight: 700;
@@ -272,10 +303,19 @@ a:focus-visible { outline: 3px solid var(--gold); outline-offset: -6px; }
 
 .service-grid h3 { color: var(--gold); font-size: clamp(40px, 4.4vw, 64px); line-height: 1.1; }
 
-.service-grid article:nth-child(1) { grid-area: 1 / 1 / 2 / 3; }
-.service-grid article:nth-child(2) { grid-area: 1 / 3; }
-.service-grid article:nth-child(3) { grid-area: 2 / 2 / 3 / 4; }
-.service-grid img { grid-area: 2 / 1; height: 100%; min-height: 280px; }
+/* 三個項目各占一列（左邊項目名、右邊說明和費用），右邊是一張直的照片 */
+.service-grid article {
+  grid-column: 1 / 3;
+  grid-template-columns: minmax(3.2em, auto) 1fr;
+  align-content: center;
+  align-items: center;
+  gap: 8px clamp(24px, 3vw, 48px);
+}
+
+.service-grid article h3 { grid-row: 1 / 3; }
+.service-grid article p { font-size: 20px; }
+
+.service-grid img { grid-area: 1 / 3 / 4 / 4; height: 100%; min-height: 280px; }
 
 .fee {
   display: flex;
@@ -333,6 +373,17 @@ a:focus-visible { outline: 3px solid var(--gold); outline-offset: -6px; }
   gap: 24px 64px;
 }
 
+.visit-body p {
+  max-width: 24em;
+  padding-left: 24px;
+  border-left: 8px solid var(--wood);
+  font-size: clamp(20px, 1.8vw, 26px);
+  line-height: 1.6;
+}
+
+/* ---------- 手機底部的聯絡列（電腦不顯示） ---------- */
+.quick { display: none; }
+
 .visit .phone { font-size: clamp(36px, 6vw, 96px); }
 
 .visit .button { justify-self: start; grid-column: 1 / -1; }
@@ -374,6 +425,9 @@ a:focus-visible { outline: 3px solid var(--gold); outline-offset: -6px; }
   .service-grid article:nth-child(n),
   .service-grid img { grid-area: auto; }
 
+  .service-grid article { grid-template-columns: 1fr; }
+  .service-grid article h3 { grid-row: auto; }
+
   .service-grid img { aspect-ratio: 3 / 2; min-height: 0; }
 
   .doctor img { height: auto; aspect-ratio: 3 / 2; }
@@ -407,4 +461,69 @@ a:focus-visible { outline: 3px solid var(--gold); outline-offset: -6px; }
   .drawers li::after { top: 20px; right: 20px; width: 40px; }
 
   .drawers h3 { font-size: 24px; }
+
+  /* 手機底部的聯絡列：像藥櫃的兩個抽屜 */
+  .quick {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 5px;
+    padding: 5px;
+    background: var(--wood);
+  }
+
+  .quick a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 56px;
+    background: var(--gold);
+    color: var(--wood);
+    font-weight: 700;
+    text-decoration: none;
+    transition: background var(--move), color var(--move), transform var(--move);
+  }
+
+  /* 圓形拉環 */
+  .quick a::before {
+    content: "";
+    width: 16px;
+    aspect-ratio: 1;
+    border: 4px solid currentColor;
+    border-radius: 50%;
+  }
+
+  .quick a + a {
+    background: var(--drawer);
+    color: var(--cream);
+  }
+}
+
+/* ---------- 動畫：不要的話整段刪掉 ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* 打開網頁時，藥櫃有幾個抽屜先後拉開，再推回去 */
+  .cabinet li:nth-child(6),
+  .cabinet li:nth-child(10),
+  .cabinet li:nth-child(14),
+  .cabinet li:nth-child(17) {
+    position: relative;
+    animation: pull 700ms ease-in-out both;
+  }
+
+  .cabinet li:nth-child(6) { animation-delay: 200ms; }
+  .cabinet li:nth-child(10) { animation-delay: 500ms; }
+  .cabinet li:nth-child(14) { animation-delay: 800ms; }
+  .cabinet li:nth-child(17) { animation-delay: 1100ms; }
+
+  @keyframes pull {
+    0%, 100% { transform: none; }
+    40%, 60% { transform: translateY(14px); }
+  }
 }

@@ -7,7 +7,7 @@
   "publishedAt": "2026-12-25",
   "assets": [
     {
-      "files": ["images/doctor.jpg", "images/herbs.jpg"],
+      "files": ["images/doctor.jpg", "images/herbs.jpg", "images/icon.svg"],
       "type": "image",
       "author": "版模",
       "source": "self",

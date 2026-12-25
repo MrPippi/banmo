@@ -18,6 +18,9 @@
   <!-- 【修改】店名（共 4 處，這是第 2 處）和一句話介紹：顯示在搜尋結果 -->
   <meta name="description" content="通通水電行處理漏水、馬桶不通、跳電和熱水器故障，到府費、檢測費和夜間加價都先說清楚。">
 
+  <!-- 分頁上的小圖示：可以用自己的標誌覆蓋 images/icon.svg -->
+  <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -35,7 +38,7 @@
       <!-- 【修改】賣什麼：一句話，25 個字以內 -->
       <p class="lead">漏水、馬桶不通、跳電、熱水器，師傅直接到府處理。</p>
 
-      <!-- 【修改】電話（共 2 處，這是第 1 處）：改 tel: 後面的號碼，和按鈕上顯示的號碼 -->
+      <!-- 【修改】電話（共 3 處，這是第 1 處）：改 tel: 後面的號碼，和按鈕上顯示的號碼 -->
       <a class="call" href="tel:0200000000"><span>電話報修</span>02-0000-0000</a>
 
       <!-- 【修改】接聽時間 -->
@@ -147,15 +150,24 @@
       <img src="images/work.jpg" alt="師傅正在更換水管接頭" width="1200" height="800" loading="lazy">
     </section>
 
+    <!-- ========== 手機底部的聯絡列 ==========
+         只在手機出現：往下捲時貼在畫面底部，捲到聯絡方式就讓開。不需要就刪掉整段 <nav> -->
+    <nav class="quick" aria-label="快速聯絡">
+      <!-- 【修改】電話（共 3 處，這是第 2 處）：改 tel: 後面的號碼 -->
+      <a class="dial" href="tel:0200000000">電話報修</a>
+      <!-- 【修改】LINE 連結（共 2 處，這是第 1 處）：換成你的 LINE 官方帳號網址 -->
+      <a class="chat" href="https://line.me/ti/p/example" target="_blank" rel="noopener">傳照片</a>
+    </nav>
+
     <!-- ========== 聯絡方式 ========== -->
     <section class="contact" id="contact">
       <h2>需要師傅，打這支電話</h2>
 
-      <!-- 【修改】電話（共 2 處，這是第 2 處）：tel: 後面和顯示的號碼都要改 -->
+      <!-- 【修改】電話（共 3 處，這是第 3 處）：tel: 後面和顯示的號碼都要改 -->
       <a class="call" href="tel:0200000000"><span>電話報修</span>02-0000-0000</a>
 
       <div class="contact-info">
-        <!-- 【修改】服務範圍、營業地址、LINE 和地圖連結 -->
+        <!-- 【修改】服務範圍、營業地址和地圖連結；LINE 連結（共 2 處，這是第 2 處） -->
         <p>服務範圍：台北市和新北市市區。偏遠地區請先來電確認。</p>
         <p>門市：台北市示範路 88 號 1 樓，沒有師傅在店時請先來電。</p>
         <p class="links">

@@ -17,6 +17,9 @@
   <!-- 【修改】店名（共 4 處，這是第 2 處）和一句話介紹：顯示在搜尋結果 -->
   <meta name="description" content="節拍舞蹈教室在高雄三民區，開街舞、芭蕾、K-POP 和成人有氧課，教室也可以租借。">
 
+  <!-- 分頁上的小圖示：可以用自己的標誌覆蓋 images/icon.svg -->
+  <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -32,7 +35,7 @@
       <div class="bar-info">
         <!-- 【修改】地址（共 2 處，這是第 1 處） -->
         <p>高雄市節拍路 66 號 3 樓</p>
-        <!-- 【修改】電話（共 3 處，這是第 1 處）：改 tel: 後面的號碼，顯示的號碼也要改 -->
+        <!-- 【修改】電話（共 4 處，這是第 1 處）：改 tel: 後面的號碼，顯示的號碼也要改 -->
         <a class="button" href="tel:070000000">07-000-0000</a>
       </div>
     </div>
@@ -118,19 +121,28 @@
           <p class="price">4,800 元<span>每天</span></p>
         </li>
       </ul>
-      <!-- 【修改】電話（共 3 處，這是第 2 處）：改 tel: 後面的號碼 -->
+      <!-- 【修改】電話（共 4 處，這是第 2 處）：改 tel: 後面的號碼 -->
       <a class="button" href="tel:070000000">打電話問檔期</a>
     </section>
+
+    <!-- ========== 手機底部的聯絡列 ==========
+         只在手機出現：往下捲時貼在畫面底部，捲到地址就讓開。不需要就刪掉整段 <nav> -->
+    <nav class="quick" aria-label="快速聯絡">
+      <!-- 【修改】電話（共 4 處，這是第 3 處）：tel: 後面和顯示的號碼都要改 -->
+      <a href="tel:070000000">打電話 07-000-0000</a>
+      <!-- 【修改】地圖連結（共 2 處，這是第 1 處）：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
+      <a href="https://www.google.com/maps" target="_blank" rel="noopener">看地圖</a>
+    </nav>
 
     <!-- ========== 地址與聯絡 ========== -->
     <section class="contact" id="contact">
       <h2>來跳一堂</h2>
-      <!-- 【修改】電話（共 3 處，這是第 3 處）：tel: 後面和顯示的號碼都要改 -->
+      <!-- 【修改】電話（共 4 處，這是第 4 處）：tel: 後面和顯示的號碼都要改 -->
       <a class="phone" href="tel:070000000">07-000-0000</a>
       <!-- 【修改】地址（共 2 處，這是第 2 處）和交通方式 -->
       <p>高雄市節拍路 66 號 3 樓。捷運站步行約 5 分鐘，大樓有電梯，機車可以停騎樓。</p>
       <div class="links">
-        <!-- 【修改】Google 地圖連結：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
+        <!-- 【修改】地圖連結（共 2 處，這是第 2 處） -->
         <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
         <!-- 【修改】LINE 連結：貼上你的官方帳號連結 -->
         <a class="button" href="https://line.me/" target="_blank" rel="noopener">LINE 詢問課程</a>

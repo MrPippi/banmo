@@ -7,7 +7,7 @@
   "publishedAt": "2026-12-25",
   "assets": [
     {
-      "files": ["images/chair.jpg", "images/tools.jpg"],
+      "files": ["images/chair.jpg", "images/tools.jpg", "images/icon.svg"],
       "type": "image",
       "author": "版模",
       "source": "self",

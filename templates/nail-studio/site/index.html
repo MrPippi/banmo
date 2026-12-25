@@ -17,6 +17,9 @@
   <!-- 【修改】店名（共 4 處，這是第 2 處）和一句話介紹：顯示在搜尋結果 -->
   <meta name="description" content="指尖美甲是台北大安區的預約制美甲工作室，提供單色、手繪和延甲，附卸甲與保固說明。">
 
+  <!-- 分頁上的小圖示：可以用自己的標誌覆蓋 images/icon.svg -->
+  <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -34,9 +37,9 @@
       <p class="open">週二到週日 11:00–20:00（需預約）</p>
 
       <div class="actions">
-        <!-- 【修改】電話（共 3 處，這是第 1 處）：改 tel: 後面的號碼 -->
+        <!-- 【修改】電話（共 4 處，這是第 1 處）：改 tel: 後面的號碼 -->
         <a class="button" href="tel:0200000000">打電話預約</a>
-        <!-- 【修改】LINE 連結：到 LINE 官方帳號複製加好友網址貼上 -->
+        <!-- 【修改】LINE 連結（共 2 處，這是第 1 處）：到 LINE 官方帳號複製加好友網址貼上 -->
         <a class="button alt" href="https://line.me/" target="_blank" rel="noopener">LINE 傳訊息</a>
       </div>
     </div>
@@ -136,12 +139,21 @@
       </div>
     </section>
 
+    <!-- ========== 手機底部的聯絡列 ==========
+         只在手機出現：往下捲時貼在畫面底部，捲到地址就讓開。不需要就刪掉整段 <nav> -->
+    <nav class="quick" aria-label="快速聯絡">
+      <!-- 【修改】電話（共 4 處，這是第 2 處） -->
+      <a href="tel:0200000000">打電話預約</a>
+      <!-- 【修改】LINE 連結（共 2 處，這是第 2 處） -->
+      <a href="https://line.me/" target="_blank" rel="noopener">LINE</a>
+    </nav>
+
     <!-- ========== 地址與預約 ========== -->
     <section class="visit" id="visit">
       <div class="visit-card">
         <!-- 【修改】地址：第 1 處 -->
         <h2><span>台北市大安區</span> <span>示範路 18 號</span> <span>2 樓</span></h2>
-        <!-- 【修改】電話（共 3 處，這是第 2、3 處）：tel: 後面和顯示的號碼都要改 -->
+        <!-- 【修改】電話（共 4 處，這是第 3、4 處）：tel: 後面和顯示的號碼都要改 -->
         <a class="phone" href="tel:0200000000">02-0000-0000</a>
         <!-- 【修改】交通方式 -->
         <p>捷運示範站 2 號出口步行 5 分鐘，大樓一樓是花店，搭電梯到 2 樓。</p>

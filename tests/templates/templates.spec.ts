@@ -11,6 +11,38 @@ const SIZES = [[320, 640], [390, 844], [768, 1024], [1024, 768], [1440, 900], [1
 const FAKE_PHONE = /^tel:\+?\d*0{6}\d*$/;
 const FAKE_EMAIL = /^mailto:[^@]+@example\.com/;
 const ALLOWED_HOSTS = ['www.google.com', 'maps.google.com', 'line.me', 'www.instagram.com', 'www.facebook.com', 'www.youtube.com'];
+const PHONE = { width: 390, height: 844 };
+const DESKTOP = { width: 1440, height: 900 };
+/** 手指按得準的最小尺寸 */
+const TAP_SIZE = 44;
+/** 手機整頁最多約 7 個畫面高，再長就找不到東西 */
+const PHONE_PAGE_LIMIT = 6000;
+/** 自動播放超過 5 秒的動畫要能暫停（WCAG 2.2.2）；模板沒有 JavaScript，所以一律在 5 秒內停下 */
+const ANIMATION_LIMIT = 5000;
+
+/** 把自動播放的動畫逐格走完，再從頭捲到尾，回傳頁面最多比畫面寬多少。在瀏覽器裡執行。 */
+async function widestOverflow(duration: number) {
+  const root = document.documentElement;
+  const extra = () => root.scrollWidth - root.clientWidth;
+  // 已經播完的動畫不會列在 getAnimations()，先隱藏再顯示，讓全部重新開始
+  root.style.display = 'none';
+  root.getBoundingClientRect();
+  root.style.display = '';
+  const autoplaying = document.getAnimations().filter(({ timeline }) => timeline instanceof DocumentTimeline);
+  const widths = Array.from({ length: duration / 100 }, (_, step) => {
+    autoplaying.forEach((animation) => { animation.pause(); animation.currentTime = step * 100; });
+    return extra();
+  });
+  autoplaying.forEach((animation) => animation.finish());
+  root.style.scrollBehavior = 'auto';
+  for (let top = 0; top < root.scrollHeight; top += 150) {
+    window.scrollTo(0, top);
+    // 跟著捲動走的動畫要等下一格畫面才會更新
+    await new Promise(requestAnimationFrame);
+    widths.push(extra());
+  }
+  return Math.max(...widths);
+}
 
 for (const slug of readdirSync(ROOT)) {
   const url = pathToFileURL(path.join(ROOT, slug, 'site/index.html')).href;
@@ -123,6 +155,61 @@ for (const slug of readdirSync(ROOT)) {
       const summary = violations.map(({ id, nodes }) => `${id}：${nodes.slice(0, 3).map(({ html }) => html.slice(0, 90)).join(' ｜ ')}`);
       expect(summary, `${width}px 無障礙問題`).toEqual([]);
     }
+  });
+
+  test(`${slug} 手機好按，聯絡列只在手機出現`, async ({ page, browserName }) => {
+    test.skip(browserName !== 'chromium', '內容相同，只需檢查一次');
+    await page.setViewportSize(PHONE);
+    await page.goto(url);
+    const small = await page.locator('a').evaluateAll((links, minimum) => links.flatMap((link) => {
+      const { width, height } = link.getBoundingClientRect();
+      const text = link.textContent?.trim() ?? '';
+      const insideSentence = getComputedStyle(link).display === 'inline' && link.parentElement?.textContent?.trim() !== text;
+      if (width === 0 || insideSentence || (width >= minimum && height >= minimum)) return [];
+      return [`${text.slice(0, 14)} ${Math.round(width)}×${Math.round(height)}`];
+    }), TAP_SIZE);
+    expect(small, `連結要至少 ${TAP_SIZE}×${TAP_SIZE}`).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollHeight), '手機頁面太長').toBeLessThanOrEqual(PHONE_PAGE_LIMIT);
+
+    const quick = page.locator('main .quick');
+    await expect(quick.locator('a[href^="tel:"], a[href*="line.me"]').first()).toBeAttached();
+    await page.evaluate(() => {
+      document.documentElement.style.scrollBehavior = 'auto';
+      window.scrollTo(0, document.documentElement.scrollHeight / 2);
+    });
+    const { bottom } = await quick.evaluate((element) => element.getBoundingClientRect());
+    expect(Math.round(bottom), '捲到中間時，聯絡列要貼在畫面底部').toBe(PHONE.height);
+    await page.setViewportSize(DESKTOP);
+    await expect(quick).toBeHidden();
+  });
+
+  test(`${slug} 動畫會停，也尊重減少動態效果`, async ({ page, browserName }) => {
+    test.skip(browserName !== 'chromium', '內容相同，只需檢查一次');
+    /** 跟著捲動走的動畫由使用者控制，不算自動播放 */
+    const autoplaying = () => page.evaluate(() => document.getAnimations()
+      .filter((animation) => animation instanceof CSSAnimation && animation.timeline instanceof DocumentTimeline)
+      .map((animation) => ({ name: (animation as CSSAnimation).animationName, end: Number(animation.effect?.getComputedTiming().endTime) })));
+    for (const size of [PHONE, DESKTOP]) {
+      await page.setViewportSize(size);
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+      await page.goto(url);
+      const endless = (await autoplaying()).filter(({ end }) => end > ANIMATION_LIMIT);
+      expect(endless, `動畫要在 ${ANIMATION_LIMIT / 1000} 秒內停下`).toEqual([]);
+      expect(await page.evaluate(widestOverflow, ANIMATION_LIMIT), '動畫途中頁面不能左右滑').toBeLessThanOrEqual(0);
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      expect(await autoplaying(), '減少動態效果時不能有動畫').toEqual([]);
+    }
+  });
+
+  test(`${slug} 分頁圖示與操作回饋`, async ({ page, browserName }) => {
+    test.skip(browserName !== 'chromium', '內容相同，只需檢查一次');
+    await page.goto(url);
+    await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', 'images/icon.svg');
+    await page.goto(new URL('images/icon.svg', url).href);
+    await expect(page.locator('svg')).toHaveAttribute('viewBox', '0 0 64 64');
+    const css = readFileSync(path.join(ROOT, slug, 'site/css/style.css'), 'utf8');
+    const missing = [':hover', ':active', ':focus-visible', 'transition'].filter((word) => !css.includes(word));
+    expect(missing, '按鈕和連結要有滑過、按下、鍵盤選取的樣子').toEqual([]);
   });
 
   test(`${slug} 修改標示的次數寫對`, ({ browserName }) => {

@@ -17,6 +17,9 @@
   <!-- 【修改】店名（共 4 處，這是第 2 處）和一句話介紹：顯示在搜尋結果 -->
   <meta name="description" content="好搖手搖飲賣現泡茶、鮮奶茶和手煮珍珠，甜度冰量可以自己選，滿額外送。">
 
+  <!-- 分頁上的小圖示：可以用自己的標誌覆蓋 images/icon.svg -->
+  <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -31,7 +34,7 @@
       <p class="lead">茶現泡，珍珠現煮，從杯底到杯口，每一層都看得見。</p>
 
       <div class="actions">
-        <!-- 【修改】電話（共 3 處，這是第 1 處）：改 tel: 後面的號碼 -->
+        <!-- 【修改】電話（共 4 處，這是第 1 處）：改 tel: 後面的號碼 -->
         <a class="button" href="tel:070000000">打電話訂飲料</a>
         <a class="button alt" href="#sweet">甜度冰量怎麼選</a>
       </div>
@@ -55,7 +58,7 @@
           <rect class="l-milk" x="0" y="116" width="300" height="116"/>
           <rect class="l-tea" x="0" y="232" width="300" height="116"/>
           <rect class="l-pearl" x="0" y="348" width="300" height="116"/>
-          <rect x="0" y="348" width="300" height="116" fill="url(#pearls)"/>
+          <rect class="pearl-layer" x="0" y="348" width="300" height="116" fill="url(#pearls)"/>
           <rect class="cube" x="30" y="16" width="62" height="62" rx="10" transform="rotate(-10 61 47)"/>
           <rect class="cube" x="120" y="30" width="58" height="58" rx="10" transform="rotate(12 149 59)"/>
           <rect class="cube" x="206" y="12" width="60" height="60" rx="10" transform="rotate(-6 236 42)"/>
@@ -154,6 +157,15 @@
       <p class="note">加料每樣 10 元：珍珠、小芋圓、仙草凍、愛玉、椰果。價格單位是元。</p>
     </section>
 
+    <!-- ========== 手機底部的聯絡列 ==========
+         只在手機出現：往下捲時貼在畫面底部，捲到外送就讓開。不需要就刪掉整段 <nav> -->
+    <nav class="quick" aria-label="快速聯絡">
+      <!-- 【修改】電話（共 4 處，這是第 2 處） -->
+      <a href="tel:070000000">打電話訂飲料</a>
+      <!-- 【修改】地圖連結（共 2 處，這是第 1 處）：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
+      <a href="https://www.google.com/maps" target="_blank" rel="noopener">看地圖</a>
+    </nav>
+
     <!-- ========== 外送 ========== -->
     <section class="delivery" id="delivery">
       <!-- 【修改】飲料照片：用同檔名覆蓋 images/drink.jpg，建議 800×1000 -->
@@ -164,7 +176,7 @@
         <!-- 【修改】外送條件（共 2 處，這是第 2 處） -->
         <p>外送範圍是店面 3 公里內，滿 300 元免運費，未滿收 40 元。辦公室團購請在 11:00 前訂，下午 2 點前送到。</p>
 
-        <!-- 【修改】電話（共 3 處，這是第 2、3 處）：tel: 後面和顯示的號碼都要改 -->
+        <!-- 【修改】電話（共 4 處，這是第 3、4 處）：tel: 後面和顯示的號碼都要改 -->
         <a class="phone" href="tel:070000000">07-000-0000</a>
 
         <!-- 【修改】LINE 連結：貼上你的官方帳號網址 -->
@@ -183,7 +195,7 @@
         <p class="hours">每天 10:30–21:30</p>
         <p>高雄市好搖路 88 號</p>
         <p>捷運站走路五分鐘，門口有三張小桌可以坐。</p>
-        <!-- 【修改】Google 地圖連結：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
+        <!-- 【修改】地圖連結（共 2 處，這是第 2 處） -->
         <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
       </div>
     </section>

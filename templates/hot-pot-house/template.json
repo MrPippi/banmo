@@ -7,7 +7,7 @@
   "publishedAt": "2026-12-25",
   "assets": [
     {
-      "files": ["images/pot.jpg", "images/meat.jpg", "images/veg.jpg"],
+      "files": ["images/pot.jpg", "images/meat.jpg", "images/veg.jpg", "images/icon.svg"],
       "type": "image",
       "author": "版模",
       "source": "self",

@@ -17,6 +17,9 @@
   <!-- 【修改】診所名稱（共 4 處，這是第 2 處）和一句話介紹：顯示在搜尋結果 -->
   <meta name="description" content="微笑牙醫診所提供一般牙科、兒童牙科、矯正與植牙，週一到週六看診，可電話預約。">
 
+  <!-- 分頁上的小圖示：可以用自己的標誌覆蓋 images/icon.svg -->
+  <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -33,7 +36,7 @@
       <!-- 【修改】地址（共 2 處，這是第 1 處） -->
       <p>台中市微笑路 88 號 1 樓</p>
 
-      <!-- 【修改】電話（共 4 處，這是第 1、2 處）：tel: 後面和顯示的號碼都要改 -->
+      <!-- 【修改】電話（共 5 處，這是第 1、2 處）：tel: 後面和顯示的號碼都要改 -->
       <a class="button" href="tel:0400000000">電話掛號 04-0000-0000</a>
 
       <!-- 【修改】醫師照片：用同檔名覆蓋 images/doctor.jpg，建議 800×1000 -->
@@ -46,7 +49,8 @@
       </nav>
     </div>
 
-    <!-- 【修改】門診時間表：每一格寫醫師的姓，休診的格子留空（保留 休<span class="sr">診</span>，給螢幕閱讀器用）。
+    <!-- 【修改】門診時間表：每一格寫醫師的姓，同一位醫師的格子 class 要一樣
+         （第一位醫師 class="d1"，第二位 class="d2"，最多到 d4），滑鼠經過時同一位醫師的格子會一起變色，休診的格子留空（保留 休<span class="sr">診</span>，給螢幕閱讀器用）。
          上午、下午、晚上的時間寫在左邊的 <th>。整列不需要就刪掉整個 <tr> -->
     <table class="timetable">
       <caption>門診時間表（格內是看診醫師的姓）</caption>
@@ -64,29 +68,29 @@
       <tbody>
         <tr>
           <th scope="row">上午<small>09:00–12:00</small></th>
-          <td>林</td>
-          <td>林</td>
-          <td>陳</td>
-          <td>林</td>
-          <td>陳</td>
-          <td>林</td>
+          <td class="d1">林</td>
+          <td class="d1">林</td>
+          <td class="d2">陳</td>
+          <td class="d1">林</td>
+          <td class="d2">陳</td>
+          <td class="d1">林</td>
         </tr>
         <tr>
           <th scope="row">下午<small>14:00–17:30</small></th>
-          <td>陳</td>
-          <td>陳</td>
+          <td class="d2">陳</td>
+          <td class="d2">陳</td>
           <td class="off">休<span class="sr">診</span></td>
-          <td>陳</td>
-          <td>林</td>
+          <td class="d2">陳</td>
+          <td class="d1">林</td>
           <td class="off">休<span class="sr">診</span></td>
         </tr>
         <tr>
           <th scope="row">晚上<small>18:30–21:00</small></th>
-          <td>林</td>
+          <td class="d1">林</td>
           <td class="off">休<span class="sr">診</span></td>
-          <td>陳</td>
+          <td class="d2">陳</td>
           <td class="off">休<span class="sr">診</span></td>
-          <td>林</td>
+          <td class="d1">林</td>
           <td class="off">休<span class="sr">診</span></td>
         </tr>
       </tbody>
@@ -168,6 +172,15 @@
       <p>初診建議提早 10 分鐘到，填寫基本資料與病史。</p>
     </section>
 
+    <!-- ========== 手機底部的聯絡列 ==========
+         只在手機出現：往下捲時貼在畫面底部，捲到交通停車就讓開。不需要就刪掉整段 <nav> -->
+    <nav class="quick" aria-label="快速聯絡">
+      <!-- 【修改】電話（共 5 處，這是第 3 處） -->
+      <a href="tel:0400000000">電話掛號</a>
+      <!-- 【修改】地圖連結（共 2 處，這是第 1 處）：在 Google 地圖找到你的診所，按「分享」複製連結貼上 -->
+      <a href="https://www.google.com/maps" target="_blank" rel="noopener">看地圖</a>
+    </nav>
+
     <!-- ========== 交通與停車 ========== -->
     <section class="access" id="access">
       <div class="access-text">
@@ -181,10 +194,10 @@
         <!-- 【修改】地址（共 2 處，這是第 2 處） -->
         <p class="address">台中市微笑路 88 號 1 樓</p>
 
-        <!-- 【修改】電話（共 4 處，這是第 3、4 處）：tel: 後面和顯示的號碼都要改 -->
+        <!-- 【修改】電話（共 5 處，這是第 4、5 處）：tel: 後面和顯示的號碼都要改 -->
         <a class="phone" href="tel:0400000000">04-0000-0000</a>
 
-        <!-- 【修改】Google 地圖連結：在 Google 地圖找到你的診所，按「分享」複製連結貼上 -->
+        <!-- 【修改】地圖連結（共 2 處，這是第 2 處） -->
         <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
       </div>
     </section>

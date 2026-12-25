@@ -23,6 +23,7 @@
   --gap: clamp(72px, 9vw, 140px);     /* 區塊間距 */
   --title: clamp(34px, 4.6vw, 64px);
   --large: clamp(22px, 2.2vw, 30px);
+  --move: 180ms ease-out;             /* 滑過、按下的變化速度 */
 }
 
 * {
@@ -96,10 +97,16 @@ a:focus-visible {
   text-decoration: none;
   white-space: nowrap;
   border-radius: 999px;
+  transition: background var(--move), color var(--move), transform var(--move);
 }
 
 .button:hover {
   background: var(--text);
+}
+
+.button:active,
+.quick a:active {
+  transform: translateY(2px);
 }
 
 /* ---------- 店名與豆花碗 ---------- */
@@ -110,8 +117,7 @@ a:focus-visible {
     "nav  bowl"
     "name bowl"
     "info bowl";
-  grid-template-rows: auto auto auto;
-  align-content: center;
+  grid-template-rows: auto 1fr 1fr;
   gap: 24px clamp(24px, 4vw, 72px);
   min-height: max(640px, 100vh);
   padding: 32px var(--side);
@@ -119,7 +125,7 @@ a:focus-visible {
 
 .nav {
   grid-area: nav;
-  align-self: end;
+  align-self: start;
   display: flex;
   flex-wrap: wrap;
   gap: 8px 28px;
@@ -129,6 +135,7 @@ a:focus-visible {
   padding: 4px 0;
   font-weight: 700;
   text-decoration: none;
+  transition: color var(--move), text-decoration-thickness var(--move);
 }
 
 .nav a:hover {
@@ -140,8 +147,9 @@ a:focus-visible {
 
 .hero h1 {
   grid-area: name;
+  align-self: end;
   /* 字的大小依店名字數計算，剛好排進左邊 */
-  font-size: min(168px, calc(30vw / max(var(--name-length), 3)));
+  font-size: min(200px, calc(33vw / max(var(--name-length), 3)));
   line-height: 1.05;
   color: var(--red);
   word-break: keep-all;
@@ -154,10 +162,15 @@ a:focus-visible {
   display: grid;
   justify-items: start;
   gap: 16px;
+  font-size: clamp(18px, 1.7vw, 24px);
+}
+
+.hero-info .button {
+  font-size: clamp(18px, 1.6vw, 22px);
 }
 
 .lead {
-  font-size: var(--large);
+  font-size: clamp(22px, 2.2vw, 32px);
   font-weight: 700;
   line-height: 1.35;
 }
@@ -359,6 +372,7 @@ a:focus-visible {
 }
 
 .phone {
+  padding: 4px 0;
   font-size: var(--title);
   font-weight: 700;
   line-height: 1.2;
@@ -367,6 +381,7 @@ a:focus-visible {
 }
 
 .phone:hover {
+  text-decoration-thickness: 4px;
   text-decoration: underline;
   text-underline-offset: 8px;
 }
@@ -378,6 +393,11 @@ a:focus-visible {
 
 .contact .button:hover {
   background: var(--page);
+}
+
+/* ---------- 手機底部的聯絡列（電腦不顯示） ---------- */
+.quick {
+  display: none;
 }
 
 /* ---------- 頁尾 ---------- */
@@ -399,8 +419,13 @@ a:focus-visible {
       "name"
       "bowl"
       "info";
+    grid-template-rows: auto auto auto auto;
     min-height: 0;
     justify-items: start;
+  }
+
+  .hero h1 {
+    align-self: auto;
   }
 
   .hero h1 {
@@ -429,14 +454,30 @@ a:focus-visible {
 
 /* ---------- 手機 ---------- */
 @media (max-width: 700px) {
+  /* 首屏撐滿一個畫面，聯絡列才不會一開始就出現 */
   .hero {
+    align-content: center;
     gap: 16px;
+    min-height: 100svh;
     padding-top: 20px;
   }
 
   .nav {
-    gap: 4px 20px;
+    gap: 0 20px;
     font-size: 16px;
+  }
+
+  .nav a {
+    display: inline-flex;
+    align-items: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .phone {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
 
   .hero-info .button {
@@ -482,5 +523,80 @@ a:focus-visible {
 
   .contact .button {
     justify-self: stretch;
+  }
+
+  /* 手機聯絡列：粉色底，兩顆圓角膠囊按鈕，像碗裡的配料 */
+  .quick {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 10px;
+    padding: 8px 12px;
+    background: var(--pink);
+  }
+
+  .quick a {
+    display: grid;
+    place-items: center;
+    min-height: 56px;
+    background: var(--red);
+    color: var(--page);
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 999px;
+    transition: background var(--move), color var(--move), transform var(--move);
+  }
+
+  .quick a + a {
+    background: var(--text);
+    color: var(--pink);
+  }
+}
+
+/* ---------- 動畫：不要的話整段刪掉 ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* 播放途中超出畫面的部分不顯示，頁面才不會左右滑 */
+  .hero {
+    overflow-x: clip;
+  }
+
+  /* 打開網頁時，豆花碗輕輕轉一下，轉到定位 */
+  .bowl {
+    animation: bowl-turn 900ms cubic-bezier(0.2, 0.8, 0.3, 1) both;
+  }
+
+  @keyframes bowl-turn {
+    from { transform: rotate(-120deg) scale(0.92); opacity: 0; }
+    to { transform: none; opacity: 1; }
+  }
+
+  /* 滑過配料，圓球輕輕彈起 */
+  .dots li {
+    transition: transform var(--move);
+  }
+
+  .dots li:hover {
+    transform: translateY(-6px) scale(1.05);
+  }
+
+  /* 捲到「自己配一碗」，配料一顆一顆掉進來（不支援的瀏覽器直接顯示） */
+  @supports (animation-timeline: view()) {
+    .dots li {
+      animation: drop linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+
+    @keyframes drop {
+      0% { transform: translateY(-140px); opacity: 0; }
+      70% { transform: translateY(10px); opacity: 1; }
+      100% { transform: none; opacity: 1; }
+    }
   }
 }

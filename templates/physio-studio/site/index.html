@@ -17,6 +17,9 @@
   <!-- 【修改】店名（共 4 處，這是第 2 處）和一句話介紹：顯示在搜尋結果 -->
   <meta name="description" content="動起來物理治療所在台北安和路，提供頸、肩、腰、膝、踝的物理治療評估與運動指導，全預約制。">
 
+  <!-- 分頁上的小圖示：可以用自己的標誌覆蓋 images/icon.svg -->
+  <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -36,7 +39,7 @@
       <!-- 【修改】賣什麼：一句話，20 個字以內 -->
       <p class="lead">不舒服的地方，從哪裡開始看？點人形圖上的部位，直接看說明。</p>
 
-      <!-- 【修改】地址（共 2 處，這是第 1 處）、電話（共 3 處，這是第 1 處）：改 tel: 後面的號碼 -->
+      <!-- 【修改】地址（共 2 處，這是第 1 處）、電話（共 4 處，這是第 1 處）：改 tel: 後面的號碼 -->
       <p class="where">台北市動起路 88 號 2 樓，全預約制</p>
       <a class="button" href="tel:0200000000">打電話預約</a>
 
@@ -71,6 +74,17 @@
           <circle class="mark" cx="198" cy="338" r="15"/>
           <circle class="mark" cx="206" cy="578" r="15"/>
           <circle class="mark" cx="203" cy="745" r="15"/>
+          <!-- 動畫用的圓圈（平常看不到），不需要修改 -->
+          <circle class="ping p-neck" cx="202" cy="124" r="15"/>
+          <circle class="pong p-neck" cx="202" cy="124" r="15"/>
+          <circle class="ping p-shoulder" cx="198" cy="162" r="15"/>
+          <circle class="pong p-shoulder" cx="198" cy="162" r="15"/>
+          <circle class="ping p-waist" cx="198" cy="338" r="15"/>
+          <circle class="pong p-waist" cx="198" cy="338" r="15"/>
+          <circle class="ping p-knee" cx="206" cy="578" r="15"/>
+          <circle class="pong p-knee" cx="206" cy="578" r="15"/>
+          <circle class="ping p-ankle" cx="203" cy="745" r="15"/>
+          <circle class="pong p-ankle" cx="203" cy="745" r="15"/>
         </svg>
         <a class="tag tag-neck" href="#neck"><b>頸</b>頸部</a>
         <a class="tag tag-shoulder" href="#shoulder"><b>肩</b>肩膀</a>
@@ -194,6 +208,15 @@
       </div>
     </section>
 
+    <!-- ========== 手機底部的聯絡列 ==========
+         只在手機出現：往下捲時貼在畫面底部，捲到預約與交通就讓開。不需要就刪掉整段 <nav> -->
+    <nav class="quick" aria-label="快速聯絡">
+      <!-- 【修改】電話（共 4 處，這是第 2 處） -->
+      <a href="tel:0200000000">打電話預約</a>
+      <!-- 【修改】地圖連結（共 2 處，這是第 1 處）：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
+      <a href="https://www.google.com/maps" target="_blank" rel="noopener">看地圖</a>
+    </nav>
+
     <!-- ========== 預約與交通 ========== -->
     <section class="visit" id="visit">
       <h2>預約與交通</h2>
@@ -206,10 +229,11 @@
           <p><b>週日</b> 公休</p>
         </div>
         <div class="contact">
-          <!-- 【修改】電話（共 3 處，這是第 2、3 處）：tel: 後面和顯示的號碼都要改 -->
+          <!-- 【修改】電話（共 4 處，這是第 3、4 處）：tel: 後面和顯示的號碼都要改 -->
           <a class="phone" href="tel:0200000000">02-0000-0000</a>
           <!-- 【修改】地址（共 2 處，這是第 2 處）和交通方式 -->
           <p>台北市動起路 88 號 2 樓。捷運站步行約 5 分鐘，大樓有電梯，附近有收費停車場。</p>
+          <!-- 【修改】地圖連結（共 2 處，這是第 2 處） -->
           <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
         </div>
       </div>

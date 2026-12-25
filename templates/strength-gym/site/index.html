@@ -17,6 +17,9 @@
   <!-- 【修改】店名（共 4 處，這是第 2 處）和一句話介紹：顯示在搜尋結果 -->
   <meta name="description" content="鐵磅健身房是專注重量訓練的健身房，有完整的深蹲架、臥推架和自由重量區，24 小時開放。">
 
+  <!-- 分頁上的小圖示：可以用自己的標誌覆蓋 images/icon.svg -->
+  <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -50,10 +53,10 @@
       <p class="lead">專注重量訓練的健身房。深蹲架、臥推架、自由重量區，加上兩位教練的一對一指導。</p>
 
       <div class="buttons">
-        <!-- 【修改】電話（共 3 處，這是第 1 處）：改 tel: 後面的號碼 -->
+        <!-- 【修改】電話（共 4 處，這是第 1 處）：改 tel: 後面的號碼 -->
         <a class="button" href="tel:070000000">打電話預約參觀</a>
 
-        <!-- 【修改】LINE 連結：到 LINE 官方帳號複製你的連結貼上 -->
+        <!-- 【修改】LINE 連結（共 2 處，這是第 1 處）：到 LINE 官方帳號複製你的連結貼上 -->
         <a class="button line" href="https://line.me/" target="_blank" rel="noopener">LINE 詢問會籍</a>
       </div>
     </div>
@@ -148,6 +151,15 @@
       </ul>
     </section>
 
+    <!-- ========== 手機底部的聯絡列 ==========
+         只在手機出現：往下捲時貼在畫面底部，捲到地址就讓開。不需要就刪掉整段 <nav> -->
+    <nav class="quick" aria-label="快速聯絡">
+      <!-- 【修改】電話（共 4 處，這是第 2 處） -->
+      <a href="tel:070000000">打電話預約參觀</a>
+      <!-- 【修改】LINE 連結（共 2 處，這是第 2 處） -->
+      <a href="https://line.me/" target="_blank" rel="noopener">LINE 詢問</a>
+    </nav>
+
     <!-- ========== 營業時間與地址 ========== -->
     <section class="visit" id="visit">
       <!-- 【修改】營業時間與地址 -->
@@ -156,7 +168,7 @@
       <p>櫃檯有人的時間是每天 10:00–22:00，其他時間憑會員卡刷卡進出，場內有監視器。地下室有汽機車停車位，會員可免費停兩小時。</p>
 
       <div class="buttons">
-        <!-- 【修改】電話（共 3 處，這是第 2、3 處）：tel: 後面和顯示的號碼都要改 -->
+        <!-- 【修改】電話（共 4 處，這是第 3、4 處）：tel: 後面和顯示的號碼都要改 -->
         <a class="button" href="tel:070000000">07-000-0000</a>
 
         <!-- 【修改】Google 地圖連結：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->

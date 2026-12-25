@@ -17,6 +17,9 @@
   <!-- 【修改】店名（共 4 處，這是第 2 處）和一句話介紹：顯示在搜尋結果 -->
   <meta name="description" content="聽海民宿位在東海岸，三種房型從正面海景到庭園，附早餐，步行三分鐘到海邊。">
 
+  <!-- 分頁上的小圖示：可以用自己的標誌覆蓋 images/icon.svg -->
+  <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -37,13 +40,31 @@
     </div>
 
     <div class="sea">
+      <!-- 海面的硬邊波浪，純裝飾，不需要修改 -->
+      <svg class="waves" width="100%" height="88" aria-hidden="true" focusable="false">
+        <defs>
+          <path id="crest" d="M0 11Q24 0 48 11T96 11V22H0Z"/>
+          <pattern id="wave-0" width="96" height="22" patternUnits="userSpaceOnUse" patternTransform="translate(0 0)"><use href="#crest" fill="#4a9db6"/></pattern>
+          <pattern id="wave-1" width="96" height="22" patternUnits="userSpaceOnUse" patternTransform="translate(48 0)"><use href="#crest" fill="#348aa6"/></pattern>
+          <pattern id="wave-2" width="96" height="22" patternUnits="userSpaceOnUse" patternTransform="translate(0 0)"><use href="#crest" fill="#217593"/></pattern>
+          <pattern id="wave-3" width="96" height="22" patternUnits="userSpaceOnUse" patternTransform="translate(48 0)"><use href="#crest" fill="#17668a"/></pattern>
+        </defs>
+        <rect y="0" width="100%" height="22" fill="url(#wave-0)"/>
+        <rect y="22" width="100%" height="66" fill="#4a9db6"/>
+        <rect y="22" width="100%" height="22" fill="url(#wave-1)"/>
+        <rect y="44" width="100%" height="44" fill="#348aa6"/>
+        <rect y="44" width="100%" height="22" fill="url(#wave-2)"/>
+        <rect y="66" width="100%" height="22" fill="#217593"/>
+        <rect y="66" width="100%" height="22" fill="url(#wave-3)"/>
+        <rect y="88" width="100%" height="0" fill="#17668a"/>
+      </svg>
       <!-- 【修改】賣什麼：一句話，20 個字以內 -->
       <p class="lead">三間客房，睡醒就聽見浪聲</p>
 
       <!-- 【修改】地址（共 2 處，這是第 1 處） -->
       <p>花蓮縣豐濱鄉聽海路 88 號</p>
 
-      <!-- 【修改】電話（共 3 處，這是第 1 處）：改 tel: 後面的號碼 -->
+      <!-- 【修改】電話（共 4 處，這是第 1 處）：改 tel: 後面的號碼 -->
       <a class="button" href="tel:030000000">打電話訂房</a>
     </div>
   </header>
@@ -146,17 +167,27 @@
           </ul>
         </div>
       </div>
+    </section>
 
-      <div class="contact">
-        <!-- 【修改】地址（共 2 處，這是第 2 處） -->
-        <p>花蓮縣豐濱鄉聽海路 88 號</p>
+    <!-- ========== 手機底部的聯絡列 ==========
+         只在手機出現：往下捲時貼在畫面底部，捲到地址就讓開。不需要就刪掉整段 <nav> -->
+    <nav class="quick" aria-label="快速聯絡">
+      <!-- 【修改】電話（共 4 處，這是第 2 處） -->
+      <a href="tel:030000000">打電話訂房</a>
+      <!-- 【修改】地圖連結（共 2 處，這是第 1 處）：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
+      <a href="https://www.google.com/maps" target="_blank" rel="noopener">看地圖</a>
+    </nav>
 
-        <!-- 【修改】電話（共 3 處，這是第 2、3 處）：tel: 後面和顯示的號碼都要改 -->
-        <a class="phone" href="tel:030000000">03-000-0000</a>
+    <!-- ========== 地址與電話 ========== -->
+    <section class="contact">
+      <!-- 【修改】地址（共 2 處，這是第 2 處） -->
+      <p>花蓮縣豐濱鄉聽海路 88 號</p>
 
-        <!-- 【修改】Google 地圖連結：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
-        <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
-      </div>
+      <!-- 【修改】電話（共 4 處，這是第 3、4 處）：tel: 後面和顯示的號碼都要改 -->
+      <a class="phone" href="tel:030000000">03-000-0000</a>
+
+      <!-- 【修改】地圖連結（共 2 處，這是第 2 處） -->
+      <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
     </section>
   </main>
 

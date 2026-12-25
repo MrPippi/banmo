@@ -17,11 +17,14 @@
   <!-- 【修改】店名（共 4 處，這是第 2 處）和一句話介紹：顯示在搜尋結果 -->
   <meta name="description" content="毛孩動物醫院照顧狗、貓、兔與小型動物，提供健康檢查、預防注射與一般門診。">
 
+  <!-- 分頁上的小圖示：可以用自己的標誌覆蓋 images/icon.svg -->
+  <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <!-- 狗、貓、兔子的剪影（下方會重複使用，不用修改） -->
+  <!-- 狗、貓、兔子的剪影（下方會重複使用，不用修改；尾巴和耳朵另外畫，才能擺動） -->
   <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
     <symbol id="dog" viewBox="0 0 200 140">
       <rect x="28" y="52" width="124" height="58" rx="29" fill="currentColor"/>
@@ -30,7 +33,6 @@
       <circle cx="152" cy="48" r="27" fill="currentColor"/>
       <rect x="160" y="44" width="38" height="26" rx="13" fill="currentColor"/>
       <ellipse cx="136" cy="24" rx="10" ry="17" transform="rotate(-24 136 24)" fill="currentColor"/>
-      <path d="M32 66C10 62 8 40 18 26" fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round"/>
       <circle cx="158" cy="42" r="4.5" fill="var(--eye)"/>
       <circle cx="194" cy="52" r="5" fill="var(--eye)"/>
     </symbol>
@@ -40,7 +42,6 @@
       <rect x="126" y="96" width="19" height="44" rx="9.5" fill="currentColor"/>
       <circle cx="156" cy="58" r="27" fill="currentColor"/>
       <path d="M137 44L141 14L160 34ZM156 34L176 14L180 46Z" fill="currentColor" stroke="currentColor" stroke-width="8" stroke-linejoin="round"/>
-      <path d="M40 86C6 92 0 44 26 38" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round"/>
       <circle cx="150" cy="58" r="4.5" fill="var(--eye)"/>
       <circle cx="168" cy="58" r="4.5" fill="var(--eye)"/>
     </symbol>
@@ -50,8 +51,6 @@
       <rect x="96" y="108" width="50" height="32" rx="16" fill="currentColor"/>
       <rect x="36" y="118" width="64" height="22" rx="11" fill="currentColor"/>
       <circle cx="148" cy="70" r="27" fill="currentColor"/>
-      <ellipse cx="140" cy="26" rx="9" ry="29" transform="rotate(-10 140 26)" fill="currentColor"/>
-      <ellipse cx="162" cy="28" rx="9" ry="27" transform="rotate(12 162 28)" fill="currentColor"/>
       <circle cx="24" cy="84" r="13" fill="currentColor"/>
       <circle cx="158" cy="66" r="4.5" fill="var(--eye)"/>
       <circle cx="172" cy="76" r="4" fill="var(--eye)"/>
@@ -70,7 +69,7 @@
         <p class="lead">狗、貓、兔與小型動物的家庭醫生</p>
 
         <!-- 【修改】病歷卡欄位：一個 <div> 是一欄。
-             營業時間（共 2 處，這是第 1 處）、電話（共 3 處，這是第 1 處）、地址（共 2 處，這是第 1 處）、停車 -->
+             營業時間（共 2 處，這是第 1 處）、電話（共 4 處，這是第 1 處）、地址（共 2 處，這是第 1 處）、停車 -->
         <dl class="fields">
           <div><dt>看診時間</dt><dd>平日 09:00–20:00<br>週六到 18:00，週日到 12:00</dd></div>
           <div><dt>急診電話</dt><dd><a href="tel:0400000000">04-0000-0000</a></dd></div>
@@ -79,9 +78,9 @@
         </dl>
 
         <div class="actions">
-          <!-- 【修改】電話（共 3 處，這是第 2 處）：改 tel: 後面的號碼和顯示的號碼 -->
+          <!-- 【修改】電話（共 4 處，這是第 2 處）：改 tel: 後面的號碼和顯示的號碼 -->
           <a class="button" href="tel:0400000000">撥打 04-0000-0000</a>
-          <!-- 【修改】Google 地圖連結：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
+          <!-- 【修改】地圖連結（共 2 處，這是第 1 處）：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
           <a class="button ghost" href="https://www.google.com/maps" target="_blank" rel="noopener">開啟地圖</a>
         </div>
       </div>
@@ -113,7 +112,7 @@
               <li>牙齒檢查與洗牙</li>
               <li>絕育手術與一般外科</li>
             </ul>
-            <svg class="pet" viewBox="0 0 200 140" aria-hidden="true"><use href="#dog"/></svg>
+            <svg class="pet" viewBox="0 0 200 140" aria-hidden="true"><use href="#dog"/><path class="tail" d="M32 66C10 62 8 40 18 26" fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round"/></svg>
           </div>
         </li>
         <li class="folder">
@@ -127,7 +126,7 @@
               <li>絕育手術</li>
               <li>貓專用的安靜候診區</li>
             </ul>
-            <svg class="pet" viewBox="0 0 200 140" aria-hidden="true"><use href="#cat"/></svg>
+            <svg class="pet" viewBox="0 0 200 140" aria-hidden="true"><use href="#cat"/><path class="tail" d="M40 86C6 92 0 44 26 38" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round"/></svg>
           </div>
         </li>
         <li class="folder">
@@ -139,7 +138,7 @@
               <li>飼養環境與飲食諮詢</li>
               <li>異寵請先來電，確認當天有獸醫師可看診</li>
             </ul>
-            <svg class="pet" viewBox="0 0 200 140" aria-hidden="true"><use href="#rabbit"/></svg>
+            <svg class="pet" viewBox="0 0 200 140" aria-hidden="true"><use href="#rabbit"/><g class="ear"><ellipse cx="140" cy="26" rx="9" ry="29" transform="rotate(-10 140 26)" fill="currentColor"/></g><g class="ear"><ellipse cx="162" cy="28" rx="9" ry="27" transform="rotate(12 162 28)" fill="currentColor"/></g></svg>
           </div>
         </li>
       </ul>
@@ -175,6 +174,15 @@
       </div>
     </section>
 
+    <!-- ========== 手機底部的聯絡列 ==========
+         只在手機出現：往下捲時貼在畫面底部，捲到看診時間就讓開。不需要就刪掉整段 <nav> -->
+    <nav class="quick" aria-label="快速聯絡">
+      <!-- 【修改】電話（共 4 處，這是第 3 處） -->
+      <a href="tel:0400000000">撥打急診電話</a>
+      <!-- 【修改】地圖連結（共 2 處，這是第 2 處） -->
+      <a href="https://www.google.com/maps" target="_blank" rel="noopener">看地圖</a>
+    </nav>
+
     <!-- ========== 看診時間與初診準備 ========== -->
     <section class="visit" id="visit">
       <div class="paper">
@@ -198,7 +206,7 @@
           <li>貓和小型動物請放進提籠，狗請繫上牽繩</li>
           <li>如果要檢查或手術，請依電話中的說明決定是否禁食</li>
         </ul>
-        <!-- 【修改】電話（共 3 處，這是第 3 處）：tel: 後面和顯示的號碼都要改 -->
+        <!-- 【修改】電話（共 4 處，這是第 4 處）：tel: 後面和顯示的號碼都要改 -->
         <p><a class="phone" href="tel:0400000000">04-0000-0000</a></p>
         <!-- 【修改】地址（共 2 處，這是第 2 處） -->
         <p>台中市毛孩路 66 號</p>

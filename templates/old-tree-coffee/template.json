@@ -10,7 +10,8 @@
       "files": [
         "images/hero.jpg",
         "images/space.jpg",
-        "images/cake.jpg"
+        "images/cake.jpg",
+        "images/icon.svg"
       ],
       "type": "image",
       "author": "版模",

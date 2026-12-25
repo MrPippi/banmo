@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- 層板上的一只陶碗。換顏色就改 fill 後面的色碼 -->
+  <rect width="64" height="64" fill="#dcd6cf"/>
+  <path fill="#2b4c7e" d="M8 14h48c0 20-11 31-24 31S8 34 8 14Z"/>
+  <rect x="2" y="46" width="60" height="8" fill="#2b2523"/>
+</svg>

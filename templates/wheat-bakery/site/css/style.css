@@ -22,7 +22,7 @@
   --title: clamp(36px, 4.6vw, 68px);
   --large: clamp(22px, 2.2vw, 30px);
   --sans: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Noto Sans CJK TC", system-ui, sans-serif;
-  --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, "PingFang TC", "Microsoft JhengHei", monospace;
+  --move: 180ms ease-out;            /* 滑過、按下的變化速度 */
 }
 
 * { box-sizing: border-box; }
@@ -70,7 +70,6 @@ a:focus-visible {
 }
 
 .time {
-  font-family: var(--mono);
   font-variant-numeric: tabular-nums;
   font-weight: 700;
   white-space: nowrap;
@@ -86,7 +85,11 @@ a:focus-visible {
   text-align: center;
   text-decoration: none;
   white-space: nowrap;
+  transition: background var(--move), color var(--move), transform var(--move);
 }
+
+.button:active,
+.quick a:active { transform: translateY(2px); }
 
 .button:hover { background: var(--text); color: var(--yellow); }
 .button.alt { background: var(--page); }
@@ -189,21 +192,28 @@ a:focus-visible {
 }
 
 .cat h3 span {
-  font-family: var(--mono);
   font-size: 18px;
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
 .cat li {
   display: grid;
   grid-template-columns: 4em 1fr auto;
-  align-items: baseline;
+  align-items: center;
   gap: 8px 16px;
-  padding: 14px 20px;
+  min-height: 62px;
+  padding: 10px 20px;
   border-bottom: 3px solid var(--text);
   font-size: 20px;
   line-height: 1.35;
+  transition: background var(--move);
 }
+
+.cat li:hover { background: #e4e1d4; }
+
+/* 四張表一樣高：最多五行，少的留空，下一排才會對齊 */
+.cat ul { min-height: calc(5 * 62px + 15px); }
 
 .cat li .time { color: var(--accent); font-size: 20px; }
 .cat li b { font-size: 22px; white-space: nowrap; }
@@ -230,8 +240,8 @@ a:focus-visible {
 .deadline li {
   display: grid;
   grid-template-columns: 12ch 1fr;
-  font-family: var(--mono);
   font-size: clamp(30px, 3.2vw, 46px);
+  font-variant-numeric: tabular-nums;
   align-items: baseline;
   gap: 4px clamp(16px, 3vw, 48px);
   padding: 16px 0;
@@ -243,7 +253,7 @@ a:focus-visible {
   white-space: nowrap;
 }
 
-.deadline span { font-family: var(--sans); font-size: 20px; line-height: 1.6; }
+.deadline span { font-size: 20px; line-height: 1.6; }
 
 /* ---------- 地址與電話 ---------- */
 .contact {
@@ -259,13 +269,20 @@ a:focus-visible {
 .contact-call { display: grid; justify-items: start; gap: 20px; }
 
 .phone {
-  font-family: var(--mono);
+  padding: 4px 0;
+  font-variant-numeric: tabular-nums;
+  transition: color var(--move);
   font-size: clamp(36px, 5vw, 76px);
   font-weight: 700;
   line-height: 1.1;
   text-decoration: none;
   white-space: nowrap;
 }
+
+.phone:hover { color: var(--accent); }
+
+/* ---------- 手機底部的聯絡列（電腦不顯示） ---------- */
+.quick { display: none; }
 
 /* ---------- 頁尾 ---------- */
 .footer {
@@ -296,9 +313,63 @@ a:focus-visible {
   .board .time { grid-row: span 2; font-size: 36px; }
   .board b { font-size: 22px; }
   .tag { justify-self: start; padding: 0 10px; margin-bottom: 4px; font-size: 16px; }
-  .cat li { grid-template-columns: 3.4em 1fr auto; gap: 8px 12px; padding: 12px; font-size: 19px; }
+  .cat ul { min-height: 0; }
+  .cat li { min-height: 0; grid-template-columns: 3.4em 1fr auto; gap: 8px 12px; padding: 12px; font-size: 19px; }
   .cat li .time { font-size: 18px; }
   .cat h3 { padding: 12px; }
   .deadline li { grid-template-columns: 1fr; font-size: 34px; }
   .contact .button, .contact-call { justify-self: stretch; }
+  .phone { display: inline-flex; align-items: center; min-height: 44px; }
+
+  /* 手機聯絡列：深色底，黃色按鈕和米白按鈕，像時刻表的看板 */
+  .quick {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 8px;
+    padding: 8px;
+    background: var(--text);
+  }
+
+  .quick a {
+    display: grid;
+    place-items: center;
+    min-height: 56px;
+    border: 3px solid var(--yellow);
+    background: var(--yellow);
+    color: var(--text);
+    font-weight: 700;
+    text-decoration: none;
+    transition: background var(--move), color var(--move), transform var(--move);
+  }
+
+  .quick a + a {
+    background: var(--text);
+    color: var(--yellow);
+  }
+}
+
+/* ---------- 動畫：不要的話整段刪掉 ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  /* 出爐時刻表像車站翻牌，一列一列翻出來 */
+  .board li {
+    transform-origin: top;
+    animation: flip 450ms ease-out backwards;
+  }
+
+  .board li:nth-child(2) { animation-delay: 120ms; }
+  .board li:nth-child(3) { animation-delay: 240ms; }
+  .board li:nth-child(4) { animation-delay: 360ms; }
+  .board li:nth-child(5) { animation-delay: 480ms; }
+  .board li:nth-child(6) { animation-delay: 600ms; }
+  .board li:nth-child(7) { animation-delay: 720ms; }
+
+  @keyframes flip {
+    from { transform: perspective(600px) rotateX(-90deg); opacity: 0; }
+    to { transform: perspective(600px) rotateX(0); opacity: 1; }
+  }
 }

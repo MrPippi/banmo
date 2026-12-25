@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- 紅色招牌和一碗飯。換顏色就改 fill 後面的色碼 -->
+  <rect width="64" height="64" fill="#c4261d"/>
+  <path fill="#ffffff" d="M8 32h48a24 24 0 0 1-14 20v4H22v-4A24 24 0 0 1 8 32ZM14 28a18 14 0 0 1 36 0Z"/>
+</svg>

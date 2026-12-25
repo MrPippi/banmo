@@ -20,6 +20,7 @@
   --wall: 12px;                       /* 牆的粗細（門的圖也是照這個尺寸畫的，不要改） */
   --gap: clamp(72px, 9vw, 130px);     /* 區塊間距 */
   --title: clamp(32px, 4vw, 56px);
+  --move: 180ms ease-out;             /* 滑過、按下的變化速度 */
 }
 
 * {
@@ -96,6 +97,7 @@ a:focus-visible {
   line-height: 1.4;
   text-align: center;
   text-decoration: none;
+  transition: background var(--move), color var(--move), transform var(--move);
 }
 
 .button b {
@@ -114,6 +116,11 @@ a:focus-visible {
   color: var(--ink);
 }
 
+.button:active,
+.quick a:active {
+  transform: translateY(2px);
+}
+
 /* ---------- 選單 ---------- */
 .nav {
   display: flex;
@@ -126,7 +133,19 @@ a:focus-visible {
 }
 
 .nav a {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 8px;
   white-space: nowrap;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  transition: text-decoration-thickness var(--move);
+}
+
+.nav a:hover {
+  text-decoration-thickness: 4px;
 }
 
 /* ---------- 平面圖：牆是格子之間的黑色縫隙 ---------- */
@@ -300,6 +319,7 @@ a:focus-visible {
 .info {
   padding: 28px;
   background: var(--paper);
+  font-size: 20px;
 }
 
 .info h3 {
@@ -308,7 +328,7 @@ a:focus-visible {
 
 .info dl div {
   display: grid;
-  grid-template-columns: 3.5em 1fr;
+  grid-template-columns: 3em 1fr;
   gap: 12px;
   padding: 10px 0;
   border-top: 3px solid var(--ink);
@@ -380,6 +400,23 @@ a:focus-visible {
   white-space: nowrap;
 }
 
+.tel {
+  display: inline-block;
+  padding: 8px 0;
+  transition: text-decoration-thickness var(--move);
+}
+
+.tel:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 4px;
+  text-underline-offset: 8px;
+}
+
+/* ---------- 手機底部的聯絡列（電腦不顯示） ---------- */
+.quick {
+  display: none;
+}
+
 .d-in { left: 0; top: calc(100% - 70px); transform: translateX(56px) rotate(90deg); }
 .d-main { left: calc(100% - 56px); top: 160px; transform: rotate(-90deg); }
 
@@ -444,7 +481,34 @@ a:focus-visible {
 /* ---------- 手機 ---------- */
 @media (max-width: 640px) {
   body { font-size: 17px; }
-  .nav { justify-content: space-between; gap: 8px; }
+  .nav { justify-content: space-between; gap: 4px; }
+
+  /* 手機底部的聯絡列：黑色實心加白色框，像平面圖上的牆 */
+  .quick {
+    position: sticky;
+    bottom: 0;
+    z-index: 3;
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: var(--wall);
+    padding: var(--wall);
+    background: var(--ink);
+  }
+
+  .quick a {
+    display: grid;
+    place-items: center;
+    min-height: 56px;
+    background: var(--paper);
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: none;
+    transition: background var(--move), transform var(--move);
+  }
+
+  .quick a + a {
+    background: var(--sand);
+  }
 
   .bed { grid-area: bed; }
   .home { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -462,4 +526,48 @@ a:focus-visible {
   .d-in { left: 24px; top: 0; transform: translateY(56px) scaleY(-1); }
   .d-main { left: calc(100% - 100px); top: calc(100% - 56px); transform: none; }
   .tel { font-size: 32px; }
+}
+
+/* ---------- 動畫：不要的話整段刪掉 ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* 打開網頁時，平面圖上的門一扇一扇打開：門板以門軸（左下角）轉開，弧線跟著浮現 */
+  .door path:nth-child(2) {
+    transform-origin: 1.5px 56px;
+    animation: door-open 600ms ease-out both;
+  }
+
+  .door path:nth-child(3) {
+    animation: door-arc 300ms ease-out both;
+  }
+
+  .d-study path:nth-child(2) { animation-delay: 100ms; }
+  .d-hall2 path:nth-child(2) { animation-delay: 300ms; }
+  .d-hall path:nth-child(2) { animation-delay: 500ms; }
+  .d-bed path:nth-child(2) { animation-delay: 700ms; }
+  .d-kit path:nth-child(2) { animation-delay: 900ms; }
+  .d-bath path:nth-child(2) { animation-delay: 1100ms; }
+
+  .d-study path:nth-child(3) { animation-delay: 400ms; }
+  .d-hall2 path:nth-child(3) { animation-delay: 600ms; }
+  .d-hall path:nth-child(3) { animation-delay: 800ms; }
+  .d-bed path:nth-child(3) { animation-delay: 1000ms; }
+  .d-kit path:nth-child(3) { animation-delay: 1200ms; }
+  .d-bath path:nth-child(3) { animation-delay: 1400ms; }
+
+  @keyframes door-open {
+    from { transform: rotate(90deg); }
+  }
+
+  @keyframes door-arc {
+    from { opacity: 0; }
+  }
+
+  /* 滑過流程的房間，那扇門再開一次 */
+  .step:hover .door path:nth-child(2) {
+    animation: door-open 600ms ease-out;
+  }
 }

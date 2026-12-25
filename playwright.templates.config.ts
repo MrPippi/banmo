@@ -10,7 +10,8 @@ export default defineConfig({
   timeout: 60_000,
   expect: { timeout: 20_000 },
   reporter: 'list',
-  use: { offline: true },
+  // 版面檢查看的是動畫結束後的樣子；動畫本身另外測
+  use: { offline: true, contextOptions: { reducedMotion: 'reduce' } },
   projects: [
     { name: 'edge', use: { ...devices['Desktop Edge'], channel: 'msedge' } },
     { name: 'firefox', use: devices['Desktop Firefox'] },

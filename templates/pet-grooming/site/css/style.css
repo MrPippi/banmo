@@ -21,6 +21,7 @@
   --gap: clamp(72px, 9vw, 140px);       /* 區塊間距 */
   --title: clamp(32px, 4.4vw, 60px);
   --large: clamp(21px, 2vw, 28px);
+  --move: 180ms ease-out;               /* 滑過、按下的變化速度 */
 }
 * {
   box-sizing: border-box;
@@ -86,9 +87,22 @@ a:focus-visible {
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
+  transition: background var(--move), color var(--move), transform var(--move);
+}
+.button:hover {
+  background: var(--navy);
+  color: var(--white);
 }
 .button.ghost {
   background: var(--white);
+}
+.button.ghost:hover {
+  background: var(--coral);
+  color: var(--navy);
+}
+.button:active,
+.quick a:active {
+  transform: translateY(2px);
 }
 
 /* ---------- 店名與泡泡 ---------- */
@@ -270,7 +284,7 @@ a:focus-visible {
   display: grid;
   grid-template-columns: 5fr 7fr;
   gap: clamp(32px, 6vw, 96px);
-  align-items: start;
+  align-items: center;
   padding: var(--gap) var(--side);
   background: var(--white);
 }
@@ -323,14 +337,28 @@ a:focus-visible {
   margin-bottom: 8px;
 }
 .phone {
+  display: inline-block;
+  min-height: 44px;
   font-size: clamp(30px, 3.4vw, 48px);
   font-weight: 700;
   white-space: nowrap;
   text-decoration: none;
   border-bottom: 6px solid var(--coral);
+  transition: border-color var(--move);
 }
+.phone:hover {
+  border-bottom-color: var(--navy);
+}
+
+/* ---------- 手機底部的聯絡列（電腦不顯示） ---------- */
+.quick {
+  display: none;
+}
+
 .footer {
   padding: 40px var(--side);
+  font-size: var(--large);
+  font-weight: 700;
   background: var(--navy);
   color: var(--white);
   text-align: center;
@@ -414,32 +442,54 @@ a:focus-visible {
     text-align: center;
   }
   .service-list li {
-    grid-template-columns: 1fr;
-    justify-items: start;
+    grid-template-columns: 112px 1fr;
     gap: 16px;
+  }
+  .service-list {
+    gap: 24px;
   }
   .dot,
   .dot-2,
   .dot-3 {
-    width: 160px;
-    font-size: 26px;
+    width: 112px;
+    font-size: 22px;
+  }
+  /* 每種體型：剪影在左，名稱和體重在右，同一列；三個價格在下面 */
+  .tiers {
+    gap: 28px;
   }
   .tiers li {
-    grid-template-columns: 1fr;
-    row-gap: 4px;
+    grid-template-columns: 124px 1fr;
+    column-gap: 16px;
+    row-gap: 0;
+    align-items: end;
   }
   .stand {
-    grid-row: auto;
-    height: 130px;
+    grid-row: 1 / 3;
+    height: 84px;
     justify-content: flex-start;
-    margin-bottom: 12px;
+    margin-bottom: 0;
+  }
+  .tiers h3 {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .weight {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+  }
+  .tiers .rates {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    margin-top: 12px;
   }
   /* 手機上改用固定寬度，體型大小還是看得出來 */
-  .pet-1 { width: 96px; }
-  .pet-2 { width: 90px; }
-  .pet-3 { width: 114px; }
-  .pet-4 { width: 144px; }
-  .pet-5 { width: 178px; }
+  .pet-1 { width: 62px; }
+  .pet-2 { width: 58px; }
+  .pet-3 { width: 74px; }
+  .pet-4 { width: 94px; }
+  .pet-5 { width: 118px; }
   .rates {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -457,5 +507,63 @@ a:focus-visible {
   }
   .visit img {
     border-radius: 28px;
+  }
+
+  /* 底部聯絡列：兩顆泡泡藥丸，白底托著 */
+  .quick {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 8px;
+    padding: 8px 12px;
+    background: var(--white);
+  }
+  .quick a {
+    display: grid;
+    place-items: center;
+    min-height: 56px;
+    border-radius: 999px;
+    background: var(--coral);
+    color: var(--navy);
+    font-weight: 700;
+    text-decoration: none;
+    transition: background var(--move), color var(--move), transform var(--move);
+  }
+  .quick a + a {
+    background: var(--navy);
+    color: var(--white);
+  }
+}
+
+/* ---------- 動畫：不要的話整段刪掉 ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* 打開網頁時，泡泡一顆一顆往上浮，再回到原本的位置 */
+  .bubble {
+    animation: float 1200ms ease-in-out;
+    transition: transform var(--move);
+  }
+
+  .photo { animation-delay: 0ms; }
+  .b2 { animation-delay: 150ms; }
+  .b3 { animation-delay: 300ms; }
+  .b4 { animation-delay: 450ms; }
+  .b5 { animation-delay: 600ms; }
+  .b6 { animation-delay: 750ms; }
+  .note { animation-delay: 900ms; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    45% { transform: translateY(-5%); }
+  }
+
+  /* 滑鼠經過泡泡，輕輕放大 */
+  .bubble:hover {
+    transform: scale(1.06);
   }
 }

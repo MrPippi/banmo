@@ -23,6 +23,7 @@
   --title: clamp(34px, 4.6vw, 68px);
   --large: clamp(22px, 2.2vw, 32px);
   --frame: clamp(10px, 1.2vw, 16px);  /* 窗框和牆線的粗細 */
+  --move: 180ms ease-out;             /* 滑過、按下的變化速度 */
 }
 
 * { box-sizing: border-box; }
@@ -74,9 +75,13 @@ a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
   text-align: center;
   text-decoration: none;
   white-space: nowrap;
+  transition: background var(--move), border-color var(--move), color var(--move), transform var(--move);
 }
 
 .button:hover { border-color: var(--ink); background: var(--ink); }
+
+.button:active,
+.quick a:active { transform: translateY(2px); }
 
 .button.plain { border-color: var(--ink); background: transparent; color: var(--ink); }
 
@@ -124,13 +129,20 @@ a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
   margin-bottom: clamp(16px, 4vh, 56px);
 }
 
-.nav a { padding: 8px 0; font-weight: 700; text-decoration: none; }
-
-.nav a:hover {
+.nav a {
+  display: grid;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  font-weight: 700;
   text-decoration: underline;
+  text-decoration-color: transparent;
   text-decoration-thickness: 3px;
   text-underline-offset: 6px;
+  transition: text-decoration-color var(--move);
 }
+
+.nav a:hover { text-decoration-color: currentColor; }
 
 h1 {
   font-size: clamp(48px, 6.6vw, 104px);
@@ -169,6 +181,23 @@ h1 {
   color: var(--green);
 }
 
+/* 窗花：左右兩扇，各占一半 */
+.sash {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.window .leaf {
+  right: auto;
+  width: 50%;
+}
+
+.window .leaf + .leaf {
+  right: 0;
+  left: auto;
+}
+
 .window::after {
   content: "";
   position: absolute;
@@ -190,7 +219,7 @@ h1 {
 .story-head { display: grid; align-content: space-between; gap: 40px; }
 
 .ornament {
-  width: clamp(140px, 17vw, 240px);
+  width: clamp(160px, 24vw, 340px);
   aspect-ratio: 1;
   border: var(--frame) solid var(--green);
   color: var(--green);
@@ -347,12 +376,19 @@ h1 {
 .contact-call .button:hover { border-color: var(--page); background: var(--page); }
 
 .phone {
+  padding: 4px 0;
+  transition: color var(--move);
   font-size: clamp(36px, 4.4vw, 64px);
   font-weight: 700;
   line-height: 1.2;
   text-decoration: none;
   white-space: nowrap;
 }
+
+.phone:hover { color: var(--orange); }
+
+/* ---------- 手機底部的聯絡列（電腦不顯示） ---------- */
+.quick { display: none; }
 
 /* ---------- 頁尾 ---------- */
 .footer {
@@ -403,9 +439,72 @@ h1 {
     font-size: 32px;
   }
 
-  .view { aspect-ratio: 1; margin: 20px; }
+  .view { aspect-ratio: 5 / 3; margin: 16px 20px; }
 
-  .info { padding: 0 20px 28px; }
+  .info { padding: 0 20px 24px; gap: 12px; }
 
   .contact-call .button { width: 100%; }
+
+  /* 手機底部的聯絡列：像樓板上的兩扇窗 */
+  .quick {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 12px;
+    padding: 12px var(--side);
+    border-top: calc(var(--frame) * 1.5) solid var(--ink);
+    background: var(--page);
+  }
+
+  .quick a {
+    display: grid;
+    place-items: center;
+    min-height: 56px;
+    border: var(--frame) solid var(--green);
+    background: var(--green);
+    color: var(--on-green);
+    font-weight: 700;
+    text-decoration: none;
+    transition: background var(--move), color var(--move), transform var(--move);
+  }
+
+  .quick a + a {
+    background: var(--page);
+    color: var(--green);
+  }
+
+  .quick a:hover {
+    background: var(--orange);
+    color: var(--ink);
+  }
+}
+
+/* ---------- 動畫：不要的話整段刪掉 ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  /* 打開網頁時，窗花像窗扇一樣往左右推開一下，露出照片，再合回原位 */
+  .leaf {
+    animation: open-left 2200ms ease-in-out 200ms backwards;
+    transition: transform 400ms ease-out;
+  }
+
+  .leaf + .leaf {
+    animation-name: open-right;
+  }
+
+  @keyframes open-left {
+    35%, 60% { transform: translateX(-34%); }
+  }
+
+  @keyframes open-right {
+    35%, 60% { transform: translateX(34%); }
+  }
+
+  /* 滑鼠移到窗上，窗花再推開一點 */
+  .window:hover .leaf { transform: translateX(-12%); }
+
+  .window:hover .leaf + .leaf { transform: translateX(12%); }
 }

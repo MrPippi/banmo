@@ -22,6 +22,8 @@
   --title: clamp(34px, 4.6vw, 68px);
   --large: clamp(22px, 2.2vw, 32px);
   --floor: 80px;                      /* 地板（價格那一條）的高度 */
+  --big: clamp(34px, 4.4vw, 64px);    /* 海況的大字 */
+  --move: 180ms ease-out;             /* 滑過、按下的變化速度 */
 }
 
 * { box-sizing: border-box; }
@@ -73,7 +75,11 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
   text-align: center;
   text-decoration: none;
   white-space: nowrap;
+  transition: background var(--move), color var(--move), transform var(--move);
 }
+
+.button:active,
+.quick a:active { transform: translateY(2px); }
 
 .button:hover { background: var(--coral); color: var(--ink); }
 
@@ -121,12 +127,20 @@ li:nth-child(4n + 4) > .board,
   margin-bottom: clamp(16px, 5vh, 64px);
 }
 
-.nav a { padding: 8px 0; font-weight: 700; text-decoration: none; }
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  font-weight: 700;
+  text-decoration: none;
+  text-underline-offset: 6px;
+  transition: text-decoration-thickness var(--move);
+}
 
 .nav a:hover {
   text-decoration: underline;
   text-decoration-thickness: 3px;
-  text-underline-offset: 6px;
 }
 
 h1 { font-size: clamp(56px, 8vw, 128px); line-height: 1.1; text-wrap: balance; }
@@ -248,14 +262,14 @@ h1 { font-size: clamp(56px, 8vw, 128px); line-height: 1.1; text-wrap: balance; }
 
 .service-list li {
   display: grid;
-  grid-template-columns: 56px 1fr auto;
+  grid-template-columns: 56px 1fr;
   gap: 8px 28px;
   align-items: start;
 }
 
 .service-list li::before {
   content: "";
-  grid-row: 1 / 3;
+  grid-row: 1 / 4;
   width: 56px;
   height: 128px;
   border: 4px solid var(--ink);
@@ -267,7 +281,8 @@ h1 { font-size: clamp(56px, 8vw, 128px); line-height: 1.1; text-wrap: balance; }
 
 .service-list h3 { grid-column: 2; }
 
-.cost { grid-column: 3; grid-row: 1; white-space: nowrap; }
+/* 閱讀順序：名稱、說明、價格 */
+.cost { grid-column: 2; white-space: nowrap; }
 
 .cost b { font-size: var(--large); }
 
@@ -286,14 +301,16 @@ h1 { font-size: clamp(56px, 8vw, 128px); line-height: 1.1; text-wrap: balance; }
 
 .facts li {
   display: grid;
-  grid-template-columns: 7fr 5fr;
-  gap: 8px calc(var(--side) * 1.5);
+  grid-template-columns: calc(var(--big) * 8) minmax(0, 1fr);   /* 大字欄剛好放得下最長的一則，說明緊貼在後面 */
+  gap: 8px var(--side);
   align-items: baseline;
 }
 
+.facts li p:last-child { font-size: 20px; }
+
 .big {
   color: var(--sun);
-  font-size: clamp(34px, 4.4vw, 64px);
+  font-size: var(--big);
   font-weight: 700;
   line-height: 1.2;
   text-wrap: balance;
@@ -386,7 +403,14 @@ h1 { font-size: clamp(56px, 8vw, 128px); line-height: 1.1; text-wrap: balance; }
   line-height: 1.15;
   text-decoration: none;
   white-space: nowrap;
+  padding: 4px 0;
+  transition: text-decoration-color var(--move);
 }
+
+.phone:hover { text-decoration: underline; text-decoration-thickness: 6px; text-underline-offset: 8px; }
+
+/* ---------- 手機底部的聯絡列（電腦不顯示） ---------- */
+.quick { display: none; }
 
 /* ---------- 頁尾 ---------- */
 .footer {
@@ -443,8 +467,6 @@ h1 { font-size: clamp(56px, 8vw, 128px); line-height: 1.1; text-wrap: balance; }
 
   .service-list li::before { width: 44px; height: 104px; }
 
-  .cost { grid-column: 2; grid-row: auto; }
-
   .months { grid-template-columns: repeat(6, 1fr); }
 
   .months .high { height: 180px; }
@@ -456,4 +478,60 @@ h1 { font-size: clamp(56px, 8vw, 128px); line-height: 1.1; text-wrap: balance; }
   }
 
   .contact-call .button { width: 100%; }
+
+  /* 底部聯絡列：兩塊衝浪板立在深色地板上 */
+  .quick {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 12px;
+    padding: 10px 16px 0;
+    background: var(--ink);
+  }
+
+  .quick a {
+    display: grid;
+    place-items: center;
+    min-height: 56px;
+    border-radius: 50% 50% 0 0 / 28px 28px 0 0;
+    background: var(--coral);
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: none;
+    transition: background var(--move), transform var(--move);
+  }
+
+  .quick a + a { background: var(--sun); }
+
+  .quick a:hover { background: var(--page); }
+}
+
+/* ---------- 動畫：不要的話整段刪掉 ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  /* 打開網頁時，四塊衝浪板由上面落下，插進沙裡，輕輕晃兩下停住 */
+  .rack li {
+    transform-origin: bottom;
+    animation: plant 900ms ease-out backwards;
+  }
+
+  .rack li:nth-child(2) { animation-delay: 120ms; }
+  .rack li:nth-child(3) { animation-delay: 240ms; }
+  .rack li:nth-child(4) { animation-delay: 360ms; }
+
+  @keyframes plant {
+    from { transform: translateY(-110%); }
+    55%  { transform: translateY(0); }
+    70%  { transform: rotate(2.4deg); }
+    85%  { transform: rotate(-1.2deg); }
+    to   { transform: rotate(0); }
+  }
+
+  /* 滑鼠移到板子上，板子往上抽出一點 */
+  .board { transition: transform var(--move); }
+
+  .rack li:hover .board { transform: translateY(-14px); }
 }

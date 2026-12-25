@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- 橘色底和一顆荷包蛋。換顏色就改 fill 後面的色碼 -->
+  <rect width="64" height="64" fill="#f26a1b"/>
+  <path fill="#ffffff" d="M10 30C10 14 28 8 42 12c12 3 14 14 12 24-2 12-14 18-26 16C16 50 10 42 10 30Z"/>
+  <circle cx="31" cy="31" r="10" fill="#ffd21f"/>
+</svg>

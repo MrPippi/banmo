@@ -23,6 +23,7 @@
   --title: clamp(32px, 4.6vw, 64px);
   --large: clamp(22px, 2.2vw, 30px);
   --horizon: 8px;                     /* 海平線的粗細，固定不變 */
+  --move: 180ms ease-out;             /* 滑過、按下的變化速度 */
 }
 
 * {
@@ -93,11 +94,17 @@ a:focus-visible {
   color: var(--ink);
   font-weight: 700;
   text-decoration: none;
+  transition: background var(--move), color var(--move), transform var(--move);
 }
 
 .button:hover {
   background: var(--ink);
   color: var(--sun);
+}
+
+.button:active,
+.quick a:active {
+  transform: translateY(2px);
 }
 
 /* ---------- 店名與海平線 ---------- */
@@ -115,20 +122,27 @@ a:focus-visible {
   right: 0;
   z-index: 1;
   display: flex;
-  gap: 32px;
-  padding: 16px var(--side);
+  gap: clamp(8px, 2.4vw, 40px);
+  padding: clamp(12px, 1.6vw, 28px) var(--side);
 }
 
 .nav a {
-  padding: 8px 0;
+  display: grid;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 4px;
+  font-size: clamp(18px, 1.6vw, 26px);
   font-weight: 700;
-  text-decoration: none;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+  transition: text-decoration-color var(--move);
 }
 
 .nav a:hover {
-  text-decoration: underline;
-  text-decoration-thickness: 3px;
-  text-underline-offset: 6px;
+  text-decoration-color: currentColor;
 }
 
 /* 天空：店名貼著底邊，也就是坐在海平線上 */
@@ -160,16 +174,30 @@ a:focus-visible {
   overflow-wrap: anywhere;
 }
 
-/* 海：純色塊，放一句介紹、地址和按鈕 */
+/* 海：純色塊，上緣是硬邊波浪，放一句介紹、地址和按鈕 */
 .sea {
+  position: relative;
   display: grid;
   grid-template-columns: 1fr auto auto;
   align-items: center;
   gap: 16px 48px;
-  min-height: 34vh;
-  padding: 32px var(--side);
+  min-height: 38vh;
+  padding: 120px var(--side) 40px;
   background: var(--sea);
   color: var(--sea-text);
+}
+
+.waves {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: 88px;
+}
+
+.sea > :not(.waves) {
+  position: relative;
 }
 
 .lead {
@@ -312,7 +340,7 @@ a:focus-visible {
 /* ---------- 交通與入住 ---------- */
 .access {
   margin-top: var(--gap);
-  padding: var(--gap) var(--side) 0;
+  padding: var(--gap) var(--side);
   background: var(--ink);
   color: var(--sky);
 }
@@ -361,13 +389,14 @@ a:focus-visible {
   grid-template-columns: 1fr auto auto;
   align-items: center;
   gap: 16px 40px;
-  margin: var(--gap) calc(var(--side) * -1) 0;
   padding: 36px var(--side);
   background: var(--sea);
   color: var(--sea-text);
 }
 
 .phone {
+  padding: 4px 0;
+  transition: color var(--move);
   font-size: var(--title);
   font-weight: 700;
   line-height: 1.2;
@@ -376,6 +405,11 @@ a:focus-visible {
 
 .phone:hover {
   color: var(--sun);
+}
+
+/* ---------- 手機底部的聯絡列（電腦不顯示） ---------- */
+.quick {
+  display: none;
 }
 
 /* ---------- 頁尾 ---------- */
@@ -436,7 +470,15 @@ a:focus-visible {
 
   .nav {
     justify-content: space-between;
-    gap: 12px;
+    gap: 4px;
+  }
+
+  .nav a {
+    padding: 0 8px;
+  }
+
+  .sea {
+    padding-top: 112px;
   }
 
   .sky h1 {
@@ -469,5 +511,64 @@ a:focus-visible {
 
   .walk li {
     grid-template-columns: 5.5em 1fr;
+  }
+
+  /* 手機底部的聯絡列：太陽形狀的按鈕坐在海平線上 */
+  .quick {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 12px;
+    padding: 12px var(--side) 0;
+    border-top: var(--horizon) solid var(--ink);
+    background: var(--sea);
+  }
+
+  .quick a {
+    display: grid;
+    place-items: center;
+    min-height: 56px;
+    border-radius: 999px 999px 0 0;
+    background: var(--sun);
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: none;
+    transition: background var(--move), color var(--move), transform var(--move);
+  }
+
+  .quick a + a {
+    background: var(--sky);
+  }
+
+  .quick a:hover {
+    background: var(--ink);
+    color: var(--sun);
+  }
+}
+
+/* ---------- 動畫：不要的話整段刪掉 ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* 打開網頁時，太陽從海平線後面升起來（天空區塊會把海平線以下切掉） */
+  .sun {
+    animation: rise 1400ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  }
+
+  @keyframes rise {
+    from { transform: translateY(100%); }
+  }
+
+  /* 滑到太陽上，再升高一點 */
+  .sun {
+    transition: transform 400ms ease-out;
+  }
+
+  .sky:hover .sun {
+    transform: translateY(-8%);
   }
 }

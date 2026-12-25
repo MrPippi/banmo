@@ -1,5 +1,7 @@
-// 產生模板的占位圖與縮圖：npm run images -- <slug> [--color #8fa59c]
+// 產生模板的占位圖與縮圖：npm run images -- <slug> [--color #8fa59c] [--redraw]
 // 已經存在的圖片不會被覆蓋；縮圖每次重新截取。需要電腦上有 Edge。
+// --redraw：版面改了以後，沿用原本的顏色重畫占位圖，讓字回到看得到的地方。
+// 占位圖存檔時帶有記號，換上的照片沒有，所以照片不會被重畫。
 import { access, mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -8,9 +10,16 @@ import { chromium } from '@playwright/test';
 import { parse } from 'parse5';
 import sharp from 'sharp';
 import { COVER_FILE, COVER_MAX_BYTES, SITE_DIR } from './lib/constants.mjs';
+import { markPlaceholder, placeholderColor } from './lib/placeholder.mjs';
+import { largestRectangle, overlap } from './lib/visible-area.mjs';
 
 const COVER_SIZE = { width: 1200, height: 750 };
 const DEFAULT_COLOR = '#9aa7a0';
+/** 占位圖的文字要在這些畫面都看得到。 */
+const VIEWPORTS = [{ width: 1440, height: 900 }, COVER_SIZE, { width: 390, height: 844 }];
+const GRID_CELLS = 24;
+/** 文字大小占圖片短邊的比例，由大到小試到放得下為止。 */
+const LABEL_SCALE = [0.06, 0.052, 0.045, 0.038, 0.032];
 /** 同一款模板的占位圖用深淺不同的同色系，方便分辨。 */
 const TINTS = ['', 'white 18%', 'black 12%', 'white 32%', 'black 22%'];
 
@@ -25,15 +34,96 @@ function findImages(html) {
     .map(({ src, alt, width, height }) => ({ src, alt, width: Number(width), height: Number(height) }));
 }
 
-async function drawPlaceholder(page, { alt, width, height }, color, index) {
+const backgroundOf = (color, index) => {
   const tint = TINTS[index % TINTS.length];
-  const size = Math.round(Math.min(width, height) / 11);
+  return tint ? `color-mix(in srgb, ${color}, ${tint})` : color;
+};
+
+/** 把圖片切成格子，回傳每一格在畫面上有沒有露出來（沒有被裁掉，也沒有被別的東西蓋住）。 */
+const measureVisible = (page, src) => page.locator(`img[src="${src}"]`).first().evaluate((image, cells) => {
+  const { left, top, width, height } = image.getBoundingClientRect();
+  const { objectFit, objectPosition } = getComputedStyle(image);
+  // 還沒捲到的圖片不會載入，所以用 HTML 寫的尺寸，不用 naturalWidth
+  const [fullWidth, fullHeight] = ['width', 'height'].map((name) => Number(image.getAttribute(name)));
+  const [shiftX, shiftY] = objectPosition.split(' ').map((value) => Number.parseFloat(value) / 100);
+  const cover = Math.max(width / fullWidth, height / fullHeight);
+  const drawn = objectFit === 'cover'
+    ? { width: fullWidth * cover, height: fullHeight * cover }
+    : { width, height };
+  const pageTop = top + window.scrollY + (height - drawn.height) * shiftY;
+  const pageLeft = left + (width - drawn.width) * shiftX;
+  return Array.from({ length: cells }, (_, row) => {
+    const y = pageTop + (drawn.height * (row + 0.5)) / cells;
+    window.scrollTo({ top: y - window.innerHeight / 2, behavior: 'instant' });
+    return Array.from({ length: cells }, (__, column) =>
+      document.elementFromPoint(pageLeft + (drawn.width * (column + 0.5)) / cells, y - window.scrollY) === image);
+  });
+}, GRID_CELLS);
+
+/** 每張圖在電腦和手機上都看得到的範圍，單位是圖片的比例（0 到 1）。 */
+async function findLabelAreas(page, indexFile, images) {
+  const measured = [];
+  for (const viewport of VIEWPORTS) {
+    await page.setViewportSize(viewport);
+    await page.goto(pathToFileURL(indexFile).href);
+    measured.push(await Promise.all(images.map(({ src }) => measureVisible(page, src))));
+  }
+  return images.map((_, index) => {
+    const area = largestRectangle(overlap(measured.map((grids) => grids[index])));
+    return area && Object.fromEntries(Object.entries(area).map(([side, cells]) => [side, cells / GRID_CELLS]));
+  });
+}
+
+/** 畫一張純色占位圖；有 area 時把用途和尺寸寫在 area 裡，放不下就縮小或改成直排。 */
+async function drawPlaceholder(page, { alt, width, height }, background, area) {
   await page.setViewportSize({ width, height });
-  await page.setContent(`<body style="margin:0;height:100vh;display:grid;place-content:center;text-align:center;
-    background:${tint ? `color-mix(in srgb, ${color}, ${tint})` : color};color:#1b1b19;
-    font:700 ${size}px/1.4 'Microsoft JhengHei','PingFang TC',sans-serif"><p id="alt" style="margin:0"></p>${width}×${height}`);
-  await page.locator('#alt').evaluate((element, text) => { element.textContent = text; }, alt);
-  return page.screenshot({ type: 'jpeg', quality: 85 });
+  await page.setContent(`<body style="margin:0;background:${background};color:#1b1b19;font:600 16px/1.4 'Microsoft JhengHei','PingFang TC',sans-serif">
+    <div style="position:absolute;display:grid;place-content:center;text-align:center;text-wrap:balance"><p style="margin:0"><span></span><br>${width}×${height}</p></div>`);
+  if (area) {
+    await page.locator('div').evaluate((box, { text, place, sizes }) => {
+      Object.assign(box.style, place);
+      box.querySelector('span').textContent = text;
+      const label = box.firstElementChild;
+      const room = { width: box.clientWidth * 0.8, height: box.clientHeight * 0.8 };
+      const fits = (size, mode) => {
+        Object.assign(label.style, { fontSize: `${size}px`, writingMode: mode, maxWidth: `${room.width}px`, maxHeight: `${room.height}px` });
+        return label.scrollWidth <= room.width && label.scrollHeight <= room.height && size * 5 <= (mode === 'vertical-rl' ? room.height : room.width);
+      };
+      const found = ['horizontal-tb', 'vertical-rl'].some((mode) => sizes.some((size) => fits(size, mode)));
+      if (!found) label.remove();
+    }, {
+      text: alt,
+      place: { left: `${area.left * 100}%`, top: `${area.top * 100}%`, width: `${area.width * 100}%`, height: `${area.height * 100}%` },
+      sizes: LABEL_SCALE.map((ratio) => Math.round(Math.min(width, height) * ratio)),
+    });
+  }
+  return markPlaceholder(await page.screenshot());
+}
+
+/** 決定這張圖要不要畫、用什麼顏色；null 代表保留原本的圖。 */
+async function backgroundFor(file, { color, redraw }, index) {
+  if (!(await exists(file))) return backgroundOf(color, index);
+  return redraw ? placeholderColor(await readFile(file)) : null;
+}
+
+/** 先放純色圖讓版面成形，量出每張圖露出來的範圍，再把文字畫進去。 */
+async function createPlaceholders(page, siteDir, indexFile, options) {
+  const all = await Promise.all(findImages(await readFile(indexFile, 'utf8')).map(async (image, index) => ({
+    ...image,
+    background: await backgroundFor(path.join(siteDir, image.src), options, index),
+  })));
+  const missing = all.filter(({ background }) => background !== null);
+  if (missing.length === 0) return [];
+  for (const image of missing) {
+    if (!image.width || !image.height) throw new Error(`${image.src} 的 <img> 要寫 width 和 height`);
+    await mkdir(path.dirname(path.join(siteDir, image.src)), { recursive: true });
+    await writeFile(path.join(siteDir, image.src), await drawPlaceholder(page, image, image.background, null));
+  }
+  const areas = await findLabelAreas(page, indexFile, missing);
+  for (const [index, image] of missing.entries()) {
+    await writeFile(path.join(siteDir, image.src), await drawPlaceholder(page, image, image.background, areas[index]));
+  }
+  return missing.map(({ src }) => src);
 }
 
 async function captureCover(page, indexFile) {
@@ -49,26 +139,20 @@ async function captureCover(page, indexFile) {
 }
 
 const { values, positionals } = parseArgs({
-  options: { color: { type: 'string', default: DEFAULT_COLOR } },
+  options: { color: { type: 'string', default: DEFAULT_COLOR }, redraw: { type: 'boolean', default: false } },
   allowPositionals: true,
 });
 if (positionals.length === 0) throw new Error('請指定模板代號，例如：npm run images -- corner-diner');
 
 const browser = await chromium.launch({ channel: 'msedge' });
 try {
-  const page = await browser.newPage();
+  // 縮圖要截到動畫結束後的樣子
+  const page = await browser.newPage({ reducedMotion: 'reduce' });
   for (const slug of positionals) {
     const dir = path.resolve(import.meta.dirname, '../templates', slug);
     const indexFile = path.join(dir, SITE_DIR, 'index.html');
-    const images = findImages(await readFile(indexFile, 'utf8'));
-    for (const [index, image] of images.entries()) {
-      const file = path.join(dir, SITE_DIR, image.src);
-      if (await exists(file)) continue;
-      if (!image.width || !image.height) throw new Error(`${image.src} 的 <img> 要寫 width 和 height`);
-      await mkdir(path.dirname(file), { recursive: true });
-      await writeFile(file, await drawPlaceholder(page, image, values.color, index));
-      console.log(`✔ 占位圖 ${slug}/${image.src}`);
-    }
+    const created = await createPlaceholders(page, path.join(dir, SITE_DIR), indexFile, values);
+    created.forEach((src) => console.log(`✔ 占位圖 ${slug}/${src}`));
     await writeFile(path.join(dir, COVER_FILE), await captureCover(page, indexFile));
     console.log(`✔ 縮圖 ${slug}`);
   }
