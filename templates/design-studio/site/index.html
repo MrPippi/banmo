@@ -26,32 +26,20 @@
 
   <!-- ========== 店名與色塊 ========== -->
   <header class="hero">
+    <div class="intro">
+      <!-- 【修改】店名（共 4 處，這是第 3 處）：可以分成兩段換行，每段各包一個 <span>，建議 2～8 個字 -->
+      <h1><span>方塊設計</span><span>工作室</span></h1>
 
-    <!-- 校色條與裁切記號：純裝飾，不用改 -->
-    <ul class="bar" aria-hidden="true">
-      <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
-    </ul>
-    <svg class="reg" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true">
-      <circle cx="24" cy="24" r="14" fill="none" stroke="currentColor" stroke-width="3"/>
-      <path d="M24 2v44M2 24h44" stroke="currentColor" stroke-width="3"/>
-    </svg>
-    <div class="blocks" aria-hidden="true">
-      <i></i><i></i><i></i><i></i>
+      <!-- 【修改】賣什麼：一句話，30 個字以內 -->
+      <p class="lead">Logo、名片、菜單、包裝，平面設計的事一次說清楚，價格和修改次數都先講好。</p>
+
+      <!-- 【修改】電話（共 4 處，這是第 1 處）：改 tel: 後面的號碼 -->
+      <a class="button" href="tel:0200000000">打電話聊案子</a>
     </div>
 
-    <!-- 【修改】店名（共 4 處，這是第 3 處）：可以分成兩段換行，每段各包一個 <span>，建議 2～8 個字 -->
-    <h1><span>方塊設計</span><span>工作室</span></h1>
-
-    <div class="intro">
-      <!-- 【修改】賣什麼：一句話，30 個字以內 -->
-      <p>Logo、名片、菜單、包裝，平面設計的事一次說清楚，價格和修改次數都先講好。</p>
-
-      <div class="actions">
-        <!-- 【修改】電話（共 4 處，這是第 1 處）：改 tel: 後面的號碼 -->
-        <a class="button" href="tel:0200000000">打電話聊案子</a>
-        <!-- 【修改】LINE 連結（共 2 處，這是第 1 處）：到 LINE 官方帳號複製加好友連結貼上 -->
-        <a class="button alt" href="https://line.me" target="_blank" rel="noopener">LINE 傳檔案</a>
-      </div>
+    <!-- 三個疊在一起的色塊（青、洋紅、黃），像印刷時的疊印：純裝飾，不用改 -->
+    <div class="blocks" aria-hidden="true">
+      <i></i><i></i><i></i>
     </div>
   </header>
 
@@ -59,21 +47,21 @@
 
     <!-- ========== 作品 ========== -->
     <section class="works">
-      <h2>作品，照真實紙張大小排</h2>
+      <h2>作品</h2>
 
-      <!-- 【修改】作品：三張圖的形狀固定是海報、A4 和名片，照片會自動裁成那個比例。
+      <!-- 【修改】作品：三張照片一樣大，會自動裁成同樣的比例。
            work-1.jpg 建議 800×1000，work-2.jpg 建議 1200×800，work-3.jpg 建議 800×800；
            figcaption 寫作品名稱和紙張尺寸 -->
       <div class="sheets">
-        <figure class="poster">
+        <figure>
           <img src="images/work-1.jpg" alt="音樂節活動海報" width="800" height="1000" loading="lazy">
           <figcaption><b>音樂節海報</b> A2　42 × 59.4 公分</figcaption>
         </figure>
-        <figure class="a4">
+        <figure>
           <img src="images/work-3.jpg" alt="茶行介紹單張" width="800" height="800" loading="lazy">
           <figcaption><b>茶行介紹單張</b> A4　21 × 29.7 公分</figcaption>
         </figure>
-        <figure class="card">
+        <figure>
           <img src="images/work-2.jpg" alt="咖啡店名片" width="1200" height="800" loading="lazy">
           <figcaption><b>咖啡店名片</b> 9 × 5.4 公分</figcaption>
         </figure>
@@ -84,7 +72,7 @@
     <section class="steps">
       <h2>從聊天到交檔，四步完成</h2>
 
-      <!-- 【修改】流程：一個 <li> 是一步，複製或刪掉都可以，顏色會自動輪流 -->
+      <!-- 【修改】流程：一個 <li> 是一步，複製或刪掉都可以 -->
       <ul class="step-list">
         <li>
           <h3>聊需求</h3>
@@ -106,36 +94,37 @@
     </section>
 
     <!-- ========== 報價 ========== -->
-    <section class="price">
+    <section class="price soft">
       <h2>報價</h2>
 
-      <!-- 【修改】報價：一個 <li> 是一個項目。<h3> 項目、<b> 價格、<p> 修改次數與交付檔案；
-           顏色會自動輪流 -->
-      <ul class="quote">
-        <li>
-          <h3>Logo 設計</h3>
-          <b>15,000 元起</b>
-          <p>提案 2 款，修改 3 次。交付 AI、PDF、PNG、SVG，附簡單的使用說明。</p>
-        </li>
-        <li>
-          <h3>名片設計</h3>
-          <b>3,500 元起</b>
-          <p>單面或雙面，修改 2 次。交付含裁切線的印刷用 PDF 和 AI 原始檔。</p>
-        </li>
-        <li>
-          <h3>菜單設計</h3>
-          <b>6,000 元起</b>
-          <p>A4 以內，修改 3 次。交付 PDF、AI，另附手機用的 JPG。</p>
-        </li>
-        <li>
-          <h3>包裝設計</h3>
-          <b>25,000 元起</b>
-          <p>含盒型刀模，修改 3 次。交付 AI 和印刷廠用的 PDF，可協助聯絡印刷廠。</p>
-        </li>
-      </ul>
+      <div class="price-body">
+        <!-- 【修改】報價：一個 <li> 是一個項目。<h3> 項目、<b> 價格、<p> 修改次數與交付檔案 -->
+        <ul class="quote">
+          <li>
+            <h3>Logo 設計</h3>
+            <b>15,000 元起</b>
+            <p>提案 2 款，修改 3 次。交付 AI、PDF、PNG、SVG，附簡單的使用說明。</p>
+          </li>
+          <li>
+            <h3>名片設計</h3>
+            <b>3,500 元起</b>
+            <p>單面或雙面，修改 2 次。交付含裁切線的印刷用 PDF 和 AI 原始檔。</p>
+          </li>
+          <li>
+            <h3>菜單設計</h3>
+            <b>6,000 元起</b>
+            <p>A4 以內，修改 3 次。交付 PDF、AI，另附手機用的 JPG。</p>
+          </li>
+          <li>
+            <h3>包裝設計</h3>
+            <b>25,000 元起</b>
+            <p>含盒型刀模，修改 3 次。交付 AI 和印刷廠用的 PDF，可協助聯絡印刷廠。</p>
+          </li>
+        </ul>
 
-      <!-- 【修改】報價備註：沒有就刪掉這一行 -->
-      <p class="note">價格不含印刷費用。超過修改次數，每次加收 800 元。</p>
+        <!-- 【修改】報價備註：沒有就刪掉這一行 -->
+        <p class="note">價格不含印刷費用。超過修改次數，每次加收 800 元。</p>
+      </div>
     </section>
 
     <!-- ========== 手機底部的聯絡列 ==========
@@ -143,7 +132,7 @@
     <nav class="quick" aria-label="快速聯絡">
       <!-- 【修改】電話（共 4 處，這是第 2 處） -->
       <a href="tel:0200000000">打電話聊案子</a>
-      <!-- 【修改】LINE 連結（共 2 處，這是第 2 處） -->
+      <!-- 【修改】LINE 連結（共 2 處，這是第 1 處）：到 LINE 官方帳號複製加好友連結貼上 -->
       <a href="https://line.me" target="_blank" rel="noopener">LINE 傳檔案</a>
     </nav>
 
@@ -151,22 +140,25 @@
     <section class="contact">
       <h2>打電話聊聊你的想法</h2>
 
-      <!-- 【修改】電話（共 4 處，這是第 3、4 處）：tel: 後面和顯示的號碼都要改 -->
-      <a class="phone" href="tel:0200000000">02-0000-0000</a>
+      <div class="contact-body">
+        <!-- 【修改】電話（共 4 處，這是第 3、4 處）：tel: 後面和顯示的號碼都要改 -->
+        <a class="phone" href="tel:0200000000">02-0000-0000</a>
 
-      <!-- 【修改】地址與時間 -->
-      <p>台北市中山區方塊街 5 號 3 樓<br>週一到週五 10:00–18:30，週末請先預約</p>
+        <!-- 【修改】地址與時間 -->
+        <p>台北市中山區方塊街 5 號 3 樓<br>週一到週五 10:00–18:30，週末請先預約</p>
 
-      <!-- 【修改】Google 地圖連結：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
-      <a class="button alt" href="https://www.google.com/maps" target="_blank" rel="noopener">Google 地圖</a>
+        <div class="actions">
+          <!-- 【修改】LINE 連結（共 2 處，這是第 2 處） -->
+          <a class="button" href="https://line.me" target="_blank" rel="noopener">LINE 傳檔案</a>
+          <!-- 【修改】Google 地圖連結：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
+          <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">Google 地圖</a>
+        </div>
+      </div>
     </section>
   </main>
 
   <!-- ========== 頁尾 ========== -->
   <footer class="footer">
-    <ul class="bar" aria-hidden="true">
-      <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
-    </ul>
     <!-- 【修改】店名（共 4 處，這是第 4 處） -->
     <p>方塊設計工作室</p>
   </footer>

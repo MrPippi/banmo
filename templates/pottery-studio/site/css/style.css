@@ -5,10 +5,10 @@
    改冒號後面的值就好，整個網頁會一起變。
    ================================================== */
 :root {
-  --page: #dcd6cf;      /* 網頁底色、深色色塊上的文字 */
-  --ink: #2b2523;       /* 文字、釉燒的色塊 */
-  --blue: #2b4c7e;      /* 鈷藍：按鈕、素燒的色塊 */
-  --cool: #8fa3a8;      /* 灰藍：室溫的色塊 */
+  --page: #f6f3ef;      /* 網頁底色、深色上的字 */
+  --ink: #2b2523;       /* 文字、陶器、層板 */
+  --blue: #2b4c7e;      /* 主色：按鈕、頁尾、陶器 */
+  --soft: #e9e4dd;      /* 淡底色：代燒價格那一段 */
 }
 
 /* ==================================================
@@ -17,21 +17,21 @@
 
 /* ---------- 共用 ---------- */
 :root {
-  --side: clamp(20px, 3vw, 48px);
-  --gap: clamp(72px, 9vw, 130px);
-  --title: clamp(34px, 4.6vw, 64px);
-  --large: clamp(22px, 2.2vw, 30px);
-  --move: 180ms ease-out;             /* 滑過、按下的變化速度 */
+  /* 整頁只有五種字級：店名、段落標題、小標、內文、註記 */
+  --name: clamp(56px, 8vw, 120px);
+  --title: clamp(30px, 3.2vw, 44px);
+  --large: 24px;
+  --body: 18px;
+  --small: 16px;
+
+  --side: max(24px, 5vw, (100vw - 1200px) / 2);  /* 左右留白，內容最寬 1200px */
+  --gap: clamp(72px, 9vw, 136px);                /* 區塊間距 */
+  --move: 180ms ease-out;                        /* 滑過、按下的變化速度 */
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
-html {
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-}
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
 body {
   margin: 0;
@@ -39,46 +39,24 @@ body {
   color: var(--ink);
   font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC",
     "Noto Sans CJK TC", system-ui, sans-serif;
-  font-size: 18px;
-  line-height: 1.7;
+  font-size: var(--body);
+  line-height: 1.8;
 }
 
-h1, h2, h3, p, ul, ol, figure, address {
-  margin: 0;
-  padding: 0;
-}
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
 
-ul, ol {
-  list-style: none;
-}
+/* 最後一行不要只剩一個字 */
+p { text-wrap: pretty; }
 
-address {
-  font-style: normal;
-}
+h1, h2, h3, .lead { text-wrap: balance; }
 
-h1, h2, h3 {
-  line-height: 1.2;
-  text-wrap: balance;
-  word-break: keep-all;
-  overflow-wrap: anywhere;
-}
+ul, ol { list-style: none; }
 
-h2 {
-  font-size: var(--title);
-  letter-spacing: -0.02em;
-}
+h1 { font-size: var(--name); line-height: 1.2; }
 
-h3 {
-  font-size: var(--large);
-}
+h2 { font-size: var(--title); line-height: 1.3; }
 
-p {
-  text-wrap: pretty;
-}
-
-b, .phone {
-  white-space: nowrap;
-}
+h3 { font-size: var(--large); line-height: 1.4; }
 
 img {
   display: block;
@@ -87,599 +65,224 @@ img {
   object-fit: cover;
 }
 
-a {
-  color: inherit;
+a { color: inherit; }
+
+a:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+
+/* 首屏以下每一段都用同樣的留白和同一條左邊線 */
+section {
+  display: grid;
+  gap: 32px;
+  padding: var(--gap) var(--side);
 }
 
-a:focus-visible {
-  outline: 3px solid currentColor;
-  outline-offset: 3px;
-}
+.soft { background: var(--soft); }
 
 .button {
   display: inline-block;
-  padding: 14px 28px;
+  padding: 12px 28px;
   background: var(--blue);
   color: var(--page);
   font-weight: 700;
   text-decoration: none;
-  transition: background var(--move), color var(--move), transform var(--move);
+  transition: background var(--move), transform var(--move);
 }
 
-.button.line {
-  background: var(--ink);
-}
-
-.button:hover {
-  background: var(--cool);
-  color: var(--ink);
-}
+.button:hover { background: var(--ink); }
 
 .button:active,
-.quick a:active {
-  transform: translateY(2px);
-}
-
-.head {
-  display: grid;
-  grid-template-columns: 5fr 6fr;
-  gap: 16px var(--side);
-  align-items: end;
-  padding: 0 var(--side) 40px;
-}
+.quick a:active { transform: translateY(2px); }
 
 /* ---------- 店名與層板上的陶器 ---------- */
 .hero {
-  display: flex;
-  flex-direction: column;
-  height: max(660px, 100vh);
-  overflow: hidden;
-}
-
-.hero-top {
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 24px var(--side);
-  align-items: end;
-  padding: 40px var(--side) 0;
+  grid-template-rows: 1fr auto;
+  gap: 48px;
+  min-height: max(600px, 100vh);
+  padding: 0 var(--side);
 }
 
-.hero h1 {
-  font-size: clamp(72px, 11vw, 176px);
-  letter-spacing: -0.03em;
-  line-height: 1;
-}
-
-.hero-info {
+.hero-text {
   display: grid;
-  gap: 12px;
-  max-width: 24em;
-  padding-bottom: 12px;
+  align-content: end;
+  justify-items: start;
+  gap: 16px;
+  padding-top: 64px;
 }
 
-.lead {
-  font-size: var(--large);
-  font-weight: 700;
-  line-height: 1.4;
+.lead { font-size: var(--large); font-weight: 700; line-height: 1.5; }
+
+.hero-text .button { margin-top: 16px; }
+
+/* 一層架子，陶器坐在上面 */
+.shelf {
+  padding-bottom: 0;
+  border-bottom: 16px solid var(--ink);
 }
 
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 4px;
+.shelf svg {
+  display: block;
+  width: min(100%, 820px);
+  height: auto;
+  max-height: 34vh;
 }
 
-.shelves {
-  flex: 1;
-  min-height: 0;
-  width: 100%;
-  overflow: visible;
-  margin-top: 16px;
-}
+.shelf .blue { fill: var(--blue); }
 
-.shelves .ink { fill: var(--ink); }
-.shelves .blue { fill: var(--blue); color: var(--blue); }
-.shelves .dark { fill: var(--ink); color: var(--ink); }
-.shelves .grey { fill: var(--cool); color: var(--cool); }
+.shelf .ink { fill: var(--ink); }
 
-.shelves .handle {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 14;
-  stroke-linecap: round;
-}
+.shelf .handle { fill: none; stroke: currentColor; stroke-width: 14; }
 
-/* ---------- 步驟與溫度（製作過程、取件時間共用） ---------- */
-.process {
-  padding-top: var(--gap);
-}
+.shelf .blue .handle { stroke: var(--blue); }
 
-.stages {
-  position: relative;
-  margin-left: calc(var(--side) + 56px);
-}
+.shelf .ink .handle { stroke: var(--ink); }
 
-/* 左邊的刻度尺 */
-.stages::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: -56px;
-  width: 28px;
-  background: repeating-linear-gradient(to bottom, var(--ink) 0 3px, transparent 3px 20px);
-}
+/* ---------- 步驟（製作過程、送件取件） ---------- */
+.steps { display: grid; gap: 8px; }
 
-.stages li {
+.steps li {
   display: grid;
-  grid-template-columns: clamp(190px, 28vw, 420px) 1fr;
-  gap: 8px var(--side);
-  align-items: center;
-  padding: 28px var(--side) 28px 28px;
-  background: var(--cool);
-}
-
-.stages li:nth-child(4),
-.stages.mini li:nth-child(2) {
-  background: var(--blue);
-  color: var(--page);
-}
-
-.stages li:nth-child(6),
-.stages.mini li:nth-child(3) {
-  background: var(--ink);
-  color: var(--page);
-}
-
-.stages.mini li:nth-child(4),
-.stages.mini li:nth-child(6) {
-  background: var(--cool);
-  color: var(--ink);
-}
-
-.stages b {
-  font-size: clamp(56px, 7.4vw, 112px);
-  font-weight: 800;
-  line-height: 1;
-}
-
-.stages i {
-  margin-left: 4px;
-  font-size: 0.34em;
-  font-style: normal;
-}
-
-.stages h3 {
-  margin-bottom: 4px;
-  font-size: clamp(26px, 2.8vw, 40px);
-}
-
-.stages.mini li {
-  padding-block: 20px;
-}
-
-.stages.mini b {
-  font-size: clamp(48px, 5vw, 72px);
+  grid-template-columns: 6em 8em 1fr;
+  gap: 4px 24px;
+  padding: 8px 0;
 }
 
 /* ---------- 體驗課與常態課 ---------- */
 .classes {
-  display: grid;
-  grid-template-columns: 5fr 6fr;
-  gap: var(--side);
+  grid-template-columns: 6fr 6fr;
   align-items: center;
-  padding-top: var(--gap);
+  gap: 40px 80px;
 }
 
-.classes > img {
-  aspect-ratio: 4 / 5;
-  height: 100%;
-  max-height: 760px;
-}
+.classes-text { display: grid; gap: 28px; }
 
-.classes-text {
-  display: grid;
-  gap: 28px;
-  padding-right: var(--side);
-}
-
-.tickets {
-  display: grid;
-  gap: 8px;
-}
+.tickets { display: grid; gap: 20px; }
 
 .tickets li {
   display: grid;
   grid-template-columns: 1fr auto;
-  gap: 4px 20px;
-  align-items: center;
-  padding: 18px 22px;
-  background: var(--cool);
+  gap: 0 24px;
 }
 
-.tickets li:nth-child(2) {
-  background: var(--blue);
-  color: var(--page);
-}
+.tickets h3 { grid-column: 1; }
 
-.tickets li:nth-child(3) {
-  background: var(--ink);
-  color: var(--page);
-}
+.tickets p { grid-column: 1; }
 
-.tickets p {
-  grid-column: 1;
-}
-
-.tickets b {
-  grid-column: 2;
-  grid-row: 1 / 3;
-  font-size: var(--large);
-}
+.tickets b { grid-column: 2; grid-row: 1; white-space: nowrap; }
 
 /* ---------- 代燒價格 ---------- */
-.firing {
-  padding-top: var(--gap);
-}
-
-.rates {
-  display: grid;
-  gap: 8px;
-  margin: 0 var(--side);
-}
+.rates { display: grid; gap: 8px; }
 
 .rates li {
   display: grid;
-  grid-template-columns: 1.1fr 1fr 1fr;
-  gap: 8px;
-  align-items: stretch;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0 24px;
+  padding: 8px 0;
 }
 
-.rates h3,
-.rates span {
-  padding: 20px 24px;
-}
+.rates b { margin-left: 0.5em; white-space: nowrap; }
 
-.rates h3 {
-  display: flex;
-  align-items: center;
-  background: var(--cool);
-}
+.rates .quote span { grid-column: 2 / 4; }
 
-.rates span {
+/* ---------- 送件與取件 ---------- */
+.photos {
   display: grid;
-  gap: 4px;
-  font-weight: 700;
-  color: var(--page);
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
 }
 
-.rates .low { background: var(--blue); }
-.rates .high { background: var(--ink); }
+.photos img { aspect-ratio: 4 / 3; }
 
-.rates .all {
-  grid-column: 2 / -1;
-  align-content: center;
-  background: var(--ink);
-}
-
-.rates span b {
-  font-size: clamp(30px, 3.4vw, 48px);
-  line-height: 1.1;
-}
-
-/* ---------- 取件時間 ---------- */
-.pickup {
-  display: grid;
-  grid-template-columns: 7fr 5fr;
-  gap: var(--side);
-  align-items: start;
-  padding: var(--gap) var(--side) 0;
-}
-
-.pickup-text {
-  display: grid;
-  gap: 28px;
-}
-
-.pickup .stages {
-  margin-left: 56px;
-}
-
-.pickup .stages li {
-  grid-template-columns: clamp(150px, 15vw, 220px) 1fr;
-  padding-right: 20px;
-}
-
-.pickup figure {
-  display: grid;
-  gap: 8px;
-}
-
-.pickup figure img:first-child {
-  aspect-ratio: 16 / 10;
-}
-
-.pickup figure img:last-child {
-  aspect-ratio: 4 / 3;
-}
-
-/* ---------- 手機底部的聯絡列（電腦不顯示） ---------- */
-.quick {
-  display: none;
-}
-
-/* ---------- 頁尾與聯絡 ---------- */
+/* ---------- 營業時間、地址與電話 ---------- */
 .visit {
-  display: grid;
-  grid-template-columns: 1fr auto auto;
-  gap: 24px var(--side);
-  align-items: center;
-  margin-top: var(--gap);
-  padding: 56px var(--side);
-  background: var(--ink);
-  color: var(--page);
+  grid-template-columns: 5fr 7fr;
+  gap: 48px 80px;
 }
 
-.shop {
-  font-size: var(--title);
-  font-weight: 800;
-  line-height: 1.2;
-}
+.hours, .contact { display: grid; align-content: start; justify-items: start; gap: 16px; }
 
 .phone {
-  display: block;
-  min-height: 44px;
-  margin-top: 8px;
-  transition: color var(--move);
+  padding: 6px 0;
   font-size: var(--large);
-  font-weight: 800;
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: none;
 }
 
-.phone:hover {
-  color: var(--cool);
-}
+.phone:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 
-.visit .button {
-  background: var(--page);
-  color: var(--ink);
-}
+.actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px; }
 
-.visit .button:hover {
-  background: var(--cool);
+/* ---------- 手機底部的聯絡列（電腦不顯示） ---------- */
+.quick { display: none; }
+
+/* ---------- 頁尾 ---------- */
+.footer {
+  padding: 32px var(--side);
+  background: var(--blue);
+  color: var(--page);
+  font-weight: 700;
 }
 
 /* ---------- 平板 ---------- */
-@media (max-width: 960px) {
-  .hero {
-    height: auto;
-  }
-
-  .hero-top {
-    grid-template-columns: 1fr;
-  }
-
-  .shelves {
-    flex: none;
-    height: auto;
-    margin-top: 32px;
-  }
-
-  .head {
-    grid-template-columns: 1fr;
-  }
-
+@media (max-width: 1000px) {
   .classes,
-  .pickup {
-    grid-template-columns: 1fr;
-  }
-
-  .classes > img {
-    aspect-ratio: 3 / 2;
-    max-height: none;
-  }
-
-  .classes-text {
-    padding: 0 var(--side);
-  }
-
-  .rates li {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .rates h3 {
-    grid-column: 1 / -1;
-  }
-
-  .rates .all {
-    grid-column: 1 / -1;
-  }
-
-  .pickup figure {
-    grid-template-columns: 2fr 1fr;
-  }
-
-  .pickup figure img {
-    height: 100%;
-    aspect-ratio: auto !important;
-  }
-
-  .visit {
-    grid-template-columns: 1fr auto;
-  }
-
-  .visit .button {
-    grid-column: 1 / -1;
-    justify-self: start;
-  }
+  .visit { grid-template-columns: 1fr; }
 }
 
 /* ---------- 手機 ---------- */
-@media (max-width: 600px) {
-  .hero h1 {
-    font-size: 76px;
-  }
+@media (max-width: 700px) {
+  section { gap: 24px; padding: 56px 24px; }
 
-  .stages {
-    margin: 0 var(--side);
-  }
+  .hero { gap: 32px; padding: 0 24px; }
 
-  /* 左邊是溫度，右邊是步驟說明 */
+  .hero-text { align-content: center; padding-top: 32px; }
 
-  .stages::before {
-    display: none;
-  }
+  .steps li { grid-template-columns: 5em 1fr; }
 
-  .stages li,
-  .pickup .stages li {
-    grid-template-columns: 132px 1fr;
-    gap: 8px 14px;
-    padding: 16px 14px;
-  }
+  .steps li p { grid-column: 1 / -1; }
 
-  .pickup .stages {
-    margin-left: 0;
-  }
+  .rates li { grid-template-columns: 1fr 1fr; gap: 0 12px; }
 
-  .stages b,
-  .stages.mini b {
-    font-size: 42px;
-  }
+  .rates h3 { grid-column: 1 / -1; }
 
-  .stages.mini li {
-    padding-block: 16px;
-  }
+  .rates .quote span { grid-column: 1 / -1; }
 
-  /* 代燒價格：一列三欄（高度、素燒、釉燒） */
-  .rates {
-    margin: 0 12px;
-  }
+  .photos { grid-template-columns: 1fr; }
 
-  .rates li {
-    grid-template-columns: 0.85fr 1fr 1fr;
-    gap: 4px;
-  }
-
-  .rates h3 {
-    grid-column: auto;
-    padding: 12px 8px;
-    font-size: 18px;
-    line-height: 1.3;
-  }
-
-  .rates span {
-    align-content: center;
-    padding: 12px 8px;
-  }
-
-  .rates .all {
-    grid-column: 2 / -1;
-  }
-
-  .rates span b {
-    font-size: 26px;
-  }
-
-  .pickup figure {
-    grid-template-columns: 1fr;
-  }
-
-  .pickup figure img {
-    height: auto;
-    aspect-ratio: 4 / 3 !important;
-  }
-
-  .visit {
-    grid-template-columns: 1fr;
-  }
-
-  /* 手機底部的聯絡列：像層板上的兩只碗 */
   .quick {
     position: sticky;
     bottom: 0;
     z-index: 1;
     display: grid;
     grid-template-columns: 3fr 2fr;
-    gap: 8px;
-    padding: 0 var(--side);
-    border-top: 6px solid var(--ink);
-    background: var(--page);
   }
 
   .quick a {
     display: grid;
     place-items: center;
-    min-height: 58px;
-    border-radius: 0 0 36px 36px / 0 0 28px 28px;
+    min-height: 60px;
     background: var(--blue);
     color: var(--page);
     font-weight: 700;
     text-decoration: none;
-    transition: background var(--move), color var(--move), transform var(--move);
   }
 
-  .quick a + a {
-    background: var(--ink);
-  }
-
-  .quick a:hover {
-    background: var(--cool);
-    color: var(--ink);
-  }
-}
-
-/* ---------- 很窄的手機：高度獨佔一列，素燒、釉燒並排 ---------- */
-@media (max-width: 360px) {
-  .rates li {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .rates h3 {
-    grid-column: 1 / -1;
-  }
-
-  .rates .all {
-    grid-column: 1 / -1;
-  }
+  .quick a + a { background: var(--ink); }
 }
 
 /* ---------- 動畫：不要的話整段刪掉 ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
+  html { scroll-behavior: smooth; }
 
-  /* 打開網頁時，架上的器皿一件一件放上層板，落定時輕輕晃一下 */
-  .shelves g g {
-    transform-box: fill-box;
-    transform-origin: 50% 100%;
-    animation: place 650ms ease-out backwards;
-    transition: transform var(--move);
-  }
+  /* 打開網頁時，四件陶器一件一件放到架子上 */
+  .shelf svg g { animation: place 600ms ease-out backwards; }
+
+  .shelf svg g:nth-child(2) { animation-delay: 200ms; }
+  .shelf svg g:nth-child(3) { animation-delay: 400ms; }
+  .shelf svg g:nth-child(4) { animation-delay: 600ms; }
 
   @keyframes place {
-    0% { opacity: 0; transform: translateY(-90px); }
-    45% { opacity: 1; transform: translateY(0); }
-    62% { transform: rotate(-3deg); }
-    80% { transform: rotate(2deg); }
-    100% { transform: rotate(0); }
-  }
-
-  /* 順序：上層板由左到右，再來是下層板 */
-  .shelves .blue > :nth-child(1) { animation-delay: 40ms; }
-  .shelves .blue > :nth-child(2) { animation-delay: 140ms; }
-  .shelves .dark > :nth-child(1) { animation-delay: 220ms; }
-  .shelves .dark > :nth-child(2) { animation-delay: 320ms; }
-  .shelves .grey > :nth-child(1) { animation-delay: 400ms; }
-  .shelves .grey > :nth-child(2) { animation-delay: 470ms; }
-  .shelves .grey > :nth-child(3) { animation-delay: 540ms; }
-  .shelves .blue > :nth-child(3) { animation-delay: 630ms; }
-  .shelves .dark > :nth-child(3) { animation-delay: 720ms; }
-  .shelves .blue > :nth-child(4) { animation-delay: 810ms; }
-  .shelves .grey > :nth-child(4) { animation-delay: 900ms; }
-
-  /* 滑鼠經過器皿，輕輕晃一下 */
-  .shelves g g:hover {
-    transform: rotate(3deg);
+    from { opacity: 0; transform: translateY(-40px); }
   }
 }

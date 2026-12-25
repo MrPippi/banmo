@@ -5,12 +5,13 @@
    改冒號後面的值就好，整個網頁會一起變。
    ================================================== */
 :root {
-  --page: #eef3ee;    /* 網頁底色、冰塊 */
-  --dark: #20302a;    /* 文字、杯子外框、外送區底色 */
-  --orange: #ff7a3d;  /* 按鈕、吸管、甜度色塊 */
-  --green: #7bb394;   /* 茶的顏色、冰量色塊、門市區底色 */
-  --milk: #ffd2b8;    /* 杯中的奶（橘色調淺） */
-  --pearl: #5d9a78;   /* 杯底珍珠層的底色（綠色調深） */
+  --page: #f6f9f6;    /* 網頁底色、冰塊 */
+  --wall: #e4efe7;    /* 淡底色：飲料單那一段 */
+  --orange: #ff7a3d;  /* 主色：按鈕、吸管、頁尾 */
+  --green: #7bb394;   /* 強調色：杯子裡茶的顏色 */
+  --dark: #20302a;    /* 文字、杯子外框 */
+  --milk: #ffd2b8;    /* 杯中的奶 */
+  --pearl: #5d9a78;   /* 杯底珍珠層的底色 */
 }
 
 /* ==================================================
@@ -19,14 +20,21 @@
 
 /* ---------- 共用 ---------- */
 :root {
-  --side: clamp(20px, 4vw, 64px);    /* 左右留白 */
-  --gap: clamp(72px, 9vw, 130px);    /* 區塊間距 */
-  --title: clamp(36px, 4.6vw, 68px);
-  --large: clamp(22px, 2.2vw, 30px);
-  --move: 180ms ease-out;            /* 滑過、按下的變化速度 */
+  /* 整頁只有五種字級：店名、段落標題、小標、內文、註記 */
+  --name: clamp(48px, 6vw, 88px);
+  --title: clamp(30px, 3.2vw, 44px);
+  --large: 24px;
+  --body: 18px;
+  --small: 16px;
+
+  --side: max(24px, 5vw, (100vw - 1200px) / 2);  /* 左右留白，內容最寬 1200px */
+  --gap: clamp(72px, 9vw, 136px);                /* 區塊間距 */
+  --move: 180ms ease-out;                        /* 滑過、按下的變化速度 */
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 html {
   -webkit-text-size-adjust: 100%;
@@ -39,26 +47,33 @@ body {
   color: var(--dark);
   font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC",
     "Noto Sans CJK TC", system-ui, sans-serif;
-  font-size: 18px;
-  line-height: 1.7;
+  font-size: var(--body);
+  line-height: 1.8;
 }
 
-h1, h2, h3, p, ul { margin: 0; padding: 0; }
-ul { list-style: none; }
+h1, h2, h3, p, ul {
+  margin: 0;
+  padding: 0;
+}
+
+/* 最後一行不要只剩一個字 */
+p { text-wrap: pretty; }
+
+h1, h2, h3, .lead { text-wrap: balance; }
+
+ul {
+  list-style: none;
+}
 
 h2 {
   font-size: var(--title);
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
-  word-break: keep-all;
-  overflow-wrap: anywhere;
+  line-height: 1.3;
 }
 
-h3 { font-size: var(--large); line-height: 1.3; }
-p { text-wrap: pretty; }
-a { color: inherit; }
-b, .button, .phone { white-space: nowrap; }
+h3 {
+  font-size: var(--large);
+  line-height: 1.4;
+}
 
 img {
   display: block;
@@ -67,15 +82,28 @@ img {
   object-fit: cover;
 }
 
+a {
+  color: inherit;
+}
+
 a:focus-visible {
   outline: 3px solid var(--dark);
   outline-offset: 3px;
 }
 
+/* 首屏以下每一段：左邊標題，右邊內容 */
+section {
+  display: grid;
+  grid-template-columns: 4fr 8fr;
+  align-items: start;
+  gap: 32px 64px;
+  padding: var(--gap) var(--side) 0;
+}
+
 .button {
   display: inline-block;
-  padding: 14px 28px;
-  border: 3px solid var(--dark);
+  padding: 12px 28px;
+  border-radius: 999px;
   background: var(--orange);
   color: var(--dark);
   font-weight: 700;
@@ -84,44 +112,98 @@ a:focus-visible {
   transition: background var(--move), color var(--move), transform var(--move);
 }
 
-.button:hover { background: var(--dark); color: var(--page); }
+.button:hover {
+  background: var(--dark);
+  color: var(--page);
+}
 
 .button:active,
-.quick a:active { transform: translateY(2px); }
-.button.alt { background: var(--page); }
-.button.alt:hover { background: var(--dark); }
+.quick a:active {
+  transform: translateY(2px);
+}
 
 /* ---------- 店名與杯子剖面 ---------- */
 .hero {
-  --row: clamp(96px, 15.5vh, 150px);   /* 杯子每一層的高度 */
   display: grid;
-  grid-template-columns: 5fr 7fr;
-  align-items: center;
-  gap: 24px var(--side);
-  min-height: max(700px, 100svh);
-  padding: 32px var(--side);
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto 1fr;
+  min-height: max(640px, 100vh);
+  padding: 0 var(--side) 48px;
 }
 
-.intro { display: grid; gap: 28px; justify-items: start; }
+.nav {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 32px;
+  padding: 12px 0;
+}
 
-.intro h1 {
-  font-size: clamp(56px, 7.4vw, 120px);
-  line-height: 1.05;
-  letter-spacing: -0.03em;
+.nav a {
+  min-width: 44px;
+  padding: 6px 0;
+  text-decoration: none;
+}
+
+.nav a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.intro {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 16px;
+  padding-right: 32px;
+}
+
+h1 {
+  font-size: var(--name);
+  line-height: 1.15;
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
 
-.lead { font-size: var(--large); font-weight: 700; line-height: 1.5; max-width: 15em; }
-.actions { display: flex; flex-wrap: wrap; gap: 12px; }
-.deliver { font-weight: 700; }
+.lead {
+  max-width: 18em;
+  font-size: var(--large);
+  line-height: 1.5;
+}
 
-.cutaway { display: flex; align-items: flex-start; }
+.intro .button {
+  margin-top: 16px;
+}
+
+/* 杯子：右邊是杯子，杯子的右側標出四層的名稱 */
+.cutaway {
+  --cup-h: clamp(340px, 62vh, 600px);
+  align-self: center;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 24px;
+}
 
 .cup {
-  flex: none;
-  width: calc(var(--row) * 2.586);
-  height: calc(var(--row) * 4.6);
+  display: block;
+  width: auto;
+  height: var(--cup-h);
+  overflow: visible;
+}
+
+/* 杯子的圖是 534 高，上面 70 是吸管，下面 464 是四層飲料 */
+.layers {
+  display: flex;
+  flex-direction: column;
+  height: calc(var(--cup-h) * 464 / 534);
+  margin-top: calc(var(--cup-h) * 70 / 534);
+}
+
+.layers li {
+  display: flex;
+  flex: 1;
+  align-items: center;
 }
 
 .straw { fill: var(--orange); stroke: var(--dark); stroke-width: 5; }
@@ -134,256 +216,208 @@ a:focus-visible {
 .pearl { fill: var(--dark); }
 .cube { fill: #ffffff; stroke: var(--green); stroke-width: 4; }
 
-.notes {
-  flex: 1;
-  margin-top: calc(var(--row) * 0.6);
+/* ---------- 杯子裡有什麼 ---------- */
+.rows li {
+  display: grid;
+  grid-template-columns: 5em 1fr;
+  gap: 4px 24px;
+  padding: 8px 0;
 }
-
-.notes li {
-  --c: var(--page);
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  height: var(--row);
-}
-
-.notes li::before {
-  content: "";
-  flex: none;
-  width: clamp(32px, 4vw, 64px);
-  height: 4px;
-  background: var(--dark);
-}
-
-.notes b { display: block; margin-bottom: 4px; font-size: var(--large); line-height: 1.3; }
-.notes p { font-size: 17px; line-height: 1.5; max-width: 20em; }
-.notes .n-ice { --c: #ffffff; }
-.notes .n-milk { --c: var(--milk); }
-.notes .n-tea { --c: var(--green); }
-.notes .n-pearl { --c: var(--pearl); }
 
 /* ---------- 甜度與冰量 ---------- */
-.levels {
+.level-groups {
   display: grid;
-  gap: 48px;
-  padding: var(--gap) var(--side);
-  background: var(--dark);
-  color: var(--page);
+  grid-template-columns: 1fr 1fr;
+  gap: 40px 64px;
 }
 
-.level-row {
-  --fill: var(--orange);
-  display: grid;
-  grid-template-columns: 6rem 1fr;
-  align-items: center;
-  gap: 24px;
+.level-groups h3 {
+  margin-bottom: 12px;
 }
 
-.level-row + .level-row { --fill: var(--green); }
-.level-row h3 { font-size: clamp(32px, 3.4vw, 48px); }
-
-.level-row ul {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  align-items: start;
-  gap: clamp(12px, 2vw, 32px);
+.level-groups li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 6px 0;
 }
-
-.level-row li { display: grid; align-content: start; gap: 2px; }
-.level-row b { margin-top: 10px; font-size: 24px; line-height: 1.3; }
-
-.level-row i {
-  position: relative;
-  display: block;
-  aspect-ratio: 1;
-  border: 4px solid var(--page);
-}
-
-.level-row i::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: var(--f);
-  background: var(--fill);
-}
-
-.lv5 { --f: 100%; }
-.lv4 { --f: 75%; }
-.lv3 { --f: 50%; }
-.lv2 { --f: 25%; }
-.lv0 { --f: 0%; }
-.level-row .hot { --f: 100%; --fill: var(--orange); }
-.level-row .hot i { border-style: dashed; }
 
 /* ---------- 飲料單 ---------- */
-.menu { padding: var(--gap) var(--side); }
+.menu {
+  padding-bottom: var(--gap);
+  margin-top: var(--gap);
+  background: var(--wall);
+}
 
 .menu-wall {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 48px clamp(24px, 4vw, 64px);
-  margin: 48px 0 32px;
-}
-
-.menu-group h3,
-.menu-group li {
-  display: grid;
-  grid-template-columns: 1fr 3.2em 3.2em;
-  align-items: baseline;
-  gap: 8px;
+  gap: 48px;
 }
 
 .menu-group h3 {
-  padding: 8px 12px;
-  background: var(--dark);
-  color: var(--page);
+  display: flex;
+  gap: 16px;
+  margin-bottom: 12px;
 }
 
-.menu-group h3 span { font-size: 16px; text-align: right; }
-.menu-group li { padding: 12px; border-bottom: 3px solid var(--green); font-size: 20px; line-height: 1.35; }
-.menu-group li b { text-align: right; font-size: 22px; }
-.note { font-weight: 700; }
-
-/* ---------- 外送 ---------- */
-.delivery {
-  display: grid;
-  grid-template-columns: 5fr 7fr;
-  background: var(--dark);
-  color: var(--page);
+.menu-group h3 span {
+  width: 3em;
+  font-size: var(--small);
+  font-weight: 400;
+  text-align: right;
 }
 
-.delivery img { height: 100%; min-height: 480px; max-height: 720px; }
+.menu-group h3 span:first-of-type {
+  margin-left: auto;
+}
 
-.delivery-body {
+.menu-group li {
+  display: flex;
+  gap: 16px;
+  padding: 6px 0;
+}
+
+.menu-group b {
+  width: 3em;
+  font-weight: 400;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.menu-group li b:first-of-type {
+  margin-left: auto;
+}
+
+.menu .note {
+  grid-column: 2;
+  font-size: var(--small);
+}
+
+/* ---------- 外送、門市 ---------- */
+.photo-block {
   display: grid;
-  align-content: center;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 32px 48px;
+}
+
+.photo-block img {
+  aspect-ratio: 4 / 3;
+}
+
+.block-text {
+  display: grid;
   justify-items: start;
-  gap: 28px;
-  padding: var(--gap) var(--side);
+  gap: 16px;
 }
 
-.delivery .button { border-color: var(--page); }
+.phone,
+.hours {
+  padding: 6px 0;
+  font-size: var(--large);
+  font-weight: 700;
+  line-height: 1.4;
+}
 
 .phone {
-  color: var(--orange);
-  font-size: clamp(40px, 5.6vw, 88px);
-  font-weight: 700;
-  line-height: 1.1;
   text-decoration: none;
-  padding: 4px 0;
-  text-decoration-thickness: 1px;
-  transition: text-decoration-thickness var(--move);
 }
 
-.phone:hover { text-decoration: underline; text-decoration-thickness: 4px; }
+.phone:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+.shop {
+  padding-bottom: var(--gap);
+}
 
 /* ---------- 手機底部的聯絡列（電腦不顯示） ---------- */
-.quick { display: none; }
-
-/* ---------- 門市 ---------- */
-.shop {
-  display: grid;
-  grid-template-columns: 7fr 5fr;
-  background: var(--green);
+.quick {
+  display: none;
 }
-
-.shop img { height: 100%; min-height: 420px; }
-
-.shop-body {
-  display: grid;
-  align-content: center;
-  justify-items: start;
-  gap: 20px;
-  padding: var(--gap) var(--side);
-}
-
-.hours { font-size: var(--large); font-weight: 700; }
 
 /* ---------- 頁尾 ---------- */
 .footer {
   padding: 32px var(--side);
-  background: var(--dark);
-  color: var(--page);
-  font-size: var(--title);
+  background: var(--orange);
   font-weight: 700;
-  line-height: 1.2;
 }
 
 /* ---------- 平板 ---------- */
 @media (max-width: 1000px) {
-  .hero { grid-template-columns: 1fr; --row: 108px; min-height: 0; }
-  .cutaway { justify-content: center; }
-  .menu-wall { grid-template-columns: 1fr 1fr; }
-  .delivery, .shop { grid-template-columns: 1fr; }
-  .delivery img { min-height: 0; aspect-ratio: 16 / 10; }
-  .shop { display: flex; flex-direction: column-reverse; }
-  .shop img { min-height: 0; aspect-ratio: 3 / 2; }
+  section {
+    grid-template-columns: 1fr;
+  }
+
+  .menu .note {
+    grid-column: 1;
+  }
 }
 
 /* ---------- 手機 ---------- */
 @media (max-width: 700px) {
-  body { font-size: 17px; }
-  .hero { --row: 76px; padding-top: 24px; }
-  .intro h1 { font-size: min(76px, 17vw); }
-  .actions .button { flex: 1 1 100%; }
-
-  .cutaway { flex-direction: column; align-items: center; gap: 28px; }
-  .notes { width: 100%; margin: 0; display: grid; gap: 14px; }
-  .notes li { height: auto; padding-left: 16px; border-left: 16px solid var(--c); outline: 0; }
-  .notes li::before { display: none; }
-  .notes p { max-width: none; font-size: 17px; }
-
-  .level-row { grid-template-columns: 1fr; gap: 16px; }
-  /* 甜度冰量：每一項一列，色塊在左、名稱和說明在右，說明不會被拆開 */
-  .level-row ul { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-
-  .level-row li {
-    grid-template-columns: 52px 5.5em 1fr;
-    align-items: center;
-    gap: 0 14px;
+  .hero {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr;
+    padding-bottom: 32px;
   }
 
-  .level-row i { border-width: 3px; }
-  .level-row b { margin: 0; font-size: 20px; }
-  .level-row span { font-size: 17px; line-height: 1.3; white-space: nowrap; }
+  .nav {
+    justify-content: space-between;
+    gap: 8px;
+  }
 
-  .menu-wall { grid-template-columns: 1fr; }
-  .shop-body .button, .delivery-body .button { justify-self: stretch; }
+  .intro {
+    padding: 24px 0 32px;
+  }
 
-  /* 底部聯絡列：像杯套，深色底、粗框的橘色和白色兩格 */
+  .cutaway {
+    --cup-h: clamp(280px, 38vh, 380px);
+    justify-content: flex-start;
+  }
+
+  .rows li {
+    grid-template-columns: 1fr;
+  }
+
+  .level-groups,
+  .photo-block {
+    grid-template-columns: 1fr;
+  }
+
   .quick {
     position: sticky;
     bottom: 0;
     z-index: 1;
     display: grid;
     grid-template-columns: 3fr 2fr;
-    gap: 8px;
-    padding: 8px;
-    background: var(--dark);
+    margin-top: var(--gap);
   }
 
   .quick a {
     display: grid;
     place-items: center;
-    min-height: 56px;
-    border: 3px solid var(--page);
+    min-height: 60px;
     background: var(--orange);
     color: var(--dark);
-    font-size: 20px;
     font-weight: 700;
     text-decoration: none;
-    transition: background var(--move), color var(--move), transform var(--move);
+    transition: background var(--move), transform var(--move);
   }
 
-  .quick a + a { background: var(--page); }
-  .quick a:hover { background: var(--green); }
-  .quick a:focus-visible { outline-color: var(--orange); }
+  .quick a + a {
+    background: var(--dark);
+    color: var(--page);
+  }
+
+  .delivery {
+    padding-top: 40px;
+  }
 }
 
 /* ---------- 動畫：不要的話整段刪掉 ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
-
   /* 打開網頁時，吸管插進杯子，冰塊浮動幾下，珍珠從杯底冒上來 */
   .straw { animation: straw-in 600ms cubic-bezier(0.3, 1.2, 0.5, 1) 200ms both; }
   .cube { animation: float 500ms ease-in-out 800ms 3; }
@@ -401,7 +435,4 @@ a:focus-visible {
   @keyframes rise {
     from { translate: 0 120px; }
   }
-
-  /* 滑過杯子，冰塊再浮動一下 */
-  .cup:hover .cube { animation: float 500ms ease-in-out 1; }
 }

@@ -41,28 +41,18 @@
 
     <div class="sea">
       <!-- 海面的硬邊波浪，純裝飾，不需要修改 -->
-      <svg class="waves" width="100%" height="88" aria-hidden="true" focusable="false">
+      <svg class="waves" width="100%" height="44" aria-hidden="true" focusable="false">
         <defs>
           <path id="crest" d="M0 11Q24 0 48 11T96 11V22H0Z"/>
           <pattern id="wave-0" width="96" height="22" patternUnits="userSpaceOnUse" patternTransform="translate(0 0)"><use href="#crest" fill="#4a9db6"/></pattern>
-          <pattern id="wave-1" width="96" height="22" patternUnits="userSpaceOnUse" patternTransform="translate(48 0)"><use href="#crest" fill="#348aa6"/></pattern>
-          <pattern id="wave-2" width="96" height="22" patternUnits="userSpaceOnUse" patternTransform="translate(0 0)"><use href="#crest" fill="#217593"/></pattern>
-          <pattern id="wave-3" width="96" height="22" patternUnits="userSpaceOnUse" patternTransform="translate(48 0)"><use href="#crest" fill="#17668a"/></pattern>
+          <pattern id="wave-1" width="96" height="22" patternUnits="userSpaceOnUse" patternTransform="translate(48 0)"><use href="#crest" fill="#0f5c78"/></pattern>
         </defs>
         <rect y="0" width="100%" height="22" fill="url(#wave-0)"/>
-        <rect y="22" width="100%" height="66" fill="#4a9db6"/>
+        <rect y="22" width="100%" height="22" fill="#4a9db6"/>
         <rect y="22" width="100%" height="22" fill="url(#wave-1)"/>
-        <rect y="44" width="100%" height="44" fill="#348aa6"/>
-        <rect y="44" width="100%" height="22" fill="url(#wave-2)"/>
-        <rect y="66" width="100%" height="22" fill="#217593"/>
-        <rect y="66" width="100%" height="22" fill="url(#wave-3)"/>
-        <rect y="88" width="100%" height="0" fill="#17668a"/>
       </svg>
       <!-- 【修改】賣什麼：一句話，20 個字以內 -->
       <p class="lead">三間客房，睡醒就聽見浪聲</p>
-
-      <!-- 【修改】地址（共 2 處，這是第 1 處） -->
-      <p>花蓮縣豐濱鄉聽海路 88 號</p>
 
       <!-- 【修改】電話（共 4 處，這是第 1 處）：改 tel: 後面的號碼 -->
       <a class="button" href="tel:030000000">打電話訂房</a>
@@ -71,79 +61,83 @@
 
   <main>
 
-    <!-- ========== 海景照片 ========== -->
-    <!-- 【修改】海景照：用同檔名覆蓋 images/sea.jpg，建議 1600×900；alt 寫照片內容 -->
-    <img class="sea-photo" src="images/sea.jpg" alt="從民宿門口看出去的海岸" width="1600" height="900">
-
     <!-- ========== 房型 ========== -->
     <section class="rooms" id="rooms">
       <h2>房型依看海的程度排列</h2>
-      <!-- 【修改】房型說明：一句話 -->
-      <p class="intro">從最靠近海的那一間開始。價格是一晚的房價，已含早餐。</p>
 
-      <!-- 【修改】房型：照片 images/room-1.jpg 到 room-3.jpg，建議 1200×800。
-           加房間就複製一整個 <li>，不要的刪掉一整個 <li>。
-           窗戶小圖示會依順序顯示海佔窗戶的比例：第一間約七成、第二間約四成、第三間不到一成，
-           旁邊的文字請照實際情況改 -->
-      <ul class="room-list">
-        <li>
-          <img src="images/room-1.jpg" alt="正面海景雙人房" width="1200" height="800" loading="lazy">
-          <div class="room-info">
-            <div class="view-row"><span class="level" aria-hidden="true"></span><p>窗外約七成是海</p></div>
-            <h3>正面海景雙人房</h3>
-            <p class="spec">雙人床 1 張｜約 8 坪｜2 大人 + 加床 1 位</p>
-            <p>落地窗正對海面，陽台放了兩張躺椅。</p>
-            <p class="price"><span>平日 3,200 元</span> <span>假日 4,200 元</span></p>
-          </div>
-        </li>
-        <li>
-          <img src="images/room-2.jpg" alt="側面海景四人房" width="1200" height="800" loading="lazy">
-          <div class="room-info">
-            <div class="view-row"><span class="level" aria-hidden="true"></span><p>窗外約四成是海，斜著看</p></div>
-            <h3>側面海景四人房</h3>
-            <p class="spec">雙人床 2 張｜約 11 坪｜最多 4 人</p>
-            <p>從窗邊斜著可以看到海，適合一家人同住。</p>
-            <p class="price"><span>平日 4,200 元</span> <span>假日 5,400 元</span></p>
-          </div>
-        </li>
-        <li>
-          <img src="images/room-3.jpg" alt="庭園雙人房" width="1200" height="800" loading="lazy">
-          <div class="room-info">
-            <div class="view-row"><span class="level" aria-hidden="true"></span><p>窗外是庭園，看不到海</p></div>
-            <h3>庭園雙人房</h3>
-            <p class="spec">雙人床 1 張｜約 6 坪｜2 人</p>
-            <p>窗外是種了月桃的小庭園，聽得到浪聲但看不到海，價格最實在。</p>
-            <p class="price"><span>平日 2,400 元</span> <span>假日 3,000 元</span></p>
-          </div>
-        </li>
-      </ul>
+      <div class="body-col">
+        <!-- 【修改】房型說明：一句話 -->
+        <p>從最靠近海的那一間開始。價格是一晚的房價，已含早餐。</p>
+
+        <!-- 【修改】海景照：用同檔名覆蓋 images/sea.jpg，建議 1600×900；alt 寫照片內容 -->
+        <img class="wide" src="images/sea.jpg" alt="從民宿門口看出去的海岸" width="1600" height="900" loading="lazy">
+
+        <!-- 【修改】房型：照片 images/room-1.jpg 到 room-3.jpg，建議 1200×800。
+             加房間就複製一整個 <li>，不要的刪掉一整個 <li>。
+             「窗外…」那一行請照實際情況改 -->
+        <ul class="room-list">
+          <li>
+            <img src="images/room-1.jpg" alt="正面海景雙人房" width="1200" height="800" loading="lazy">
+            <div class="room-info">
+              <h3>正面海景雙人房</h3>
+              <p class="strong">窗外約七成是海</p>
+              <p>雙人床 1 張｜約 8 坪｜2 大人 + 加床 1 位</p>
+              <p>落地窗正對海面，陽台放了兩張躺椅。</p>
+              <p class="strong">平日 3,200 元　假日 4,200 元</p>
+            </div>
+          </li>
+          <li>
+            <img src="images/room-2.jpg" alt="側面海景四人房" width="1200" height="800" loading="lazy">
+            <div class="room-info">
+              <h3>側面海景四人房</h3>
+              <p class="strong">窗外約四成是海，斜著看</p>
+              <p>雙人床 2 張｜約 11 坪｜最多 4 人</p>
+              <p>從窗邊斜著可以看到海，適合一家人同住。</p>
+              <p class="strong">平日 4,200 元　假日 5,400 元</p>
+            </div>
+          </li>
+          <li>
+            <img src="images/room-3.jpg" alt="庭園雙人房" width="1200" height="800" loading="lazy">
+            <div class="room-info">
+              <h3>庭園雙人房</h3>
+              <p class="strong">窗外是庭園，看不到海</p>
+              <p>雙人床 1 張｜約 6 坪｜2 人</p>
+              <p>窗外是種了月桃的小庭園，聽得到浪聲但看不到海，價格最實在。</p>
+              <p class="strong">平日 2,400 元　假日 3,000 元</p>
+            </div>
+          </li>
+        </ul>
+      </div>
     </section>
 
     <!-- ========== 早餐 ========== -->
-    <section class="breakfast" id="breakfast">
-      <div class="breakfast-text">
-        <!-- 【修改】早餐：標題、說明和供應時間 -->
-        <h2><span>早餐在海邊的</span><span>長桌吃</span></h2>
-        <p>早餐有現烤吐司、蛋、當季水果和一壺熱茶，也可以事先說要吃素。</p>
-        <p>供應時間是早上 7:30 到 9:30，下雨天移到室內用餐。</p>
-      </div>
+    <section class="breakfast tint" id="breakfast">
+      <!-- 【修改】早餐：標題、說明和供應時間 -->
+      <h2>早餐在海邊的長桌吃</h2>
 
-      <!-- 【修改】早餐照片：用同檔名覆蓋 images/breakfast.jpg，建議 800×600 -->
-      <img src="images/breakfast.jpg" alt="早餐桌" width="800" height="600" loading="lazy">
+      <div class="body-col">
+        <div class="stack">
+          <p>早餐有現烤吐司、蛋、當季水果和一壺熱茶，也可以事先說要吃素。</p>
+          <p>供應時間是早上 7:30 到 9:30，下雨天移到室內用餐。</p>
+        </div>
+
+        <!-- 【修改】早餐照片：用同檔名覆蓋 images/breakfast.jpg，建議 800×600 -->
+        <img class="wide" src="images/breakfast.jpg" alt="早餐桌" width="800" height="600" loading="lazy">
+      </div>
     </section>
 
     <!-- ========== 交通與入住 ========== -->
     <section class="access" id="access">
       <h2>怎麼來，什麼時候進房</h2>
 
-      <div class="access-grid">
+      <div class="body-col">
         <!-- 【修改】入住時間：一行是一項，可以增減 -->
         <div>
           <h3>入住與退房</h3>
           <ul class="times">
             <li><b>入住</b> 下午 3:00 以後</li>
             <li><b>退房</b> 早上 11:00 以前</li>
-            <li><b>櫃檯</b> 晚上 9:00 休息，<span>太晚到請先告訴我們</span></li>
+            <li><b>櫃檯</b> 晚上 9:00 休息，太晚到請先告訴我們</li>
           </ul>
         </div>
 
@@ -179,15 +173,19 @@
     </nav>
 
     <!-- ========== 地址與電話 ========== -->
-    <section class="contact">
-      <!-- 【修改】地址（共 2 處，這是第 2 處） -->
-      <p>花蓮縣豐濱鄉聽海路 88 號</p>
+    <section class="contact tint">
+      <h2>訂房與地址</h2>
 
-      <!-- 【修改】電話（共 4 處，這是第 3、4 處）：tel: 後面和顯示的號碼都要改 -->
-      <a class="phone" href="tel:030000000">03-000-0000</a>
+      <div class="body-col">
+        <!-- 【修改】地址 -->
+        <p class="strong">花蓮縣豐濱鄉聽海路 88 號</p>
 
-      <!-- 【修改】地圖連結（共 2 處，這是第 2 處） -->
-      <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
+        <!-- 【修改】電話（共 4 處，這是第 3、4 處）：tel: 後面和顯示的號碼都要改 -->
+        <a class="phone" href="tel:030000000">03-000-0000</a>
+
+        <!-- 【修改】地圖連結（共 2 處，這是第 2 處） -->
+        <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
+      </div>
     </section>
   </main>
 

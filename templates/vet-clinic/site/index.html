@@ -24,72 +24,23 @@
 </head>
 <body>
 
-  <!-- 狗、貓、兔子的剪影（下方會重複使用，不用修改；尾巴和耳朵另外畫，才能擺動） -->
-  <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
-    <symbol id="dog" viewBox="0 0 200 140">
-      <rect x="28" y="52" width="124" height="58" rx="29" fill="currentColor"/>
-      <rect x="38" y="86" width="24" height="54" rx="12" fill="currentColor"/>
-      <rect x="118" y="86" width="24" height="54" rx="12" fill="currentColor"/>
-      <circle cx="152" cy="48" r="27" fill="currentColor"/>
-      <rect x="160" y="44" width="38" height="26" rx="13" fill="currentColor"/>
-      <ellipse cx="136" cy="24" rx="10" ry="17" transform="rotate(-24 136 24)" fill="currentColor"/>
-      <circle cx="158" cy="42" r="4.5" fill="var(--eye)"/>
-      <circle cx="194" cy="52" r="5" fill="var(--eye)"/>
-    </symbol>
-    <symbol id="cat" viewBox="0 0 200 140">
-      <rect x="36" y="68" width="116" height="48" rx="24" fill="currentColor"/>
-      <rect x="46" y="96" width="19" height="44" rx="9.5" fill="currentColor"/>
-      <rect x="126" y="96" width="19" height="44" rx="9.5" fill="currentColor"/>
-      <circle cx="156" cy="58" r="27" fill="currentColor"/>
-      <path d="M137 44L141 14L160 34ZM156 34L176 14L180 46Z" fill="currentColor" stroke="currentColor" stroke-width="8" stroke-linejoin="round"/>
-      <circle cx="150" cy="58" r="4.5" fill="var(--eye)"/>
-      <circle cx="168" cy="58" r="4.5" fill="var(--eye)"/>
-    </symbol>
-    <symbol id="rabbit" viewBox="0 0 200 140">
-      <circle cx="68" cy="88" r="42" fill="currentColor"/>
-      <rect x="60" y="66" width="92" height="54" rx="27" fill="currentColor"/>
-      <rect x="96" y="108" width="50" height="32" rx="16" fill="currentColor"/>
-      <rect x="36" y="118" width="64" height="22" rx="11" fill="currentColor"/>
-      <circle cx="148" cy="70" r="27" fill="currentColor"/>
-      <circle cx="24" cy="84" r="13" fill="currentColor"/>
-      <circle cx="158" cy="66" r="4.5" fill="var(--eye)"/>
-      <circle cx="172" cy="76" r="4" fill="var(--eye)"/>
-    </symbol>
-  </svg>
-
   <!-- ========== 掛號病歷夾 ========== -->
   <header class="hero">
     <div class="board">
-      <span class="clip" aria-hidden="true"></span>
-
       <div class="card">
+        <span class="clip" aria-hidden="true"></span>
         <!-- 【修改】店名（共 4 處，這是第 3 處） -->
         <h1>毛孩動物醫院</h1>
         <!-- 【修改】賣什麼：一句話，20 個字以內 -->
         <p class="lead">狗、貓、兔與小型動物的家庭醫生</p>
 
-        <!-- 【修改】病歷卡欄位：一個 <div> 是一欄。
-             營業時間（共 2 處，這是第 1 處）、電話（共 4 處，這是第 1 處）、地址（共 2 處，這是第 1 處）、停車 -->
-        <dl class="fields">
-          <div><dt>看診時間</dt><dd>平日 09:00–20:00<br>週六到 18:00，週日到 12:00</dd></div>
-          <div><dt>急診電話</dt><dd><a href="tel:0400000000">04-0000-0000</a></dd></div>
-          <div><dt>地址</dt><dd>台中市毛孩路 66 號</dd></div>
-          <div><dt>停車</dt><dd>門口可臨停，旁邊有收費停車場</dd></div>
-        </dl>
-
-        <div class="actions">
-          <!-- 【修改】電話（共 4 處，這是第 2 處）：改 tel: 後面的號碼和顯示的號碼 -->
-          <a class="button" href="tel:0400000000">撥打 04-0000-0000</a>
-          <!-- 【修改】地圖連結（共 2 處，這是第 1 處）：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
-          <a class="button ghost" href="https://www.google.com/maps" target="_blank" rel="noopener">開啟地圖</a>
-        </div>
+        <!-- 【修改】電話（共 4 處，這是第 1 處）：改 tel: 後面的號碼 -->
+        <a class="button" href="tel:0400000000">打電話掛號</a>
       </div>
-
-      <!-- 【修改】診間照片：用同檔名覆蓋 images/exam.jpg，建議 1200×800 -->
-      <figure class="pinned">
-        <img src="images/exam.jpg" alt="明亮乾淨的診間" width="1200" height="800">
-      </figure>
     </div>
+
+    <!-- 【修改】診間照片：用同檔名覆蓋 images/exam.jpg，建議 1200×800 -->
+    <img class="hero-photo" src="images/exam.jpg" alt="明亮乾淨的診間" width="1200" height="800">
   </header>
 
   <main>
@@ -98,106 +49,88 @@
     <section class="species">
       <h2>依物種分區看診</h2>
 
-      <!-- 【修改】物種資料夾：一個 <li> 是一種動物。
+      <!-- 【修改】物種：一個 <li> 是一種動物。
            狗和貓有照片（images/dog.jpg、cat.jpg，建議 800×800），兔子沒有，不需要的可以整個刪掉 -->
       <ul class="folders">
-        <li class="folder">
+        <li>
+          <img src="images/dog.jpg" alt="趴著休息的狗" width="800" height="800" loading="lazy">
           <h3>狗</h3>
-          <div class="folder-body">
-            <img class="pic" src="images/dog.jpg" alt="趴著休息的狗" width="800" height="800" loading="lazy">
-            <ul class="items">
-              <li>健康檢查與預防注射</li>
-              <li>體內外寄生蟲預防</li>
-              <li>皮膚、耳朵與眼睛檢查</li>
-              <li>牙齒檢查與洗牙</li>
-              <li>絕育手術與一般外科</li>
-            </ul>
-            <svg class="pet" viewBox="0 0 200 140" aria-hidden="true"><use href="#dog"/><path class="tail" d="M32 66C10 62 8 40 18 26" fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round"/></svg>
-          </div>
+          <ul class="items">
+            <li>健康檢查與預防注射</li>
+            <li>體內外寄生蟲預防</li>
+            <li>皮膚、耳朵與眼睛檢查</li>
+            <li>牙齒檢查與洗牙</li>
+            <li>絕育手術與一般外科</li>
+          </ul>
         </li>
-        <li class="folder">
+        <li>
+          <img src="images/cat.jpg" alt="窗邊的貓" width="800" height="800" loading="lazy">
           <h3>貓</h3>
-          <div class="folder-body">
-            <img class="pic" src="images/cat.jpg" alt="窗邊的貓" width="800" height="800" loading="lazy">
-            <ul class="items">
-              <li>健康檢查與預防注射</li>
-              <li>體內外寄生蟲預防</li>
-              <li>腎臟、泌尿與口腔檢查</li>
-              <li>絕育手術</li>
-              <li>貓專用的安靜候診區</li>
-            </ul>
-            <svg class="pet" viewBox="0 0 200 140" aria-hidden="true"><use href="#cat"/><path class="tail" d="M40 86C6 92 0 44 26 38" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round"/></svg>
-          </div>
+          <ul class="items">
+            <li>健康檢查與預防注射</li>
+            <li>體內外寄生蟲預防</li>
+            <li>腎臟、泌尿與口腔檢查</li>
+            <li>絕育手術</li>
+            <li>貓專用的安靜候診區</li>
+          </ul>
         </li>
-        <li class="folder">
+        <li>
           <h3>兔與小型動物</h3>
-          <div class="folder-body">
-            <ul class="items">
-              <li>兔子、天竺鼠、倉鼠、鼬獾的一般門診</li>
-              <li>牙齒與腸胃檢查</li>
-              <li>飼養環境與飲食諮詢</li>
-              <li>異寵請先來電，確認當天有獸醫師可看診</li>
-            </ul>
-            <svg class="pet" viewBox="0 0 200 140" aria-hidden="true"><use href="#rabbit"/><g class="ear"><ellipse cx="140" cy="26" rx="9" ry="29" transform="rotate(-10 140 26)" fill="currentColor"/></g><g class="ear"><ellipse cx="162" cy="28" rx="9" ry="27" transform="rotate(12 162 28)" fill="currentColor"/></g></svg>
-          </div>
+          <ul class="items">
+            <li>兔子、天竺鼠、倉鼠、鼬獾的一般門診</li>
+            <li>牙齒與腸胃檢查</li>
+            <li>飼養環境與飲食諮詢</li>
+            <li>異寵請先來電，確認當天有獸醫師可看診</li>
+          </ul>
         </li>
       </ul>
     </section>
 
     <!-- ========== 預防針時程 ========== -->
     <section class="vaccine" id="vaccine">
-      <div class="vaccine-head">
-        <h2>預防針，什麼時候打</h2>
-        <p>下面是常見的施打時間，每隻動物的健康狀況不同，實際時程由獸醫師看診後決定。第一次來請帶之前的施打紀錄。</p>
-      </div>
+      <h2>預防針，什麼時候打</h2>
+      <p>下面是常見的施打時間，每隻動物的健康狀況不同，實際時程由獸醫師看診後決定。第一次來請帶之前的施打紀錄。</p>
 
-      <!-- 【修改】時程：一個 <li> 是一個刻度，可增減；刻度之間距離相同，不需要計算 -->
-      <div class="ruler-row">
-        <h3>幼犬</h3>
-        <ol class="ruler">
-          <li><b>6 到 8 週</b><span>第一次綜合疫苗</span></li>
-          <li><b>10 到 12 週</b><span>第二次綜合疫苗</span></li>
-          <li><b>14 到 16 週</b><span>第三次綜合疫苗與狂犬病疫苗</span></li>
-          <li><b>1 歲</b><span>追加一次</span></li>
-          <li><b>之後每年</b><span>回診追加與健康檢查</span></li>
-        </ol>
-      </div>
-      <div class="ruler-row">
-        <h3>幼貓</h3>
-        <ol class="ruler">
-          <li><b>8 週</b><span>第一次綜合疫苗</span></li>
-          <li><b>12 週</b><span>第二次綜合疫苗</span></li>
-          <li><b>16 週</b><span>第三次綜合疫苗與狂犬病疫苗</span></li>
-          <li><b>1 歲</b><span>追加一次</span></li>
-          <li><b>之後每年</b><span>回診追加與健康檢查</span></li>
-        </ol>
+      <!-- 【修改】時程：一個 <li> 是一個時間點，可增減 -->
+      <div class="schedules">
+        <div>
+          <h3>幼犬</h3>
+          <ol class="steps">
+            <li><b>6 到 8 週</b><span>第一次綜合疫苗</span></li>
+            <li><b>10 到 12 週</b><span>第二次綜合疫苗</span></li>
+            <li><b>14 到 16 週</b><span>第三次綜合疫苗與狂犬病疫苗</span></li>
+            <li><b>1 歲</b><span>追加一次</span></li>
+            <li><b>之後每年</b><span>回診追加與健康檢查</span></li>
+          </ol>
+        </div>
+        <div>
+          <h3>幼貓</h3>
+          <ol class="steps">
+            <li><b>8 週</b><span>第一次綜合疫苗</span></li>
+            <li><b>12 週</b><span>第二次綜合疫苗</span></li>
+            <li><b>16 週</b><span>第三次綜合疫苗與狂犬病疫苗</span></li>
+            <li><b>1 歲</b><span>追加一次</span></li>
+            <li><b>之後每年</b><span>回診追加與健康檢查</span></li>
+          </ol>
+        </div>
       </div>
     </section>
 
-    <!-- ========== 手機底部的聯絡列 ==========
-         只在手機出現：往下捲時貼在畫面底部，捲到看診時間就讓開。不需要就刪掉整段 <nav> -->
-    <nav class="quick" aria-label="快速聯絡">
-      <!-- 【修改】電話（共 4 處，這是第 3 處） -->
-      <a href="tel:0400000000">撥打急診電話</a>
-      <!-- 【修改】地圖連結（共 2 處，這是第 2 處） -->
-      <a href="https://www.google.com/maps" target="_blank" rel="noopener">看地圖</a>
-    </nav>
-
     <!-- ========== 看診時間與初診準備 ========== -->
     <section class="visit" id="visit">
-      <div class="paper">
+      <div class="visit-block">
         <h2>看診時間</h2>
-        <!-- 【修改】營業時間（共 2 處，這是第 2 處）：休診日在 <li> 加上 class="closed" -->
+        <!-- 【修改】營業時間：一行 <li> 是一種時段，可以增減 -->
         <ul class="week">
           <li><b>週一到週五</b> <span>09:00–12:00、14:00–20:00</span></li>
           <li><b>週六</b> <span>09:00–12:00、14:00–18:00</span></li>
           <li><b>週日</b> <span>09:00–12:00</span></li>
-          <li class="closed"><b>國定假日</b> <span>請先來電詢問</span></li>
+          <li><b>國定假日</b> <span>請先來電詢問</span></li>
         </ul>
         <p>門診採現場掛號，也可以先來電預約。急診請先打電話，讓我們準備好再到院。</p>
       </div>
 
-      <div class="paper">
+      <div class="visit-block">
         <h2>初診請帶</h2>
         <!-- 【修改】初診準備：一個 <li> 是一項，可增減 -->
         <ul class="check">
@@ -206,10 +139,33 @@
           <li>貓和小型動物請放進提籠，狗請繫上牽繩</li>
           <li>如果要檢查或手術，請依電話中的說明決定是否禁食</li>
         </ul>
-        <!-- 【修改】電話（共 4 處，這是第 4 處）：tel: 後面和顯示的號碼都要改 -->
+      </div>
+    </section>
+
+    <!-- ========== 手機底部的聯絡列 ==========
+         只在手機出現：往下捲時貼在畫面底部，捲到地址與電話就讓開。不需要就刪掉整段 <nav> -->
+    <nav class="quick" aria-label="快速聯絡">
+      <!-- 【修改】電話（共 4 處，這是第 2 處） -->
+      <a href="tel:0400000000">撥打急診電話</a>
+      <!-- 【修改】地圖連結（共 2 處，這是第 1 處）：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
+      <a href="https://www.google.com/maps" target="_blank" rel="noopener">看地圖</a>
+    </nav>
+
+    <!-- ========== 地址與電話 ========== -->
+    <section class="contact" id="contact">
+      <div class="visit-block">
+        <h2>地址與電話</h2>
+        <!-- 【修改】地址 -->
+        <p class="address">台中市毛孩路 66 號</p>
+        <!-- 【修改】電話（共 4 處，這是第 3、4 處）：tel: 後面和顯示的號碼都要改 -->
         <p><a class="phone" href="tel:0400000000">04-0000-0000</a></p>
-        <!-- 【修改】地址（共 2 處，這是第 2 處） -->
-        <p>台中市毛孩路 66 號</p>
+      </div>
+
+      <div class="visit-block">
+        <!-- 【修改】停車與交通方式 -->
+        <p>門口可臨停，旁邊有收費停車場。</p>
+        <!-- 【修改】地圖連結（共 2 處，這是第 2 處） -->
+        <p><a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">開啟地圖</a></p>
       </div>
     </section>
   </main>

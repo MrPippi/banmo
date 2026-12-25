@@ -26,14 +26,7 @@
 
   <!-- ========== 店名與首屏 ========== -->
   <header class="hero">
-    <!-- 下面三層是裝飾：髒磁磚、擦過的亮邊、乾淨的磁磚，不用改 -->
-    <div class="dirt" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-    <div class="wipe" aria-hidden="true"></div>
-    <div class="clean" aria-hidden="true"></div>
-    <svg class="star s1" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0C22 12 28 18 40 20 28 22 22 28 20 40 18 28 12 22 0 20 12 18 18 12 20 0Z"/></svg>
-    <svg class="star s2" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0C22 12 28 18 40 20 28 22 22 28 20 40 18 28 12 22 0 20 12 18 18 12 20 0Z"/></svg>
-
-    <div class="hero-in">
+    <div class="hero-text">
       <nav class="nav" aria-label="主選單">
         <a href="#prices">價格</a>
         <a href="#plans">方案</a>
@@ -41,18 +34,17 @@
         <a href="#contact">聯絡</a>
       </nav>
 
-      <div class="hero-text">
+      <div class="hero-main">
         <!-- 【修改】店名（共 4 處，這是第 3 處）和賣什麼 -->
         <h1>亮晶晶居家清潔</h1>
         <p class="lead">住家定期清潔、單次清潔、年前大掃除，依坪數計價。</p>
-        <div class="buttons">
-          <!-- 【修改】電話（共 3 處，這是第 1 處）：改 tel: 後面的號碼，也改畫面上的號碼 -->
-          <a class="button" href="tel:0400000000">電話預約 04-0000-0000</a>
-          <!-- 【修改】LINE 連結：貼上你的 LINE 官方帳號網址 -->
-          <a class="button line" href="https://line.me/ti/p/~example">LINE 詢價</a>
-        </div>
+        <!-- 【修改】電話（共 3 處，這是第 1 處）：改 tel: 後面的號碼，也改畫面上的號碼 -->
+        <a class="button" href="tel:0400000000">電話預約 04-0000-0000</a>
       </div>
+    </div>
 
+    <!-- 照片旁的斜條是裝飾，不用改 -->
+    <div class="hero-art">
       <!-- 【修改】首屏照片：用同檔名覆蓋 images/room.jpg，建議 1600×900；alt 寫照片內容 -->
       <img class="hero-photo" src="images/room.jpg" alt="清潔完成後明亮的客廳" width="1600" height="900">
     </div>
@@ -64,9 +56,9 @@
     <section class="prices" id="prices">
       <h2>依坪數計價，先講清楚</h2>
 
-      <!-- 【修改】價目：一個 <li> 是一個坪數級距，複製就能增加（最多 7 列，階梯會自己排好）。
+      <!-- 【修改】價目：一個 <li> 是一個坪數級距，複製就能增加。
            括號內依序是：坪數、人數與時數、價格 -->
-      <ul class="stairs">
+      <ul class="price-list">
         <li><b>10 坪以下</b><span>2 人 3 小時</span><strong>2,800 元</strong></li>
         <li><b>11 到 20 坪</b><span>2 人 4 小時</span><strong>3,800 元</strong></li>
         <li><b>21 到 30 坪</b><span>2 人 5 小時</span><strong>4,800 元</strong></li>
@@ -144,23 +136,25 @@
       <!-- 【修改】電話（共 3 處，這是第 2 處） -->
       <a href="tel:0400000000">電話預約</a>
       <!-- 【修改】地圖連結（共 2 處，這是第 1 處）：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
-      <a class="line" href="https://www.google.com/maps" target="_blank" rel="noopener">看地圖</a>
+      <a href="https://www.google.com/maps" target="_blank" rel="noopener">看地圖</a>
     </nav>
 
     <!-- ========== 聯絡與預約須知 ========== -->
     <section class="contact" id="contact">
-      <div class="wipe" aria-hidden="true"></div>
-      <div class="clean" aria-hidden="true"></div>
+      <h2>預約請先聯絡</h2>
 
-      <div class="contact-in">
+      <div class="contact-cols">
         <div class="contact-main">
-          <h2>預約請先聯絡</h2>
           <!-- 【修改】地址與服務範圍 -->
           <p>台中市亮晶路 66 號 1 樓<br>服務範圍：台中市區與周邊，外縣市請來電詢問。</p>
           <!-- 【修改】電話（共 3 處，這是第 3 處）：tel: 後面和顯示的號碼都要改 -->
           <a class="phone" href="tel:0400000000">04-0000-0000</a>
-          <!-- 【修改】地圖連結（共 2 處，這是第 2 處） -->
-          <a class="button line" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
+          <p class="links">
+            <!-- 【修改】LINE 連結：貼上你的 LINE 官方帳號網址 -->
+            <a class="button" href="https://line.me/ti/p/~example">LINE 詢價</a>
+            <!-- 【修改】地圖連結（共 2 處，這是第 2 處） -->
+            <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
+          </p>
         </div>
 
         <!-- 【修改】營業時間與預約須知 -->
@@ -174,13 +168,14 @@
           </ul>
         </div>
       </div>
-
-      <footer class="footer">
-        <!-- 【修改】店名（共 4 處，這是第 4 處） -->
-        <p>亮晶晶居家清潔</p>
-      </footer>
     </section>
   </main>
+
+  <!-- ========== 頁尾 ========== -->
+  <footer class="footer">
+    <!-- 【修改】店名（共 4 處，這是第 4 處） -->
+    <p>亮晶晶居家清潔</p>
+  </footer>
 
 </body>
 </html>

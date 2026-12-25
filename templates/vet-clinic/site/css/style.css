@@ -5,11 +5,11 @@
    改冒號後面的值就好，整個網頁會一起變。
    ================================================== */
 :root {
-  --page: #e3efe2;      /* 網頁底色、病歷卡欄位底色 */
-  --ink: #1f3326;       /* 文字、病歷夾板、深色資料夾 */
-  --green: #2e7d4f;     /* 欄位名稱、狗的資料夾（上面的字用白色） */
-  --yellow: #ffc857;    /* 夾子、按鈕、貓的資料夾 */
-  --paper: #ffffff;     /* 病歷卡紙張、白色區塊 */
+  --page: #f6faf5;      /* 網頁底色、病歷卡紙張 */
+  --ink: #1f3326;       /* 文字 */
+  --green: #2e7d4f;     /* 主色：病歷夾板、按鈕、頁尾（上面的字用白色） */
+  --yellow: #ffc857;    /* 夾子 */
+  --soft: #e3efe2;      /* 預防針那一段的淡底色 */
 }
 
 /* ==================================================
@@ -18,585 +18,292 @@
 
 /* ---------- 共用 ---------- */
 :root {
-  --side: clamp(20px, 4vw, 64px);       /* 左右留白 */
-  --gap: clamp(72px, 9vw, 136px);       /* 區塊間距 */
-  --title: clamp(32px, 4.2vw, 58px);
-  --large: clamp(22px, 2vw, 28px);
-  --eye: var(--page);                   /* 剪影的眼睛顏色（各資料夾會自己換） */
-  --move: 180ms ease-out;               /* 滑過、按下的變化速度 */
+  /* 整頁只有五種字級：店名、段落標題、小標、內文、註記 */
+  --name: clamp(40px, 4vw, 60px);
+  --title: clamp(30px, 3.2vw, 44px);
+  --large: 24px;
+  --body: 18px;
+  --small: 16px;
+
+  --side: max(24px, 5vw, (100vw - 1200px) / 2);  /* 左右留白，內容最寬 1200px */
+  --gap: clamp(72px, 9vw, 120px);                /* 區塊間距 */
+  --move: 180ms ease-out;                        /* 滑過、按下的變化速度 */
 }
+
 * { box-sizing: border-box; }
-html {
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-}
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
 body {
   margin: 0;
   background: var(--page);
   color: var(--ink);
   font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC",
     "Noto Sans CJK TC", system-ui, sans-serif;
-  font-size: 18px;
-  line-height: 1.75;
+  font-size: var(--body);
+  line-height: 1.8;
 }
-h1, h2, h3, p, ul, ol, dl, dd, figure {
-  margin: 0;
-  padding: 0;
-}
+
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+
+/* 最後一行不要只剩一個字 */
+p { text-wrap: pretty; }
+
+h1, h2, h3, .lead { text-wrap: balance; }
+
 ul, ol { list-style: none; }
-h1, h2 {
-  line-height: 1.2;
-  text-wrap: balance;
+
+h2 {
+  font-size: var(--title);
+  line-height: 1.3;
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
-h2 { font-size: var(--title); }
-h3 {
-  font-size: var(--large);
-  line-height: 1.3;
-}
-p { text-wrap: pretty; }
+
+h3 { font-size: var(--large); line-height: 1.4; }
+
 img {
   display: block;
   width: 100%;
   height: auto;
   object-fit: cover;
 }
+
 a { color: inherit; }
-a:focus-visible {
-  outline: 3px solid var(--yellow);
-  outline-offset: 3px;
+
+a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* 首屏以下每一段都用同樣的留白和同一條左邊線 */
+section {
+  display: grid;
+  gap: 40px;
+  padding: var(--gap) var(--side);
 }
-.defs { position: absolute; }
+
 .button {
   display: inline-block;
-  padding: 14px 28px;
-  border-radius: 12px;
-  background: var(--yellow);
-  color: var(--ink);
+  padding: 12px 28px;
+  background: var(--green);
+  color: #ffffff;
   font-weight: 700;
   text-decoration: none;
-  white-space: nowrap;
-  transition: background var(--move), color var(--move), transform var(--move);
+  transition: background var(--move), transform var(--move);
 }
-.button:hover {
-  background: var(--green);
-  color: var(--paper);
-}
-.button.ghost { background: var(--page); }
-.button.ghost:hover {
-  background: var(--ink);
-  color: var(--paper);
-}
+
+.button:hover { background: var(--ink); }
+
 .button:active,
 .quick a:active { transform: translateY(2px); }
 
 /* ---------- 掛號病歷夾 ---------- */
 .hero {
   display: grid;
-  align-items: center;
-  min-height: min(900px, 100svh);
-  padding: 72px var(--side) 40px;
+  grid-template-columns: 1fr 1fr;
+  min-height: max(640px, 100vh);
 }
+
+/* 左邊綠色夾板，夾著一張白紙 */
 .board {
+  display: grid;
+  place-items: center;
+  padding: 64px var(--side) 64px var(--side);
+  background: var(--green);
+}
+
+.card {
   position: relative;
   display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: clamp(24px, 3.4vw, 56px);
+  justify-items: start;
+  gap: 20px;
   width: 100%;
-  max-width: 1360px;
-  margin: 0 auto;
-  padding: clamp(24px, 3.4vw, 56px);
-  padding-top: clamp(48px, 5vw, 80px);
-  border-radius: 28px;
-  background: var(--ink);
+  max-width: 560px;
+  padding: 72px 48px 56px;
+  background: var(--page);
 }
+
+/* 夾在紙上緣的黃色夾子 */
 .clip {
   position: absolute;
+  top: -20px;
   left: 50%;
-  top: -28px;
-  width: 200px;
-  height: 64px;
-  margin-left: -100px;
-  border-radius: 14px;
+  width: 120px;
+  height: 40px;
+  margin-left: -60px;
+  border-radius: 8px;
   background: var(--yellow);
 }
+
 .clip::after {
   content: "";
   position: absolute;
+  top: 12px;
   left: 50%;
-  top: 18px;
-  width: 120px;
-  height: 14px;
-  margin-left: -60px;
-  border-radius: 7px;
+  width: 56px;
+  height: 12px;
+  margin-left: -28px;
+  border-radius: 6px;
   background: var(--ink);
 }
-.card {
-  padding: clamp(24px, 3vw, 48px);
-  border-radius: 14px;
-  background: var(--paper);
-}
-.card h1 {
-  font-size: clamp(42px, 5.6vw, 84px);
-  letter-spacing: -0.02em;
-}
-.lead {
-  margin-top: 8px;
-  font-size: clamp(20px, 1.8vw, 26px);
-  font-weight: 700;
-}
-.fields {
-  display: grid;
-  gap: 10px;
-  margin-top: 28px;
-}
-.fields div {
-  display: grid;
-  grid-template-columns: 7em 1fr;
-  align-items: stretch;
-  border-radius: 10px;
-  background: var(--page);
-  overflow: hidden;
-}
-.fields dt {
-  display: grid;
-  align-items: center;
-  padding: 10px 16px;
-  background: var(--green);
-  color: var(--paper);
-  font-weight: 700;
-  white-space: nowrap;
-}
-.fields dd {
-  padding: 10px 16px;
-  font-weight: 700;
-}
-.fields a {
-  display: inline-block;
-  min-height: 44px;
-  line-height: 44px;
-  margin: -10px 0;
-  white-space: nowrap;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 6px;
-  font-size: 1.2em;
-  transition: text-decoration-thickness var(--move), color var(--move);
-}
-.fields a:hover {
-  color: var(--green);
-  text-decoration-thickness: 4px;
-}
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 28px;
-}
-.card .button.ghost {
-  border: 3px solid var(--ink);
-  padding: 11px 25px;
-}
-.pinned {
-  position: relative;
-  align-self: stretch;
-  min-height: 320px;
-  border-radius: 10px;
-  overflow: hidden;
-  background: var(--paper);
-  padding: 14px;
-}
-.pinned img {
-  height: 100%;
-  border-radius: 4px;
+
+h1 {
+  font-size: var(--name);
+  line-height: 1.15;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
+.lead { font-size: var(--large); font-weight: 700; line-height: 1.5; }
+
+.hero-photo { height: 100%; min-height: 0; }
+
 /* ---------- 看診物種 ---------- */
-.species { padding: var(--gap) var(--side); }
 .folders {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: clamp(20px, 2.6vw, 40px);
-  margin-top: clamp(32px, 4vw, 56px);
+  gap: 16px 40px;
 }
-.folder {
-  display: flex;
-  flex-direction: column;
-  --tab: var(--green);
-  --on: var(--paper);
-  --eye: var(--green);
+
+/* 三欄的照片、標題、清單各自對齊；兔子沒有照片，就從第二列開始 */
+.folders > li {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  gap: 0;
 }
-.folder:nth-child(2) {
-  --tab: var(--yellow);
-  --on: var(--ink);
-}
-.folder:nth-child(3) {
-  --tab: var(--ink);
-  --on: var(--paper);
-}
-.folder h3 {
-  align-self: flex-start;
-  padding: 10px 28px 8px;
-  border-radius: 16px 16px 0 0;
-  background: var(--tab);
-  color: var(--on);
-}
-.folder:nth-child(2) h3 { margin-left: 24px; }
-.folder:nth-child(3) h3 { margin-left: 48px; }
-.folder-body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 20px;
-  padding: 28px;
-  border-radius: 0 20px 20px 20px;
-  background: var(--tab);
-  color: var(--on);
-}
-.folder:nth-child(2) .folder-body { border-top-left-radius: 20px; }
-.folder:nth-child(3) .folder-body { border-top-left-radius: 20px; }
-.pic {
-  aspect-ratio: 5 / 3;
-  border-radius: 10px;
-}
-.items li {
-  position: relative;
-  padding: 3px 0 3px 22px;
-}
-.items li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 13px;
-  width: 10px;
-  height: 10px;
-  border-radius: 3px;
-  background: currentColor;
-}
-.pet {
-  width: 64%;
-  height: auto;
-  margin-top: auto;
-  align-self: flex-end;
-  overflow: visible;
-  color: var(--on);
-  opacity: 0.9;
-}
-.folder:nth-child(3) .pet { width: 84%; }
+
+.folders > li:not(:has(img)) h3 { grid-row: 2; }
+
+.folders > li:not(:has(img)) .items { grid-row: 3; }
+
+.folders img { aspect-ratio: 4 / 3; margin-bottom: 20px; }
+
+.folders h3 { margin-bottom: 8px; }
+
+.items li { padding: 3px 0; }
 
 /* ---------- 預防針時程 ---------- */
-.vaccine {
-  padding: var(--gap) var(--side);
-  background: var(--paper);
-}
-.vaccine-head {
+.vaccine { background: var(--soft); }
+
+.vaccine > p { max-width: 40em; }
+
+.schedules {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  align-items: end;
-  gap: 24px clamp(32px, 6vw, 96px);
-  margin-bottom: clamp(32px, 5vw, 64px);
+  gap: 40px 80px;
 }
-.ruler-row {
+
+.schedules h3 { margin-bottom: 12px; }
+
+.steps li {
   display: grid;
   grid-template-columns: 7em 1fr;
-  gap: 24px;
-  padding: 28px 0;
-}
-.ruler-row h3 {
-  align-self: start;
+  gap: 4px 20px;
   padding: 6px 0;
-  border-radius: 12px;
-  background: var(--green);
-  color: var(--paper);
-  text-align: center;
 }
-.ruler {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-}
-.ruler::before {
-  content: "";
-  position: absolute;
-  left: 14px;
-  right: 0;
-  top: 11px;
-  height: 6px;
-  background: var(--ink);
-}
-.ruler li {
-  position: relative;
-  display: grid;
-  align-content: start;
-  gap: 4px;
-  padding: 56px 20px 0 0;
-}
-.ruler li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 28px;
-  aspect-ratio: 1;
-  border: 6px solid var(--ink);
-  border-radius: 50%;
-  background: var(--yellow);
-}
-.ruler b {
-  font-size: 1.2em;
-  white-space: nowrap;
-}
-.ruler span { line-height: 1.55; }
 
 /* ---------- 看診時間與初診準備 ---------- */
-.visit {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(20px, 3vw, 48px);
-  padding: var(--gap) var(--side);
-}
-.paper {
-  padding: clamp(24px, 3vw, 48px);
-  border-left: 14px solid var(--green);
-  border-radius: 6px 20px 20px 6px;
-  background: var(--paper);
-}
-.paper h2 {
-  margin-bottom: 20px;
-  font-size: clamp(30px, 3.2vw, 44px);
-}
-.week li {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0 16px;
-  padding: 10px 14px;
-  margin-bottom: 8px;
-  border-radius: 10px;
-  background: var(--page);
-}
-.week span {
-  font-weight: 700;
-  white-space: nowrap;
-}
-.week .closed span { font-weight: 400; }
-.paper > p { margin-top: 16px; }
-.check li {
-  position: relative;
-  padding: 8px 0 8px 36px;
-}
-.check li::before {
-  content: "";
-  position: absolute;
-  left: 2px;
-  top: 17px;
-  width: 18px;
-  height: 18px;
-  border: 4px solid var(--green);
-  border-radius: 5px;
-}
+.visit,
+.contact { grid-template-columns: 1fr 1fr; gap: 40px 80px; }
+
+.visit-block { display: grid; gap: 16px; align-content: start; justify-items: start; }
+
+.week { display: grid; gap: 4px; }
+
+.week li { display: grid; grid-template-columns: 7em 1fr; gap: 0 12px; }
+
+.check li { padding: 4px 0; }
+
+.address { font-size: var(--large); font-weight: 700; line-height: 1.4; }
+
 .phone {
   display: inline-block;
-  min-height: 44px;
-  margin-top: 8px;
-  font-size: clamp(30px, 3vw, 42px);
+  padding: 8px 0;
+  font-size: var(--large);
   font-weight: 700;
-  white-space: nowrap;
+  line-height: 1.4;
   text-decoration: none;
-  border-bottom: 6px solid var(--yellow);
-  transition: border-color var(--move), color var(--move);
+  transition: color var(--move);
 }
-.phone:hover {
-  border-bottom-color: var(--green);
-  color: var(--green);
-}
+
+.phone:hover { color: var(--green); text-decoration: underline; text-decoration-thickness: 2px; }
 
 /* ---------- 手機底部的聯絡列（電腦不顯示） ---------- */
 .quick { display: none; }
 
+/* ---------- 頁尾 ---------- */
 .footer {
-  padding: 40px var(--side);
-  font-size: var(--large);
+  padding: 20px var(--side);
+  background: var(--green);
+  color: #ffffff;
   font-weight: 700;
-  background: var(--ink);
-  color: var(--paper);
-  text-align: center;
 }
 
 /* ---------- 平板 ---------- */
 @media (max-width: 1000px) {
-  .hero { min-height: 0; }
-  .board { grid-template-columns: 1fr; }
-  .pinned {
-    min-height: 0;
-    aspect-ratio: 3 / 2;
-  }
-  .folders {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
-  .folder-body {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: start;
-  }
-  .pet,
-  .folder:nth-child(3) .pet {
-    grid-column: 1 / -1;
-    width: min(320px, 70%);
-  }
-  .vaccine-head,
-  .visit { grid-template-columns: 1fr; }
-  .ruler-row {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-  .ruler-row h3 {
-    justify-self: start;
-    padding: 6px 28px;
-  }
+  .hero { grid-template-columns: 1fr; min-height: 0; }
+
+  .hero-photo { aspect-ratio: 3 / 2; height: auto; }
+
+  .folders { grid-template-columns: 1fr 1fr; }
+
+  .schedules,
+  .visit,
+  .contact { grid-template-columns: 1fr; }
 }
 
 /* ---------- 手機 ---------- */
-@media (max-width: 600px) {
-  body { font-size: 17px; }
-  .hero { padding-top: 48px; }
-  .board { padding: 20px 14px 14px; }
-  .card { padding: 24px 18px; }
-  .fields div { grid-template-columns: 5.5em 1fr; }
-  .fields dt,
-  .fields dd { padding: 8px 12px; }
-  .actions .button {
-    flex: 1 1 auto;
-    text-align: center;
-  }
-  /* 物種卡：照片在左、項目在右，剪影縮小放右下，不重複佔高度 */
-  .folder-body {
-    grid-template-columns: 34% 1fr;
-    gap: 4px 16px;
-    padding: 16px;
-  }
-  .pic {
-    grid-column: 1;
-    grid-row: 1 / 3;
-    aspect-ratio: 1;
-  }
-  .items { grid-column: 2; grid-row: 1; }
-  .pet,
-  .folder:nth-child(3) .pet {
-    grid-column: 2;
-    grid-row: 2;
-    justify-self: end;
-    width: 104px;
-  }
-  .folder:nth-child(3) .folder-body { grid-template-columns: 1fr 104px; }
-  .folder:nth-child(3) .items { grid-column: 1; grid-row: 1; }
-  .folder:nth-child(3) .pet { grid-column: 2; grid-row: 1; align-self: end; }
-  .folders { gap: 20px; }
-  .folder:nth-child(2) h3 { margin-left: 0; }
-  .folder:nth-child(3) h3 { margin-left: 0; }
-  /* 刻度改成由上往下排 */
-  .ruler {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-  .ruler::before {
-    left: 11px;
-    right: auto;
-    top: 0;
-    bottom: 0;
-    width: 6px;
-    height: auto;
-  }
-  .ruler li { padding: 0 0 0 52px; }
-  /* 底部聯絡列：像病歷夾板，深色底、黃色按鈕 */
+@media (max-width: 700px) {
+  /* 首屏至少一個畫面高，手機底部的聯絡列才不會一開始就和首屏按鈕重複 */
+  .hero { min-height: 100vh; grid-template-rows: auto minmax(240px, 1fr); }
+
+  .board { padding: 48px 24px 32px; }
+
+  .card { padding: 56px 24px 32px; }
+
+  .hero-photo { height: 0; min-height: 100%; aspect-ratio: auto; }
+
+  section { gap: 28px; }
+
+  .folders { grid-template-columns: 1fr; gap: 32px; }
+
+  .folders > li { display: block; }
+
+  .folders img { aspect-ratio: 16 / 9; margin-bottom: 12px; }
+
+  .steps li { grid-template-columns: 6.5em 1fr; gap: 4px 12px; }
+
+  .week li { grid-template-columns: 6.5em 1fr; }
+
   .quick {
     position: sticky;
     bottom: 0;
     z-index: 1;
     display: grid;
     grid-template-columns: 3fr 2fr;
-    gap: 8px;
-    padding: 8px 12px;
-    background: var(--ink);
   }
+
   .quick a {
     display: grid;
     place-items: center;
     min-height: 56px;
-    border-radius: 12px;
-    background: var(--yellow);
-    color: var(--ink);
+    background: var(--green);
+    color: #ffffff;
     font-weight: 700;
     text-decoration: none;
     transition: background var(--move), color var(--move), transform var(--move);
   }
-  .quick a + a {
-    background: var(--page);
-  }
-  .paper {
-    border-left-width: 10px;
-    padding: 24px 18px;
-  }
-  .week li { display: block; }
+
+  .quick a + a { background: var(--ink); }
 }
 
 /* ---------- 動畫：不要的話整段刪掉 ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
+  html { scroll-behavior: smooth; }
 
-  .tail {
-    transform-box: fill-box;
-    transform-origin: 100% 100%;
-  }
+  /* 打開網頁時，夾子從上面「啪」一聲夾到紙上 */
+  .clip { animation: clamp 500ms cubic-bezier(0.3, 1.4, 0.5, 1) both; }
 
-  .ear {
-    transform-box: fill-box;
-    transform-origin: 50% 100%;
-  }
-
-  /* 滑鼠經過資料夾，狗和貓搖尾巴、兔子動耳朵 */
-  .folder:hover .tail {
-    animation: wag 500ms ease-in-out 3;
-  }
-
-  .folder:hover .ear {
-    animation: twitch 500ms ease-in-out 2;
-  }
-
-  /* 捲到資料夾時，也會自己動一下（瀏覽器支援才有） */
-  @supports (animation-timeline: view()) {
-    .tail {
-      animation: wag linear both;
-      animation-timeline: view();
-      animation-range: entry 30% entry 100%;
-    }
-
-    .ear {
-      animation: twitch linear both;
-      animation-timeline: view();
-      animation-range: entry 30% entry 100%;
-    }
-
-    .ear + .ear {
-      animation-range: entry 40% entry 100%;
-    }
-  }
-
-  @keyframes wag {
-    0%, 100% { transform: rotate(0); }
-    20% { transform: rotate(16deg); }
-    40% { transform: rotate(-12deg); }
-    60% { transform: rotate(14deg); }
-    80% { transform: rotate(-8deg); }
-  }
-
-  @keyframes twitch {
-    0%, 100% { transform: rotate(0); }
-    30% { transform: rotate(-14deg); }
-    60% { transform: rotate(8deg); }
+  @keyframes clamp {
+    from { transform: translateY(-48px); opacity: 0; }
   }
 }

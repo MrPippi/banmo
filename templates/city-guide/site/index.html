@@ -5,7 +5,8 @@
   1. 用文字編輯器打開這個檔案，搜尋「【修改】」，逐一換成你的內容。
   2. 照片放在 images 資料夾，用相同檔名覆蓋就會換掉。
   3. 顏色在 css/style.css 最上面。
-  4. 紅色的路線是一站一站接起來的：一個 <li> 是一站，增加或刪掉任何一站，路線都會自動接好，左右轉彎也會自動交替。
+  4. 不需要的區塊，從 <section> 刪到對應的 </section>。
+  5. 路線的每一站是一個 <li>，增加或刪掉任何一站都不會破版。
 -->
 <head>
   <meta charset="utf-8">
@@ -26,29 +27,22 @@
 
   <!-- ========== 店名與街景 ========== -->
   <header class="hero">
-    <nav class="nav" aria-label="主選單">
-      <a href="#start">集合點</a>
-      <a href="#routes">路線與費用</a>
-      <a href="#signup">報名</a>
-    </nav>
+    <div class="intro">
+      <nav class="nav" aria-label="主選單">
+        <a href="#start">集合點</a>
+        <a href="#routes">路線與費用</a>
+        <a href="#signup">報名</a>
+      </nav>
 
-    <div class="hero-head">
-      <!-- 【修改】店名（共 4 處，這是第 3 處）：2 到 8 個字都可以 -->
-      <h1>巷弄散步導覽</h1>
+      <div class="intro-body">
+        <!-- 【修改】店名（共 4 處，這是第 3 處）：2 到 8 個字都可以 -->
+        <h1>巷弄散步導覽</h1>
 
-      <div class="hero-info">
         <!-- 【修改】賣什麼：一兩句話 -->
         <p class="lead">跟著在地嚮導走老街、逛市場、夜裡鑽巷弄，一次走 1.5 到 2 小時，每團最多 10 人。</p>
 
-        <!-- 【修改】地址（共 2 處，這是第 1 處）：集合的地方 -->
-        <p>集合：高雄市鹽埕區老街口土地公廟前</p>
-
-        <div class="actions">
-          <!-- 【修改】電話（共 4 處，這是第 1 處）：改 tel: 後面的號碼 -->
-          <a class="button" href="tel:070000000">打電話報名</a>
-          <!-- 【修改】LINE 連結：換成你的 LINE 官方帳號網址 -->
-          <a class="button plain" href="https://line.me" target="_blank" rel="noopener">LINE 問行程</a>
-        </div>
+        <!-- 【修改】電話（共 4 處，這是第 1 處）：改 tel: 後面的號碼 -->
+        <a class="button" href="tel:070000000">打電話報名</a>
       </div>
     </div>
 
@@ -57,100 +51,91 @@
   </header>
 
   <main>
-    <!-- 路線從這裡開始。每一站（<li>）都是：圓點、站名、停留時間、看什麼 -->
-    <ol class="route">
 
-      <!-- ========== 集合點 ========== -->
-      <li class="stop" id="start">
-        <div class="text">
-          <!-- 【修改】集合點：地點、怎麼認出我們 -->
-          <h2>集合點：土地公廟前</h2>
-          <p>請穿好走路的鞋，帶一瓶水。我們會在廟前廣場等你，嚮導手上拿著黃色的小旗子。遲到超過 10 分鐘，我們會先出發，請打電話給我們，再約地方會合。</p>
-        </div>
-        <!-- 【修改】出發時間 -->
-        <p class="side big">每天兩班<br><b>9:30</b>、<b>14:00</b></p>
-      </li>
+    <!-- ========== 集合點 ========== -->
+    <section class="start" id="start">
+      <!-- 【修改】集合點：地點、怎麼認出我們 -->
+      <h2>集合點：土地公廟前</h2>
 
-      <!-- ========== 每一站（以老街散步為例） ========== -->
-      <!-- 【修改】站名、停留幾分鐘、看什麼：照片 images/stop-1.jpg 到 stop-3.jpg，建議 800×600 -->
-      <li class="stop">
-        <div class="text">
-          <h2>第一站：紅磚老厝巷</h2>
-          <p class="stay">停留 <b>15 分鐘</b></p>
-          <p>窄窄的巷子兩邊是八十幾年前的紅磚牆，牆上還留著老門牌、花磚和鐵窗花。嚮導會告訴你，這條巷子從前住了哪些人家。</p>
-        </div>
-        <img class="side" src="images/stop-1.jpg" alt="紅磚牆的窄巷" width="800" height="600" loading="lazy">
-      </li>
+      <div class="body-col">
+        <!-- 【修改】地址（共 2 處，這是第 1 處）：集合的地方 -->
+        <p class="strong">集合：高雄市鹽埕區老街口土地公廟前</p>
+        <p>請穿好走路的鞋，帶一瓶水。我們會在廟前廣場等你，嚮導手上拿著黃色的小旗子。遲到超過 10 分鐘，我們會先出發，請打電話給我們，再約地方會合。</p>
 
-      <li class="stop">
-        <div class="text">
-          <h2>第二站：古井與老榕樹</h2>
-          <p class="stay">停留 <b>10 分鐘</b></p>
-          <p>廣場角落有一口封起來的古井，旁邊的老榕樹下是附近阿公阿嬤的聊天角落。這裡可以坐下來喝水休息，順便聽嚮導說井的故事。</p>
-        </div>
-        <img class="side" src="images/stop-2.jpg" alt="老榕樹下的古井" width="800" height="600" loading="lazy">
-      </li>
+        <!-- 【修改】出發時間與全程資訊 -->
+        <ul class="facts">
+          <li><span>出發時間</span>每天兩班 <b>9:30</b>、<b>14:00</b></li>
+          <li><span>全程</span>約 <b>2 小時</b>，步行約 <b>1.5 公里</b></li>
+        </ul>
+      </div>
+    </section>
 
-      <li class="stop">
-        <div class="text">
-          <h2>第三站：巷口小吃攤</h2>
-          <p class="stay">停留 <b>25 分鐘</b></p>
-          <p>在老闆的攤子前試吃一份小點心，費用已經含在團費裡。吃素或有過敏的人，報名時請先告訴我們，我們會事先和攤位說好。</p>
-        </div>
-        <img class="side" src="images/stop-3.jpg" alt="巷口的小吃攤" width="800" height="600" loading="lazy">
-      </li>
+    <!-- ========== 每一站（以老街散步為例） ========== -->
+    <section class="stops tint">
+      <h2>老街散步的每一站</h2>
 
-      <li class="stop">
-        <div class="text">
-          <h2>終點：回到廟前</h2>
-          <p>走回出發的廟前廣場，每位客人可以領一張手繪地圖，上面標著今天走過的每一站，以及我們推薦的幾家店。</p>
-        </div>
-        <!-- 【修改】全程資訊 -->
-        <p class="side big">全程約 <b>2 小時</b><br>步行約 <b>1.5 公里</b></p>
-      </li>
+      <!-- 【修改】站名、停留幾分鐘、看什麼：照片 images/stop-1.jpg 到 stop-3.jpg，建議 800×600。
+           一個 <li> 是一站，增加或刪掉都可以 -->
+      <ol class="stop-list">
+        <li>
+          <img src="images/stop-1.jpg" alt="紅磚牆的窄巷" width="800" height="600" loading="lazy">
+          <div class="text">
+            <h3>第一站：紅磚老厝巷</h3>
+            <p class="strong">停留 15 分鐘</p>
+            <p>窄窄的巷子兩邊是八十幾年前的紅磚牆，牆上還留著老門牌、花磚和鐵窗花。嚮導會告訴你，這條巷子從前住了哪些人家。</p>
+          </div>
+        </li>
+        <li>
+          <img src="images/stop-2.jpg" alt="老榕樹下的古井" width="800" height="600" loading="lazy">
+          <div class="text">
+            <h3>第二站：古井與老榕樹</h3>
+            <p class="strong">停留 10 分鐘</p>
+            <p>廣場角落有一口封起來的古井，旁邊的老榕樹下是附近阿公阿嬤的聊天角落。這裡可以坐下來喝水休息，順便聽嚮導說井的故事。</p>
+          </div>
+        </li>
+        <li>
+          <img src="images/stop-3.jpg" alt="巷口的小吃攤" width="800" height="600" loading="lazy">
+          <div class="text">
+            <h3>第三站：巷口小吃攤</h3>
+            <p class="strong">停留 25 分鐘</p>
+            <p>在老闆的攤子前試吃一份小點心，費用已經含在團費裡。吃素或有過敏的人，報名時請先告訴我們，我們會事先和攤位說好。</p>
+          </div>
+        </li>
+        <li>
+          <div class="text">
+            <h3>終點：回到廟前</h3>
+            <p>走回出發的廟前廣場，每位客人可以領一張手繪地圖，上面標著今天走過的每一站，以及我們推薦的幾家店。</p>
+          </div>
+        </li>
+      </ol>
+    </section>
 
-      <!-- ========== 三條路線 ========== -->
+    <!-- ========== 三條路線 ========== -->
+    <section class="routes" id="routes">
+      <h2>三條路線與費用</h2>
+
       <!-- 【修改】路線：時間長度、費用、人數上限、雨天怎麼辦。一條路線一個 <li> -->
-      <li class="stop" id="routes">
-        <div class="text">
-          <h2>老街散步</h2>
+      <ul class="route-list">
+        <li>
+          <h3>老街散步</h3>
           <p>上面這條路線。認識紅磚老厝、古井和巷口的小吃，適合第一次來、也適合帶長輩。</p>
-          <p class="rain"><b>雨天：</b>改走有騎樓的路線，並把古井換成室內的老店，照常出發。</p>
-        </div>
-        <dl class="side facts">
-          <div><dt>時間</dt><dd>2 小時</dd></div>
-          <div><dt>費用</dt><dd>600 元</dd></div>
-          <div><dt>人數上限</dt><dd>10 人</dd></div>
-        </dl>
-      </li>
-
-      <li class="stop">
-        <div class="text">
-          <h2>市場晨走</h2>
+          <p><b>雨天：</b>改走有騎樓的路線，並把古井換成室內的老店，照常出發。</p>
+          <p class="strong">2 小時　600 元　最多 10 人</p>
+        </li>
+        <li>
+          <h3>市場晨走</h3>
           <p>早上 7 點在市場口集合，跟著嚮導認識攤位怎麼分區、當季蔬果怎麼挑，最後在豆漿店吃早餐。</p>
-          <p class="rain"><b>雨天：</b>市場有屋頂，照常出發，請自備雨衣。</p>
-        </div>
-        <dl class="side facts">
-          <div><dt>時間</dt><dd>1.5 小時</dd></div>
-          <div><dt>費用</dt><dd>450 元</dd></div>
-          <div><dt>人數上限</dt><dd>8 人</dd></div>
-        </dl>
-      </li>
-
-      <li class="stop">
-        <div class="text">
-          <h2>夜間巷弄</h2>
+          <p><b>雨天：</b>市場有屋頂，照常出發，請自備雨衣。</p>
+          <p class="strong">1.5 小時　450 元　最多 8 人</p>
+        </li>
+        <li>
+          <h3>夜間巷弄</h3>
           <p>晚上 7 點出發，走過亮起燈的老街和安靜的小巷，最後停在一間營業到很晚的老店。</p>
-          <p class="rain"><b>雨天：</b>下大雨會改期或全額退費，我們會在出發前 2 小時打電話通知你。</p>
-        </div>
-        <dl class="side facts">
-          <div><dt>時間</dt><dd>2 小時</dd></div>
-          <div><dt>費用</dt><dd>700 元</dd></div>
-          <div><dt>人數上限</dt><dd>8 人</dd></div>
-        </dl>
-      </li>
-
-    </ol>
+          <p><b>雨天：</b>下大雨會改期或全額退費，我們會在出發前 2 小時打電話通知你。</p>
+          <p class="strong">2 小時　700 元　最多 8 人</p>
+        </li>
+      </ul>
+    </section>
 
     <!-- ========== 手機底部的聯絡列 ==========
          只在手機出現：往下捲時貼在畫面底部，捲到報名就讓開。不需要就刪掉整段 <nav> -->
@@ -161,25 +146,28 @@
       <a href="https://www.google.com/maps" target="_blank" rel="noopener">看集合點地圖</a>
     </nav>
 
-    <ol class="route">
-      <!-- ========== 報名 ========== -->
-      <li class="stop end" id="signup">
-        <div class="text">
-          <h2>終點：報名出發</h2>
-          <!-- 【修改】地址（共 2 處，這是第 2 處） -->
-          <p class="address">高雄市鹽埕區老街口土地公廟前</p>
-          <!-- 【修改】報名方式、付款方式 -->
-          <p>出發前一天晚上 8 點以前，打電話或用 LINE 告訴我們日期、路線和人數。當天現場付現就可以，不用先匯款。</p>
+    <!-- ========== 報名 ========== -->
+    <section class="signup tint" id="signup">
+      <h2>報名出發</h2>
+
+      <div class="body-col">
+        <!-- 【修改】地址（共 2 處，這是第 2 處） -->
+        <p class="strong">高雄市鹽埕區老街口土地公廟前</p>
+        <!-- 【修改】報名方式、付款方式 -->
+        <p>出發前一天晚上 8 點以前，打電話或用 LINE 告訴我們日期、路線和人數。當天現場付現就可以，不用先匯款。</p>
+
+        <!-- 【修改】電話（共 4 處，這是第 3、4 處）：tel: 後面和顯示的號碼都要改 -->
+        <a class="phone" href="tel:070000000">07-000-0000</a>
+        <p>每天上午 9 點到晚上 8 點可以接電話。</p>
+
+        <div class="actions">
           <!-- 【修改】地圖連結（共 2 處，這是第 2 處） -->
-          <a class="button plain" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖看集合點</a>
+          <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖看集合點</a>
+          <!-- 【修改】LINE 連結：換成你的 LINE 官方帳號網址 -->
+          <a class="button plain" href="https://line.me" target="_blank" rel="noopener">LINE 問行程</a>
         </div>
-        <div class="side call">
-          <!-- 【修改】電話（共 4 處，這是第 3、4 處）：tel: 後面和顯示的號碼都要改 -->
-          <a class="phone" href="tel:070000000">07-000-0000</a>
-          <p>每天上午 9 點到晚上 8 點可以接電話。</p>
-        </div>
-      </li>
-    </ol>
+      </div>
+    </section>
   </main>
 
   <!-- ========== 頁尾 ========== -->

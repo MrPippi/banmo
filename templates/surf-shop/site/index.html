@@ -27,135 +27,112 @@
   <!-- ========== 店名與衝浪板 ========== -->
   <header class="hero">
     <div class="hero-text">
-      <nav class="nav" aria-label="主選單">
-        <a href="#services">服務</a>
-        <a href="#sea">海況</a>
-        <a href="#rules">規定</a>
-        <a href="#contact">交通</a>
-      </nav>
-
       <!-- 【修改】店名（共 4 處，這是第 3 處）：2 到 8 個字都可以 -->
       <h1>浪點衝浪</h1>
 
       <!-- 【修改】賣什麼：一句話，30 個字以內 -->
       <p class="lead">頭城海邊的衝浪店，教學、租板、裝備和住宿都在同一個地方。</p>
 
-      <!-- 【修改】地址（共 2 處，這是第 1 處） -->
-      <p class="place">宜蘭縣頭城鎮浪點路 18 號</p>
-
-      <div class="actions">
-        <!-- 【修改】電話（共 4 處，這是第 1 處）：改 tel: 後面的號碼 -->
-        <a class="button" href="tel:030000000">打電話預約</a>
-        <!-- 【修改】LINE 連結：換成你的 LINE 官方帳號網址 -->
-        <a class="button plain" href="https://line.me" target="_blank" rel="noopener">LINE 問浪況</a>
-      </div>
+      <!-- 【修改】電話（共 4 處，這是第 1 處）：改 tel: 後面的號碼 -->
+      <a class="button" href="tel:030000000">打電話預約</a>
     </div>
 
-    <div class="stage">
-      <!-- 【修改】海邊的照片：用同檔名覆蓋 images/wave.jpg，建議 1600×900 -->
-      <img class="wave" src="images/wave.jpg" alt="店門口前的海浪" width="1600" height="900">
-
-      <!-- 【修改】衝浪板：一個 <li> 是一塊板，寫服務名稱（2 到 4 個字）和價格。
-           板子的顏色和高度會自動輪流變換，加一塊或減一塊都不用改 CSS -->
+    <!-- 【修改】衝浪板：一個 <li> 是一塊板，也是選單。寫服務名稱（2 到 4 個字），連結對應下面「服務與價格」裡的一項。
+         板子的顏色和高度會自動輪流變換，加一塊或減一塊都不用改 CSS -->
+    <nav class="stage" aria-label="主選單">
       <ul class="rack">
-        <li>
-          <b class="board">教學</b>
-          <span class="price"><b>1,200 元</b> 每堂</span>
-        </li>
-        <li>
-          <b class="board">租板</b>
-          <span class="price"><b>500 元</b> 半天</span>
-        </li>
-        <li>
-          <b class="board">裝備</b>
-          <span class="price"><b>200 元</b> 起</span>
-        </li>
-        <li>
-          <b class="board">住宿</b>
-          <span class="price"><b>800 元</b> 每晚</span>
-        </li>
+        <li><a class="board" href="#lesson">教學</a></li>
+        <li><a class="board" href="#rental">租板</a></li>
+        <li><a class="board" href="#gear">裝備</a></li>
+        <li><a class="board" href="#stay">住宿</a></li>
       </ul>
-    </div>
+    </nav>
   </header>
 
   <main>
 
     <!-- ========== 服務與價格 ========== -->
     <section class="services" id="services">
-      <div class="services-photo">
-        <h2>四種玩法，選你需要的</h2>
+      <h2>四種玩法，選你需要的</h2>
+
+      <div class="two-col">
         <!-- 【修改】上課的照片：用同檔名覆蓋 images/lesson.jpg，建議 1200×800 -->
         <img src="images/lesson.jpg" alt="教練在沙灘上教學員划水動作" width="1200" height="800" loading="lazy">
-      </div>
 
-      <!-- 【修改】服務內容：一個 <li> 是一項服務，順序和上面的衝浪板一樣 -->
-      <ul class="service-list">
-        <li>
-          <h3>教學</h3>
-          <p>一堂 2 小時，岸上先練習划水和站起來，再下水實際操作。含板、防磨衣和保險，一位教練最多帶 4 位學員。</p>
-          <p class="cost"><b>1,200 元</b> 每堂</p>
-        </li>
-        <li>
-          <h3>租板</h3>
-          <p>軟板和長板都有，半天以 4 小時計算。第一次租請先到店裡，我們會說明海邊的規定和注意事項。</p>
-          <p class="cost"><b>500 元</b> 半天</p>
-        </li>
-        <li>
-          <h3>裝備</h3>
-          <p>防磨衣、鞋套和腳繩可以單件租借，沖洗和更衣室免費使用。</p>
-          <p class="cost"><b>200 元</b> 起</p>
-        </li>
-        <li>
-          <h3>住宿</h3>
-          <p>走路到海邊 3 分鐘，四人和六人的通鋪房，有熱水澡和曬板架。住宿的客人租板打九折。</p>
-          <p class="cost"><b>800 元</b> 每人每晚</p>
-        </li>
-      </ul>
+        <!-- 【修改】服務內容：一個 <li> 是一項服務，順序和上面的衝浪板一樣 -->
+        <ul class="service-list">
+          <li id="lesson">
+            <h3>教學</h3>
+            <p>一堂 2 小時，岸上先練習划水和站起來，再下水實際操作。含板、防磨衣和保險，一位教練最多帶 4 位學員。</p>
+            <p class="cost">1,200 元 每堂</p>
+          </li>
+          <li id="rental">
+            <h3>租板</h3>
+            <p>軟板和長板都有，半天以 4 小時計算。第一次租請先到店裡，我們會說明海邊的規定和注意事項。</p>
+            <p class="cost">500 元 半天</p>
+          </li>
+          <li id="gear">
+            <h3>裝備</h3>
+            <p>防磨衣、鞋套和腳繩可以單件租借，沖洗和更衣室免費使用。</p>
+            <p class="cost">200 元 起</p>
+          </li>
+          <li id="stay">
+            <h3>住宿</h3>
+            <p>走路到海邊 3 分鐘，四人和六人的通鋪房，有熱水澡和曬板架。住宿的客人租板打九折。</p>
+            <p class="cost">800 元 每人每晚</p>
+          </li>
+        </ul>
+      </div>
     </section>
 
     <!-- ========== 海況小知識 ========== -->
-    <section class="sea" id="sea">
+    <section class="sea tint" id="sea">
       <h2>下水前，先看懂海</h2>
 
-      <!-- 【修改】海況小知識：一個 <li> 是一則，上面是大字重點，下面是一句說明 -->
+      <!-- 【修改】海邊的照片：用同檔名覆蓋 images/wave.jpg，建議 1600×900 -->
+      <img class="wide" src="images/wave.jpg" alt="店門口前的海浪" width="1600" height="900" loading="lazy">
+
+      <!-- 【修改】海況小知識：一個 <li> 是一則，上面是重點，下面是一句說明 -->
       <ul class="facts">
         <li>
-          <p class="big">漲潮前後 2 小時</p>
+          <h3>漲潮前後 2 小時</h3>
           <p>水比較深、浪型整齊，初學者最容易站起來。</p>
         </li>
         <li>
-          <p class="big">退潮最低點</p>
+          <h3>退潮最低點</h3>
           <p>礁石會露出水面，初學者不下水，改在岸上練習。</p>
         </li>
         <li>
-          <p class="big">風從陸地吹向海</p>
+          <h3>風從陸地吹向海</h3>
           <p>浪面平整漂亮；風從海上吹來，浪會變碎，不好抓。</p>
         </li>
       </ul>
 
-      <h3>哪個月份適合初學</h3>
+      <div class="month-box">
+        <h3>哪個月份適合初學</h3>
 
-      <!-- 【修改】月份：class 寫 high（最適合）、mid（可以）或 low（浪大，有經驗再來） -->
-      <ol class="months">
-        <li class="low"><span>1 月</span></li>
-        <li class="low"><span>2 月</span></li>
-        <li class="low"><span>3 月</span></li>
-        <li class="mid"><span>4 月</span></li>
-        <li class="mid"><span>5 月</span></li>
-        <li class="high"><span>6 月</span></li>
-        <li class="high"><span>7 月</span></li>
-        <li class="high"><span>8 月</span></li>
-        <li class="high"><span>9 月</span></li>
-        <li class="mid"><span>10 月</span></li>
-        <li class="low"><span>11 月</span></li>
-        <li class="low"><span>12 月</span></li>
-      </ol>
-      <p class="legend">板子越高越適合初學。6 到 9 月浪小而溫和；11 月到隔年 3 月東北季風強，浪大，適合有經驗的人。</p>
+        <!-- 【修改】月份：class 寫 high（最適合）、mid（可以）或 low（浪大，有經驗再來） -->
+        <ol class="months">
+          <li class="low">1 月</li>
+          <li class="low">2 月</li>
+          <li class="low">3 月</li>
+          <li class="mid">4 月</li>
+          <li class="mid">5 月</li>
+          <li class="high">6 月</li>
+          <li class="high">7 月</li>
+          <li class="high">8 月</li>
+          <li class="high">9 月</li>
+          <li class="mid">10 月</li>
+          <li class="low">11 月</li>
+          <li class="low">12 月</li>
+        </ol>
+        <p>6 到 9 月浪小而溫和，最適合初學；11 月到隔年 3 月東北季風強，浪大，適合有經驗的人。</p>
+      </div>
     </section>
 
     <!-- ========== 安全與取消規則 ========== -->
     <section class="rules" id="rules">
-      <div class="rule-box">
+      <div class="col">
         <h2>安全規定</h2>
         <!-- 【修改】安全規定：一行 <li> 是一條 -->
         <ul>
@@ -167,7 +144,7 @@
         </ul>
       </div>
 
-      <div class="rule-box">
+      <div class="col">
         <h2>取消規則</h2>
         <!-- 【修改】取消規則：一行 <li> 是一條 -->
         <ul>
@@ -179,7 +156,7 @@
       </div>
     </section>
 
-    <!-- ========== 手機底部的聯絡列 ==========
+  <!-- ========== 手機底部的聯絡列 ==========
          只在手機出現：往下捲時貼在畫面底部，捲到地址就讓開。不需要就刪掉整段 <nav> -->
     <nav class="quick" aria-label="快速聯絡">
       <!-- 【修改】電話（共 4 處，這是第 2 處） -->
@@ -189,24 +166,28 @@
     </nav>
 
     <!-- ========== 地址與電話 ========== -->
-    <section class="contact" id="contact">
-      <div class="contact-text">
+    <section class="contact tint" id="contact">
+      <div class="col">
         <h2>海邊見</h2>
 
-        <!-- 【修改】地址（共 2 處，這是第 2 處） -->
-        <p class="address">宜蘭縣頭城鎮浪點路 18 號</p>
+        <!-- 【修改】地址 -->
+        <p class="strong">宜蘭縣頭城鎮浪點路 18 號</p>
 
         <!-- 【修改】交通方式：停車或附近明顯的地標 -->
         <p>從頭城火車站騎車或開車約 10 分鐘，到浪點路的盡頭，藍色鐵皮屋就是我們。門口可停機車和汽車。</p>
       </div>
 
-      <div class="contact-call">
+      <div class="col">
         <!-- 【修改】電話（共 4 處，這是第 3、4 處）：tel: 後面和顯示的號碼都要改 -->
         <a class="phone" href="tel:030000000">03-000-0000</a>
         <p>每天早上 7 點到晚上 7 點可以接電話，下水時請留言。</p>
 
-        <!-- 【修改】地圖連結（共 2 處，這是第 2 處） -->
-        <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
+        <div class="actions">
+          <!-- 【修改】地圖連結（共 2 處，這是第 2 處） -->
+          <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
+          <!-- 【修改】LINE 連結：換成你的 LINE 官方帳號網址 -->
+          <a class="button plain" href="https://line.me" target="_blank" rel="noopener">LINE 問浪況</a>
+        </div>
       </div>
     </section>
   </main>

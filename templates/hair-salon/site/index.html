@@ -24,40 +24,29 @@
 </head>
 <body>
 
-  <!-- ========== 店名與髮束色票 ========== -->
+  <!-- ========== 店名與髮束 ========== -->
   <header class="hero">
+    <!-- 六束從上方垂下的頭髮，只是裝飾。顏色在 css/style.css 最上面改 -->
+    <ul class="strands" aria-hidden="true">
+      <li></li><li></li><li></li><li></li><li></li><li></li>
+    </ul>
+
     <nav class="nav" aria-label="主選單">
       <a href="#price">價目表</a>
       <a href="#stylists">設計師</a>
       <a href="#booking">預約</a>
     </nav>
 
-    <!-- 【修改】髮束色票：一個 <li> 是一束頭髮，b 是色名，span 是色調說明（8 字以內）。
-         顏色在 css/style.css 最上面改；多加一束就複製一個 <li>，不要的就刪掉 -->
-    <ul class="swatches">
-      <li><b>自然黑</b><span>沉穩顯白</span></li>
-      <li><b>深可可</b><span>低調的暖棕</span></li>
-      <li><b>焦糖棕</b><span>日常好整理</span></li>
-      <li><b>亞麻金</b><span>明亮柔和</span></li>
-      <li><b>霧灰</b><span>冷調質感</span></li>
-      <li><b>粉棕</b><span>帶一點玫瑰</span></li>
-    </ul>
-
-    <div class="tape">
+    <div class="hero-text">
       <!-- 【修改】店名（共 4 處，這是第 3 處） -->
       <h1>剪影髮廊</h1>
 
-      <div class="tape-row">
+      <div class="hero-row">
         <!-- 【修改】賣什麼：一句話，20 個字以內 -->
         <p class="lead">剪髮、染髮、燙髮、護髮，全程預約制</p>
 
-        <div class="actions">
-          <!-- 【修改】LINE 連結（共 3 處，這是第 1 處）：換成你的 LINE 官方帳號網址 -->
-          <a class="button" href="https://line.me/ti/p/example">LINE 預約</a>
-
-          <!-- 【修改】電話（共 4 處，這是第 1 處）：改 tel: 後面的號碼 -->
-          <a class="button alt" href="tel:0200000000">打電話</a>
-        </div>
+        <!-- 【修改】LINE 連結（共 3 處，這是第 1 處）：換成你的 LINE 官方帳號網址 -->
+        <a class="button" href="https://line.me/ti/p/example">LINE 預約</a>
       </div>
     </div>
   </header>
@@ -66,15 +55,31 @@
 
     <!-- ========== 關於本店 ========== -->
     <section class="about">
-      <!-- 【修改】店內照片：用同檔名覆蓋 images/hero.jpg，建議 1200×800 -->
-      <img src="images/hero.jpg" alt="髮廊店內的鏡子與座位" width="1200" height="800" loading="lazy">
-
       <div class="about-text">
         <!-- 【修改】關於本店：標題和兩段介紹 -->
-        <h2><span>先聊聊你的頭髮，</span><span>再決定怎麼剪</span></h2>
+        <h2>先聊聊你的頭髮，再決定怎麼剪</h2>
         <p>每位客人都會先花十分鐘討論髮質、日常整理習慣和想要的感覺，再開始動手。染髮前也會先看過頭髮目前的狀態，告訴你適合的色階。</p>
         <p>店裡一次只服務四位客人，不趕時間。請事先預約，我們會替你保留完整的時段。</p>
       </div>
+
+      <!-- 【修改】店內照片：用同檔名覆蓋 images/hero.jpg，建議 1200×800 -->
+      <img src="images/hero.jpg" alt="髮廊店內的鏡子與座位" width="1200" height="800" loading="lazy">
+    </section>
+
+    <!-- ========== 常見髮色 ========== -->
+    <section class="colors" id="colors">
+      <h2>常見髮色</h2>
+
+      <!-- 【修改】髮色：一個 <li> 是一種髮色，b 是色名，span 是色調說明（8 字以內）。
+           多加一種就複製一個 <li>，不要的就刪掉 -->
+      <ul class="color-list">
+        <li><b>自然黑</b><span>沉穩顯白</span></li>
+        <li><b>深可可</b><span>低調的暖棕</span></li>
+        <li><b>焦糖棕</b><span>日常好整理</span></li>
+        <li><b>亞麻金</b><span>明亮柔和</span></li>
+        <li><b>霧灰</b><span>冷調質感</span></li>
+        <li><b>粉棕</b><span>帶一點玫瑰</span></li>
+      </ul>
     </section>
 
     <!-- ========== 價目表 ========== -->
@@ -139,7 +144,7 @@
     <nav class="quick" aria-label="快速聯絡">
       <!-- 【修改】LINE 連結（共 3 處，這是第 2 處） -->
       <a href="https://line.me/ti/p/example">LINE 預約</a>
-      <!-- 【修改】電話（共 4 處，這是第 2 處）：改 tel: 後面的號碼 -->
+      <!-- 【修改】電話（共 3 處，這是第 1 處）：改 tel: 後面的號碼 -->
       <a href="tel:0200000000">打電話</a>
     </nav>
 
@@ -162,7 +167,7 @@
         </div>
         <div>
           <dt>電話</dt>
-          <!-- 【修改】電話（共 4 處，這是第 3、4 處）：tel: 後面和顯示的號碼都要改 -->
+          <!-- 【修改】電話（共 3 處，這是第 2、3 處）：tel: 後面和顯示的號碼都要改 -->
           <dd><a href="tel:0200000000">02-0000-0000</a></dd>
         </div>
         <div>

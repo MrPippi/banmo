@@ -3,11 +3,22 @@
   "summary": "給婚禮顧問與婚禮統籌的一頁式網站，首屏是一張直式喜帖，流程、方案和檔期都寫清楚。",
   "category": "工作室與專業",
   "industry": "婚禮顧問",
-  "sections": ["喜帖首屏", "婚禮當天流程", "三種方案", "搭配服務", "檔期與預約", "聯絡方式"],
+  "sections": [
+    "喜帖首屏",
+    "婚禮當天流程",
+    "三種方案",
+    "搭配服務",
+    "檔期與預約",
+    "聯絡方式"
+  ],
   "publishedAt": "2026-12-25",
   "assets": [
     {
-      "files": ["images/couple.jpg", "images/table.jpg", "images/icon.svg"],
+      "files": [
+        "images/couple.jpg",
+        "images/table.jpg",
+        "images/icon.svg"
+      ],
       "type": "image",
       "author": "版模",
       "source": "self",

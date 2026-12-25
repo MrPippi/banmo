@@ -5,11 +5,12 @@
    改冒號後面的值就好，整個網頁會一起變。
    ================================================== */
 :root {
-  --sky: #cfe4ea;       /* 天空、網頁底色 */
+  --page: #f4f9fa;      /* 網頁底色 */
+  --soft: #d9eaf0;      /* 天空、早餐和聯絡區的淡底色 */
   --ink: #12313b;       /* 文字、海平線 */
-  --sea: #0f5c78;       /* 海、房型資訊底色 */
+  --sea: #0f5c78;       /* 主色：海、按鈕、頁尾 */
   --sea-text: #ffffff;  /* 海上面的字 */
-  --sun: #ffb84d;       /* 太陽、按鈕 */
+  --sun: #ffb84d;       /* 強調色：太陽 */
 }
 
 /* ==================================================
@@ -18,58 +19,47 @@
 
 /* ---------- 共用 ---------- */
 :root {
-  --side: clamp(20px, 4vw, 64px);     /* 左右留白 */
-  --gap: clamp(72px, 10vw, 150px);    /* 區塊間距 */
-  --title: clamp(32px, 4.6vw, 64px);
-  --large: clamp(22px, 2.2vw, 30px);
-  --horizon: 8px;                     /* 海平線的粗細，固定不變 */
-  --move: 180ms ease-out;             /* 滑過、按下的變化速度 */
+  /* 整頁只有五種字級：店名、段落標題、小標、內文、註記 */
+  --name: clamp(56px, 11vw, 168px);
+  --title: clamp(30px, 3vw, 42px);
+  --large: 24px;
+  --body: 18px;
+  --small: 16px;
+
+  --side: max(24px, 5vw, (100vw - 1200px) / 2);  /* 左右留白，內容最寬 1200px */
+  --gap: clamp(72px, 9vw, 136px);                /* 區塊間距 */
+  --horizon: 8px;                                /* 海平線的粗細，固定不變 */
+  --move: 180ms ease-out;                        /* 滑過、按下的變化速度 */
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
-html {
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-}
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
 body {
   margin: 0;
-  background: var(--sky);
+  background: var(--page);
   color: var(--ink);
   font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC",
     "Noto Sans CJK TC", system-ui, sans-serif;
-  font-size: 18px;
-  line-height: 1.7;
+  font-size: var(--body);
+  line-height: 1.8;
 }
 
-h1, h2, h3, p, ul {
-  margin: 0;
-  padding: 0;
-}
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
 
-ul {
-  list-style: none;
-}
+/* 最後一行不要只剩一個字 */
+h1, h2, h3, .lead { text-wrap: balance; }
 
-h2 {
-  font-size: var(--title);
-  line-height: 1.2;
-  word-break: keep-all;
-  overflow-wrap: anywhere;
-  text-wrap: balance;
-}
+ul { list-style: none; }
 
-p {
-  text-wrap: pretty;
-}
+h1, h2 { word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; }
 
-h3 {
-  font-size: var(--large);
-  line-height: 1.3;
-}
+h2 { font-size: var(--title); line-height: 1.3; }
+
+h3 { font-size: var(--large); line-height: 1.4; }
+
+p { text-wrap: pretty; }
 
 img {
   display: block;
@@ -78,52 +68,63 @@ img {
   object-fit: cover;
 }
 
-a {
-  color: inherit;
+a { color: inherit; }
+
+a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* 首屏以下每一段：左邊標題，右邊內容 */
+section {
+  display: grid;
+  grid-template-columns: 4fr 8fr;
+  align-items: start;
+  gap: 32px 64px;
+  padding: var(--gap) var(--side);
 }
 
-a:focus-visible {
-  outline: 3px solid var(--sun);
-  outline-offset: 3px;
-}
+.tint { background: var(--soft); }
+
+.body-col { display: grid; gap: 40px; }
+
+.stack { display: grid; gap: 20px; }
+
+.strong { font-weight: 700; }
+
+.wide { aspect-ratio: 16 / 9; }
 
 .button {
   display: inline-block;
-  padding: 14px 28px;
-  background: var(--sun);
-  color: var(--ink);
+  justify-self: start;
+  padding: 12px 28px;
+  background: var(--sea);
+  color: var(--sea-text);
   font-weight: 700;
+  text-align: center;
   text-decoration: none;
   transition: background var(--move), color var(--move), transform var(--move);
 }
 
-.button:hover {
-  background: var(--ink);
-  color: var(--sun);
-}
+.button:hover { background: var(--ink); }
 
 .button:active,
-.quick a:active {
-  transform: translateY(2px);
-}
+.quick a:active { transform: translateY(2px); }
 
 /* ---------- 店名與海平線 ---------- */
 .hero {
   position: relative;
   display: grid;
   grid-template-rows: 1fr auto;
-  height: max(620px, 100vh);
+  min-height: max(620px, 100vh);
 }
 
 .nav {
   position: absolute;
   top: 0;
-  left: 0;
   right: 0;
+  left: 0;
   z-index: 1;
   display: flex;
   gap: clamp(8px, 2.4vw, 40px);
-  padding: clamp(12px, 1.6vw, 28px) var(--side);
+  padding: 16px var(--side);
 }
 
 .nav a {
@@ -132,7 +133,6 @@ a:focus-visible {
   min-width: 44px;
   min-height: 44px;
   padding: 0 4px;
-  font-size: clamp(18px, 1.6vw, 26px);
   font-weight: 700;
   text-decoration: underline;
   text-decoration-color: transparent;
@@ -141,9 +141,7 @@ a:focus-visible {
   transition: text-decoration-color var(--move);
 }
 
-.nav a:hover {
-  text-decoration-color: currentColor;
-}
+.nav a:hover { text-decoration-color: currentColor; }
 
 /* 天空：店名貼著底邊，也就是坐在海平線上 */
 .sky {
@@ -153,6 +151,7 @@ a:focus-visible {
   overflow: hidden;
   padding: 0 var(--side);
   border-bottom: var(--horizon) solid var(--ink);
+  background: var(--soft);
 }
 
 .sun {
@@ -167,22 +166,18 @@ a:focus-visible {
 
 .sky h1 {
   position: relative;
-  font-size: clamp(56px, 12vw, 190px);
+  font-size: var(--name);
   line-height: 0.95;
   letter-spacing: 0.04em;
-  word-break: keep-all;
-  overflow-wrap: anywhere;
 }
 
-/* 海：純色塊，上緣是硬邊波浪，放一句介紹、地址和按鈕 */
+/* 海：純色塊，上緣是硬邊波浪，放一句介紹和按鈕 */
 .sea {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr auto auto;
-  align-items: center;
-  gap: 16px 48px;
-  min-height: 38vh;
-  padding: 120px var(--side) 40px;
+  justify-items: start;
+  gap: 24px;
+  padding: 88px var(--side) 56px;
   background: var(--sea);
   color: var(--sea-text);
 }
@@ -193,382 +188,117 @@ a:focus-visible {
   left: 0;
   display: block;
   width: 100%;
-  height: 88px;
+  height: 44px;
 }
 
-.sea > :not(.waves) {
-  position: relative;
-}
+.sea > :not(.waves) { position: relative; }
 
-.lead {
-  font-size: var(--large);
-  font-weight: 700;
-  line-height: 1.3;
-}
+.lead { font-size: var(--large); font-weight: 700; line-height: 1.4; }
 
-/* ---------- 海景照片 ---------- */
-.sea-photo {
-  height: min(70vh, 640px);
-}
+.sea .button { background: var(--sea-text); color: var(--sea); }
+
+.sea .button:hover { background: var(--sun); color: var(--ink); }
 
 /* ---------- 房型 ---------- */
-.rooms {
-  padding: var(--gap) var(--side) 0;
-}
+.rooms .body-col > p { max-width: 32em; }
 
-.intro {
-  max-width: 28em;
-  margin-top: 16px;
-}
-
-.room-list {
-  display: grid;
-  gap: calc(var(--gap) * 0.5);
-  margin-top: 56px;
-}
+.room-list { display: grid; gap: 56px; }
 
 .room-list li {
   display: grid;
-  grid-template-columns: 8fr 4fr;
-  align-items: stretch;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: start;
 }
 
-.room-list li:nth-child(even) {
-  grid-template-columns: 4fr 8fr;
-}
-
-.room-list li:nth-child(even) img {
-  order: 2;
-}
-
-.room-list img {
-  height: 100%;
-  min-height: 320px;
-  aspect-ratio: 3 / 2;
-}
-
-.room-info {
-  position: relative;
-  display: grid;
-  align-content: end;
-  gap: 16px;
-  padding: 32px clamp(24px, 3vw, 44px);
-  background: var(--sea);
-  color: var(--sea-text);
-}
-
-.room-info h3 {
-  font-size: clamp(28px, 3vw, 42px);
-}
-
-.spec {
-  font-weight: 700;
-}
-
-.price {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 20px;
-  font-size: clamp(26px, 2.8vw, 38px);
-  font-weight: 700;
-  line-height: 1.4;
-}
-
-.price span {
-  white-space: nowrap;
-}
-
-/* 窗景圖示：天空底、下面一塊深色的海，海佔窗戶越多，代表越看得到海 */
-.view-row {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
-
-.view-row p {
-  font-weight: 700;
-}
-
-.level {
-  position: relative;
-  flex: none;
-  width: 120px;
-  height: 84px;
-  overflow: hidden;
-  border: 5px solid var(--sea-text);
-  background: var(--sky);
-}
-
-.level::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 70%;
-  background: var(--ink);
-}
-
-.room-list li:nth-child(2) .level::after {
-  height: 40%;
-}
-
-.room-list li:nth-child(n+3) .level::after {
-  height: 8%;
-}
-
-/* ---------- 早餐 ---------- */
-.breakfast h2 span {
-  display: inline-block;
-}
-
-.breakfast {
-  display: grid;
-  grid-template-columns: 5fr 7fr;
-  gap: var(--side);
-  align-items: end;
-  padding: var(--gap) 0 0 var(--side);
-}
-
-.breakfast-text {
-  display: grid;
-  gap: 20px;
-  max-width: 28em;
-  padding-bottom: 8px;
-}
+.room-info { display: grid; gap: 8px; }
 
 /* ---------- 交通與入住 ---------- */
-.access {
-  margin-top: var(--gap);
-  padding: var(--gap) var(--side);
-  background: var(--ink);
-  color: var(--sky);
-}
-
-.access-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 48px var(--side);
-  margin-top: 48px;
-}
-
-.access h3 {
-  margin-bottom: 16px;
-  color: var(--sun);
-}
+.access h3 { margin-bottom: 12px; }
 
 .times,
 .ways,
-.walk {
-  display: grid;
-  gap: 12px;
-}
+.walk { display: grid; gap: 8px; }
 
-.walk li {
-  display: grid;
-  grid-template-columns: 6em 1fr;
-  align-items: baseline;
-}
+.walk li { display: grid; grid-template-columns: 6em 1fr; }
 
-.walk b {
-  font-size: 24px;
-  white-space: nowrap;
-}
+.times b { display: inline-block; min-width: 3.5em; }
 
-.times span {
-  display: inline-block;
-}
-
-.times b {
-  display: inline-block;
-  min-width: 3.5em;
-}
-
-.contact {
-  display: grid;
-  grid-template-columns: 1fr auto auto;
-  align-items: center;
-  gap: 16px 40px;
-  padding: 36px var(--side);
-  background: var(--sea);
-  color: var(--sea-text);
-}
+/* ---------- 地址與電話 ---------- */
+.contact .body-col { gap: 16px; }
 
 .phone {
-  padding: 4px 0;
-  transition: color var(--move);
-  font-size: var(--title);
+  justify-self: start;
+  padding: 6px 0;
+  font-size: var(--large);
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.4;
   text-decoration: none;
+  transition: color var(--move);
 }
 
-.phone:hover {
-  color: var(--sun);
-}
+.phone:hover { color: var(--sea); text-decoration: underline; text-underline-offset: 6px; }
+
+.contact .button { margin-top: 8px; }
 
 /* ---------- 手機底部的聯絡列（電腦不顯示） ---------- */
-.quick {
-  display: none;
-}
+.quick { display: none; }
 
 /* ---------- 頁尾 ---------- */
 .footer {
-  padding: 28px var(--side);
-  background: var(--ink);
-  color: var(--sky);
-  font-size: var(--large);
+  padding: 32px var(--side);
+  background: var(--sea);
+  color: var(--sea-text);
   font-weight: 700;
 }
 
 /* ---------- 平板 ---------- */
 @media (max-width: 1000px) {
-  .sea,
-  .contact {
-    grid-template-columns: 1fr auto;
-  }
-
-  .lead,
-  .contact p {
-    grid-column: 1 / -1;
-  }
-
-  .room-list li,
-  .room-list li:nth-child(even) {
-    grid-template-columns: 1fr;
-  }
-
-  .room-list li:nth-child(even) img {
-    order: 0;
-  }
-
-  .room-list img {
-    height: auto;
-    min-height: 0;
-  }
-
-  .breakfast {
-    grid-template-columns: 1fr;
-    gap: 40px;
-    padding-left: 0;
-  }
-
-  .breakfast-text {
-    padding: 0 var(--side);
-  }
-
-  .access-grid {
-    grid-template-columns: 1fr;
-  }
+  section { grid-template-columns: 1fr; }
 }
 
 /* ---------- 手機 ---------- */
 @media (max-width: 700px) {
-  .hero {
-    height: max(640px, 100svh);
-  }
+  :root { --name: min(19vw, 120px); }
 
-  .nav {
-    justify-content: space-between;
-    gap: 4px;
-  }
+  .nav { justify-content: space-between; gap: 4px; padding: 8px 16px; }
 
-  .nav a {
-    padding: 0 8px;
-  }
+  .sun { right: 6vw; width: 44vw; height: 22vw; }
 
-  .sea {
-    padding-top: 112px;
-  }
+  .room-list li { grid-template-columns: 1fr; gap: 16px; }
 
-  .sky h1 {
-    font-size: min(19vw, 120px);
-  }
+  .walk li { grid-template-columns: 5.5em 1fr; }
 
-  .sun {
-    right: 6vw;
-    width: 44vw;
-    height: 22vw;
-  }
-
-  .sea,
-  .contact {
-    grid-template-columns: 1fr;
-  }
-
-  .sea .button,
-  .contact .button {
-    text-align: center;
-  }
-
-  .sea-photo {
-    height: 44vh;
-  }
-
-  .price {
-    flex-direction: column;
-  }
-
-  .walk li {
-    grid-template-columns: 5.5em 1fr;
-  }
-
-  /* 手機底部的聯絡列：太陽形狀的按鈕坐在海平線上 */
   .quick {
     position: sticky;
     bottom: 0;
     z-index: 1;
     display: grid;
     grid-template-columns: 3fr 2fr;
-    gap: 12px;
-    padding: 12px var(--side) 0;
-    border-top: var(--horizon) solid var(--ink);
-    background: var(--sea);
   }
 
   .quick a {
     display: grid;
     place-items: center;
     min-height: 56px;
-    border-radius: 999px 999px 0 0;
-    background: var(--sun);
-    color: var(--ink);
+    background: var(--sea);
+    color: var(--sea-text);
     font-weight: 700;
     text-decoration: none;
-    transition: background var(--move), color var(--move), transform var(--move);
+    transition: background var(--move), transform var(--move);
   }
 
-  .quick a + a {
-    background: var(--sky);
-  }
-
-  .quick a:hover {
-    background: var(--ink);
-    color: var(--sun);
-  }
+  .quick a + a { background: var(--ink); }
 }
 
 /* ---------- 動畫：不要的話整段刪掉 ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
+  html { scroll-behavior: smooth; }
 
   /* 打開網頁時，太陽從海平線後面升起來（天空區塊會把海平線以下切掉） */
-  .sun {
-    animation: rise 1400ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
-  }
+  .sun { animation: rise 1400ms cubic-bezier(0.2, 0.7, 0.3, 1) both; }
 
   @keyframes rise {
     from { transform: translateY(100%); }
-  }
-
-  /* 滑到太陽上，再升高一點 */
-  .sun {
-    transition: transform 400ms ease-out;
-  }
-
-  .sky:hover .sun {
-    transform: translateY(-8%);
   }
 }

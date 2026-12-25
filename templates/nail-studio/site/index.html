@@ -33,85 +33,84 @@
       <!-- 【修改】賣什麼：一句話，20 個字以內 -->
       <p class="lead">一次只服務一位客人，慢慢挑色、慢慢做。</p>
 
-      <!-- 【修改】營業時間：一行寫完 -->
-      <p class="open">週二到週日 11:00–20:00（需預約）</p>
-
-      <div class="actions">
-        <!-- 【修改】電話（共 4 處，這是第 1 處）：改 tel: 後面的號碼 -->
-        <a class="button" href="tel:0200000000">打電話預約</a>
-        <!-- 【修改】LINE 連結（共 2 處，這是第 1 處）：到 LINE 官方帳號複製加好友網址貼上 -->
-        <a class="button alt" href="https://line.me/" target="_blank" rel="noopener">LINE 傳訊息</a>
-      </div>
+      <!-- 【修改】電話（共 4 處，這是第 1 處）：改 tel: 後面的號碼 -->
+      <a class="button" href="tel:0200000000">打電話預約</a>
     </div>
 
     <!-- 【修改】五片甲片：兩片照片（images/nail-1.jpg、nail-2.jpg，建議 800×1000），
-         三片純色（色名寫在 <b> 裡，顏色在 css/style.css 最上面改） -->
-    <ul class="hand" aria-label="本季色卡">
-      <li class="n1 solid-a"><b>蜜桃粉</b></li>
+         三片純色（顏色在 css/style.css 最上面改） -->
+    <ul class="hand" aria-label="美甲示範">
+      <li class="n1 solid-a"></li>
       <li class="n2"><img src="images/nail-1.jpg" alt="裸粉色單色凝膠指甲" width="800" height="1000"></li>
-      <li class="n3 solid-b"><b>莓果紅</b></li>
+      <li class="n3 solid-b"></li>
       <li class="n4"><img src="images/nail-2.jpg" alt="手繪線條款指甲" width="800" height="1000"></li>
-      <li class="n5 solid-c"><b>可可棕</b></li>
+      <li class="n5 solid-c"></li>
     </ul>
   </header>
 
   <main>
 
     <!-- ========== 款式色卡價目 ========== -->
-    <section class="menu" id="menu">
+    <section id="menu">
       <h2>款式與價目</h2>
-      <p class="intro">每一片色卡是一種做法，價格含基本修型與上色。</p>
 
-      <!-- 【修改】款式價目：一個 <li> 是一片色卡，複製就能增加，不做就刪掉；
-           名稱寫在 <h3>，說明寫在 <p>，價格寫在 <b>，用時寫在 <small> -->
-      <ul class="swatches">
-        <li>
-          <h3>單色凝膠</h3>
-          <p>從色卡挑一個顏色，十指同色。</p>
-          <b>1,200 元</b>
-          <small>約 90 分鐘</small>
-        </li>
-        <li>
-          <h3>貓眼磁粉</h3>
-          <p>用磁鐵做出一道光帶。</p>
-          <b>1,500 元</b>
-          <small>約 100 分鐘</small>
-        </li>
-        <li>
-          <h3>手繪線條</h3>
-          <p>簡單線條、小花和點點，每指不同。</p>
-          <b>1,800 元</b>
-          <small>約 120 分鐘</small>
-        </li>
-        <li>
-          <h3>法式漸層</h3>
-          <p>自然的粉色底，指尖淡淡暈開。</p>
-          <b>1,600 元</b>
-          <small>約 110 分鐘</small>
-        </li>
-        <li>
-          <h3>延甲加長</h3>
-          <p>用延甲片加長，另外選一款上色。</p>
-          <b>2,400 元起</b>
-          <small>約 150 分鐘</small>
-        </li>
-        <li>
-          <h3>手部保養</h3>
-          <p>去角質、按摩和護手霜，可單做。</p>
-          <b>600 元</b>
-          <small>約 30 分鐘</small>
-        </li>
-      </ul>
+      <div class="body">
+        <p>每一款的價格含基本修型與上色。</p>
 
-      <!-- 【修改】加購：沒有就刪掉這一行 -->
-      <p class="note">加購　鑽飾每顆 30 元　｜　每指手繪加 100 元</p>
+        <!-- 【修改】款式價目：一個 <li> 是一款，複製就能增加，不做就刪掉；
+             名稱寫在 <h3>，說明寫在 <p>，價格寫在 <b>，用時寫在 <small> -->
+        <ul class="swatches">
+          <li>
+            <h3>單色凝膠</h3>
+            <b>1,200 元</b>
+            <p>從色卡挑一個顏色，十指同色。</p>
+            <small>約 90 分鐘</small>
+          </li>
+          <li>
+            <h3>貓眼磁粉</h3>
+            <b>1,500 元</b>
+            <p>用磁鐵做出一道光帶。</p>
+            <small>約 100 分鐘</small>
+          </li>
+          <li>
+            <h3>手繪線條</h3>
+            <b>1,800 元</b>
+            <p>簡單線條、小花和點點，每指不同。</p>
+            <small>約 120 分鐘</small>
+          </li>
+          <li>
+            <h3>法式漸層</h3>
+            <b>1,600 元</b>
+            <p>自然的粉色底，指尖淡淡暈開。</p>
+            <small>約 110 分鐘</small>
+          </li>
+          <li>
+            <h3>延甲加長</h3>
+            <b>2,400 元起</b>
+            <p>用延甲片加長，另外選一款上色。</p>
+            <small>約 150 分鐘</small>
+          </li>
+          <li>
+            <h3>手部保養</h3>
+            <b>600 元</b>
+            <p>去角質、按摩和護手霜，可單做。</p>
+            <small>約 30 分鐘</small>
+          </li>
+        </ul>
+
+        <!-- 【修改】本季色卡：寫上這一季提供的顏色名稱 -->
+        <p>本季色卡：蜜桃粉、莓果紅、可可棕。</p>
+
+        <!-- 【修改】加購：沒有就刪掉這一行 -->
+        <p>加購　鑽飾每顆 30 元　｜　每指手繪加 100 元</p>
+      </div>
     </section>
 
     <!-- ========== 預約須知 ========== -->
-    <section class="rules" id="rules">
+    <section class="tinted" id="rules">
       <h2>預約前請先看</h2>
 
-      <!-- 【修改】三張須知：標題和說明都可以換；要多一張就複製一個 <li> -->
+      <!-- 【修改】三則須知：標題和說明都可以換；要多一則就複製一個 <li> -->
       <ul class="rule-list">
         <li>
           <h3>預約與改期</h3>
@@ -130,13 +129,14 @@
 
     <!-- ========== 店內環境 ========== -->
     <section class="room">
-      <!-- 【修改】店內照片：用同檔名覆蓋 images/room.jpg，建議 1200×800 -->
-      <img src="images/room.jpg" alt="店內的工作桌" width="1200" height="800" loading="lazy">
       <div class="room-text">
         <!-- 【修改】店內介紹：標題和一段文字 -->
         <h2>安靜的小工作室</h2>
         <p>店裡只有一張工作桌，不用和別人擠，做甲時可以聊天，也可以安靜滑手機。使用的凝膠和器具每位客人都會重新消毒、更換。</p>
       </div>
+
+      <!-- 【修改】店內照片：用同檔名覆蓋 images/room.jpg，建議 1200×800 -->
+      <img src="images/room.jpg" alt="店內的工作桌" width="1200" height="800" loading="lazy">
     </section>
 
     <!-- ========== 手機底部的聯絡列 ==========
@@ -144,17 +144,25 @@
     <nav class="quick" aria-label="快速聯絡">
       <!-- 【修改】電話（共 4 處，這是第 2 處） -->
       <a href="tel:0200000000">打電話預約</a>
-      <!-- 【修改】LINE 連結（共 2 處，這是第 2 處） -->
+      <!-- 【修改】LINE 連結（共 2 處，這是第 1 處）：到 LINE 官方帳號複製加好友網址貼上 -->
       <a href="https://line.me/" target="_blank" rel="noopener">LINE</a>
     </nav>
 
-    <!-- ========== 地址與預約 ========== -->
+    <!-- ========== 營業時間、地址與預約 ========== -->
     <section class="visit" id="visit">
-      <div class="visit-card">
-        <!-- 【修改】地址：第 1 處 -->
-        <h2><span>台北市大安區</span> <span>示範路 18 號</span> <span>2 樓</span></h2>
+      <div class="hours">
+        <h2>營業時間</h2>
+        <!-- 【修改】營業時間：一行寫完 -->
+        <p>週二到週日 11:00–20:00（需預約）</p>
+      </div>
+
+      <div class="contact">
+        <!-- 【修改】地址 -->
+        <h2>台北市大安區示範路 18 號 2 樓</h2>
         <!-- 【修改】電話（共 4 處，這是第 3、4 處）：tel: 後面和顯示的號碼都要改 -->
         <a class="phone" href="tel:0200000000">02-0000-0000</a>
+        <!-- 【修改】LINE 連結（共 2 處，這是第 2 處） -->
+        <a class="line" href="https://line.me/" target="_blank" rel="noopener">LINE 傳訊息預約</a>
         <!-- 【修改】交通方式 -->
         <p>捷運示範站 2 號出口步行 5 分鐘，大樓一樓是花店，搭電梯到 2 樓。</p>
         <!-- 【修改】Google 地圖連結：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->

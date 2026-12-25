@@ -5,23 +5,11 @@
    改冒號後面的值就好，整個網頁會一起變。
    ================================================== */
 :root {
-  --page: #e6ebe8;      /* 網頁底色 */
+  --green: #4f7168;     /* 主色：按鈕、頁尾 */
+  --on-green: #ffffff;  /* 主色上的字 */
+  --blush: #f2d8c9;     /* 強調色：第一個畫面的底色 */
+  --page: #f6f8f6;      /* 網頁底色 */
   --text: #26332f;      /* 文字 */
-  --green: #4f7168;     /* 按鈕、深綠方塊 */
-  --on-green: #ffffff;  /* 深綠方塊上的字 */
-  --blush: #f2d8c9;     /* 首屏底色、淡粉方塊 */
-  --paper: #f6f8f7;     /* 淺色方塊 */
-}
-
-/* ==================================================
-   時間方塊的高度
-   方塊高度 = 分鐘數 × 每分鐘的高度，不用自己算：
-   在 HTML 的 <li> 加 class="min-25"（25 分鐘），高度就自動照比例。
-   可用 min-5 到 min-120，每 5 分鐘一格。
-   ================================================== */
-:root {
-  --per-minute: 9px;    /* 「90 分鐘裡做什麼」每分鐘的高度 */
-  --per-minute-small: 5px; /* 「課程與價格」每個步驟每分鐘的高度 */
 }
 
 /* ==================================================
@@ -30,21 +18,22 @@
 
 /* ---------- 共用 ---------- */
 :root {
-  --side: clamp(20px, 5vw, 80px);     /* 左右留白 */
-  --gap: clamp(72px, 9vw, 130px);     /* 區塊間距 */
-  --title: clamp(32px, 4vw, 56px);
-  --column: 880px;                    /* 內容欄寬，偏左排列 */
-  --move: 180ms ease-out;             /* 滑過、按下的變化速度 */
+  /* 整頁只有五種字級：店名、段落標題、小標、內文、註記 */
+  --name: clamp(48px, 6.4vw, 92px);
+  --title: clamp(30px, 3vw, 42px);
+  --large: 24px;
+  --body: 18px;
+  --small: 16px;
+
+  --side: max(24px, 5vw);                          /* 第一個畫面的左右留白 */
+  --inset: max(24px, (100vw - 760px) / 2);         /* 首屏以下：內容最寬 760px，置中 */
+  --gap: clamp(48px, 6vw, 80px);                  /* 區塊間距 */
+  --move: 180ms ease-out;                          /* 滑過、按下的變化速度 */
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
-html {
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-}
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
 body {
   margin: 0;
@@ -52,123 +41,59 @@ body {
   color: var(--text);
   font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC",
     "Noto Sans CJK TC", system-ui, sans-serif;
-  font-size: 18px;
+  font-size: var(--body);
   line-height: 1.8;
 }
 
-h1, h2, h3, p, ul, ol {
-  margin: 0;
-  padding: 0;
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+
+/* 最後一行不要只剩一個字 */
+p { text-wrap: pretty; }
+
+h1, h2, h3, .lead { text-wrap: balance; }
+
+ul, ol { list-style: none; }
+
+h1 { font-size: var(--name); line-height: 1.2; letter-spacing: 0.06em; word-break: keep-all; overflow-wrap: anywhere; }
+
+h2 { font-size: var(--title); line-height: 1.3; }
+
+h3 { font-size: var(--large); line-height: 1.4; }
+
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+a { color: inherit; }
+
+a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+
+/* 首屏以下每一段：窄欄，標題和內容同一條左邊線 */
+section {
+  display: grid;
+  gap: 32px;
+  padding: var(--gap) var(--inset);
 }
 
-ul, ol {
-  list-style: none;
-}
-
-h1, h2, h3 {
-  line-height: 1.25;
-  text-wrap: balance;
-  word-break: keep-all;
-  overflow-wrap: anywhere;
-}
-
-h2 {
-  font-size: var(--title);
-}
-
-p {
-  text-wrap: pretty;
-}
-
-time, b {
-  white-space: nowrap;
-}
-
-img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-a {
-  color: inherit;
-}
-
-a:focus-visible {
-  outline: 3px solid var(--text);
-  outline-offset: 3px;
-}
 
 .button {
-  display: inline-grid;
-  place-items: center;
-  min-height: 48px;
-  padding: 10px 30px;
-  border: 2px solid var(--green);
+  display: inline-block;
+  padding: 12px 28px;
   background: var(--green);
   color: var(--on-green);
   font-weight: 700;
   text-decoration: none;
-  white-space: nowrap;
-  transition: background var(--move), border-color var(--move), color var(--move), transform var(--move);
+  transition: background var(--move), transform var(--move);
 }
+
+.button:hover { background: var(--text); }
 
 .button:active,
 .quick a:active { transform: translateY(2px); }
-
-.button:hover {
-  border-color: var(--text);
-  background: var(--text);
-}
-
-.button.alt {
-  background: transparent;
-  color: var(--text);
-  border-color: var(--text);
-}
-
-.button.alt:hover {
-  background: var(--text);
-  color: var(--page);
-}
-
-.intro {
-  margin-top: 12px;
-  font-size: 20px;
-}
-
-/* 時間格子（不用改） */
-.min-5 { --m: 5; }
-.min-10 { --m: 10; }
-.min-15 { --m: 15; }
-.min-20 { --m: 20; }
-.min-25 { --m: 25; }
-.min-30 { --m: 30; }
-.min-35 { --m: 35; }
-.min-40 { --m: 40; }
-.min-45 { --m: 45; }
-.min-50 { --m: 50; }
-.min-55 { --m: 55; }
-.min-60 { --m: 60; }
-.min-65 { --m: 65; }
-.min-70 { --m: 70; }
-.min-75 { --m: 75; }
-.min-80 { --m: 80; }
-.min-85 { --m: 85; }
-.min-90 { --m: 90; }
-.min-95 { --m: 95; }
-.min-100 { --m: 100; }
-.min-105 { --m: 105; }
-.min-110 { --m: 110; }
-.min-115 { --m: 115; }
-.min-120 { --m: 120; }
 
 /* ---------- 店名與首圖 ---------- */
 .hero {
   display: grid;
   grid-template-columns: 1fr minmax(320px, 38vw);
-  min-height: 100vh;
+  min-height: max(600px, 100vh);
   background: var(--blush);
 }
 
@@ -176,459 +101,136 @@ a:focus-visible {
   display: grid;
   align-content: center;
   justify-items: start;
-  gap: 24px;
+  gap: 20px;
   padding: 48px var(--side);
 }
 
-h1 {
-  font-size: clamp(52px, 7vw, 112px);
-  letter-spacing: 0.06em;
-}
+.lead { font-size: var(--large); font-weight: 700; line-height: 1.6; }
 
-.lead {
-  font-size: clamp(22px, 2.4vw, 34px);
-  font-weight: 700;
-  line-height: 1.6;
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 12px;
-}
+.hero-text .button { margin-top: 12px; }
 
 /* ---------- 90 分鐘做什麼 ---------- */
-.session,
-.courses,
-.notes {
-  padding: var(--gap) var(--side) 0;
-}
-
-.courses .intro {
-  max-width: var(--column);
-}
-
-/* 每個步驟的方塊高度，照分鐘數比例 */
-/* 左邊是時間方塊，右邊放標題 */
-/* 電腦版：標題放左邊並固定，時間軸放右邊 */
-.session {
-  display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
-  column-gap: var(--side);
-  align-items: start;
-}
-
-.session-head {
-  position: sticky;
-  top: 40px;
-  display: grid;
-  gap: 4px;
-}
-
-.steps {
-  margin-top: 0;
-}
-
-
 .steps li {
-  --h: calc(var(--m) * var(--per-minute));
   display: grid;
-  grid-template-columns: 7em 1fr;
-  grid-template-rows: auto 1fr;
+  grid-template-columns: 6em 1fr;
   gap: 0 24px;
-  align-content: start;
-  height: var(--h);
-  padding: 14px 28px;
-  background: var(--paper);
-  overflow: hidden;
+  padding: 12px 0;
 }
 
-.steps li:nth-child(3n + 2) {
-  background: var(--blush);
-}
-
-.steps li:nth-child(3n) {
-  background: var(--green);
-  color: var(--on-green);
-}
-
-.steps time {
-  grid-row: 1 / 3;
-  font-size: 22px;
-  font-weight: 700;
-}
-
-
-.steps h3 {
-  font-size: 28px;
-}
-
-.steps p {
-  font-size: 18px;
-  line-height: 1.6;
-}
+.steps time { grid-row: 1 / 3; font-weight: 700; white-space: nowrap; }
 
 /* ---------- 課程價格 ---------- */
-.course-list {
+.course-list { display: grid; gap: 28px; }
+
+.course-list li {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  align-items: start;
-  gap: 16px;
-  max-width: none;
-  margin-top: 40px;
+  grid-template-columns: 1fr auto;
+  gap: 4px 24px;
 }
 
-.course-list > li {
-  display: grid;
-  align-content: start;
-  gap: 8px;
-  padding: 28px 24px;
-  background: var(--paper);
-}
+.course-list p { grid-column: 1 / -1; }
 
-.course-list > li:nth-child(2) {
-  background: var(--blush);
-}
+.course-list b { font-size: var(--large); line-height: 1.4; white-space: nowrap; }
 
-.course-list > li:nth-child(3) {
-  background: var(--green);
-  color: var(--on-green);
-}
+table { width: 100%; border-collapse: collapse; line-height: 1.5; }
 
-.course-list h3 {
-  font-size: 28px;
-}
+th, td { padding: 8px 0; text-align: right; vertical-align: top; }
 
-.course-list p {
-  font-size: 17px;
-  line-height: 1.6;
-}
+th:first-child { text-align: left; }
 
-.course-list b {
-  margin-top: 8px;
-  font-size: 30px;
-}
-
-/* 課程裡包含的步驟：每一列的高度照分鐘數，加起來就是課程時間 */
-.course-list > li {
-  --row-a: var(--page);
-  --row-b: var(--paper);
-}
-
-.course-list > li:nth-child(2) {
-  --row-a: var(--paper);
-  --row-b: var(--page);
-}
-
-.course-list > li:nth-child(3) {
-  --row-a: var(--text);
-  --row-b: var(--green);
-}
-
-.parts {
-  margin: 12px -24px -28px;
-}
-
-.parts li {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  height: calc(var(--m) * var(--per-minute-small));
-  padding: 0 24px;
-  background: var(--row-a);
-  font-size: 17px;
-  line-height: 1.3;
-  font-weight: 700;
-}
-
-.parts li:nth-child(even) {
-  background: var(--row-b);
-}
-
-.parts small {
-  font-size: 17px;
-  font-weight: 400;
-  white-space: nowrap;
-}
+tbody th { font-weight: 400; }
 
 /* ---------- 環境照片 ---------- */
-.room {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
-  align-items: end;
-  gap: var(--side);
-  padding: var(--gap) var(--side) 0 0;
-}
-
-/* 右邊是一整塊深綠色的說明，高度和照片一樣 */
-.room p {
-  display: grid;
-  align-content: center;
-  align-self: stretch;
-  max-width: none;
-  padding: clamp(24px, 3vw, 48px);
-  background: var(--green);
-  color: var(--on-green);
-  font-size: clamp(22px, 2.2vw, 32px);
-  font-weight: 700;
-  line-height: 1.7;
-}
-
-.room img {
-  aspect-ratio: 3 / 2;
-  height: auto;
-}
+.room img { aspect-ratio: 3 / 2; height: auto; }
 
 /* ---------- 注意事項 ---------- */
-.note-list {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
-  margin-top: 40px;
-}
+.note-list { display: grid; gap: 24px; }
 
-.note-list li {
-  padding: 24px 28px;
-  background: var(--paper);
-}
+.note-list b { display: block; font-size: var(--large); line-height: 1.5; }
 
-.note-list b {
-  display: block;
-  margin-bottom: 4px;
-  font-size: 22px;
-}
-
-/* ---------- 地址與預約 ---------- */
-/* 滿版的深綠色塊，分左右兩欄：左邊地址和交通，右邊電話和地圖 */
-.visit {
+/* ---------- 營業時間、地址與電話 ---------- */
+.visit-body {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  grid-template-rows: auto 1fr;
-  gap: 24px var(--side);
-  align-items: start;
-  justify-items: start;
-  margin-top: var(--gap);
-  padding: clamp(56px, 7vw, 104px) var(--side);
-  background: var(--green);
-  color: var(--on-green);
+  gap: 32px 48px;
 }
 
-.visit h2 {
-  grid-column: 1;
-  grid-row: 1;
-}
+.way { grid-column: 1 / -1; }
 
-.visit h2 span {
-  display: inline-block;
-}
+.visit-body .button { justify-self: start; grid-column: 1 / -1; }
 
-.visit p {
-  grid-column: 1;
-  grid-row: 2;
-  max-width: 30em;
-}
-
-.visit .phone {
-  grid-column: 2;
-  grid-row: 1;
-}
-
-.visit .button {
-  grid-column: 2;
-  grid-row: 2;
-  border-color: var(--paper);
-  background: var(--paper);
-  color: var(--text);
-}
-
-.visit .button:hover {
-  border-color: var(--blush);
-  background: var(--blush);
-}
-
-.visit a:focus-visible {
-  outline-color: var(--on-green);
-}
-
-.phone {
-  display: inline-grid;
-  align-items: center;
-  min-height: 44px;
-  font-size: var(--title);
+.phone,
+.line {
+  display: block;
+  width: fit-content;
+  padding: 6px 0;
   font-weight: 700;
-  line-height: 1.2;
   text-decoration: none;
-  white-space: nowrap;
-  text-underline-offset: 8px;
-  transition: text-decoration-color var(--move), transform var(--move);
+  transition: color var(--move);
 }
 
-.phone:hover {
-  text-decoration: underline;
-  text-decoration-thickness: 3px;
-}
+.phone { font-size: var(--large); line-height: 1.4; }
 
-.phone:active { transform: translateY(2px); }
+.phone:hover,
+.line:hover { color: var(--green); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 
 /* ---------- 手機底部的聯絡列（電腦不顯示） ---------- */
 .quick { display: none; }
 
 /* ---------- 頁尾 ---------- */
 .footer {
-  padding: 32px var(--side);
-  background: var(--text);
-  color: var(--page);
-  font-size: var(--title);
-  line-height: 1.2;
+  padding: 32px var(--inset);
+  background: var(--green);
+  color: var(--on-green);
   font-weight: 700;
 }
 
 /* ---------- 平板 ---------- */
 @media (max-width: 1000px) {
-  .course-list {
-    grid-template-columns: 1fr;
-  }
-
-  .session,
-  .note-list {
-    grid-template-columns: 1fr;
-  }
-
-  .session-head {
-    position: static;
-  }
-
-  .steps {
-    margin-top: 40px;
-  }
-
-  .visit {
-    grid-template-columns: 1fr;
-    grid-template-rows: none;
-  }
-
-  .visit h2,
-  .visit p,
-  .visit .phone,
-  .visit .button {
-    grid-column: 1;
-    grid-row: auto;
-  }
-
-  .room {
-    grid-template-columns: 1fr;
-    gap: 0;
-    padding-right: 0;
-  }
-
-  .room p {
-    padding: 32px var(--side);
-  }
+  .hero { grid-template-columns: 1fr; }
 }
 
 /* ---------- 手機 ---------- */
 @media (max-width: 700px) {
-  :root {
-    --per-minute: 9px;
-    --per-minute-small: 3.6px;
-  }
+  .hero { grid-template-rows: 300px 1fr; min-height: 100vh; }
 
-  .hero {
-    grid-template-columns: 1fr;
-    min-height: 0;
-  }
+  .hero img { order: -1; object-position: center 40%; }
 
-  .hero img {
-    order: -1;
-    height: 300px;
-    object-position: center 40%;
-  }
+  .hero-text { padding: 36px var(--side) 48px; }
 
-  .hero-text {
-    padding: 36px var(--side) 48px;
-  }
+  .steps li { grid-template-columns: 5.2em 1fr; gap: 0 12px; }
 
-  .actions .button {
-    flex: 1;
-    text-align: center;
-  }
+  .visit-body { grid-template-columns: 1fr; }
 
-  /* 手機：時間和標題排同一列，說明放下面，十分鐘的方塊也放得下 */
-  .steps li {
-    grid-template-columns: 5.2em 1fr;
-    grid-template-rows: auto;
-    gap: 0 12px;
-    padding: 10px 20px;
-  }
-
-  .steps time {
-    grid-row: auto;
-    font-size: 17px;
-  }
-
-  .steps p {
-    grid-column: 1 / -1;
-  }
-
-  .steps h3 {
-    font-size: 22px;
-  }
-
-  .steps p {
-    font-size: 16px;
-    line-height: 1.5;
-  }
-
-  .parts li { font-size: 16px; padding: 0 20px; }
-  .parts small { font-size: 16px; }
-  .parts { margin-inline: -24px; }
-
-  /* 聯絡列：方正、淡粉和深綠兩塊，上面一條深色粗線 */
   .quick {
     position: sticky;
     bottom: 0;
     z-index: 1;
     display: grid;
     grid-template-columns: 3fr 2fr;
-    border-top: 4px solid var(--text);
   }
 
   .quick a {
     display: grid;
     place-items: center;
-    min-height: 56px;
+    min-height: 60px;
     background: var(--green);
     color: var(--on-green);
     font-weight: 700;
     text-decoration: none;
-    transition: background var(--move), color var(--move), transform var(--move);
   }
 
-  .quick a + a {
-    background: var(--blush);
-    color: var(--text);
-  }
-
-  .quick a:hover { background: var(--text); color: var(--page); }
+  .quick a + a { background: var(--text); }
 }
 
 /* ---------- 動畫：不要的話整段刪掉 ---------- */
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 
-  /* 捲到時間軸，每個色塊依時間順序往下展開（不支援的瀏覽器直接顯示） */
-  @supports (animation-timeline: view()) {
-    .steps li {
-      animation: unroll linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 70%;
-    }
+  /* 打開網頁時，店名和介紹輕輕浮上來 */
+  .hero-text { animation: rise 900ms ease-out both; }
 
-    @keyframes unroll {
-      from { clip-path: inset(0 0 100% 0); }
-      to { clip-path: inset(0); }
-    }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(16px); }
   }
 }

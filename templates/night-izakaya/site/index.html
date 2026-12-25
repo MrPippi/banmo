@@ -28,24 +28,19 @@
   <header class="hero">
 
     <!-- 【修改】店名（共 4 處，這是第 3 處）：一個字掛一盞燈籠，用一個 <span><b>字</b></span> 表示，
-         字數可以是 2 到 8 個字，燈籠會自動排滿。
-         最後一盞「營業中」是裝飾，不用改 -->
+         字數可以是 2 到 8 個字，燈籠會自動排滿 -->
     <h1 class="lanterns">
       <span><b>夜</b></span>
       <span><b>燈</b></span>
       <span><b>居</b></span>
       <span><b>酒</b></span>
       <span><b>屋</b></span>
-      <span class="open" aria-hidden="true"><b>營業中</b></span>
     </h1>
 
     <div class="hero-body">
       <div class="hero-info">
-        <!-- 【修改】賣什麼：一句話，18 個字以內 -->
+        <!-- 【修改】賣什麼：一句話，30 個字以內 -->
         <p class="lead">炭火烤串、日式炸物和清酒，下班後坐下來喝一杯</p>
-
-        <!-- 【修改】營業時間（共 2 處，這是第 1 處）、地址（共 2 處，這是第 1 處） -->
-        <p>週二到週日 18:00 開門<br>高雄市夜燈街 9 號</p>
 
         <!-- 【修改】電話（共 4 處，這是第 1 處）：改 tel: 後面的號碼 -->
         <a class="button" href="tel:070000000">打電話訂位</a>
@@ -58,78 +53,76 @@
 
   <main>
 
-    <!-- ========== 菜單木札 ========== -->
+    <!-- ========== 菜單 ========== -->
     <section class="menu" id="menu">
       <h2>今晚吃什麼</h2>
 
       <!-- 【修改】菜單：一行 <li> 是一道菜，價格在 <b> 裡。
            加菜就複製一行，不賣就刪掉一行；整類不要就刪掉一整個 <div class="group"> -->
-      <div class="group">
-        <h3>烤串</h3>
-        <ul>
-          <li><span>雞腿串</span> <b>45 元</b></li>
-          <li><span>雞皮串</span> <b>35 元</b></li>
-          <li><span>牛五花串</span> <b>60 元</b></li>
-          <li><span>豬肉蘆筍捲</span> <b>55 元</b></li>
-          <li><span>蔥段雞肉串</span> <b>50 元</b></li>
-          <li><span>月見雞肉丸</span> <b>65 元</b></li>
-          <li><span>香菇串</span> <b>30 元</b></li>
-          <li><span>玉米筍串</span> <b>30 元</b></li>
-        </ul>
-        <!-- 【修改】烤串照片：用同檔名覆蓋 images/skewer.jpg，建議 800×600 -->
-        <img src="images/skewer.jpg" alt="炭火上的烤串" width="800" height="600" loading="lazy">
-      </div>
+      <div class="groups">
+        <div class="group">
+          <h3>烤串</h3>
+          <ul>
+            <li><span>雞腿串</span> <b>45 元</b></li>
+            <li><span>雞皮串</span> <b>35 元</b></li>
+            <li><span>牛五花串</span> <b>60 元</b></li>
+            <li><span>豬肉蘆筍捲</span> <b>55 元</b></li>
+            <li><span>蔥段雞肉串</span> <b>50 元</b></li>
+            <li><span>月見雞肉丸</span> <b>65 元</b></li>
+            <li><span>香菇串</span> <b>30 元</b></li>
+            <li><span>玉米筍串</span> <b>30 元</b></li>
+          </ul>
+        </div>
 
-      <div class="group">
-        <h3>炸物</h3>
-        <ul>
-          <li><span>唐揚雞塊</span> <b>120 元</b></li>
-          <li><span>炸豆腐</span> <b>80 元</b></li>
-          <li><span>薯條</span> <b>70 元</b></li>
-          <li><span>酥炸蝦</span> <b>150 元</b></li>
-          <li><span>可樂餅</span> <b>90 元</b></li>
-          <li><span>炸花枝</span> <b>130 元</b></li>
-        </ul>
-      </div>
+        <div class="group">
+          <h3>炸物</h3>
+          <ul>
+            <li><span>唐揚雞塊</span> <b>120 元</b></li>
+            <li><span>炸豆腐</span> <b>80 元</b></li>
+            <li><span>薯條</span> <b>70 元</b></li>
+            <li><span>酥炸蝦</span> <b>150 元</b></li>
+            <li><span>可樂餅</span> <b>90 元</b></li>
+            <li><span>炸花枝</span> <b>130 元</b></li>
+          </ul>
+        </div>
 
-      <div class="group">
-        <h3>小菜</h3>
-        <ul>
-          <li><span>鹽味毛豆</span> <b>60 元</b></li>
-          <li><span>涼拌小黃瓜</span> <b>70 元</b></li>
-          <li><span>日式玉子燒</span> <b>110 元</b></li>
-          <li><span>馬鈴薯沙拉</span> <b>80 元</b></li>
-          <li><span>滷白蘿蔔</span> <b>70 元</b></li>
-          <li><span>醃漬小菜</span> <b>60 元</b></li>
-        </ul>
-      </div>
+        <div class="group">
+          <h3>小菜</h3>
+          <ul>
+            <li><span>鹽味毛豆</span> <b>60 元</b></li>
+            <li><span>涼拌小黃瓜</span> <b>70 元</b></li>
+            <li><span>日式玉子燒</span> <b>110 元</b></li>
+            <li><span>馬鈴薯沙拉</span> <b>80 元</b></li>
+            <li><span>滷白蘿蔔</span> <b>70 元</b></li>
+            <li><span>醃漬小菜</span> <b>60 元</b></li>
+          </ul>
+        </div>
 
-      <div class="group">
-        <h3>清酒</h3>
-        <ul>
-          <li><span>本釀造 一合</span> <b>180 元</b></li>
-          <li><span>純米酒 一合</span> <b>240 元</b></li>
-          <li><span>純米吟釀 一合</span> <b>320 元</b></li>
-          <li><span>梅酒</span> <b>150 元</b></li>
-          <li><span>生啤酒 中杯</span> <b>130 元</b></li>
-          <li><span>威士忌蘇打</span> <b>160 元</b></li>
-        </ul>
-        <!-- 【修改】警語：依法規保留，不要刪掉 -->
-        <p class="warn">未成年請勿飲酒，喝酒不開車，開車不喝酒。</p>
-        <!-- 【修改】清酒照片：用同檔名覆蓋 images/sake.jpg，建議 800×1000 -->
-        <img src="images/sake.jpg" alt="桌上的清酒瓶與酒杯" width="800" height="1000" loading="lazy">
+        <div class="group">
+          <h3>清酒</h3>
+          <ul>
+            <li><span>本釀造 一合</span> <b>180 元</b></li>
+            <li><span>純米酒 一合</span> <b>240 元</b></li>
+            <li><span>純米吟釀 一合</span> <b>320 元</b></li>
+            <li><span>梅酒</span> <b>150 元</b></li>
+            <li><span>生啤酒 中杯</span> <b>130 元</b></li>
+            <li><span>威士忌蘇打</span> <b>160 元</b></li>
+          </ul>
+        </div>
       </div>
 
       <!-- 【修改】菜單備註：沒有就刪掉這一行 -->
       <p class="note">每位酌收座位費 50 元，內含一份小菜。以上價格皆為含稅價。</p>
-    </section>
 
-    <!-- ========== 最後點餐時間 ========== -->
-    <section class="last">
-      <!-- 【修改】最後點餐時間：改時間，也要記得改上面的營業時間 -->
-      <h2>最後點餐時間</h2>
-      <p class="time">23:30</p>
-      <p>過了這個時間，廚房就收火了，只剩飲料和簡單的小菜。</p>
+      <!-- 【修改】警語：依法規保留，不要刪掉 -->
+      <p class="note">未成年請勿飲酒，喝酒不開車，開車不喝酒。</p>
+
+      <div class="photos">
+        <!-- 【修改】烤串照片：用同檔名覆蓋 images/skewer.jpg，建議 800×600 -->
+        <img src="images/skewer.jpg" alt="炭火上的烤串" width="800" height="600" loading="lazy">
+        <!-- 【修改】清酒照片：用同檔名覆蓋 images/sake.jpg，建議 800×1000 -->
+        <img src="images/sake.jpg" alt="桌上的清酒瓶與酒杯" width="800" height="1000" loading="lazy">
+      </div>
     </section>
 
     <!-- ========== 手機底部的聯絡列 ==========
@@ -145,17 +138,19 @@
     <section class="visit" id="visit">
       <div class="hours">
         <h2>營業時間</h2>
-        <!-- 【修改】營業時間（共 2 處，這是第 2 處）：一行 <li> 是一組時間 -->
+        <!-- 【修改】營業時間：一行 <li> 是一組時間。最後點餐時間改了，說明文字也要跟著改 -->
         <ul>
           <li><span>週二到週四</span> <b>18:00–00:00</b></li>
           <li><span>週五、週六</span> <b>18:00–01:00</b></li>
           <li><span>週日</span> <b>18:00–00:00</b></li>
           <li><span>週一</span> <b>公休</b></li>
+          <li><span>最後點餐</span> <b>23:30</b></li>
         </ul>
+        <p>過了最後點餐時間，廚房就收火了，只剩飲料和簡單的小菜。</p>
       </div>
 
       <div class="contact">
-        <!-- 【修改】地址（共 2 處，這是第 2 處） -->
+        <!-- 【修改】地址 -->
         <p class="address">高雄市夜燈街 9 號</p>
 
         <!-- 【修改】電話（共 4 處，這是第 3、4 處）：tel: 後面和顯示的號碼都要改 -->

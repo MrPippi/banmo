@@ -33,97 +33,92 @@
       <!-- 【修改】主標語：一句短話，10 個字以內 -->
       <p class="slogan">坐一下，<br>鬆一下。</p>
 
-      <div class="hero-info">
-        <!-- 【修改】店名（共 4 處，這是第 3 處） -->
-        <h1>舒筋推拿館</h1>
-        <!-- 【修改】營業時間 -->
-        <p>10:00–22:00，週四公休，可預約也可現場候位</p>
-        <div class="actions">
-          <!-- 【修改】電話（共 4 處，這是第 1 處）：改 tel: 後面的號碼 -->
-          <a class="button" href="tel:070000000">打電話預約</a>
-          <!-- 【修改】LINE 連結：到 LINE 官方帳號複製加好友網址貼上 -->
-          <a class="button alt" href="https://line.me/" target="_blank" rel="noopener">LINE 詢問</a>
-        </div>
-      </div>
+      <!-- 【修改】店名（共 4 處，這是第 3 處） -->
+      <h1>舒筋推拿館</h1>
+
+      <!-- 【修改】電話（共 4 處，這是第 1 處）：改 tel: 後面的號碼 -->
+      <a class="button" href="tel:070000000">打電話預約</a>
     </div>
   </header>
 
   <main>
 
     <!-- ========== 時間與價格 ========== -->
-    <section class="menu" id="menu">
+    <section id="menu">
       <h2>坐多久，付多少</h2>
-      <p class="intro">橫條越長，時間越久。每一條都寫了項目和價格。</p>
 
-      <!-- 時間尺：四格對應 30、60、90、120 分鐘，不用修改 -->
-      <div class="ruler" aria-hidden="true"><span>30 分</span><span>60 分</span><span>90 分</span><span>120 分</span></div>
+      <div class="body">
+        <p>每一項都寫了時間和價格。</p>
 
-      <!-- 【修改】時間與價格：一個 <li> 是一條橫條，class 的 min-30 是分鐘數，
-           橫條長度會自動照比例變化，不用自己算。可用 min-10、min-20 … 到 min-120（每 10 分鐘一格）。
-           項目寫在 <h3>，說明寫在 <p>，價格寫在 <b> -->
-      <ul class="bars">
-        <li class="min-30">
-          <time>30 分鐘</time>
-          <h3>足底按摩</h3>
-          <p>從小腿到腳底，坐著就能做。</p>
-          <b>600 元</b>
-        </li>
-        <li class="min-60">
-          <time>60 分鐘</time>
-          <h3>肩頸與背部</h3>
-          <p>集中在肩膀、脖子和上背，適合久坐的人。</p>
-          <b>1,100 元</b>
-        </li>
-        <li class="min-90">
-          <time>90 分鐘</time>
-          <h3>全身推拿</h3>
-          <p>從背部、手臂到腿部，依你的狀況調整力道。</p>
-          <b>1,600 元</b>
-        </li>
-        <li class="min-120">
-          <time>120 分鐘</time>
-          <h3>全身加足底</h3>
-          <p>全身推拿再加上 30 分鐘足底，時間比較從容。</p>
-          <b>2,100 元</b>
-        </li>
-      </ul>
+        <!-- 【修改】時間與價格：一個 <li> 是一項。
+             時間寫在 <time>，項目寫在 <h3>，說明寫在 <p>，價格寫在 <b> -->
+        <ul class="prices">
+          <li>
+            <time>30 分鐘</time>
+            <h3>足底按摩</h3>
+            <p>從小腿到腳底，坐著就能做。</p>
+            <b>600 元</b>
+          </li>
+          <li>
+            <time>60 分鐘</time>
+            <h3>肩頸與背部</h3>
+            <p>集中在肩膀、脖子和上背，適合久坐的人。</p>
+            <b>1,100 元</b>
+          </li>
+          <li>
+            <time>90 分鐘</time>
+            <h3>全身推拿</h3>
+            <p>從背部、手臂到腿部，依你的狀況調整力道。</p>
+            <b>1,600 元</b>
+          </li>
+          <li>
+            <time>120 分鐘</time>
+            <h3>全身加足底</h3>
+            <p>全身推拿再加上 30 分鐘足底，時間比較從容。</p>
+            <b>2,100 元</b>
+          </li>
+        </ul>
 
-      <!-- 【修改】備註：沒有就刪掉這一行 -->
-      <p class="note">每次都可以隨時說「輕一點」或「重一點」。</p>
+        <!-- 【修改】備註：沒有就刪掉這一行 -->
+        <p>每次都可以隨時說「輕一點」或「重一點」。</p>
+      </div>
     </section>
 
     <!-- ========== 師傅班表 ========== -->
-    <section class="roster" id="roster">
+    <section class="tinted" id="roster">
       <h2>師傅班表</h2>
-      <p class="intro">想指定師傅，請在預約時告訴我們。</p>
 
-      <!-- 【修改】一週七天：每天一個 <li>，師傅名字和時間寫在 <span>；
-           公休的那天在 <li> 加上 class="closed" -->
-      <ul class="week">
-        <li><b>週一</b><span>王師傅<small>10–18</small></span><span>林師傅<small>14–22</small></span></li>
-        <li><b>週二</b><span>王師傅<small>10–18</small></span><span>陳師傅<small>14–22</small></span></li>
-        <li><b>週三</b><span>林師傅<small>10–18</small></span><span>陳師傅<small>14–22</small></span></li>
-        <li class="closed"><b>週四</b><span>公休</span></li>
-        <li><b>週五</b><span>王師傅<small>10–18</small></span><span>林師傅<small>14–22</small></span></li>
-        <li><b>週六</b><span>王師傅<small>10–22</small></span><span>陳師傅<small>10–22</small></span></li>
-        <li><b>週日</b><span>林師傅<small>10–22</small></span><span>陳師傅<small>10–22</small></span></li>
-      </ul>
+      <div class="body">
+        <p>想指定師傅，請在預約時告訴我們。</p>
+
+        <!-- 【修改】一週七天：每天一個 <li>，師傅名字和時間寫在 <span> -->
+        <ul class="week">
+          <li><b>週一</b><span>王師傅 10–18</span><span>林師傅 14–22</span></li>
+          <li><b>週二</b><span>王師傅 10–18</span><span>陳師傅 14–22</span></li>
+          <li><b>週三</b><span>林師傅 10–18</span><span>陳師傅 14–22</span></li>
+          <li><b>週四</b><span>公休</span></li>
+          <li><b>週五</b><span>王師傅 10–18</span><span>林師傅 14–22</span></li>
+          <li><b>週六</b><span>王師傅 10–22</span><span>陳師傅 10–22</span></li>
+          <li><b>週日</b><span>林師傅 10–22</span><span>陳師傅 10–22</span></li>
+        </ul>
+      </div>
     </section>
 
     <!-- ========== 預約須知 ========== -->
-    <section class="rules" id="rules">
-      <!-- 【修改】照片：用同檔名覆蓋 images/foot.jpg，建議 800×600 -->
-      <img src="images/foot.jpg" alt="足底按摩用的木桶與毛巾" width="800" height="600" loading="lazy">
+    <section id="rules">
+      <h2>來之前請先知道</h2>
 
-      <div class="rules-text">
-        <h2>來之前請先知道</h2>
+      <div class="body">
         <!-- 【修改】須知：一個 <li> 一項 -->
-        <ul>
+        <ul class="rule-list">
           <li>我們提供一般的按摩放鬆服務，不是醫療行為，也無法處理疾病或傷痛。</li>
           <li>懷孕、有傷口、剛開完刀或正在接受醫師治療，請預約時先告訴我們，或先詢問醫師。</li>
           <li>飯後請隔 30 分鐘再來，會比較舒服。</li>
           <li>預約遲到超過 15 分鐘，時間會從原本的時段內扣除。</li>
         </ul>
+
+        <!-- 【修改】照片：用同檔名覆蓋 images/foot.jpg，建議 800×600 -->
+        <img src="images/foot.jpg" alt="足底按摩用的木桶與毛巾" width="800" height="600" loading="lazy">
       </div>
     </section>
 
@@ -136,15 +131,29 @@
       <a href="https://www.google.com/maps" target="_blank" rel="noopener">看地圖</a>
     </nav>
 
-    <!-- ========== 地址與預約 ========== -->
-    <section class="visit" id="visit">
+    <!-- ========== 營業時間、地址與預約 ========== -->
+    <section class="tinted" id="visit">
       <!-- 【修改】地址 -->
-      <h2><span>高雄市三民區</span> <span>示範路 52 號</span></h2>
-      <div class="visit-info">
-        <!-- 【修改】電話（共 4 處，這是第 3、4 處）：tel: 後面和顯示的號碼都要改 -->
-        <a class="phone" href="tel:070000000">07-000-0000</a>
+      <h2>高雄市三民區示範路 52 號</h2>
+
+      <div class="visit-body">
+        <div>
+          <h3>營業時間</h3>
+          <!-- 【修改】營業時間 -->
+          <p>10:00–22:00，週四公休，可預約也可現場候位</p>
+        </div>
+
+        <div>
+          <h3>電話</h3>
+          <!-- 【修改】電話（共 4 處，這是第 3、4 處）：tel: 後面和顯示的號碼都要改 -->
+          <a class="phone" href="tel:070000000">07-000-0000</a>
+          <!-- 【修改】LINE 連結：到 LINE 官方帳號複製加好友網址貼上 -->
+          <a class="line" href="https://line.me/" target="_blank" rel="noopener">LINE 詢問</a>
+        </div>
+
         <!-- 【修改】交通方式 -->
-        <p>捷運示範站 1 號出口走路 3 分鐘，門口可停機車，附近有收費停車場。</p>
+        <p class="way">捷運示範站 1 號出口走路 3 分鐘，門口可停機車，附近有收費停車場。</p>
+
         <!-- 【修改】地圖連結（共 2 處，這是第 2 處） -->
         <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
       </div>

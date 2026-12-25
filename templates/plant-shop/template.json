@@ -3,11 +3,27 @@
   "summary": "給植栽店的一頁式網站，依日照由亮到暗排列植物，標示澆水、價格與寵物是否安全，附換盆服務。",
   "category": "選物與手作",
   "industry": "植栽店",
-  "sections": ["店名與日照刻度", "全日照", "半日照", "明亮散射光", "一般室內光", "耐陰", "換盆與盆器尺寸", "來店"],
+  "sections": [
+    "店名與葉子",
+    "依光線找植物",
+    "全日照",
+    "半日照",
+    "明亮散射光",
+    "一般室內光",
+    "耐陰",
+    "換盆與盆器尺寸",
+    "來店"
+  ],
   "publishedAt": "2026-12-25",
   "assets": [
     {
-      "files": ["images/shop.jpg", "images/plant-1.jpg", "images/plant-2.jpg", "images/plant-3.jpg", "images/icon.svg"],
+      "files": [
+        "images/shop.jpg",
+        "images/plant-1.jpg",
+        "images/plant-2.jpg",
+        "images/plant-3.jpg",
+        "images/icon.svg"
+      ],
       "type": "image",
       "author": "版模",
       "source": "self",

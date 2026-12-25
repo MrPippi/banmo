@@ -23,65 +23,59 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<div class="paper">
 
-  <!-- ========== 考卷抬頭與入班問答 ========== -->
-  <header class="head">
+  <!-- ========== 店名與主圖：一張入班考卷 ========== -->
+  <header class="hero">
+    <div class="paper">
 
-    <!-- 【修改】班級、姓名、座號這三格，改成地址、電話、上課時間 -->
-    <dl class="fields">
-      <div class="field"><dt>地址</dt><dd>台中市解題路 88 號 2 樓</dd></div>
-      <div class="field"><dt>電話</dt>
-        <!-- 【修改】電話（共 4 處，這是第 1 處）：改 tel: 後面的號碼，顯示的號碼也要改 -->
-        <dd><a href="tel:0400000000">04-0000-0000</a></dd>
-      </div>
-      <div class="field"><dt>時間</dt><dd>週一至週六 18:30–21:00</dd></div>
-    </dl>
+      <!-- 【修改】紅色印章：不要寫太誇張的保證，建議 4 個字 -->
+      <p class="stamp">訂正<br>到會</p>
 
-    <div class="title">
       <!-- 【修改】店名（共 4 處，這是第 3 處）和一句話介紹 -->
       <h1>解題數學</h1>
       <p class="sub"><span>數理家教班</span> <span>國小高年級到高中</span> <span>入班考卷</span></p>
+
+      <!-- 【修改】電話（共 3 處，這是第 1 處）：改 tel: 後面的號碼 -->
+      <a class="button" href="tel:0400000000">打電話預約試聽</a>
+
+      <!-- 【修改】照片：用同檔名覆蓋 images/desk.jpg，建議 1200×800；alt 寫照片內容 -->
+      <figure class="figure">
+        <img src="images/desk.jpg" alt="教室裡的書桌與課本" width="1200" height="800">
+        <figcaption>附圖：教室一角，一張桌子最多坐六位同學。</figcaption>
+      </figure>
     </div>
-
-    <!-- 【修改】紅色印章：不要寫太誇張的保證，建議 4 個字 -->
-    <p class="stamp">訂正<br>到會</p>
-
-    <!-- 【修改】入班問答：題目是你想讓家長知道的事，紅字是答案。複製一個 <li> 就多一題 -->
-    <ol class="quiz">
-      <li>
-        <p class="ask">我們教哪些年級？</p>
-        <p class="ans">國小五年級到高中三年級，數學為主，也接理化。</p>
-      </li>
-      <li>
-        <p class="ask">一班幾個人？</p>
-        <p class="ans">最多 6 人，一張桌子坐滿就不再收。</p>
-      </li>
-      <li>
-        <p class="ask">老師怎麼教？</p>
-        <p class="ans">同一題講完，孩子要自己再算一次，算對才換下一題。</p>
-      </li>
-      <li>
-        <p class="ask">第一次來要帶什麼？</p>
-        <p class="ans">一支筆，和最近一次的考卷。</p>
-      </li>
-    </ol>
-
-    <!-- 【修改】照片：用同檔名覆蓋 images/desk.jpg，建議 1200×800；alt 寫照片內容 -->
-    <figure class="figure">
-      <img src="images/desk.jpg" alt="教室裡的書桌與課本" width="1200" height="800">
-      <figcaption>附圖：教室一角，一張桌子最多坐六位同學。</figcaption>
-    </figure>
-
-    <!-- 【修改】電話（共 4 處，這是第 2 處）：改 tel: 後面的號碼 -->
-    <a class="button" href="tel:0400000000">打電話預約試聽</a>
   </header>
 
   <main>
 
+    <!-- ========== 常見問題 ========== -->
+    <section class="faq" id="faq">
+      <h2>常見問題</h2>
+
+      <!-- 【修改】常見問題：題目是你想讓家長知道的事。複製一個 <li> 就多一題 -->
+      <ul class="quiz">
+        <li>
+          <h3>我們教哪些年級？</h3>
+          <p>國小五年級到高中三年級，數學為主，也接理化。</p>
+        </li>
+        <li>
+          <h3>一班幾個人？</h3>
+          <p>最多 6 人，一張桌子坐滿就不再收。</p>
+        </li>
+        <li>
+          <h3>老師怎麼教？</h3>
+          <p>同一題講完，孩子要自己再算一次，算對才換下一題。</p>
+        </li>
+        <li>
+          <h3>第一次來要帶什麼？</h3>
+          <p>一支筆，和最近一次的考卷。</p>
+        </li>
+      </ul>
+    </section>
+
     <!-- ========== 解題示範 ========== -->
-    <section class="part demo" id="demo">
-      <h2>計算題：解題示範</h2>
+    <section class="demo" id="demo">
+      <h2>解題示範</h2>
 
       <!-- 【修改】示範題：這一題的數字已經算過。要換題目的話，每一步都要自己重算 -->
       <p class="problem">小明買 3 枝筆和 2 本筆記本，共付 130 元；買 1 枝筆和 1 本筆記本，共付 55 元。請問 1 枝筆和 1 本筆記本各多少元？</p>
@@ -97,8 +91,8 @@
     </section>
 
     <!-- ========== 班別與費用 ========== -->
-    <section class="part fees" id="fees">
-      <h2>選擇題：選哪一班？</h2>
+    <section class="fees" id="fees">
+      <h2>班別與費用</h2>
 
       <!-- 【修改】班別與費用：一個 <li> 是一個班。每堂費用是「月費 ÷ 堂數」，要自己算好 -->
       <ul class="choices">
@@ -126,8 +120,8 @@
     </section>
 
     <!-- ========== 上課時間 ========== -->
-    <section class="part time" id="time">
-      <h2>應考須知：上課時間</h2>
+    <section class="time" id="time">
+      <h2>上課時間</h2>
 
       <!-- 【修改】課表：一個 <li> 是一個班。請假的規定也一起寫清楚 -->
       <ul class="table">
@@ -139,25 +133,32 @@
     </section>
 
     <!-- ========== 手機底部的聯絡列 ==========
-         只在手機出現：往下捲時貼在畫面底部，捲到簽名欄就讓開。不需要就刪掉整段 <nav> -->
+         只在手機出現：往下捲時貼在畫面底部，捲到聯絡區塊就讓開。不需要就刪掉整段 <nav> -->
     <nav class="quick" aria-label="快速聯絡">
-      <!-- 【修改】電話（共 4 處，這是第 3 處）：改 tel: 後面的號碼 -->
+      <!-- 【修改】電話（共 3 處，這是第 2 處）：改 tel: 後面的號碼 -->
       <a href="tel:0400000000">打電話預約試聽</a>
       <!-- 【修改】地圖連結（共 2 處，這是第 1 處）：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
       <a href="https://www.google.com/maps" target="_blank" rel="noopener">看地圖</a>
     </nav>
 
     <!-- ========== 聯絡 ========== -->
-    <section class="part sign" id="contact">
-      <h2>家長簽名欄</h2>
+    <section class="contact" id="contact">
+      <h2>聯絡我們</h2>
 
-      <div class="sign-box">
-        <!-- 【修改】電話（共 4 處，這是第 4 處）：tel: 後面和顯示的號碼都要改 -->
-        <a class="phone" href="tel:0400000000">04-0000-0000</a>
-        <!-- 【修改】交通方式：停車或附近明顯的地標 -->
-        <p>在解題路的轉角，一樓是文具行，從旁邊的樓梯上二樓。附近可以停機車，汽車請停巷口的停車場。</p>
-        <!-- 【修改】地圖連結（共 2 處，這是第 2 處） -->
-        <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
+      <div class="contact-body">
+        <div class="contact-text">
+          <!-- 【修改】地址和上課時間 -->
+          <p>台中市解題路 88 號 2 樓<br>週一至週六 18:30–21:00</p>
+          <!-- 【修改】交通方式：停車或附近明顯的地標 -->
+          <p>在解題路的轉角，一樓是文具行，從旁邊的樓梯上二樓。附近可以停機車，汽車請停巷口的停車場。</p>
+        </div>
+
+        <div class="contact-links">
+          <!-- 【修改】電話（共 3 處，這是第 3 處）：tel: 後面和顯示的號碼都要改 -->
+          <a class="phone" href="tel:0400000000">04-0000-0000</a>
+          <!-- 【修改】地圖連結（共 2 處，這是第 2 處） -->
+          <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
+        </div>
       </div>
     </section>
   </main>
@@ -168,6 +169,5 @@
     <p>解題數學｜數理家教班</p>
   </footer>
 
-</div>
 </body>
 </html>

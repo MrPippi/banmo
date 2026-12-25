@@ -24,31 +24,6 @@
 </head>
 <body>
 
-  <!-- 狗和貓的剪影（下方價目會重複使用，不用修改） -->
-  <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
-    <symbol id="dog" viewBox="0 0 200 140">
-      <rect x="28" y="52" width="124" height="58" rx="29" fill="currentColor"/>
-      <rect x="38" y="86" width="24" height="54" rx="12" fill="currentColor"/>
-      <rect x="118" y="86" width="24" height="54" rx="12" fill="currentColor"/>
-      <circle cx="152" cy="48" r="27" fill="currentColor"/>
-      <rect x="160" y="44" width="38" height="26" rx="13" fill="currentColor"/>
-      <ellipse cx="136" cy="24" rx="10" ry="17" transform="rotate(-24 136 24)" fill="currentColor"/>
-      <path d="M32 66C10 62 8 40 18 26" fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round"/>
-      <circle cx="158" cy="42" r="4.5" fill="var(--sky)"/>
-      <circle cx="194" cy="52" r="5" fill="var(--sky)"/>
-    </symbol>
-    <symbol id="cat" viewBox="0 0 200 140">
-      <rect x="36" y="68" width="116" height="48" rx="24" fill="currentColor"/>
-      <rect x="46" y="96" width="19" height="44" rx="9.5" fill="currentColor"/>
-      <rect x="126" y="96" width="19" height="44" rx="9.5" fill="currentColor"/>
-      <circle cx="156" cy="58" r="27" fill="currentColor"/>
-      <path d="M137 44L141 14L160 34ZM156 34L176 14L180 46Z" fill="currentColor" stroke="currentColor" stroke-width="8" stroke-linejoin="round"/>
-      <path d="M40 86C6 92 0 44 26 38" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round"/>
-      <circle cx="150" cy="58" r="4.5" fill="var(--sky)"/>
-      <circle cx="168" cy="58" r="4.5" fill="var(--sky)"/>
-    </symbol>
-  </svg>
-
   <!-- ========== 店名與泡泡 ========== -->
   <header class="hero">
     <div class="hero-text">
@@ -58,28 +33,17 @@
       <!-- 【修改】賣什麼：一句話，20 個字以內 -->
       <p class="lead">狗狗貓咪洗香香，依體重計價，先預約再來。</p>
 
-      <!-- 【修改】營業時間（共 2 處，這是第 1 處）：公休日與時段 -->
-      <p class="hero-hours">週二到週日 10:00–18:00，週一公休</p>
-
-      <div class="actions">
-        <!-- 【修改】電話（共 4 處，這是第 1 處）：改 tel: 後面的號碼 -->
-        <a class="button" href="tel:0200000000">打電話預約</a>
-        <!-- 【修改】LINE 連結（共 2 處，這是第 1 處）：到 LINE 官方帳號複製加好友連結貼上 -->
-        <a class="button ghost" href="https://line.me/" target="_blank" rel="noopener">LINE 詢問</a>
-      </div>
+      <!-- 【修改】電話（共 4 處，這是第 1 處）：改 tel: 後面的號碼 -->
+      <a class="button" href="tel:0200000000">打電話預約</a>
     </div>
 
-    <!-- 泡泡：大小圓形是裝飾，有照片的那一個可以換圖 -->
+    <!-- 泡泡：大圓是照片，三個小圓是裝飾 -->
     <div class="bubbles">
       <!-- 【修改】主圖：用同檔名覆蓋 images/dog.jpg，建議 800×800；alt 寫照片內容 -->
       <img class="bubble photo" src="images/dog.jpg" alt="洗完澡的小狗" width="800" height="800">
       <span class="bubble b2" aria-hidden="true"></span>
       <span class="bubble b3" aria-hidden="true"></span>
       <span class="bubble b4" aria-hidden="true"></span>
-      <span class="bubble b5" aria-hidden="true"></span>
-      <span class="bubble b6" aria-hidden="true"></span>
-      <!-- 【修改】泡泡裡的短句：4 到 6 個字 -->
-      <p class="bubble note">一律<br>預約制</p>
     </div>
   </header>
 
@@ -87,69 +51,30 @@
 
     <!-- ========== 體型與價目 ========== -->
     <section class="sizes" id="price">
-      <div class="sizes-head">
-        <!-- 【修改】標題和說明 -->
-        <h2>體型決定價格</h2>
-        <p>價格依洗澡前的體重計算，毛量特別多或打結嚴重的毛孩，會在服務前先告訴你加價多少，同意後才開始。</p>
-      </div>
+      <!-- 【修改】標題和說明 -->
+      <h2>體型決定價格</h2>
+      <div class="sizes-grid">
+        <div class="sizes-note">
+          <p class="intro">價格依洗澡前的體重計算，毛量特別多或打結嚴重的毛孩，會在服務前先告訴你加價多少，同意後才開始。</p>
+          <!-- 【修改】價目備註：沒有就刪掉這一行 -->
+          <p class="note-line">價格單位為新台幣元。貓咪超過 5 kg，請來電告訴我們體重，由美容師報價。</p>
+        </div>
 
-      <!-- 【修改】價目：一個 <li> 是一個體型級距。
-           剪影的大小固定，只要改文字；體重和價格改成你的。
-           不需要貓的話，整個刪掉第一個 <li> 即可 -->
-      <ol class="tiers">
-        <li>
-          <div class="stand"><svg class="pet pet-1" viewBox="0 0 200 140" aria-hidden="true"><use href="#cat"/></svg></div>
-          <h3>貓咪</h3>
-          <p class="weight">5 kg 以下</p>
-          <dl class="rates">
-            <div><dt>洗澡</dt><dd>800</dd></div>
-            <div><dt>小美容</dt><dd>1,000</dd></div>
-            <div><dt>大美容</dt><dd>1,400</dd></div>
-          </dl>
-        </li>
-        <li>
-          <div class="stand"><svg class="pet pet-2" viewBox="0 0 200 140" aria-hidden="true"><use href="#dog"/></svg></div>
-          <h3>小型犬</h3>
-          <p class="weight">5 kg 以下</p>
-          <dl class="rates">
-            <div><dt>洗澡</dt><dd>600</dd></div>
-            <div><dt>小美容</dt><dd>800</dd></div>
-            <div><dt>大美容</dt><dd>1,200</dd></div>
-          </dl>
-        </li>
-        <li>
-          <div class="stand"><svg class="pet pet-3" viewBox="0 0 200 140" aria-hidden="true"><use href="#dog"/></svg></div>
-          <h3>中小型犬</h3>
-          <p class="weight">5 到 12 kg</p>
-          <dl class="rates">
-            <div><dt>洗澡</dt><dd>800</dd></div>
-            <div><dt>小美容</dt><dd>1,000</dd></div>
-            <div><dt>大美容</dt><dd>1,600</dd></div>
-          </dl>
-        </li>
-        <li>
-          <div class="stand"><svg class="pet pet-4" viewBox="0 0 200 140" aria-hidden="true"><use href="#dog"/></svg></div>
-          <h3>中型犬</h3>
-          <p class="weight">12 到 25 kg</p>
-          <dl class="rates">
-            <div><dt>洗澡</dt><dd>1,100</dd></div>
-            <div><dt>小美容</dt><dd>1,400</dd></div>
-            <div><dt>大美容</dt><dd>2,200</dd></div>
-          </dl>
-        </li>
-        <li>
-          <div class="stand"><svg class="pet pet-5" viewBox="0 0 200 140" aria-hidden="true"><use href="#dog"/></svg></div>
-          <h3>大型犬</h3>
-          <p class="weight">25 kg 以上</p>
-          <dl class="rates">
-            <div><dt>洗澡</dt><dd>1,500</dd></div>
-            <div><dt>小美容</dt><dd>1,900</dd></div>
-            <div><dt>大美容</dt><dd>3,000</dd></div>
-          </dl>
-        </li>
-      </ol>
-      <!-- 【修改】價目備註：沒有就刪掉這一行 -->
-      <p class="note-line">價格單位為新台幣元。貓咪超過 5 kg，請來電告訴我們體重，由美容師報價。</p>
+        <!-- 【修改】價目：一個 <tr> 是一個體型級距，體重和價格改成你的。
+             不需要貓的話，整個刪掉第一個 <tr> 即可 -->
+        <table class="tiers">
+          <thead>
+            <tr><th scope="col">體型</th><th scope="col">洗澡</th><th scope="col">小美容</th><th scope="col">大美容</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row"><b>貓咪</b> <span>5 kg 以下</span></th><td>800</td><td>1,000</td><td>1,400</td></tr>
+            <tr><th scope="row"><b>小型犬</b> <span>5 kg 以下</span></th><td>600</td><td>800</td><td>1,200</td></tr>
+            <tr><th scope="row"><b>中小型犬</b> <span>5 到 12 kg</span></th><td>800</td><td>1,000</td><td>1,600</td></tr>
+            <tr><th scope="row"><b>中型犬</b> <span>12 到 25 kg</span></th><td>1,100</td><td>1,400</td><td>2,200</td></tr>
+            <tr><th scope="row"><b>大型犬</b> <span>25 kg 以上</span></th><td>1,500</td><td>1,900</td><td>3,000</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <!-- ========== 三種服務 ========== -->
@@ -159,15 +84,15 @@
       <!-- 【修改】服務內容：一個 <li> 是一種服務，不需要的刪掉一個 <li> -->
       <ul class="service-list">
         <li>
-          <h3 class="dot dot-1">洗澡</h3>
+          <h3>洗澡</h3>
           <p>洗澡、吹乾、梳毛、清耳朵、剪指甲。約 1 到 1.5 小時。</p>
         </li>
         <li>
-          <h3 class="dot dot-2">小美容</h3>
+          <h3>小美容</h3>
           <p>洗澡的全部項目，再加上修剪臉部、腳底毛和衛生區的毛。約 2 小時。</p>
         </li>
         <li>
-          <h3 class="dot dot-3">大美容</h3>
+          <h3>大美容</h3>
           <p>小美容的全部項目，再依品種或你想要的樣子修剪全身造型。約 3 到 4 小時。</p>
         </li>
       </ul>
@@ -175,29 +100,31 @@
 
     <!-- ========== 寄放規則與疫苗證明 ========== -->
     <section class="rules" id="rules">
-      <!-- 【修改】貓咪照片：用同檔名覆蓋 images/cat.jpg，建議 800×800 -->
-      <img class="cat-bubble" src="images/cat.jpg" alt="在店裡休息的貓咪" width="800" height="800" loading="lazy">
+      <h2>寄放前，請先知道</h2>
 
-      <div class="rules-text">
-        <h2>寄放前，請先知道</h2>
+      <div class="rules-grid">
+        <div class="rules-text">
+          <h3>寄放規則</h3>
+          <!-- 【修改】寄放規則：一個 <li> 是一條，可增減 -->
+          <ul class="check">
+            <li>一律預約制，沒有預約無法當天排入。</li>
+            <li>請在預約時間前 10 分鐘到店，方便先確認狀況。</li>
+            <li>預約當天若無法前來，請至少提前一天告訴我們。</li>
+            <li>寄放期間，我們不會把不同主人的毛孩放在同一個籠子。</li>
+            <li>美容後請在預約時段內接回，超過兩小時未接，會收取每小時 100 元的看顧費。</li>
+          </ul>
 
-        <h3>寄放規則</h3>
-        <!-- 【修改】寄放規則：一個 <li> 是一條，可增減 -->
-        <ul class="check">
-          <li>一律預約制，沒有預約無法當天排入。</li>
-          <li>請在預約時間前 10 分鐘到店，方便先確認狀況。</li>
-          <li>預約當天若無法前來，請至少提前一天告訴我們。</li>
-          <li>寄放期間，我們不會把不同主人的毛孩放在同一個籠子。</li>
-          <li>美容後請在預約時段內接回，超過兩小時未接，會收取每小時 100 元的看顧費。</li>
-        </ul>
+          <h3>疫苗證明</h3>
+          <!-- 【修改】疫苗證明規定：請依你的店規定改寫 -->
+          <ul class="check">
+            <li>首次到店請帶疫苗施打紀錄，或動物醫院開立的證明。</li>
+            <li>狗需要有一年內的狂犬病與綜合疫苗紀錄；貓需要有一年內的綜合疫苗紀錄。</li>
+            <li>剛施打疫苗未滿三天、身體不適、有皮膚或跳蚤問題，請先延後預約。</li>
+          </ul>
+        </div>
 
-        <h3>疫苗證明</h3>
-        <!-- 【修改】疫苗證明規定：請依你的店規定改寫 -->
-        <ul class="check">
-          <li>首次到店請帶疫苗施打紀錄，或動物醫院開立的證明。</li>
-          <li>狗需要有一年內的狂犬病與綜合疫苗紀錄；貓需要有一年內的綜合疫苗紀錄。</li>
-          <li>剛施打疫苗未滿三天、身體不適、有皮膚或跳蚤問題，請先延後預約。</li>
-        </ul>
+        <!-- 【修改】貓咪照片：用同檔名覆蓋 images/cat.jpg，建議 800×800 -->
+        <img src="images/cat.jpg" alt="在店裡休息的貓咪" width="800" height="800" loading="lazy">
       </div>
     </section>
 
@@ -206,26 +133,33 @@
     <nav class="quick" aria-label="快速聯絡">
       <!-- 【修改】電話（共 4 處，這是第 2 處） -->
       <a href="tel:0200000000">打電話預約</a>
-      <!-- 【修改】LINE 連結（共 2 處，這是第 2 處） -->
+      <!-- 【修改】LINE 連結（共 2 處，這是第 1 處）：到 LINE 官方帳號複製加好友連結貼上 -->
       <a href="https://line.me/" target="_blank" rel="noopener">LINE 詢問</a>
     </nav>
 
     <!-- ========== 店面與聯絡 ========== -->
     <section class="visit" id="visit">
-      <!-- 【修改】店面照片：用同檔名覆蓋 images/shop.jpg，建議 1200×800 -->
-      <img src="images/shop.jpg" alt="店面與美容檯" width="1200" height="800" loading="lazy">
+      <h2>來店資訊</h2>
 
-      <div class="visit-text">
-        <h2>來店資訊</h2>
-        <!-- 【修改】營業時間（共 2 處，這是第 2 處）、地址 -->
-        <p>週二到週日 10:00–18:00（最後收件 16:00）<br>週一公休</p>
-        <p>台北市中山區泡泡街 18 號</p>
-        <!-- 【修改】電話（共 4 處，這是第 3、4 處）：tel: 後面和顯示的號碼都要改 -->
-        <a class="phone" href="tel:0200000000">02-0000-0000</a>
-        <!-- 【修改】交通方式：停車或附近明顯的地標 -->
-        <p>門口有兩個短暫停車位，接送毛孩可以先停一下。捷運站走路約 6 分鐘。</p>
-        <!-- 【修改】Google 地圖連結：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
-        <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
+      <div class="visit-grid">
+        <div class="visit-text">
+          <!-- 【修改】營業時間、地址 -->
+          <p>週二到週日 10:00–18:00（最後收件 16:00）<br>週一公休</p>
+          <p>台北市中山區泡泡街 18 號</p>
+          <!-- 【修改】電話（共 4 處，這是第 3、4 處）：tel: 後面和顯示的號碼都要改 -->
+          <a class="phone" href="tel:0200000000">02-0000-0000</a>
+          <!-- 【修改】交通方式：停車或附近明顯的地標 -->
+          <p>門口有兩個短暫停車位，接送毛孩可以先停一下。捷運站走路約 6 分鐘。</p>
+          <div class="actions">
+            <!-- 【修改】Google 地圖連結：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
+            <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
+            <!-- 【修改】LINE 連結（共 2 處，這是第 2 處） -->
+            <a class="button" href="https://line.me/" target="_blank" rel="noopener">LINE 詢問</a>
+          </div>
+        </div>
+
+        <!-- 【修改】店面照片：用同檔名覆蓋 images/shop.jpg，建議 1200×800 -->
+        <img src="images/shop.jpg" alt="店面與美容檯" width="1200" height="800" loading="lazy">
       </div>
     </section>
   </main>

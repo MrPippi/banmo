@@ -5,11 +5,11 @@
    改冒號後面的值就好，整個網頁會一起變。
    ================================================== */
 :root {
-  --page: #eef3ea;      /* 網頁底色，也是帳簿的橫線顏色 */
-  --ink: #18281f;       /* 文字、行事曆格子的外框、頁尾 */
-  --green: #1e6b43;     /* 帳簿標題列、月份、營業稅標記、聯絡區底色 */
-  --red: #c8352b;       /* 合計列、所得稅標記、按鈕 */
-  --paper: #ffffff;     /* 帳簿的紙 */
+  --page: #f7faf5;      /* 網頁底色、綠色上的字 */
+  --ink: #18281f;       /* 文字 */
+  --green: #1e6b43;     /* 主色：帳簿標題列、按鈕、頁尾 */
+  --red: #c8352b;       /* 強調色：帳簿上的紅色雙線 */
+  --soft: #e8f0e3;      /* 淡底色：帳簿的紙、行事曆那一段 */
 }
 
 /* ==================================================
@@ -18,10 +18,16 @@
 
 /* ---------- 共用 ---------- */
 :root {
-  --side: clamp(16px, 3.4vw, 48px);   /* 左右留白 */
-  --gap: clamp(72px, 9vw, 130px);     /* 區塊間距 */
-  --title: clamp(32px, 4.6vw, 64px);
-  --move: 180ms ease-out;             /* 滑過、按下的變化速度 */
+  /* 整頁只有五種字級：店名、段落標題、小標、內文、註記 */
+  --name: clamp(44px, 5.6vw, 84px);
+  --title: clamp(30px, 3.2vw, 44px);
+  --large: 24px;
+  --body: 18px;
+  --small: 16px;
+
+  --side: max(24px, 5vw, (100vw - 1200px) / 2);  /* 左右留白，內容最寬 1200px */
+  --gap: clamp(72px, 9vw, 136px);                /* 區塊間距 */
+  --move: 180ms ease-out;                        /* 滑過、按下的變化速度 */
 }
 
 * { box-sizing: border-box; }
@@ -34,40 +40,63 @@ body {
   color: var(--ink);
   font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC",
     "Noto Sans CJK TC", system-ui, sans-serif;
-  font-size: 18px;
-  line-height: 1.7;
+  font-size: var(--body);
+  line-height: 1.8;
 }
 
-h1, h2, p, ul, ol { margin: 0; padding: 0; }
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+
+/* 最後一行不要只剩一個字 */
+p { text-wrap: pretty; }
+
+h1, h2, h3, .lead { text-wrap: balance; }
 
 ul, ol { list-style: none; }
 
-p { text-wrap: pretty; }
+h1, h2 { word-break: keep-all; }
 
-h1, h2 {
-  line-height: 1.2;
-  text-wrap: balance;
-  word-break: keep-all;
-  overflow-wrap: anywhere;
+h1 { font-size: var(--name); line-height: 1.2; }
+
+h1 span { display: block; }
+
+h2 { font-size: var(--title); line-height: 1.3; }
+
+h3 { font-size: var(--large); line-height: 1.4; }
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
 }
-
-h2 { font-size: var(--title); }
-
-img { display: block; width: 100%; height: auto; object-fit: cover; }
 
 a { color: inherit; }
 
-a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+a:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+
+/* 首屏以下每一段：左邊標題，右邊內容 */
+section {
+  display: grid;
+  grid-template-columns: 4fr 8fr;
+  align-items: start;
+  gap: 32px 64px;
+  padding: var(--gap) var(--side);
+}
+
+.soft { background: var(--soft); }
+
+.body { display: grid; gap: 32px; min-width: 0; }
+
+.note { font-size: var(--small); }
 
 .button {
   display: inline-block;
-  padding: 14px 28px;
-  background: var(--red);
-  color: #fff;
+  padding: 12px 28px;
+  background: var(--green);
+  color: var(--page);
   font-weight: 700;
   text-decoration: none;
-  white-space: nowrap;
-  transition: background var(--move), color var(--move), transform var(--move);
+  transition: background var(--move), transform var(--move);
 }
 
 .button:hover { background: var(--ink); }
@@ -75,304 +104,169 @@ a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .button:active,
 .quick a:active { transform: translateY(2px); }
 
-/* ---------- 帳簿（首屏和資料清單共用） ---------- */
-.ledger {
-  width: 100%;
-  border-collapse: collapse;
-  background: var(--paper);
-  border: 4px solid var(--ink);
-}
-
-.ledger caption {
-  padding: 14px 24px;
-  background: var(--green);
-  color: #fff;
-  font-size: 26px;
-  font-weight: 700;
-  text-align: left;
-}
-
-.ledger thead th {
-  padding: 8px 24px;
-  background: var(--page);
-  font-size: 18px;
-  text-align: left;
-}
-
-.ledger thead th:last-child { text-align: right; }
-
-.ledger tbody th,
-.ledger tbody td,
-.ledger tfoot th,
-.ledger tfoot td { padding: 16px 24px; border-bottom: 3px solid var(--page); }
-
-.ledger tbody th { font-size: 21px; line-height: 1.4; text-align: left; }
-
-.ledger small { display: block; font-size: 16px; font-weight: 400; }
-
-.ledger td {
-  border-left: 6px double var(--red);
-  font-size: 24px;
-  font-weight: 700;
-  text-align: right;
-  white-space: nowrap;
-}
-
-.ledger tfoot { background: var(--red); color: #fff; }
-
-.ledger tfoot th { font-size: 26px; text-align: left; border: 0; }
-
-.ledger tbody tr { transition: background var(--move); }
-.ledger tbody tr:hover { background: var(--page); }
-
-.ledger tfoot td a { display: inline-block; padding: 8px 0; text-decoration-thickness: 2px; text-underline-offset: 4px; transition: text-decoration-thickness var(--move); }
-.ledger tfoot td a:hover { text-decoration-thickness: 5px; }
-
-.ledger tfoot td { border: 0; border-left: 6px double #fff; font-size: clamp(28px, 3vw, 40px); }
-
 /* ---------- 店名與帳簿 ---------- */
 .hero {
   display: grid;
-  grid-template-columns: 5fr 7fr;
-  gap: var(--side);
-  align-items: start;
-  padding: var(--side);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 48px 64px;
+  min-height: max(600px, 100vh);
+  padding: 64px var(--side);
 }
 
-.intro { display: grid; gap: 16px; justify-items: start; }
+.intro { display: grid; justify-items: start; gap: 24px; }
 
-h1 { font-size: clamp(48px, 6vw, 88px); letter-spacing: -0.02em; }
+.lead { max-width: 24em; font-size: var(--large); font-weight: 700; line-height: 1.6; }
 
-h1 span { display: inline-block; }
+.intro .button { margin-top: 8px; }
 
-.lead { font-size: 24px; font-weight: 700; line-height: 1.5; }
+/* 一頁帳簿：綠色標題列，紅色直雙線，三列服務和價格 */
+.book {
+  position: relative;
+  padding-bottom: 72px;
+  background: var(--soft);
+}
 
-.intro img { aspect-ratio: 3 / 2; margin-top: 8px; border: 4px solid var(--ink); }
+.book-head {
+  height: 72px;
+  background: var(--green);
+}
+
+.book-rows { display: grid; gap: 24px; padding: 56px 40px 0 104px; font-size: var(--large); }
+
+.book-rows li { display: flex; justify-content: space-between; gap: 16px; }
+
+.book-rows b { white-space: nowrap; }
+
+/* 紅色直雙線 */
+.book::before {
+  content: "";
+  position: absolute;
+  top: 72px;
+  bottom: 0;
+  left: 64px;
+  width: 8px;
+  border-left: 2px solid var(--red);
+  border-right: 2px solid var(--red);
+}
+
+/* ---------- 表格（費用、資料清單） ---------- */
+table { width: 100%; border-collapse: collapse; text-align: left; }
+
+caption { margin-bottom: 8px; text-align: left; font-size: var(--small); }
+
+th, td { padding: 10px 0; vertical-align: top; }
+
+td { text-align: right; white-space: nowrap; }
+
+thead th { font-size: var(--small); }
+
+thead th:last-child { text-align: right; }
+
+tbody th, tfoot th { font-weight: 400; }
+
+small { display: block; font-size: var(--small); }
+
+tfoot th, tfoot td { font-weight: 700; }
+
+tfoot a { display: inline-block; padding: 10px 0; margin: -10px 0; text-decoration: none; }
+
+tfoot a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+
+.fees img { aspect-ratio: 3 / 2; }
 
 /* ---------- 全年報稅行事曆 ---------- */
-.year { padding: var(--gap) var(--side) 0; }
+.months { display: grid; gap: 16px; }
 
-.legend { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 24px 0 32px; font-weight: 700; }
-
-.legend span, .months li li { border-left: 8px solid var(--ink); padding-left: 10px; }
-
-.tax { border-color: var(--green) !important; }
-.inc { border-color: var(--red) !important; }
-.rest { border-color: var(--page) !important; }
-
-.months { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-
-.months > li { background: var(--paper); border: 4px solid var(--ink); }
-
-/* 本月沒有固定申報的月份：顏色淡一點，有事的月份才跳出來 */
-.months > li:has(.rest) { background: var(--page); border-color: #aebcb1; }
-.months > li:has(.rest) b { background: #c9d6cb; color: var(--ink); }
-.months > li:has(.rest) li { color: #3b4d42; }
-
-.months b {
-  display: block;
-  padding: 6px 16px;
-  background: var(--green);
-  color: #fff;
-  font-size: 30px;
-  line-height: 1.4;
-}
-
-.months ul { display: grid; gap: 10px; padding: 16px; font-size: 17px; line-height: 1.5; }
-
-.note { margin-top: 28px; max-width: 40em; font-weight: 700; }
-
-/* ---------- 需要準備的資料 ---------- */
-.prep {
-  display: grid;
-  grid-template-columns: 5fr 7fr;
-  grid-template-rows: auto 1fr;
-  gap: 24px var(--side);
-  align-items: start;
-  padding: var(--gap) var(--side);
-}
-
-.prep .ledger { grid-column: 2; grid-row: 1 / 3; }
-
-.prep-note {
-  max-width: 24em;
-  font-size: 21px;
-  line-height: 1.7;
-}
+.months > li { display: grid; grid-template-columns: 4em 1fr; gap: 24px; }
 
 /* ---------- 地址與聯絡 ---------- */
-.contact {
+.contact-info {
   display: grid;
-  grid-template-columns: 7fr 5fr;
-  grid-template-rows: auto 1fr;
-  justify-items: start;
-  align-items: start;
-  gap: 24px var(--side);
-  padding: var(--gap) var(--side);
-  background: var(--green);
-  color: #fff;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px 48px;
 }
+
+.contact-info h3 { margin-bottom: 8px; }
 
 .phone {
-  padding: 4px 0;
-  transition: color var(--move);
-  font-size: clamp(44px, 9vw, 130px);
+  display: inline-block;
+  padding: 6px 0;
   font-weight: 700;
-  line-height: 1.1;
   text-decoration: none;
-  white-space: nowrap;
 }
 
-.contact h2,
-.phone { grid-column: 1; }
+.phone:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 
-/* 右邊：像帳簿的備註欄，左邊一條紅雙線 */
-.way {
-  grid-column: 2;
-  grid-row: 1;
-  max-width: 28em;
-  padding-left: var(--side);
-  border-left: 6px double var(--red);
-  font-size: 21px;
-  line-height: 1.7;
-}
-
-.links { grid-column: 2; grid-row: 2; padding-left: calc(var(--side) + 6px); }
-
-.links { display: flex; flex-wrap: wrap; gap: 12px; }
-
-.links a + a { background: #fff; color: var(--ink); }
-
-.links a + a:hover { background: var(--ink); color: #fff; }
-
-.contact a:focus-visible { outline-color: #fff; }
+.links { display: flex; flex-wrap: wrap; gap: 16px; }
 
 /* ---------- 手機底部的聯絡列（電腦不顯示） ---------- */
 .quick { display: none; }
 
 /* ---------- 頁尾 ---------- */
 .footer {
-  padding: 24px var(--side);
-  background: var(--ink);
-  color: #fff;
-  font-size: var(--title);
+  padding: 32px var(--side);
+  background: var(--green);
+  color: var(--page);
   font-weight: 700;
-  line-height: 1.2;
 }
 
 /* ---------- 平板 ---------- */
 @media (max-width: 1000px) {
-  .hero, .prep { grid-template-columns: 1fr; }
+  section { grid-template-columns: 1fr; }
 
-  .prep { grid-template-rows: auto; }
-  .prep .ledger { grid-column: 1; grid-row: auto; }
-
-  .contact { grid-template-columns: 1fr; grid-template-rows: auto; }
-  .contact h2, .phone, .way, .links { grid-column: 1; grid-row: auto; }
-  .way { padding-left: 0; border-left: 0; font-size: 18px; }
-  .links { padding-left: 0; }
-
-  .months { grid-template-columns: repeat(2, 1fr); }
+  .hero { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* ---------- 手機 ---------- */
 @media (max-width: 700px) {
-  .hero { padding: 0 0 var(--side); gap: 24px; }
+  section { gap: 24px; padding: 56px 24px; }
 
-  .intro { padding: var(--side) var(--side) 0; }
+  .hero { padding: 56px 24px 40px; min-height: 100vh; }
 
-  .intro .button { justify-self: stretch; text-align: center; }
+  .book { padding-bottom: 40px; }
 
-  .hero .ledger { width: calc(100% - 2 * var(--side)); margin: 0 auto; }
+  .book-rows { gap: 12px; padding: 32px 20px 0 56px; font-size: var(--body); }
 
-  .ledger caption { padding: 12px 16px; font-size: 22px; }
+  .book::before { left: 32px; }
 
-  .ledger thead th,
-  .ledger tbody th,
-  .ledger tbody td,
-  .ledger tfoot th,
-  .ledger tfoot td { padding: 12px 14px; }
+  .months > li { grid-template-columns: 3.5em 1fr; gap: 12px; }
 
-  .ledger thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .contact-info { grid-template-columns: 1fr; }
 
-  .ledger tr, .ledger th, .ledger td { display: block; }
-
-  .ledger tbody th, .ledger tfoot th { padding-bottom: 0; border: 0; font-size: 19px; }
-
-  .ledger td, .ledger tfoot td { padding-top: 2px; border: 0; color: var(--red); font-size: 22px; text-align: left; }
-
-  .ledger tbody tr { border-bottom: 3px solid var(--page); }
-
-  .ledger tfoot td { color: #fff; padding-bottom: 14px; }
-
-  .months { grid-template-columns: 1fr; gap: 12px; }
-
-  .months > li { display: grid; grid-template-columns: 76px 1fr; }
-
-  .months b { display: grid; place-items: center; padding: 0; font-size: 24px; }
-
-  .links .button { flex: 1 1 100%; text-align: center; }
-
-  .button { min-height: 48px; }
-
-  .ledger tfoot td a { display: block; min-height: 44px; padding: 8px 0; }
-
-  /* 合計列：紅底白字貼在畫面底部，左邊一條雙線 */
   .quick {
     position: sticky;
     bottom: 0;
     z-index: 1;
     display: grid;
     grid-template-columns: 3fr 2fr;
-    border-top: 4px solid var(--ink);
   }
 
   .quick a {
     display: grid;
     place-items: center;
-    min-height: 58px;
-    background: var(--red);
-    color: #fff;
+    min-height: 60px;
+    background: var(--green);
+    color: var(--page);
     font-weight: 700;
     text-decoration: none;
-    transition: background var(--move), color var(--move), transform var(--move);
   }
 
-  .quick a + a {
-    background: var(--paper);
-    color: var(--ink);
-    border-left: 6px double var(--red);
-  }
-
-  .quick a:hover { background: var(--ink); color: #fff; }
+  .quick a + a { background: var(--ink); }
 }
 
 /* ---------- 動畫：不要的話整段刪掉 ---------- */
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 
-  /* 打開網頁時，帳目一列一列從左到右記上去 */
-  .hero .ledger tbody tr {
-    animation: write 380ms ease-out backwards;
-  }
+  /* 打開網頁時，帳簿上的三列一列一列寫上去 */
+  .book-rows li { animation: write 400ms ease-out backwards; }
 
-  .hero .ledger tbody tr:nth-child(1) { animation-delay: 100ms; }
-  .hero .ledger tbody tr:nth-child(2) { animation-delay: 220ms; }
-  .hero .ledger tbody tr:nth-child(3) { animation-delay: 340ms; }
-  .hero .ledger tbody tr:nth-child(4) { animation-delay: 460ms; }
-  .hero .ledger tbody tr:nth-child(5) { animation-delay: 580ms; }
+  .book-rows li:nth-child(1) { animation-delay: 200ms; }
+  .book-rows li:nth-child(2) { animation-delay: 450ms; }
+  .book-rows li:nth-child(3) { animation-delay: 700ms; }
 
   @keyframes write {
-    from { clip-path: inset(0 100% 0 0); }
-    to { clip-path: inset(0); }
-  }
-
-  /* 最後紅色的合計列像印章一樣蓋上 */
-  .hero .ledger tfoot tr {
-    animation: stamp 280ms ease-out 800ms backwards;
-  }
-
-  @keyframes stamp {
-    from { opacity: 0; transform: scale(1.08); }
+    from { opacity: 0; transform: translateX(-16px); }
   }
 }

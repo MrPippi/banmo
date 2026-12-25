@@ -23,19 +23,21 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<div class="pile">
 
   <!-- ========== 店名與電話 ========== -->
-  <header class="box hero">
-    <div class="hero-text">
-      <!-- 【修改】店名（共 4 處，這是第 3 處）：2 到 8 個字都可以 -->
-      <h1>穩穩搬家</h1>
+  <header class="hero">
+    <!-- 紙箱：上緣的膠帶是裝飾，不用改 -->
+    <div class="hero-box">
+      <div class="hero-text">
+        <!-- 【修改】店名（共 4 處，這是第 3 處）：2 到 8 個字都可以 -->
+        <h1>穩穩搬家</h1>
 
-      <!-- 【修改】賣什麼：一句話，30 個字以內 -->
-      <p class="lead">住家、套房、小型辦公室搬家。先估價，說好再簽約，當天不亂加價。</p>
+        <!-- 【修改】賣什麼：一句話，30 個字以內 -->
+        <p class="lead">住家、套房、小型辦公室搬家。先估價，說好再簽約，當天不亂加價。</p>
 
-      <!-- 【修改】電話（共 3 處，這是第 1 處）：改 tel: 後面的號碼，和按鈕上顯示的號碼 -->
-      <a class="call" href="tel:0200000000"><span>預約估價</span>02-0000-0000</a>
+        <!-- 【修改】電話（共 3 處，這是第 1 處）：改 tel: 後面的號碼，和按鈕上顯示的號碼 -->
+        <a class="call" href="tel:0200000000"><span>預約估價</span>02-0000-0000</a>
+      </div>
 
       <nav class="tabs" aria-label="主選單">
         <a href="#trucks">車型與價格</a>
@@ -45,63 +47,51 @@
       </nav>
     </div>
 
-    <figure class="photo">
-      <!-- 【修改】主圖：用同檔名覆蓋 images/truck.jpg，建議 1600×900；alt 寫照片內容 -->
-      <img src="images/truck.jpg" alt="停在大樓前的搬家貨車" width="1600" height="900">
-      <figcaption class="fragile">易碎品<br>小心輕放</figcaption>
-    </figure>
+    <!-- 【修改】主圖：用同檔名覆蓋 images/truck.jpg，建議 1600×900；alt 寫照片內容 -->
+    <img class="hero-photo" src="images/truck.jpg" alt="停在大樓前的搬家貨車" width="1600" height="900">
   </header>
 
   <main>
 
     <!-- ========== 車型與價格 ========== -->
-    <section class="box trucks" id="trucks">
+    <section class="trucks" id="trucks">
       <h2>三種車，挑一台剛好的</h2>
-      <p class="intro">下面三個長方形是車斗，照真實比例畫，可以直接比較大小。價格是基本車趟費，實際金額以現場估價為準。</p>
+      <p class="intro">價格是基本車趟費，實際金額以現場估價為準。</p>
 
-      <!-- 【修改】車型：一個 <li> 是一種車。車斗畫多大由 css/style.css 最上面的公尺數決定 -->
+      <!-- 【修改】車型：一個 <li> 是一種車，最後一行寫車斗尺寸 -->
       <ul class="truck-list">
         <li>
-          <div class="truck-info">
+          <div>
             <h3>小貨車</h3>
             <p>套房、一房一廳，約 15 坪以內的家當。</p>
             <p class="price">2,500 元起</p>
             <p>含司機和搬運師傅共 2 位、3 小時。</p>
           </div>
-          <div class="bed-scale">
-            <div class="bed"><span>車斗</span></div>
-            <p>車斗長約 3.0 公尺、寬約 1.6 公尺</p>
-          </div>
+          <p>車斗長約 3.0 公尺、寬約 1.6 公尺</p>
         </li>
         <li>
-          <div class="truck-info">
+          <div>
             <h3>3.5 噸貨車</h3>
             <p>兩房一廳，約 25 坪以內的家當。</p>
             <p class="price">4,500 元起</p>
             <p>含司機和搬運師傅共 3 位、3 小時。</p>
           </div>
-          <div class="bed-scale">
-            <div class="bed"><span>車斗</span></div>
-            <p>車斗長約 4.2 公尺、寬約 1.9 公尺</p>
-          </div>
+          <p>車斗長約 4.2 公尺、寬約 1.9 公尺</p>
         </li>
         <li>
-          <div class="truck-info">
+          <div>
             <h3>6.5 噸貨車</h3>
             <p>三房以上的住家，或小型辦公室。</p>
             <p class="price">7,500 元起</p>
             <p>含司機和搬運師傅共 4 位、3 小時。</p>
           </div>
-          <div class="bed-scale">
-            <div class="bed"><span>車斗</span></div>
-            <p>車斗長約 6.2 公尺、寬約 2.1 公尺</p>
-          </div>
+          <p>車斗長約 6.2 公尺、寬約 2.1 公尺</p>
         </li>
       </ul>
     </section>
 
     <!-- ========== 搬家流程 ========== -->
-    <section class="box flow" id="flow">
+    <section class="flow" id="flow">
       <h2>從估價到擺好，怎麼進行</h2>
 
       <!-- 【修改】流程：一個 <li> 是一個步驟，複製就能增加 -->
@@ -115,7 +105,7 @@
     </section>
 
     <!-- ========== 計價方式與打包 ========== -->
-    <section class="box rates" id="rates">
+    <section class="rates" id="rates">
       <div class="rate-text">
         <h2>除了車趟費，還會怎麼加？</h2>
         <!-- 【修改】加價項目：一個 <li> 是一項，左邊寫項目，右邊寫金額 -->
@@ -136,7 +126,7 @@
     </section>
 
     <!-- ========== 搬家前一週清單 ========== -->
-    <section class="box week" id="week">
+    <section class="week" id="week">
       <h2>搬家前一週，一天做一件事</h2>
 
       <!-- 【修改】清單：一個 <li> 是一天，時間和內容都可以改 -->
@@ -164,7 +154,7 @@
     </nav>
 
     <!-- ========== 聯絡方式 ========== -->
-    <section class="box contact" id="contact">
+    <section class="contact" id="contact">
       <h2>想知道多少錢，先打電話</h2>
 
       <!-- 【修改】電話（共 3 處，這是第 3 處）：tel: 後面和顯示的號碼都要改 -->
@@ -181,7 +171,6 @@
       </div>
     </section>
   </main>
-</div>
 
 <!-- ========== 頁尾 ========== -->
 <footer class="footer">

@@ -24,42 +24,56 @@
 </head>
 <body>
 
-  <!-- ========== 店名與今日便當：整個首屏就是一個便當盒 ========== -->
-  <header class="box">
+  <!-- ========== 店名與主圖：首屏是一個三格的便當盒 ========== -->
+  <header class="hero">
 
-    <!-- 【修改】主菜照片：用同檔名覆蓋 images/main.jpg，建議 1200×800；alt 寫照片內容 -->
-    <img class="cell main" src="images/main.jpg" alt="今天的主菜便當" width="1200" height="800">
+    <nav class="nav" aria-label="主選單">
+      <a href="#today">今日菜色</a>
+      <a href="#week">本週菜色</a>
+      <a href="#group">團體訂購</a>
+      <a href="#address">地址</a>
+    </nav>
 
-    <div class="cell name">
-      <!-- 【修改】店名（共 4 處，這是第 3 處）：2 到 8 個字都可以 -->
-      <h1>日日便當</h1>
-      <!-- 【修改】賣什麼：一句話，20 個字以內 -->
-      <p>每天現做，熱飯熱菜裝好就送</p>
+    <div class="box">
+      <!-- 【修改】主菜照片：用同檔名覆蓋 images/main.jpg，建議 1200×800；alt 寫照片內容 -->
+      <img class="cell main" src="images/main.jpg" alt="今天的主菜便當" width="1200" height="800">
+
+      <div class="cell name">
+        <!-- 【修改】店名（共 4 處，這是第 3 處）：2 到 8 個字都可以 -->
+        <h1>日日便當</h1>
+        <!-- 【修改】賣什麼：一句話，20 個字以內 -->
+        <p>每天現做，熱飯熱菜裝好就送</p>
+        <!-- 【修改】電話（共 4 處，這是第 1 處）：改 tel: 後面的號碼 -->
+        <a class="button" href="tel:070000000">打電話訂便當</a>
+      </div>
+
+      <!-- 【修改】配菜照片：用同檔名覆蓋 images/side-1.jpg，建議 800×800 -->
+      <img class="cell side" src="images/side-1.jpg" alt="炒青菜配菜" width="800" height="800">
     </div>
-
-    <!-- 【修改】今日菜色：一行 <li> 是一道菜，每天換。多幾道或少幾道都可以 -->
-    <div class="cell today">
-      <h2>今日菜色</h2>
-      <ul>
-        <li>蔥爆雞腿排</li>
-        <li>滷蛋</li>
-        <li>炒高麗菜</li>
-        <li>涼拌黑木耳</li>
-      </ul>
-    </div>
-
-    <!-- 【修改】配菜照片：用同檔名覆蓋 images/side-1.jpg 和 side-2.jpg，建議 800×800 -->
-    <img class="cell side" src="images/side-1.jpg" alt="炒青菜配菜" width="800" height="800">
-    <img class="cell side" src="images/side-2.jpg" alt="滷蛋和豆干配菜" width="800" height="800">
-
-    <!-- 【修改】價格：便當名稱和價格 -->
-    <p class="cell price"><span>主菜便當</span><b>100 元</b></p>
-
-    <!-- 【修改】電話（共 4 處，這是第 1 處）：改 tel: 後面的號碼 -->
-    <a class="cell call" href="tel:070000000">打電話訂便當</a>
   </header>
 
   <main>
+
+    <!-- ========== 今日菜色與價格 ========== -->
+    <section class="today" id="today">
+      <div class="today-text">
+        <h2>今日菜色</h2>
+
+        <!-- 【修改】今日菜色：一行 <li> 是一道菜，每天換。多幾道或少幾道都可以 -->
+        <ul>
+          <li>蔥爆雞腿排</li>
+          <li>滷蛋</li>
+          <li>炒高麗菜</li>
+          <li>涼拌黑木耳</li>
+        </ul>
+
+        <!-- 【修改】價格：便當名稱和價格 -->
+        <p class="price">主菜便當 100 元</p>
+      </div>
+
+      <!-- 【修改】配菜照片：用同檔名覆蓋 images/side-2.jpg，建議 800×800 -->
+      <img src="images/side-2.jpg" alt="滷蛋和豆干配菜" width="800" height="800" loading="lazy">
+    </section>
 
     <!-- ========== 本週菜色 ========== -->
     <section class="week" id="week">
@@ -95,25 +109,25 @@
       </ul>
 
       <!-- 【修改】菜單備註：沒有就刪掉這一行 -->
-      <p class="note">每天的菜色可能依市場食材微調。白飯可以換成十穀米，不另外加價；素食便當請提前一天告訴我們。</p>
+      <p>每天的菜色可能依市場食材微調。白飯可以換成十穀米，不另外加價；素食便當請提前一天告訴我們。</p>
     </section>
 
     <!-- ========== 團體訂購 ========== -->
     <section class="group" id="group">
       <h2>公司和團體訂購</h2>
 
-      <!-- 【修改】訂購條件：前三格分別是數量、訂購時間、送達時間，後兩格是說明和 LINE。
-           整組像便當盒的格子，格子數量固定，只改文字 -->
+      <!-- 【修改】訂購條件：一行 <li> 是一項，可以增減 -->
       <ul class="rules">
-        <li><b>10 個</b><span>以上就可以外送，免運費</span></li>
-        <li><b>前一天 15:00</b><span>以前訂好，隔天一定準備好</span></li>
-        <li><b>11:30</b><span>以前送到，趕在午休開始前</span></li>
-        <!-- 【修改】訂購說明：外送範圍、付款方式等 -->
-        <li><p>外送範圍是店面三公里內，超過範圍請先來電詢問。付款可以現金，也可以月結。</p></li>
-        <!-- 【修改】LINE 連結：到 LINE 官方帳號複製加好友網址貼上 -->
-        <li><a href="https://line.me/" target="_blank" rel="noopener">用 LINE 傳訂單</a></li>
+        <li><b>10 個</b> <span>以上就可以外送，免運費</span></li>
+        <li><b>前一天 15:00</b> <span>以前訂好，隔天一定準備好</span></li>
+        <li><b>11:30</b> <span>以前送到，趕在午休開始前</span></li>
       </ul>
 
+      <!-- 【修改】訂購說明：外送範圍、付款方式等 -->
+      <p>外送範圍是店面三公里內，超過範圍請先來電詢問。付款可以現金，也可以月結。</p>
+
+      <!-- 【修改】LINE 連結：到 LINE 官方帳號複製加好友網址貼上 -->
+      <a class="button" href="https://line.me/" target="_blank" rel="noopener">用 LINE 傳訂單</a>
     </section>
 
     <!-- ========== 手機底部的聯絡列 ==========
@@ -131,13 +145,15 @@
       <div class="shop-info">
         <h2>週一到週五 10:00–19:00</h2>
         <p>高雄市日日路 15 號。週六日公休，國定假日請看門口公告。</p>
+      </div>
+
+      <div class="contact">
+        <!-- 【修改】電話（共 4 處，這是第 3、4 處）：tel: 後面和顯示的號碼都要改 -->
+        <a class="phone" href="tel:070000000">07-000-0000</a>
 
         <!-- 【修改】地圖連結（共 2 處，這是第 2 處） -->
         <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
       </div>
-
-      <!-- 【修改】電話（共 4 處，這是第 3、4 處）：tel: 後面和顯示的號碼都要改 -->
-      <a class="phone" href="tel:070000000">07-000-0000</a>
     </section>
   </main>
 

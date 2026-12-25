@@ -26,29 +26,25 @@
 
   <!-- ========== 店名與五六七八 ========== -->
   <header class="hero">
-    <div class="bar">
-      <div>
-        <!-- 【修改】店名（共 4 處，這是第 3 處）和一句話介紹 -->
-        <h1>節拍舞蹈教室</h1>
-        <p>街舞、芭蕾、K-POP、成人有氧，從五六七八開始跳。</p>
-      </div>
-      <div class="bar-info">
-        <!-- 【修改】地址（共 2 處，這是第 1 處） -->
-        <p>高雄市節拍路 66 號 3 樓</p>
-        <!-- 【修改】電話（共 4 處，這是第 1 處）：改 tel: 後面的號碼，顯示的號碼也要改 -->
-        <a class="button" href="tel:070000000">07-000-0000</a>
-      </div>
+    <nav class="nav" aria-label="主選單">
+      <a href="#classes">課程</a>
+      <a href="#rent">場地租借</a>
+      <a href="#contact">聯絡</a>
+    </nav>
+
+    <div class="intro">
+      <!-- 【修改】店名（共 4 處，這是第 3 處）和一句話介紹 -->
+      <h1>節拍舞蹈教室</h1>
+      <p class="lead">街舞、芭蕾、K-POP、成人有氧，從五六七八開始跳。</p>
+      <!-- 【修改】電話（共 4 處，這是第 1 處）：改 tel: 後面的號碼，顯示的號碼也要改 -->
+      <a class="button" href="tel:070000000">打電話 07-000-0000</a>
     </div>
 
-    <!-- 【修改】照片：用同檔名覆蓋 images 裡的檔案。
-         hero.jpg 建議 1200×800，class-1.jpg 和 class-2.jpg 建議 800×600 -->
+    <!-- 五六七八四根色條，由矮到高，像數拍子。數字不用改 -->
     <div class="count" aria-label="五六七八">
       <b class="n n5">5</b>
-      <img class="p1" src="images/class-1.jpg" alt="學員在教室練習街舞" width="800" height="600">
       <b class="n n6">6</b>
-      <img class="p2" src="images/hero.jpg" alt="舞蹈教室的鏡牆與木地板" width="1200" height="800">
       <b class="n n7">7</b>
-      <img class="p3" src="images/class-2.jpg" alt="學員在把杆前暖身" width="800" height="600">
       <b class="n n8">8</b>
     </div>
   </header>
@@ -57,11 +53,10 @@
 
     <!-- ========== 課程 ========== -->
     <section class="classes" id="classes">
-      <h2>四種舞風，<br>從哪一種開始？</h2>
+      <h2>四種舞風，從哪一種開始？</h2>
 
-      <!-- 【修改】課程：一個 <li> 是一種舞風，複製就能增加。
-           顏色依序輪流用 CSS 最上面的四個顏色，不用自己設定 -->
-      <ul class="bands">
+      <!-- 【修改】課程：一個 <li> 是一種舞風，複製就能增加 -->
+      <ul class="courses">
         <li>
           <h3>街舞</h3>
           <dl>
@@ -97,6 +92,15 @@
       </ul>
       <!-- 【修改】備註：沒有就刪掉這一行 -->
       <p class="note">每堂課 60 到 90 分鐘。第一次來可以單堂體驗，一堂 400 元，報名當月月費時折抵。</p>
+    </section>
+
+    <!-- ========== 教室照片 ========== -->
+    <section class="photos">
+      <!-- 【修改】照片：用同檔名覆蓋 images 裡的檔案。
+           hero.jpg 建議 1200×800，class-1.jpg 和 class-2.jpg 建議 800×600；三張會裁成同樣大小 -->
+      <img src="images/class-1.jpg" alt="學員在教室練習街舞" width="800" height="600" loading="lazy">
+      <img src="images/hero.jpg" alt="舞蹈教室的鏡牆與木地板" width="1200" height="800" loading="lazy">
+      <img src="images/class-2.jpg" alt="學員在把杆前暖身" width="800" height="600" loading="lazy">
     </section>
 
     <!-- ========== 場地租借 ========== -->
@@ -137,15 +141,19 @@
     <!-- ========== 地址與聯絡 ========== -->
     <section class="contact" id="contact">
       <h2>來跳一堂</h2>
-      <!-- 【修改】電話（共 4 處，這是第 4 處）：tel: 後面和顯示的號碼都要改 -->
-      <a class="phone" href="tel:070000000">07-000-0000</a>
-      <!-- 【修改】地址（共 2 處，這是第 2 處）和交通方式 -->
-      <p>高雄市節拍路 66 號 3 樓。捷運站步行約 5 分鐘，大樓有電梯，機車可以停騎樓。</p>
-      <div class="links">
-        <!-- 【修改】地圖連結（共 2 處，這是第 2 處） -->
-        <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
-        <!-- 【修改】LINE 連結：貼上你的官方帳號連結 -->
-        <a class="button" href="https://line.me/" target="_blank" rel="noopener">LINE 詢問課程</a>
+      <div class="contact-body">
+        <div class="contact-text">
+          <!-- 【修改】電話（共 4 處，這是第 4 處）：tel: 後面和顯示的號碼都要改 -->
+          <a class="phone" href="tel:070000000">07-000-0000</a>
+          <!-- 【修改】地址和交通方式 -->
+          <p>高雄市節拍路 66 號 3 樓。捷運站步行約 5 分鐘，大樓有電梯，機車可以停騎樓。</p>
+        </div>
+        <div class="links">
+          <!-- 【修改】地圖連結（共 2 處，這是第 2 處） -->
+          <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
+          <!-- 【修改】LINE 連結：貼上你的官方帳號連結 -->
+          <a class="button" href="https://line.me/" target="_blank" rel="noopener">LINE 詢問課程</a>
+        </div>
       </div>
     </section>
   </main>

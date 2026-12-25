@@ -5,11 +5,12 @@
    改冒號後面的值就好，整個網頁會一起變。
    ================================================== */
 :root {
-  --page: #e9f1f7;      /* 網頁底色（像單子下面的桌面） */
-  --ink: #1d2a35;       /* 文字和粗格線 */
-  --orange: #f26a1b;    /* 橘色格子：店名、分類、開門時間 */
-  --yellow: #ffd21f;    /* 黃色格子：蛋黃、標語、收攤時間 */
-  --paper: #ffffff;     /* 點菜單的白格子 */
+  --page: #f5f9fc;      /* 網頁底色 */
+  --wall: #e9f1f7;      /* 淡底色：點菜單那一段 */
+  --orange: #f26a1b;    /* 主色：店名橫幅、按鈕、頁尾 */
+  --yellow: #ffd21f;    /* 強調色：荷包蛋的蛋黃 */
+  --paper: #ffffff;     /* 荷包蛋的蛋白 */
+  --ink: #1d2a35;       /* 文字 */
 }
 
 /* ==================================================
@@ -18,17 +19,26 @@
 
 /* ---------- 共用 ---------- */
 :root {
-  --side: clamp(14px, 2.6vw, 40px);   /* 左右留白 */
-  --gap: clamp(64px, 9vw, 130px);     /* 區塊間距 */
-  --line: 5px;                        /* 粗格線的寬度 */
-  --title: clamp(34px, 4.6vw, 64px);
-  --large: clamp(22px, 2.2vw, 32px);
-  --move: 180ms ease-out;             /* 滑過、按下的變化速度 */
+  /* 整頁只有五種字級：店名、段落標題、小標、內文、註記 */
+  --name: clamp(44px, 8vw, 120px);
+  --title: clamp(30px, 3.2vw, 44px);
+  --large: 24px;
+  --body: 18px;
+  --small: 16px;
+
+  --side: max(24px, 5vw, (100vw - 1200px) / 2);  /* 左右留白，內容最寬 1200px */
+  --gap: clamp(72px, 9vw, 136px);                /* 區塊間距 */
+  --move: 180ms ease-out;                        /* 滑過、按下的變化速度 */
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
 
 body {
   margin: 0;
@@ -36,8 +46,8 @@ body {
   color: var(--ink);
   font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC",
     "Noto Sans CJK TC", system-ui, sans-serif;
-  font-size: 18px;
-  line-height: 1.7;
+  font-size: var(--body);
+  line-height: 1.8;
 }
 
 h1, h2, h3, p, ul, figure {
@@ -45,14 +55,23 @@ h1, h2, h3, p, ul, figure {
   padding: 0;
 }
 
-ul { list-style: none; }
+/* 最後一行不要只剩一個字 */
+p { text-wrap: pretty; }
+
+h1, h2, h3, .lead { text-wrap: balance; }
+
+ul {
+  list-style: none;
+}
 
 h2 {
   font-size: var(--title);
-  line-height: 1.2;
-  word-break: keep-all;
-  overflow-wrap: anywhere;
-  text-wrap: balance;
+  line-height: 1.3;
+}
+
+h3 {
+  font-size: var(--large);
+  line-height: 1.4;
 }
 
 img {
@@ -62,463 +81,322 @@ img {
   object-fit: cover;
 }
 
-a { color: inherit; }
+a {
+  color: inherit;
+}
 
-a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+a:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* 首屏以下每一段都用同樣的留白和同一條左邊線 */
+section {
+  display: grid;
+  gap: 32px;
+  padding: var(--gap) var(--side) 0;
+}
 
 .button {
-  display: block;
-  padding: 16px 28px;
-  background: var(--ink);
-  color: var(--paper);
-  font-size: 20px;
+  display: inline-block;
+  padding: 12px 28px;
+  background: var(--orange);
+  color: var(--ink);
   font-weight: 700;
   text-align: center;
   text-decoration: none;
   transition: background var(--move), color var(--move), transform var(--move);
 }
 
-.button:hover { background: var(--paper); color: var(--ink); }
+.button:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
 
 .button:active,
-.quick a:active { transform: translateY(2px); }
+.quick a:active {
+  transform: translateY(2px);
+}
 
-/* ---------- 店名與主圖：點菜單最上面的表頭 ---------- */
-.slip {
+/* ---------- 店名與主圖 ---------- */
+.hero {
   display: grid;
-  grid-template-columns: 5fr 4fr;
-  grid-template-rows: auto 1fr auto auto;
-  gap: var(--line);
-  min-height: max(620px, 100vh);
-  padding: var(--line);
-  background: var(--ink);
+  grid-template-rows: auto auto 1fr auto;
+  height: max(640px, 100vh);
 }
 
-.slip > * {
-  background: var(--paper);
-}
-
-.title-row {
+.banner {
   position: relative;
-  grid-column: 1 / -1;
   display: flex;
   align-items: center;
-  min-height: 190px;
-  padding: 24px calc(var(--side) + 220px) 24px var(--side);
+  min-height: 160px;
+  padding: 24px calc(var(--side) + 200px) 24px var(--side);
   background: var(--orange);
 }
 
 h1 {
-  font-size: clamp(48px, 8.4vw, 132px);
+  font-size: var(--name);
   line-height: 1.1;
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
 
-/* 荷包蛋：白色不規則的蛋白加一顆黃色蛋黃，全部用 CSS 畫 */
+/* 荷包蛋：白色的蛋白加一顆黃色蛋黃，用 CSS 畫 */
 .egg {
   position: absolute;
   top: 50%;
   right: var(--side);
   display: grid;
   place-items: center;
-  width: 190px;
-  height: 160px;
+  width: 170px;
+  height: 140px;
   border-radius: 58% 42% 55% 45% / 50% 58% 42% 50%;
   background: var(--paper);
   transform: translateY(-50%) rotate(-8deg);
 }
 
 .egg i {
-  width: 82px;
-  height: 82px;
+  width: 72px;
+  height: 72px;
   border-radius: 50%;
   background: var(--yellow);
 }
 
-.lead {
-  grid-column: 1;
-  display: grid;
-  align-content: space-between;
-  gap: 20px;
-  padding: 28px var(--side);
-  background: var(--yellow);
-  font-size: clamp(28px, 3.6vw, 54px);
-  font-weight: 700;
-  line-height: 1.3;
-  word-break: keep-all;
-  overflow-wrap: anywhere;
+.nav {
+  display: flex;
+  gap: 32px;
+  padding: 12px var(--side);
 }
 
-.lead b {
-  font-size: clamp(44px, 6.6vw, 104px);
-  line-height: 1;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
+.nav a {
+  min-width: 44px;
+  padding: 6px 0;
+  text-decoration: none;
+}
+
+.nav a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
 }
 
 .hero-photo {
-  grid-column: 2;
-  grid-row: 2 / 5;
   height: 100%;
   min-height: 0;
 }
 
-.field {
-  grid-column: 1;
+.hero-info {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 8px 20px;
-  padding: 20px var(--side);
+  justify-content: space-between;
+  gap: 16px 48px;
+  padding: 28px var(--side);
+}
+
+.lead {
   font-size: var(--large);
   font-weight: 700;
-}
-
-.field b {
-  padding: 2px 12px;
-  background: var(--ink);
-  color: var(--paper);
-  font-size: 18px;
-}
-
-.slip > .button {
-  grid-column: 1;
-  padding: 22px;
-  background: var(--ink);
-  font-size: var(--large);
+  line-height: 1.4;
 }
 
 /* ---------- 點菜單 ---------- */
 .order {
-  padding: var(--gap) var(--side) 0;
+  padding-bottom: var(--gap);
+  background: var(--wall);
 }
-
-.order-note { margin-top: 16px; font-size: 20px; }
 
 .sheet {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: calc(var(--line) * 4) var(--side);
-  margin-top: 40px;
-}
-
-.group {
-  border: var(--line) solid var(--ink);
-  background: var(--ink);
+  gap: 48px 80px;
 }
 
 .group h3 {
-  padding: 8px 20px;
-  background: var(--orange);
-  font-size: clamp(30px, 3.2vw, 46px);
-  line-height: 1.3;
-  letter-spacing: 0.12em;
-}
-
-.group:nth-child(even) h3 { background: var(--yellow); }
-
-.group ul {
-  display: grid;
-  gap: var(--line);
-  margin-top: var(--line);
+  margin-bottom: 12px;
 }
 
 .group li {
-  display: grid;
-  grid-template-columns: 1fr 5em 4.4em;
-  gap: var(--line);
-  background: var(--ink);
-}
-
-.group li > * {
   display: flex;
-  align-items: center;
-  min-height: 52px;
-  padding: 6px 14px;
-  background: var(--paper);
-  font-style: normal;
-}
-
-.group span {
-  font-size: 22px;
-  font-weight: 700;
-  line-height: 1.3;
-  overflow-wrap: anywhere;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 6px 0;
 }
 
 .group b {
-  justify-content: flex-end;
-  font-size: 20px;
+  font-weight: 400;
   white-space: nowrap;
 }
 
-.group i {
-  justify-content: center;
-  background: var(--page);
-}
-
-.group .head > * {
-  min-height: 40px;
-  background: var(--page);
-  font-size: 16px;
-  font-weight: 700;
-}
-
-.group .head b { justify-content: center; }
-
-.note { margin-top: 28px; }
-
 /* ---------- 營業時間與套餐 ---------- */
 .open {
+  grid-template-columns: 5fr 7fr;
+  align-items: center;
+  gap: 40px 80px;
+  padding-bottom: 0;
+}
+
+.open-text {
   display: grid;
-  grid-template-columns: 7fr 5fr;
-  gap: 32px var(--side);
-  padding: var(--gap) var(--side) 0;
+  gap: 20px;
 }
 
-.hours-title { grid-column: 1 / -1; }
-
-.clock {
+.week li {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--line);
-  padding: var(--line);
-  background: var(--ink);
+  grid-template-columns: 6em 1fr;
+  padding: 6px 0;
 }
 
-.time {
-  display: grid;
-  align-content: center;
-  gap: 8px;
-  padding: 28px 20px;
-  background: var(--orange);
+.set img {
+  aspect-ratio: 4 / 3;
 }
-
-.time + .time { background: var(--yellow); }
-
-.time b {
-  font-size: clamp(56px, 8vw, 124px);
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
-}
-
-.time span {
-  font-size: var(--title);
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-.days {
-  grid-column: 1;
-  align-self: start;
-  font-size: 20px;
-}
-
-.set {
-  grid-column: 2;
-  grid-row: 2 / 4;
-  border: var(--line) solid var(--ink);
-  background: var(--ink);
-}
-
-.set img { aspect-ratio: 1; }
 
 .set figcaption {
   display: grid;
   gap: 4px;
-  padding: 16px 20px;
-  background: var(--yellow);
+  margin-top: 16px;
 }
 
-.set b { font-size: var(--large); }
+.set b {
+  font-size: var(--large);
+  line-height: 1.4;
+}
 
 /* ---------- 地址與電話 ---------- */
 .where {
+  grid-template-columns: 5fr 7fr;
+  align-items: start;
+  gap: 40px 80px;
+  padding-bottom: var(--gap);
+}
+
+.where-text {
   display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: end;
-  gap: 24px 40px;
-  margin: var(--gap) var(--side) 0;
-  padding: clamp(28px, 4vw, 56px);
-  border: var(--line) solid var(--ink);
-  background: var(--yellow);
+  gap: 20px;
 }
 
-.place {
-  font-size: clamp(32px, 4.2vw, 64px);
-}
-
-.where-info {
+.contact {
   display: grid;
   justify-items: start;
-  gap: 24px;
+  gap: 20px;
 }
 
 .phone {
-  font-size: clamp(36px, 7vw, 108px);
+  padding: 6px 0;
+  font-size: var(--large);
   font-weight: 700;
-  line-height: 1.1;
-  white-space: nowrap;
+  line-height: 1.4;
   text-decoration: none;
-  padding: 4px 0;
-  transition: text-decoration-thickness var(--move);
+  transition: color var(--move);
 }
 
-.phone:hover { text-decoration: underline; text-decoration-thickness: 4px; }
-
-.way { max-width: 32em; text-wrap: pretty; }
-
-.where .button { display: inline-block; }
+.phone:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
 
 /* ---------- 手機底部的聯絡列（電腦不顯示） ---------- */
-.quick { display: none; }
+.quick {
+  display: none;
+}
 
 /* ---------- 頁尾 ---------- */
 .footer {
-  margin-top: var(--gap);
   padding: 32px var(--side);
   background: var(--orange);
-  font-size: var(--title);
   font-weight: 700;
-  line-height: 1.2;
 }
 
 /* ---------- 平板 ---------- */
 @media (max-width: 1000px) {
-  .title-row {
-    min-height: 150px;
+  .banner {
     padding-right: calc(var(--side) + 150px);
   }
 
-  .egg { width: 140px; height: 118px; }
-  .egg i { width: 60px; height: 60px; }
-  .sheet, .open, .where { grid-template-columns: 1fr; }
-
-  .days,
-  .set {
-    grid-column: 1;
-    grid-row: auto;
+  .egg {
+    width: 130px;
+    height: 108px;
   }
 
-  .set {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .set figcaption {
-    align-content: center;
+  .egg i {
+    width: 54px;
+    height: 54px;
   }
 }
 
 /* ---------- 手機 ---------- */
 @media (max-width: 700px) {
-  body {
-    font-size: 17px;
+  .banner {
+    min-height: 0;
+    padding: 24px 110px 24px var(--side);
   }
 
-  .slip {
+  .egg {
+    width: 88px;
+    height: 74px;
+  }
+
+  .egg i {
+    width: 36px;
+    height: 36px;
+  }
+
+  .nav {
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .hero-info {
+    display: grid;
+    gap: 12px;
+    padding: 24px var(--side);
+  }
+
+  .sheet,
+  .open,
+  .where {
     grid-template-columns: 1fr;
-    grid-template-rows: auto;
-    min-height: 0;
   }
 
-  .title-row {
-    min-height: 0;
-    padding: 20px 118px 20px 16px;
+  .sheet {
+    gap: 40px;
   }
 
-  h1 {
-    font-size: clamp(40px, 12vw, 64px);
-  }
-
-  .egg { right: 12px; width: 96px; height: 82px; }
-  .egg i { width: 40px; height: 40px; }
-
-  .lead,
-  .hero-photo,
-  .field {
-    grid-column: 1;
-  }
-
-  .hero-photo {
-    grid-row: auto;
-    height: auto;
-    aspect-ratio: 16 / 10;
-  }
-
-  .group li {
-    grid-template-columns: 1fr 4.4em 3.4em;
-  }
-
-  .group li > * {
-    padding: 6px 10px;
-  }
-
-  .group span { font-size: 19px; }
-  .group b { font-size: 18px; }
-
-  .clock { grid-template-columns: 1fr; }
-
-  .time {
-    grid-template-columns: 1fr auto;
-    align-items: end;
-  }
-
-  .set { grid-template-columns: 1fr; }
-
-  /* 點菜單的列高縮一點，四張表不會太長 */
-  .group li > * {
-    min-height: 44px;
-    padding-top: 2px;
-    padding-bottom: 2px;
-  }
-
-  .group .head > * { min-height: 34px; }
-  .group h3 { padding: 4px 14px; font-size: 28px; }
-  .sheet { gap: 24px; margin-top: 28px; }
-
-  /* 招牌套餐照片矮一點，和下面的地址連得緊一點 */
-  .set img { aspect-ratio: 4 / 3; }
-  .open { padding-bottom: 8px; }
-  .where { margin-top: 40px; }
-
-  /* 底部聯絡列：像點菜單的格子，粗黑框、橘黃兩格 */
   .quick {
     position: sticky;
     bottom: 0;
     z-index: 1;
     display: grid;
     grid-template-columns: 3fr 2fr;
-    gap: var(--line);
-    margin-top: 32px;
-    padding: var(--line);
-    background: var(--ink);
+    margin-top: var(--gap);
   }
 
   .quick a {
     display: grid;
     place-items: center;
-    min-height: 56px;
+    min-height: 60px;
     background: var(--orange);
     color: var(--ink);
-    font-size: 20px;
     font-weight: 700;
     text-decoration: none;
     transition: background var(--move), transform var(--move);
   }
 
-  .quick a + a { background: var(--yellow); }
-  .quick a:hover { background: var(--paper); }
-  .quick a:focus-visible { outline-color: var(--paper); outline-offset: -6px; }
+  .quick a + a {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .where {
+    padding-top: 40px;
+  }
 }
 
 /* ---------- 動畫：不要的話整段刪掉 ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
-
-  /* 打開網頁時，荷包蛋從鍋子滑進招牌右邊，蛋黃晃兩下停住 */
-  .egg { animation: slide-in 700ms cubic-bezier(0.2, 0.9, 0.3, 1) both; }
+  /* 打開網頁時，荷包蛋從鍋子滑進橫幅右邊，蛋黃晃一下停住 */
+  .egg {
+    animation: slide-in 700ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+  }
 
   .egg i {
     animation: wobble 800ms ease-in-out 600ms 1 both;
@@ -533,16 +411,5 @@ h1 {
     25% { transform: scale(1.18, 0.86) translateY(4px); }
     50% { transform: scale(0.92, 1.1); }
     75% { transform: scale(1.1, 0.94) translateY(2px); }
-  }
-
-  /* 滑過招牌，蛋黃再晃一下 */
-  .title-row:hover .egg i {
-    animation: wobble-again 600ms ease-in-out 1;
-  }
-
-  @keyframes wobble-again {
-    0%, 100% { transform: scale(1); }
-    30% { transform: scale(1.16, 0.88); }
-    65% { transform: scale(0.94, 1.08); }
   }
 }

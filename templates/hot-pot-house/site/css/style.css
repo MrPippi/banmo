@@ -5,10 +5,10 @@
    改冒號後面的值就好，整個網頁會一起變。
    ================================================== */
 :root {
-  --red: #c8201f;     /* 麻辣那一半、按鈕、強調字 */
-  --white: #ffffff;   /* 白湯那一半、網頁底色 */
-  --dark: #2a1210;    /* 文字、鍋緣、頁尾 */
-  --cream: #f6e6d8;   /* 價目區底色、紅底上的字 */
+  --red: #c8201f;     /* 主色：麻辣那一半、按鈕、頁尾 */
+  --page: #fffaf6;    /* 網頁底色、白湯那一半 */
+  --dark: #2a1210;    /* 文字、鍋緣 */
+  --cream: #f6e6d8;   /* 紅底和深色底上的字 */
 }
 
 /* ==================================================
@@ -17,43 +17,61 @@
 
 /* ---------- 共用 ---------- */
 :root {
-  --side: clamp(20px, 3vw, 48px);    /* 左右留白 */
-  --gap: clamp(72px, 9vw, 140px);    /* 區塊間距 */
-  --title: clamp(40px, 5.4vw, 84px);
-  --large: clamp(24px, 2.4vw, 34px);
-  --move: 180ms ease-out;            /* 滑過、按下的變化速度 */
+  /* 整頁只有五種字級：湯底名（麻辣、白湯）、標題和店名、小標、內文、註記 */
+  --name: clamp(56px, 8vw, 120px);
+  --title: clamp(30px, 3.2vw, 44px);
+  --large: 24px;
+  --body: 18px;
+  --small: 16px;
+
+  --side: max(24px, 5vw, (100vw - 1200px) / 2);  /* 左右留白，內容最寬 1200px */
+  --gap: clamp(72px, 9vw, 136px);                /* 區塊間距 */
+  --move: 180ms ease-out;                        /* 滑過、按下的變化速度 */
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
 
 body {
   margin: 0;
-  background: var(--white);
+  background: var(--page);
   color: var(--dark);
   font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC",
     "Noto Sans CJK TC", system-ui, sans-serif;
-  font-size: 18px;
-  line-height: 1.7;
+  font-size: var(--body);
+  line-height: 1.8;
 }
 
-h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+h1, h2, h3, p, ul, dl, dd {
+  margin: 0;
+  padding: 0;
+}
 
-ul { list-style: none; }
+/* 最後一行不要只剩一個字 */
+p { text-wrap: pretty; }
 
+h1, h2, h3, .lead { text-wrap: balance; }
+
+ul {
+  list-style: none;
+}
+
+h1,
 h2 {
   font-size: var(--title);
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
-  word-break: keep-all;
-  overflow-wrap: anywhere;
+  line-height: 1.3;
 }
 
-h3 { font-size: var(--large); line-height: 1.3; }
-
-p { text-wrap: pretty; }
+h3 {
+  font-size: var(--large);
+  line-height: 1.4;
+}
 
 img {
   display: block;
@@ -62,92 +80,107 @@ img {
   object-fit: cover;
 }
 
-a { color: inherit; }
+a {
+  color: inherit;
+}
 
-a:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+a:focus-visible {
+  outline: 3px solid var(--dark);
+  outline-offset: 3px;
+}
 
-b, .button, .phone { white-space: nowrap; }
+/* 首屏以下每一段都用同樣的留白和同一條左邊線 */
+section {
+  display: grid;
+  gap: 32px;
+  padding: var(--gap) var(--side) 0;
+}
+
+.note {
+  font-size: var(--small);
+}
 
 .button {
   display: inline-block;
-  padding: 14px 28px;
+  padding: 12px 28px;
   background: var(--red);
-  color: var(--white);
+  color: var(--cream);
   font-weight: 700;
   text-align: center;
   text-decoration: none;
+  transition: background var(--move), color var(--move), transform var(--move);
 }
 
-.button { transition: background var(--move), color var(--move), transform var(--move); }
-
-.button:hover { background: var(--dark); }
+.button:hover {
+  background: var(--dark);
+}
 
 .button:active,
-.quick a:active { transform: translateY(2px); }
+.quick a:active {
+  transform: translateY(2px);
+}
 
 /* ---------- 店名與鴛鴦鍋 ---------- */
 .hero {
-  --pot: max(420px, min(calc(100svh - 56px - 104px - 40px), 50vw));  /* 鍋子大小 */
+  --pot: clamp(320px, min(calc(100svh - 280px), 40vw), 540px);  /* 鍋子大小 */
   display: grid;
   grid-template-rows: auto 1fr auto;
-  min-height: max(660px, 100svh);
+  min-height: max(640px, 100svh);
 }
 
 .nav {
   display: flex;
-  gap: 36px;
+  gap: 32px;
   padding: 12px var(--side);
-  background: var(--dark);
-  color: var(--cream);
 }
 
 .nav a {
+  min-width: 44px;
   padding: 6px 0;
-  font-weight: 700;
   text-decoration: none;
-  transition: text-decoration-thickness var(--move);
 }
 
 .nav a:hover {
   text-decoration: underline;
-  text-decoration-thickness: 3px;
+  text-decoration-thickness: 2px;
   text-underline-offset: 6px;
 }
 
-.halves { position: relative; display: grid; grid-template-columns: 1fr 1fr; }
+.halves {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
 
 .half {
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 12px;
+  align-items: center;
   padding: 40px var(--side);
-  font-size: 20px;
 }
 
 .half-red {
-  align-items: flex-start;
-  padding-right: calc(var(--pot) / 2 + 28px);
+  padding-right: 0;
   background: var(--red);
   color: var(--cream);
 }
 
 .half-white {
-  align-items: flex-end;
-  padding-left: calc(var(--pot) / 2 + 28px);
-  background: var(--white);
-  text-align: right;
+  justify-content: flex-end;
+  padding-left: 0;
+  background: var(--page);
 }
 
 .half-name {
-  font-size: clamp(88px, 8.4vw, 128px);
-  white-space: nowrap;
+  font-size: var(--name);
   font-weight: 900;
   line-height: 1;
   letter-spacing: 0.04em;
+  white-space: nowrap;
 }
 
-.half-white .half-name { color: var(--red); }
+.half-white .half-name {
+  color: var(--red);
+}
 
 .pot {
   position: absolute;
@@ -157,12 +190,16 @@ b, .button, .phone { white-space: nowrap; }
   transform: translate(-50%, -50%);
 }
 
-.pot svg { display: block; width: 100%; height: auto; }
+.pot svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
 
 .rim,
 .ear { fill: var(--dark); }
 
-.broth-white { fill: var(--white); }
+.broth-white { fill: var(--page); }
 
 .broth-red { fill: var(--red); }
 
@@ -170,11 +207,12 @@ b, .button, .phone { white-space: nowrap; }
 
 .b-red { fill: none; stroke: var(--red); stroke-width: 1.2; }
 
+/* 鍋子中間的店名牌 */
 .sign {
   position: absolute;
   top: 50%;
   left: 50%;
-  padding: 16px 32px 12px;
+  padding: 8px 24px;
   background: var(--dark);
   color: var(--cream);
   text-align: center;
@@ -182,16 +220,8 @@ b, .button, .phone { white-space: nowrap; }
 }
 
 .sign h1 {
-  font-size: min(64px, calc(var(--pot) * 0.1));
-  line-height: 1.2;
+  white-space: nowrap;
   letter-spacing: 0.06em;
-  white-space: nowrap;
-}
-
-.sign p {
-  font-size: max(14px, min(20px, calc(var(--pot) * 0.032)));
-  font-weight: 700;
-  white-space: nowrap;
 }
 
 .call {
@@ -199,312 +229,217 @@ b, .button, .phone { white-space: nowrap; }
   align-items: center;
   justify-content: space-between;
   gap: 16px 32px;
-  padding: 20px var(--side);
-  background: var(--dark);
-  color: var(--cream);
+  padding: 24px var(--side);
 }
 
-.call .button { font-size: 22px; }
+.lead {
+  font-size: var(--large);
+  font-weight: 700;
+  line-height: 1.4;
+}
 
-/* ---------- 湯底（左右對分） ---------- */
-.band { aspect-ratio: 21 / 8; }
+/* ---------- 湯底、用餐須知 ---------- */
+.band {
+  aspect-ratio: 21 / 8;
+}
 
-.split {
-  position: relative;
+.soups {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  background: var(--white);
+  align-items: start;
+  gap: 48px 80px;
 }
 
-.split-bg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  fill: var(--red);
-}
-
-.split-l,
-.split-r {
-  position: relative;
+.soup-item {
   display: grid;
-  align-content: start;
-  gap: 28px;
-  padding: var(--gap) var(--side);
+  justify-items: start;
+  gap: 20px;
 }
-
-.split-l { padding-right: 11vw; color: var(--cream); }
-
-.split-r { justify-items: start; padding-left: 11vw; }
-
-.split-r h2 { color: var(--red); }
 
 .heat-list,
-.broth-list { display: grid; gap: 12px; }
-
-.heat-list li {
-  display: grid;
-  grid-template-columns: 3.2em minmax(60px, 1fr) minmax(0, 9em);
-  align-items: center;
-  gap: 16px;
+.broth-list,
+.rule-list {
+  width: 100%;
 }
 
-.heat-list span { font-size: 24px; font-weight: 700; }
-
-.heat-list i { position: relative; height: 18px; border: 3px solid var(--cream); }
-
-.heat-list i::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  width: var(--w);
-  background: var(--cream);
-}
-
-.heat-1 { --w: 20%; }
-.heat-2 { --w: 40%; }
-.heat-3 { --w: 60%; }
-.heat-4 { --w: 80%; }
-.heat-5 { --w: 100%; }
-
-.heat-list b { font-size: 16px; line-height: 1.3; white-space: normal; }
-
-.broth-list { width: 100%; }
-
+.heat-list li,
 .broth-list li {
   display: flex;
-  align-items: baseline;
   justify-content: space-between;
-  gap: 8px 20px;
-  padding: 12px 0;
-  border-bottom: 3px solid var(--red);
+  gap: 16px;
+  padding: 6px 0;
 }
 
-.broth-list span { font-size: 24px; font-weight: 700; }
+.heat-list span {
+  font-weight: 700;
+}
 
-/* ---------- 價目：依盤子大小分組 ---------- */
-.menu { padding: var(--gap) var(--side); background: var(--cream); }
+.broth-list b {
+  font-weight: 400;
+  white-space: nowrap;
+}
 
+.rule-list div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 6px 0;
+}
+
+.rule-list dd {
+  margin: 0;
+}
+
+.hours,
+.phone {
+  font-size: var(--large);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.phone {
+  padding: 6px 0;
+  text-decoration: none;
+}
+
+.phone:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+/* ---------- 價目 ---------- */
 .plates {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 64px var(--side);
-  margin: 56px 0 40px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px 48px;
 }
 
-.group {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: start;
-  gap: 24px clamp(20px, 2.4vw, 40px);
+.group h3 {
+  margin-bottom: 12px;
 }
-
-.plate {
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  border: 10px solid var(--dark);
-  border-radius: 50%;
-  background: var(--red);
-  color: var(--cream);
-  font-size: 32px;
-  aspect-ratio: 1;
-}
-
-.plate img { height: 100%; }
-
-.plate-l { width: clamp(180px, 20vw, 300px); }
-.plate-m { width: clamp(150px, 16vw, 240px); }
-.plate-s { width: clamp(120px, 12vw, 180px); background: var(--dark); }
-
-.group h3 { margin-bottom: 8px; font-size: var(--large); }
 
 .group h3 span {
-  margin-left: 8px;
-  padding: 2px 12px;
-  background: var(--red);
-  color: var(--cream);
-  font-size: 18px;
-  vertical-align: middle;
-  white-space: nowrap;
+  font-size: var(--small);
+  font-weight: 400;
 }
 
 .group li {
   display: flex;
-  align-items: baseline;
   justify-content: space-between;
-  gap: 8px 16px;
-  padding: 8px 0;
-  border-bottom: 3px solid var(--dark);
-  font-size: 20px;
+  gap: 12px;
+  padding: 6px 0;
 }
 
-.group li b { font-size: 22px; }
-
-.note { font-weight: 700; }
-
-/* ---------- 用餐須知與訂位（左右對分） ---------- */
-.rule-list { display: grid; gap: 8px; }
-
-.rule-list div {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 0 20px;
+.group b {
+  font-weight: 400;
+  white-space: nowrap;
 }
 
-.rule-list dt { width: 4.5em; font-size: 22px; font-weight: 700; }
-
-.rule-list dd { font-size: 24px; white-space: nowrap; }
-
-.rule-list b { font-size: clamp(64px, 8vw, 120px); line-height: 1.1; }
-
-.phone {
-  font-size: clamp(36px, 4.4vw, 64px);
-  font-weight: 700;
-  line-height: 1.2;
-  text-decoration: none;
+.photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
 }
 
-.phone { padding: 4px 0; transition: color var(--move); }
+.photos img {
+  aspect-ratio: 16 / 9;
+}
 
-.phone:hover { color: var(--dark); }
+.rules {
+  padding-bottom: var(--gap);
+}
 
 /* ---------- 手機底部的聯絡列（電腦不顯示） ---------- */
-.quick { display: none; }
+.quick {
+  display: none;
+}
 
 /* ---------- 頁尾 ---------- */
 .footer {
   padding: 32px var(--side);
-  background: var(--dark);
+  background: var(--red);
   color: var(--cream);
-  font-size: var(--title);
   font-weight: 700;
-  line-height: 1.2;
 }
 
 /* ---------- 平板 ---------- */
 @media (max-width: 1000px) {
-  .hero { --pot: min(78vw, 560px); min-height: 0; }
-
-  .halves { padding-top: calc(var(--pot) + 48px); }
-
-  .pot { top: 24px; transform: translateX(-50%); }
-
-  .half { padding: 8px var(--side) 40px; }
-
-  .half-red { padding-right: 20px; }
-
-  .half-white { padding-left: 20px; }
-
-  .halves::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 auto;
-    height: calc(var(--pot) + 48px);
-    background: var(--red);
-    clip-path: inset(0 50% 0 0);
+  .plates {
+    grid-template-columns: 1fr 1fr;
   }
-
-  .plates { grid-template-columns: 1fr; }
-
-  .split { grid-template-columns: 1fr; }
-
-  .split-bg { display: none; }
-
-  .split-l { padding-right: var(--side); background: var(--red); }
-
-  .split-r { padding-left: var(--side); }
 }
 
 /* ---------- 手機 ---------- */
 @media (max-width: 700px) {
-  body { font-size: 17px; }
-
-  .hero { --pot: calc(100vw - 40px); }
-
-  .nav { justify-content: space-between; gap: 8px; padding: 6px 20px; }
-
-  .nav a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 44px;
-    min-height: 44px;
+  .hero {
+    --pot: calc(100vw - 48px);
   }
 
-  .halves { padding-top: calc(var(--pot) + 40px); }
+  .nav {
+    justify-content: space-between;
+    gap: 8px;
+  }
 
-  .halves::before { height: calc(var(--pot) + 40px); }
+  /* 鍋子放在上面，兩個湯底名稱在下面 */
+  .pot {
+    top: calc(50% - 48px);
+  }
 
-  .half { padding: 4px 20px 28px; font-size: 17px; }
+  .half {
+    align-items: flex-end;
+    padding: calc(var(--pot) + 56px) var(--side) 32px;
+  }
 
-  .half-name { font-size: min(64px, 15vw); }
+  .half-red {
+    padding-right: 12px;
+  }
 
-  .sign { padding: 10px 16px 8px; }
+  .half-white {
+    padding-left: 12px;
+  }
 
-  /* 首屏撐滿一個畫面，聯絡列才不會一開始就出現 */
-  .hero { grid-template-rows: auto auto 1fr; min-height: 100svh; }
+  .call {
+    display: grid;
+    gap: 12px;
+  }
 
-  .call { flex-direction: column; align-items: stretch; justify-content: center; padding: 20px; }
-
-  .band { aspect-ratio: 16 / 9; }
-
-  /* 價目：盤子照片和類別標題同一列，菜單接在下面 */
-  .plates { gap: 36px var(--side); margin: 36px 0 32px; }
-
-  .group { grid-template-columns: auto 1fr; align-items: center; gap: 12px 16px; }
-
-  .group-body { display: contents; }
-
-  .group h3 { margin: 0; font-size: 28px; }
-
-  .group ul { grid-column: 1 / -1; }
-
-  .plate { border-width: 6px; font-size: 22px; }
-
-  .plate-l { width: 112px; }
-  .plate-m { width: 100px; }
-  .plate-s { width: 88px; }
+  .soups,
+  .plates,
+  .photos {
+    grid-template-columns: 1fr;
+  }
 
   .quick {
     position: sticky;
     bottom: 0;
     z-index: 1;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    border-top: 4px solid var(--dark);
+    grid-template-columns: 3fr 2fr;
+    margin-top: var(--gap);
   }
 
   .quick a {
     display: grid;
     place-items: center;
-    min-height: 56px;
+    min-height: 60px;
     background: var(--red);
     color: var(--cream);
-    font-size: 20px;
     font-weight: 700;
     text-decoration: none;
+    transition: background var(--move), transform var(--move);
   }
 
   .quick a + a {
-    background: var(--white);
-    color: var(--red);
+    background: var(--dark);
   }
 
-  .heat-list li { grid-template-columns: 3.2em 1fr; gap: 2px 14px; }
-
-  .heat-list b { grid-column: 2; }
-
-  .split-r .button { justify-self: stretch; }
-
-  .rule-list dt { width: 100%; }
+  .rules {
+    padding-top: 40px;
+  }
 }
 
 /* ---------- 動畫：不要的話整段刪掉 ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
-
   /* 湯滾了：鍋裡的泡泡冒出、變大、破掉，重複幾次後停住 */
   .bubbles circle {
     transform-box: fill-box;
@@ -513,10 +448,8 @@ b, .button, .phone { white-space: nowrap; }
   }
 
   .bubbles circle:nth-child(2) { animation-delay: 150ms; }
-  .bubbles circle:nth-child(3) { animation-delay: 300ms; }
-  .bubbles circle:nth-child(4) { animation-delay: 100ms; }
-  .bubbles circle:nth-child(5) { animation-delay: 400ms; }
-  .bubbles circle:nth-child(6) { animation-delay: 650ms; }
+  .bubbles circle:nth-child(3) { animation-delay: 100ms; }
+  .bubbles circle:nth-child(4) { animation-delay: 400ms; }
 
   @keyframes bubble {
     0% { transform: scale(0.2); opacity: 0; }
@@ -524,9 +457,4 @@ b, .button, .phone { white-space: nowrap; }
     78% { transform: scale(1.4); opacity: 0; }
     100% { transform: scale(1); opacity: 1; }
   }
-
-  /* 滑過價目的盤子，盤子微微抬起 */
-  .plate { transition: transform var(--move); }
-
-  .plate:hover { transform: scale(1.05); }
 }

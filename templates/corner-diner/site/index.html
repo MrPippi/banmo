@@ -44,8 +44,8 @@
       <!-- 【修改】賣什麼：一句話，15 個字以內 -->
       <p class="lead">滷肉飯、湯麵和當日小菜</p>
 
-      <!-- 【修改】營業時間（共 2 處，這是第 1 處）、地址（共 2 處，這是第 1 處） -->
-      <p>週二到週日<br>11:00–14:00、17:00–20:30<br>台南市街角路 12 號</p>
+      <!-- 【修改】營業時間（共 2 處，這是第 1 處） -->
+      <p>週二到週日 11:00–14:00、17:00–20:30</p>
 
       <!-- 【修改】電話（共 4 處，這是第 1 處）：改 tel: 後面的號碼 -->
       <a class="button" href="tel:0200000000">打電話訂位</a>
@@ -71,40 +71,31 @@
     <section class="dishes">
       <h2>招牌料理</h2>
 
-      <!-- 【修改】四道招牌：照片 images/dish-1.jpg 到 dish-4.jpg，建議 800×600；
-           第一道會放最大 -->
+      <!-- 【修改】四道招牌：照片 images/dish-1.jpg 到 dish-4.jpg，建議 800×600 -->
       <ul class="dish-list">
         <li>
           <img src="images/dish-1.jpg" alt="滷肉飯" width="800" height="600" loading="lazy">
-          <div>
-            <h3>滷肉飯</h3>
-            <p>手切五花肉，肥瘦各半，附一片醃蘿蔔。</p>
-            <p class="price">40 元</p>
-          </div>
+          <h3>滷肉飯</h3>
+          <p>手切五花肉，肥瘦各半，附一片醃蘿蔔。</p>
+          <p class="price">40 元</p>
         </li>
         <li>
           <img src="images/dish-2.jpg" alt="紅燒牛肉麵" width="800" height="600" loading="lazy">
-          <div>
-            <h3>紅燒牛肉麵</h3>
-            <p>牛腱心和番茄燉湯，可換細麵。</p>
-            <p class="price">160 元</p>
-          </div>
+          <h3>紅燒牛肉麵</h3>
+          <p>牛腱心和番茄燉湯，可換細麵。</p>
+          <p class="price">160 元</p>
         </li>
         <li>
           <img src="images/dish-3.jpg" alt="蝦仁餛飩湯" width="800" height="600" loading="lazy">
-          <div>
-            <h3>蝦仁餛飩湯</h3>
-            <p>一碗八顆，每天下午現包。</p>
-            <p class="price">70 元</p>
-          </div>
+          <h3>蝦仁餛飩湯</h3>
+          <p>一碗八顆，每天下午現包。</p>
+          <p class="price">70 元</p>
         </li>
         <li>
           <img src="images/dish-4.jpg" alt="滷味拼盤" width="800" height="600" loading="lazy">
-          <div>
-            <h3>滷味拼盤</h3>
-            <p>豆干、海帶、滷蛋和豬耳朵。</p>
-            <p class="price">90 元</p>
-          </div>
+          <h3>滷味拼盤</h3>
+          <p>豆干、海帶、滷蛋和豬耳朵。</p>
+          <p class="price">90 元</p>
         </li>
       </ul>
     </section>
@@ -115,7 +106,7 @@
 
       <!-- 【修改】菜單：一行 <li> 是一道菜。
            加菜就複製一行，不賣就刪掉一行；整類不要就刪掉一整個 <div class="menu-group"> -->
-      <div class="menu-wall">
+      <div class="menu-groups">
         <div class="menu-group">
           <h3>飯麵</h3>
           <ul>
@@ -165,23 +156,6 @@
       <p>內用外帶同價。餛飩含蝦，對海鮮過敏請先告訴我們。</p>
     </section>
 
-    <!-- ========== 營業時間 ========== -->
-    <section class="hours" id="hours">
-      <h2>營業時間</h2>
-
-      <!-- 【修改】營業時間（共 2 處，這是第 2 處）：
-           公休日在 <li> 加上 class="closed"，營業日不用加 -->
-      <ul class="week">
-        <li class="closed"><b>週一</b> <span>公休</span></li>
-        <li><b>週二</b> <span>11:00–14:00</span> <span>17:00–20:30</span></li>
-        <li><b>週三</b> <span>11:00–14:00</span> <span>17:00–20:30</span></li>
-        <li><b>週四</b> <span>11:00–14:00</span> <span>17:00–20:30</span></li>
-        <li><b>週五</b> <span>11:00–14:00</span> <span>17:00–20:30</span></li>
-        <li><b>週六</b> <span>11:00–14:00</span> <span>17:00–20:30</span></li>
-        <li><b>週日</b> <span>11:00–14:00</span> <span>17:00–20:30</span></li>
-      </ul>
-    </section>
-
     <!-- ========== 手機底部的聯絡列 ==========
          只在手機出現：往下捲時貼在畫面底部，捲到地址就讓開。不需要就刪掉整段 <nav> -->
     <nav class="quick" aria-label="快速聯絡">
@@ -191,15 +165,22 @@
       <a href="https://www.google.com/maps" target="_blank" rel="noopener">看地圖</a>
     </nav>
 
-    <!-- ========== 地址與電話 ========== -->
-    <section class="address" id="address">
-      <!-- 【修改】地址（共 2 處，這是第 2 處）：分成縣市、路名、門牌號碼 -->
-      <h2 class="plate">
-        <span>台南市街角路</span>
-        <b>12 號</b>
-      </h2>
+    <!-- ========== 營業時間、地址與電話 ========== -->
+    <section class="visit">
+      <div class="hours" id="hours">
+        <h2>營業時間</h2>
 
-      <div class="contact">
+        <!-- 【修改】營業時間（共 2 處，這是第 2 處）：一行 <li> 是一種時段，可以增減 -->
+        <ul class="week">
+          <li><b>週二到週日</b> <span>11:00–14:00、17:00–20:30</span></li>
+          <li><b>週一</b> <span>公休</span></li>
+        </ul>
+      </div>
+
+      <div class="contact" id="address">
+        <!-- 【修改】地址 -->
+        <h2>台南市街角路 12 號</h2>
+
         <!-- 【修改】電話（共 4 處，這是第 3、4 處）：tel: 後面和顯示的號碼都要改 -->
         <a class="phone" href="tel:0200000000">02-0000-0000</a>
 
