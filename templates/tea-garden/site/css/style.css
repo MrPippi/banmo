@@ -23,6 +23,7 @@
   --gap: clamp(72px, 9vw, 136px);       /* 區塊間距 */
   --title: clamp(34px, 4.4vw, 64px);
   --large: clamp(22px, 2vw, 30px);
+  --move: 180ms ease-out;               /* 滑過、按下的變化速度 */
   --serif: "Songti TC", "Noto Serif TC", "Noto Serif CJK TC", "PMingLiU", serif;
 }
 
@@ -69,6 +70,8 @@ a { color: inherit; }
 
 a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 
+a:active { transform: translateY(2px); }
+
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -88,14 +91,17 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 .links { display: flex; flex-wrap: wrap; gap: 16px; }
 
 .button {
-  display: inline-block;
-  padding: 14px 28px;
+  display: inline-grid;
+  place-items: center;
+  min-height: 48px;
+  padding: 10px 28px;
   border: 3px solid var(--leaf);
   background: var(--leaf);
   color: var(--mist);
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
+  transition: background var(--move), border-color var(--move), color var(--move), transform var(--move);
 }
 
 .button.ghost { background: transparent; color: inherit; border-color: currentColor; }
@@ -169,7 +175,7 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
   line-height: 1.4;
 }
 
-.hero-photo { height: 100%; min-height: 0; }
+.hero-photo { grid-column: 3; grid-row: 1 / -1; height: 100%; min-height: 0; }
 
 /* ---------- 各產區的茶 ---------- */
 .tea-list { display: block; }
@@ -203,11 +209,24 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 
 /* 寬螢幕：四兩的價格放大，獨立放在右邊 */
 @media (min-width: 1001px) {
-  .tea dl { grid-template-columns: auto 1fr auto; }
+  .tea dl {
+    grid-template-columns: auto auto auto;
+    justify-content: start;
+    column-gap: clamp(24px, 3vw, 48px);
+  }
   .tea dt { grid-column: 1; }
   .tea dd { grid-column: 2; }
-  .tea dt:nth-of-type(4) { grid-area: 1 / 3; justify-self: end; }
-  .tea dl .price { grid-area: 2 / 3 / span 3; justify-self: end; align-self: start; font-size: clamp(56px, 6.4vw, 104px); line-height: 1; }
+  /* 價格緊貼在資訊右邊，用一條粗線把兩邊連起來 */
+  .tea dt:nth-of-type(4) { grid-area: 1 / 3; justify-self: start; padding-left: clamp(24px, 3vw, 48px); border-left: 6px solid currentColor; }
+  .tea dl .price {
+    grid-area: 2 / 3 / span 3;
+    justify-self: start;
+    align-self: start;
+    padding-left: clamp(24px, 3vw, 48px);
+    border-left: 6px solid currentColor;
+    font-size: clamp(56px, 6.4vw, 104px);
+    line-height: 1;
+  }
 }
 
 dt { font-weight: 700; }
@@ -269,7 +288,7 @@ dt { font-weight: 700; }
   grid-column: 2;
   grid-row: 2;
   aspect-ratio: 1;
-  margin: 0;
+  width: calc(100% - clamp(20px, 4vw, 72px));   /* 扣掉左邊縮排，才不會碰到右邊的步驟 */
 }
 
 .brew > .steps { grid-column: 3; grid-row: 2; margin: 0; }
@@ -305,6 +324,10 @@ dt { font-weight: 700; }
 }
 
 .phone {
+  display: inline-grid;
+  align-items: center;
+  min-height: 44px;
+  transition: color var(--move), transform var(--move);
   font-family: var(--serif);
   font-size: clamp(26px, 6vw, 92px);
   font-weight: 700;
@@ -314,6 +337,9 @@ dt { font-weight: 700; }
 }
 
 .phone:hover { color: var(--fog); }
+
+/* ---------- 手機底部的聯絡列（電腦不顯示） ---------- */
+.quick { display: none; }
 
 /* ---------- 頁尾 ---------- */
 .footer {
@@ -332,6 +358,8 @@ dt { font-weight: 700; }
   .hero-text { padding-top: 40px; }
 
   .hero-photo {
+    grid-column: 2;
+    grid-row: 2;
     aspect-ratio: 16 / 9;
     margin: 0 var(--side) var(--side) 0;
     width: calc(100% - var(--side));
@@ -339,7 +367,7 @@ dt { font-weight: 700; }
 
   .brew { grid-template-columns: var(--rail) 1fr; }
   .brew > img { grid-row: 2; max-width: 480px; }
-  .brew > .steps { grid-column: 2; grid-row: 3; }
+  .brew > .steps { grid-column: 2; grid-row: 3; margin-left: clamp(20px, 4vw, 72px); }
   .ladder li { grid-template-columns: 4.5em 6em 1fr; }
   .ladder em { grid-column: 3; }
 }
@@ -357,20 +385,102 @@ dt { font-weight: 700; }
     min-height: 0;
   }
 
-  .tea h3 { font-size: 36px; }
+  .tea h3 { padding: 20px 0; font-size: 32px; }
 
+  /* 每款茶壓縮：名稱和內容併成同一列 */
   .tea dl {
-    grid-template-columns: 1fr;
-    align-content: start;
-    gap: 2px;
-    padding-top: 24px;
+    grid-template-columns: auto 1fr;
+    align-content: center;
+    gap: 6px 12px;
+    padding: 20px 0;
+    font-size: 16px;
   }
 
-  .tea dd { margin-bottom: 8px; }
+  .tea .price { font-size: 26px; }
+  .roast i { width: 10px; height: 10px; margin-right: 2px; vertical-align: 0; }
+  .roast { margin-right: 8px; }
   .brew > img { max-width: none; }
+  .steps li { padding-left: 16px; }
   .ladder li { grid-template-columns: 1fr auto; gap: 4px 12px; }
   .ladder i { grid-column: 1 / -1; grid-row: 2; }
   .ladder em { grid-column: 1 / -1; }
   .links .button { flex: 1 1 100%; white-space: normal; text-align: center; }
   .footer { padding-left: calc(var(--rail) + 20px); }
+
+  /* 聯絡列：方正、深色，頂端一條粗線，跟海拔刻度同一個味道 */
+  .quick {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    border-top: 6px solid var(--fog);
+    background: var(--ink);
+  }
+
+  .quick a {
+    display: grid;
+    place-items: center;
+    min-height: 56px;
+    background: var(--fog);
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: none;
+    transition: background var(--move), transform var(--move);
+  }
+
+  .quick a + a {
+    background: var(--ink);
+    color: var(--mist);
+    border-left: 3px solid var(--fog);
+  }
+
+  .quick a:hover { background: var(--mist); }
+  .quick a + a:hover { background: var(--leaf); }
+}
+
+/* ---------- 動畫：不要的話整段刪掉 ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  .hero { position: relative; overflow: clip; }
+
+  /* 打開網頁時，兩道山霧橫在茶園照片上，慢慢往右飄出去 */
+  .hero::before,
+  .hero::after {
+    content: "";
+    position: relative;
+    z-index: 1;
+    grid-column: 3;
+    grid-row: 1 / -1;
+    background: var(--mist);
+    pointer-events: none;
+    animation: mist-drift 2600ms ease-in both;
+  }
+
+  .hero::before {
+    clip-path: inset(26% 34% 60% 6% round 999px);
+  }
+
+  .hero::after {
+    clip-path: inset(37% 4% 47% 22% round 999px);
+    animation-duration: 3200ms;
+  }
+
+  @keyframes mist-drift {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(100%); }
+  }
+
+  /* 平板和手機：照片在第二列，山霧跟著對齊照片 */
+  @media (max-width: 1000px) {
+    .hero::before,
+    .hero::after {
+      grid-column: 2;
+      grid-row: 2;
+      margin: 0 var(--side) var(--side) 0;
+      width: calc(100% - var(--side));
+      aspect-ratio: 16 / 9;
+    }
+  }
 }

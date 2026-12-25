@@ -17,6 +17,9 @@
   <!-- 【修改】店名（共 4 處，這是第 2 處）和一句話介紹：顯示在搜尋結果 -->
   <meta name="description" content="亮晶晶居家清潔提供住家定期清潔、單次清潔與大掃除，依坪數計價，價格公開。">
 
+  <!-- 分頁上的小圖示：可以用自己的標誌覆蓋 images/icon.svg -->
+  <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -43,7 +46,7 @@
         <h1>亮晶晶居家清潔</h1>
         <p class="lead">住家定期清潔、單次清潔、年前大掃除，依坪數計價。</p>
         <div class="buttons">
-          <!-- 【修改】電話（共 2 處，這是第 1 處）：改 tel: 後面的號碼，也改畫面上的號碼 -->
+          <!-- 【修改】電話（共 3 處，這是第 1 處）：改 tel: 後面的號碼，也改畫面上的號碼 -->
           <a class="button" href="tel:0400000000">電話預約 04-0000-0000</a>
           <!-- 【修改】LINE 連結：貼上你的 LINE 官方帳號網址 -->
           <a class="button line" href="https://line.me/ti/p/~example">LINE 詢價</a>
@@ -135,6 +138,15 @@
       </div>
     </section>
 
+    <!-- ========== 手機底部的聯絡列 ==========
+         只在手機出現：往下捲時貼在畫面底部，捲到聯絡區塊就讓開。不需要就刪掉整段 <nav> -->
+    <nav class="quick" aria-label="快速聯絡">
+      <!-- 【修改】電話（共 3 處，這是第 2 處） -->
+      <a href="tel:0400000000">電話預約</a>
+      <!-- 【修改】地圖連結（共 2 處，這是第 1 處）：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
+      <a class="line" href="https://www.google.com/maps" target="_blank" rel="noopener">看地圖</a>
+    </nav>
+
     <!-- ========== 聯絡與預約須知 ========== -->
     <section class="contact" id="contact">
       <div class="wipe" aria-hidden="true"></div>
@@ -145,9 +157,9 @@
           <h2>預約請先聯絡</h2>
           <!-- 【修改】地址與服務範圍 -->
           <p>台中市亮晶路 66 號 1 樓<br>服務範圍：台中市區與周邊，外縣市請來電詢問。</p>
-          <!-- 【修改】電話（共 2 處，這是第 2 處）：tel: 後面和顯示的號碼都要改 -->
+          <!-- 【修改】電話（共 3 處，這是第 3 處）：tel: 後面和顯示的號碼都要改 -->
           <a class="phone" href="tel:0400000000">04-0000-0000</a>
-          <!-- 【修改】Google 地圖連結：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
+          <!-- 【修改】地圖連結（共 2 處，這是第 2 處） -->
           <a class="button line" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
         </div>
 

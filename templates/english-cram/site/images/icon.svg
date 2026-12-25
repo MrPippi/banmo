@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- 一問一答兩個對話泡泡。換顏色就改 fill 後面的色碼 -->
+  <rect width="64" height="64" fill="#1d4ed8"/>
+  <path fill="#ffffff" d="M16 8h22a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8H24l-12 8v-8a8 8 0 0 1-4-7V16a8 8 0 0 1 8-8Z"/>
+  <path fill="#ff8a3d" stroke="#1d4ed8" stroke-width="3" d="M26 30h22a8 8 0 0 1 8 8v8a8 8 0 0 1-4 7v5l-10-5H26a8 8 0 0 1-8-8v-7a8 8 0 0 1 8-8Z"/>
+</svg>

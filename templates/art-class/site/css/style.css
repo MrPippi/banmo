@@ -23,6 +23,7 @@
   --gap: clamp(72px, 9vw, 140px);     /* 區塊間距 */
   --title: clamp(34px, 4.6vw, 68px);
   --large: clamp(22px, 2.2vw, 32px);
+  --move: 180ms ease-out;             /* 滑過、按下的變化速度 */
 }
 
 * {
@@ -96,11 +97,17 @@ a:focus-visible {
   font-weight: 700;
   text-align: center;
   text-decoration: none;
+  transition: background var(--move), color var(--move), transform var(--move);
 }
 
 .button:hover {
   background: var(--page);
   color: var(--ink);
+}
+
+.button:active,
+.quick a:active {
+  transform: translateY(2px);
 }
 
 /* 色紙：顏色用 class 換 */
@@ -155,6 +162,11 @@ h1 span {
   gap: 20px;
   padding: 6% 10% 6% 12%;
   clip-path: polygon(6% 12%, 100% 0, 95% 100%, 0 90%);
+}
+
+.hero .button {
+  padding: 16px 32px;
+  font-size: 20px;
 }
 
 .big {
@@ -217,6 +229,14 @@ h1 span {
   clip-path: polygon(0 0, 94% 5%, 100% 100%, 8% 92%);
 }
 
+.age-list li {
+  transition: transform var(--move);
+}
+
+.age-list li:hover {
+  transform: rotate(-1.5deg) translateY(-4px);
+}
+
 .age-list h3 {
   font-size: clamp(40px, 4.4vw, 64px);
   line-height: 1.1;
@@ -273,6 +293,14 @@ h1 span {
 .pin-blue::before { background: var(--blue); }
 .pin-green::before { background: var(--green); }
 
+.pins li {
+  transition: transform var(--move);
+}
+
+.pins li:hover {
+  transform: rotate(0) scale(1.03);
+}
+
 .pins p {
   padding-top: 10px;
   font-weight: 700;
@@ -325,7 +353,7 @@ h1 span {
   display: grid;
   grid-template-columns: 5fr 7fr;
   gap: var(--side);
-  align-items: end;
+  align-items: center;
   padding: var(--gap) var(--side);
 }
 
@@ -343,11 +371,29 @@ h1 span {
 }
 
 .phone {
+  display: inline-block;
+  padding: 4px 0;
   font-size: var(--title);
   font-weight: 700;
   line-height: 1.2;
   text-decoration: none;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 8px;
   white-space: nowrap;
+  transition: transform var(--move);
+}
+
+.phone:hover {
+  text-decoration: underline;
+}
+
+.phone:active {
+  transform: translateY(2px);
+}
+
+/* ---------- 手機底部的聯絡列（電腦不顯示） ---------- */
+.quick {
+  display: none;
 }
 
 /* ---------- 頁尾 ---------- */
@@ -465,5 +511,95 @@ h1 span {
 
   .contact .button {
     justify-self: stretch;
+  }
+
+  .button {
+    min-height: 56px;
+    display: grid;
+    place-items: center;
+  }
+
+  /* 聯絡列：兩張歪歪的色紙，黃色打電話、綠色看地圖。底色是白的，底下的字不會透出來 */
+  .quick {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 6px;
+    padding: 8px 12px;
+    background: var(--page);
+  }
+
+  .quick a {
+    display: grid;
+    place-items: center;
+    min-height: 56px;
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform var(--move);
+  }
+
+  .quick a:first-child {
+    clip-path: polygon(0 10%, 100% 0, 97% 100%, 2% 90%);
+  }
+
+  .quick a:last-child {
+    clip-path: polygon(3% 0, 100% 8%, 98% 92%, 0 100%);
+  }
+
+  .quick a:focus-visible {
+    outline-offset: -6px;
+  }
+}
+
+/* ---------- 動畫：不要的話整段刪掉 ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* 播放途中超出畫面的部分不顯示，頁面才不會左右滑 */
+  .hero,
+  main {
+    overflow-x: clip;
+  }
+
+  /* 打開網頁時，色紙一張一張「啪」地貼上去，貼的時候稍微歪一下才定位 */
+  .hero > * {
+    animation: paste 450ms cubic-bezier(0.2, 1.2, 0.4, 1) backwards;
+  }
+
+  .hero .yellow { animation-delay: 200ms; }
+  .hero .paper-photo { animation-delay: 400ms; }
+  .hero .green { animation-delay: 600ms; }
+
+  @keyframes paste {
+    from { transform: translateY(-24px) rotate(-4deg) scale(1.06); opacity: 0; }
+    to   { transform: none; opacity: 1; }
+  }
+
+  /* 作品牆：捲到時，照片一張一張貼上，膠帶最後貼 */
+  @supports (animation-timeline: view()) {
+    .pins li {
+      animation: pin-up linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+
+    .pins li::before {
+      animation: tape linear backwards;
+      animation-timeline: view();
+      animation-range: entry 50% entry 100%;
+    }
+
+    @keyframes pin-up {
+      from { transform: translateY(40px) rotate(6deg); opacity: 0; }
+    }
+
+    @keyframes tape {
+      from { transform: rotate(-4deg) scale(0); opacity: 0; }
+    }
   }
 }

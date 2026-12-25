@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- 青、洋紅、黃三個重疊的方塊，重疊處會混色。換顏色就改 fill 後面的色碼 -->
+  <rect width="64" height="64" fill="#ffffff"/>
+  <rect x="6" y="6" width="34" height="34" fill="#00a7e1" style="mix-blend-mode:multiply"/>
+  <rect x="24" y="14" width="34" height="34" fill="#ec008c" style="mix-blend-mode:multiply"/>
+  <rect x="12" y="26" width="34" height="32" fill="#ffe600" style="mix-blend-mode:multiply"/>
+</svg>

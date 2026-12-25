@@ -7,7 +7,7 @@
   "publishedAt": "2026-12-25",
   "assets": [
     {
-      "files": ["images/frames.jpg", "images/frame-1.jpg", "images/frame-2.jpg", "images/frame-3.jpg"],
+      "files": ["images/frames.jpg", "images/frame-1.jpg", "images/frame-2.jpg", "images/frame-3.jpg", "images/icon.svg"],
       "type": "image",
       "author": "版模",
       "source": "self",

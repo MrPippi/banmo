@@ -21,7 +21,8 @@
   --side: clamp(16px, 3.4vw, 48px);     /* 左右留白 */
   --pad: clamp(64px, 8vw, 112px);       /* 區塊上下間距 */
   --title: clamp(32px, 4vw, 56px);
-  --digits: "Bahnschrift", "Roboto Mono", Consolas, "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --digits: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Noto Sans CJK TC", system-ui, sans-serif;   /* 數字用的字型（對齊靠 tabular-nums） */
+  --move: 180ms ease-out;               /* 滑過、按下的變化速度 */
 }
 
 * {
@@ -86,6 +87,11 @@ a:focus-visible {
   outline-offset: 3px;
 }
 
+/* 所有數字：等寬數字，價格上下對得齊 */
+.temp, .lcd, .power, .rates b, td, .tel {
+  font-variant-numeric: tabular-nums;
+}
+
 /* ---------- 首屏：冷氣面板與遙控器 ---------- */
 .hero {
   display: grid;
@@ -127,15 +133,16 @@ a:focus-visible {
 
 .mode {
   grid-column: 1 / -1;
+  font-size: clamp(18px, 1.5vw, 22px);
   font-weight: 700;
 }
 
 .info {
   justify-self: end;
   padding-right: 8px;
-  font-size: clamp(18px, 1.8vw, 26px);
+  font-size: clamp(22px, 2.4vw, 36px);
   font-weight: 700;
-  line-height: 2;
+  line-height: 1.9;
 }
 
 .info li:first-child {
@@ -207,6 +214,15 @@ a:focus-visible {
   line-height: 1.3;
   text-align: center;
   text-decoration: none;
+  transition: background var(--move), color var(--move), transform var(--move);
+}
+
+.power:active,
+.keys a:active,
+.line:active,
+.map:active,
+.quick a:active {
+  transform: translateY(2px);
 }
 
 .power {
@@ -216,6 +232,10 @@ a:focus-visible {
   font-family: var(--digits);
   font-size: 26px;
   white-space: nowrap;
+}
+
+.power {
+  min-height: 56px;
 }
 
 .power small {
@@ -442,6 +462,15 @@ td[colspan] { font-family: inherit; white-space: normal; }
   font-weight: 800;
   text-decoration: none;
   white-space: nowrap;
+  padding: 4px 0;
+  transition: color var(--move), text-decoration-thickness var(--move);
+}
+
+.tel:hover {
+  color: var(--blue);
+  text-decoration: underline;
+  text-decoration-thickness: 4px;
+  text-underline-offset: 6px;
 }
 
 .map {
@@ -452,11 +481,17 @@ td[colspan] { font-family: inherit; white-space: normal; }
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
+  transition: background var(--move), color var(--move), transform var(--move);
 }
 
 .map:hover {
   background: var(--orange);
   color: var(--navy);
+}
+
+/* ---------- 手機底部的聯絡列（電腦不顯示） ---------- */
+.quick {
+  display: none;
 }
 
 /* ---------- 平板 ---------- */
@@ -505,4 +540,104 @@ td[colspan] { font-family: inherit; white-space: normal; }
   .months { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .footer { grid-template-columns: 1fr; }
   .map { text-align: center; }
+
+  /* 底部聯絡列：像遙控器，深藍機身上兩顆圓角按鍵 */
+  .quick {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 10px;
+    padding: 8px 12px;
+    background: var(--navy);
+  }
+
+  .quick a {
+    display: grid;
+    place-items: center;
+    min-height: 56px;
+    border-radius: 999px;
+    background: var(--orange);
+    color: var(--navy);
+    font-weight: 700;
+    text-decoration: none;
+    transition: background var(--move), color var(--move), transform var(--move);
+  }
+
+  .quick .chat {
+    background: var(--blue);
+    color: var(--white);
+  }
+
+  .quick a:hover {
+    background: var(--white);
+    color: var(--navy);
+  }
+
+  /* 價目：名稱靠左、價格靠右，同一列 */
+  .rates li { flex-direction: row; align-items: center; gap: 12px; padding: 10px 10px 10px 16px; }
+  .rates b { padding: 2px 12px; font-size: 20px; }
+}
+
+/* ---------- 動畫：不要的話整段刪掉 ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  /* 開機：面板上的字從暗到亮，像螢幕剛通電 */
+  .screen > * {
+    animation: power-on 800ms steps(8, end) 100ms backwards;
+  }
+
+  @keyframes power-on {
+    from { opacity: 0.08; }
+    40%  { opacity: 0.5; }
+    55%  { opacity: 0.2; }
+    to   { opacity: 1; }
+  }
+
+  /* 出風口的葉片一片一片打開 */
+  .vents i {
+    transform-origin: left;
+    transition: transform var(--move);
+    animation: louver 600ms ease-out backwards;
+  }
+
+  .vents i:nth-child(1) { animation-delay: 500ms; }
+  .vents i:nth-child(2) { animation-delay: 620ms; }
+  .vents i:nth-child(3) { animation-delay: 740ms; }
+
+  @keyframes louver {
+    from { transform: rotate(3deg); }
+  }
+
+  /* 滑鼠移到冷氣上，葉片微微擺動 */
+  .unit:hover .vents i { transform: rotate(1.5deg); }
+
+  /* 風從出風口往下吹三次就停 */
+  .vents { position: relative; }
+
+  .vents::before,
+  .vents::after,
+  .vents i:last-child::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    width: 6px;
+    height: 28px;
+    border-radius: 3px;
+    background: var(--blue);
+    opacity: 0;
+    animation: blow 700ms ease-in 1000ms 3;
+  }
+
+  .vents::before { left: 22%; animation-delay: 1100ms; }
+  .vents::after { left: 50%; }
+  .vents i:last-child::after { left: 78%; animation-delay: 1250ms; }
+
+  @keyframes blow {
+    from { transform: translateY(-12px); opacity: 0; }
+    25%  { opacity: 1; }
+    to   { transform: translateY(30px); opacity: 0; }
+  }
 }

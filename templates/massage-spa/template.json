@@ -7,7 +7,7 @@
   "publishedAt": "2026-12-25",
   "assets": [
     {
-      "files": ["images/hero.jpg", "images/foot.jpg"],
+      "files": ["images/hero.jpg", "images/foot.jpg", "images/icon.svg"],
       "type": "image",
       "author": "版模",
       "source": "self",

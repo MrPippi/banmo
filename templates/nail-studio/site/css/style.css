@@ -25,6 +25,7 @@
   /* 甲片形狀：上方是圓弧的長橢圓 */
   --nail: 999px 999px 22px 22px;
   --arch: 240px 240px 22px 22px;      /* 寬的拱形（照片、地址卡） */
+  --move: 180ms ease-out;             /* 滑過、按下的變化速度 */
 }
 
 * {
@@ -87,8 +88,10 @@ a:focus-visible {
 }
 
 .button {
-  display: inline-block;
-  padding: 14px 30px;
+  display: inline-grid;
+  place-items: center;
+  min-height: 48px;
+  padding: 10px 30px;
   border: 2px solid var(--berry);
   border-radius: 999px;
   background: var(--berry);
@@ -96,7 +99,11 @@ a:focus-visible {
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
+  transition: background var(--move), border-color var(--move), color var(--move), transform var(--move);
 }
+
+.button:active,
+.quick a:active { transform: translateY(2px); }
 
 .button:hover {
   border-color: var(--text);
@@ -116,7 +123,7 @@ a:focus-visible {
 
 /* ---------- 店名與甲片 ---------- */
 .hero {
-  --hand: min(68vh, 620px);          /* 手的高度 */
+  --hand: min(80vh, 860px);          /* 手的高度 */
   display: grid;
   grid-template-columns: 4fr 7fr;
   align-items: center;
@@ -128,17 +135,19 @@ a:focus-visible {
 .hero-text {
   display: grid;
   justify-items: start;
-  gap: 22px;
+  gap: 24px;
 }
 
+.open { font-size: clamp(18px, 1.5vw, 22px); }
+
 h1 {
-  font-size: clamp(56px, 6.4vw, 104px);
+  font-size: clamp(56px, 6.8vw, 112px);
   letter-spacing: 0.04em;
   color: var(--berry);
 }
 
 .lead {
-  font-size: clamp(22px, 2.2vw, 30px);
+  font-size: clamp(22px, 2.6vw, 40px);
   font-weight: 700;
   line-height: 1.5;
 }
@@ -237,23 +246,32 @@ h1 {
   border-radius: 50%;
 }
 
+.swatches li {
+  transition: transform var(--move);
+}
+
+/* 滑過色卡，像拿起一片甲片 */
+.swatches li:hover {
+  transform: translateY(-6px);
+}
+
 .swatches h3 {
-  font-size: 26px;
+  font-size: clamp(24px, 2.2vw, 34px);
 }
 
 .swatches p {
-  font-size: 16px;
+  font-size: clamp(16px, 1.35vw, 20px);
   line-height: 1.6;
 }
 
 .swatches b {
   margin-top: 8px;
-  font-size: 28px;
+  font-size: clamp(26px, 2.4vw, 38px);
   white-space: nowrap;
 }
 
 .swatches small {
-  font-size: 16px;
+  font-size: clamp(16px, 1.3vw, 19px);
   white-space: nowrap;
 }
 
@@ -347,12 +365,23 @@ h1 {
 }
 
 .visit-card .phone {
+  display: inline-grid;
+  align-items: center;
+  min-height: 44px;
+  transition: opacity var(--move), transform var(--move);
   font-size: var(--title);
   font-weight: 700;
   line-height: 1.2;
   white-space: nowrap;
   text-decoration: none;
 }
+
+.visit-card .phone:hover { opacity: 0.8; }
+
+.visit-card .phone:active { transform: translateY(2px); }
+
+/* ---------- 手機底部的聯絡列（電腦不顯示） ---------- */
+.quick { display: none; }
 
 .visit-card p {
   max-width: 30em;
@@ -375,7 +404,8 @@ h1 {
   padding: 32px var(--side);
   background: var(--text);
   color: var(--page);
-  font-size: 24px;
+  font-size: var(--title);
+  line-height: 1.2;
   font-weight: 700;
 }
 
@@ -459,5 +489,60 @@ h1 {
   .visit-card {
     --arch: 160px 160px 22px 22px;
     padding: 96px 24px 40px;
+  }
+
+  /* 聯絡列：兩顆圓角膠囊，像甲片一樣圓潤，莓果色那顆是主要動作 */
+  .quick {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 10px;
+    padding: 10px 14px;
+    background: var(--page);
+    border-top: 2px solid var(--text);
+  }
+
+  .quick a {
+    display: grid;
+    place-items: center;
+    min-height: 56px;
+    border: 2px solid var(--berry);
+    border-radius: 999px;
+    background: var(--berry);
+    color: var(--on-berry);
+    font-weight: 700;
+    text-decoration: none;
+    transition: background var(--move), color var(--move), transform var(--move);
+  }
+
+  .quick a + a {
+    border-color: var(--text);
+    background: transparent;
+    color: var(--text);
+  }
+
+  .quick a:hover { background: var(--text); border-color: var(--text); color: var(--page); }
+}
+
+/* ---------- 動畫：不要的話整段刪掉 ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  /* 打開網頁時，指甲油由甲尖往下刷滿，五片依序上色 */
+  .hand li {
+    animation: polish 800ms cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+
+  .hand .n1 { animation-delay: 0ms; }
+  .hand .n2 { animation-delay: 160ms; }
+  .hand .n3 { animation-delay: 320ms; }
+  .hand .n4 { animation-delay: 480ms; }
+  .hand .n5 { animation-delay: 640ms; }
+
+  @keyframes polish {
+    from { clip-path: inset(0 0 100% 0); }
+    to { clip-path: inset(0); }
   }
 }

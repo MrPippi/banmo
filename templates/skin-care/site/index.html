@@ -17,6 +17,9 @@
   <!-- 【修改】店名（共 4 處，這是第 2 處）和一句話介紹：顯示在搜尋結果 -->
   <meta name="description" content="淨膚美容室是台中西區的預約制美容護膚工作室，一次一位，課程流程和價格都寫清楚。">
 
+  <!-- 分頁上的小圖示：可以用自己的標誌覆蓋 images/icon.svg -->
+  <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -34,9 +37,9 @@
       <p>週二到週六 10:00–19:00，需預約</p>
 
       <div class="actions">
-        <!-- 【修改】電話（共 3 處，這是第 1 處）：改 tel: 後面的號碼 -->
+        <!-- 【修改】電話（共 4 處，這是第 1 處）：改 tel: 後面的號碼 -->
         <a class="button" href="tel:0400000000">打電話預約</a>
-        <!-- 【修改】LINE 連結：到 LINE 官方帳號複製加好友網址貼上 -->
+        <!-- 【修改】LINE 連結（共 2 處，這是第 1 處）：到 LINE 官方帳號複製加好友網址貼上 -->
         <a class="button alt" href="https://line.me/" target="_blank" rel="noopener">LINE 詢問</a>
       </div>
     </div>
@@ -49,8 +52,10 @@
 
     <!-- ========== 90 分鐘做什麼 ========== -->
     <section class="session" id="session">
-      <h2>90 分鐘裡做什麼</h2>
-      <p class="intro">方塊的高度就是時間長短，從上到下是一次課程的順序。</p>
+      <div class="session-head">
+        <h2>90 分鐘裡做什麼</h2>
+        <p class="intro">方塊的高度就是時間長短，從上到下是一次課程的順序。</p>
+      </div>
 
       <!-- 【修改】課程流程：一個 <li> 是一個步驟，由上往下排。
            class 的 min-10 表示 10 分鐘，可用 min-5、min-10 … 到 min-120（每 5 分鐘一格），
@@ -95,25 +100,50 @@
       <p class="intro">三種課程，方塊一樣照時間比例，越長越高。</p>
 
       <!-- 【修改】課程：一個 <li> 是一種課程，class 的 min-90 是時間（用法同上），
-           時間和價格也要一起改 -->
+           時間和價格也要一起改。下面 <ul class="parts"> 列出包含的步驟，
+           每一項的 class（min-10 等）是這個步驟的分鐘數，加起來要等於課程的總時間 -->
       <ul class="course-list">
         <li class="min-60">
           <h3>基礎清潔</h3>
           <p>卸妝、清潔、溫敷、面膜和保養收尾。</p>
           <b>1,800 元</b>
           <time>60 分鐘</time>
+          <ul class="parts">
+            <li class="min-10"><span>卸妝</span><small>10 分鐘</small></li>
+            <li class="min-15"><span>清潔</span><small>15 分鐘</small></li>
+            <li class="min-10"><span>溫敷</span><small>10 分鐘</small></li>
+            <li class="min-15"><span>敷面膜</span><small>15 分鐘</small></li>
+            <li class="min-10"><span>保養收尾</span><small>10 分鐘</small></li>
+          </ul>
         </li>
         <li class="min-90">
           <h3>舒緩保濕</h3>
           <p>加入臉部按摩和較長的敷面時間，上面這份流程就是它。</p>
           <b>2,600 元</b>
           <time>90 分鐘</time>
+          <ul class="parts">
+            <li class="min-10"><span>卸妝</span><small>10 分鐘</small></li>
+            <li class="min-15"><span>清潔</span><small>15 分鐘</small></li>
+            <li class="min-10"><span>溫敷</span><small>10 分鐘</small></li>
+            <li class="min-20"><span>臉部按摩</span><small>20 分鐘</small></li>
+            <li class="min-25"><span>敷面膜</span><small>25 分鐘</small></li>
+            <li class="min-10"><span>保養收尾</span><small>10 分鐘</small></li>
+          </ul>
         </li>
         <li class="min-120">
           <h3>完整護理</h3>
           <p>含頸肩按摩、手部保養，節奏更從容。</p>
           <b>3,400 元</b>
           <time>120 分鐘</time>
+          <ul class="parts">
+            <li class="min-10"><span>卸妝</span><small>10 分鐘</small></li>
+            <li class="min-15"><span>清潔</span><small>15 分鐘</small></li>
+            <li class="min-10"><span>溫敷</span><small>10 分鐘</small></li>
+            <li class="min-30"><span>臉部與頸肩按摩</span><small>30 分鐘</small></li>
+            <li class="min-25"><span>敷面膜</span><small>25 分鐘</small></li>
+            <li class="min-20"><span>手部保養</span><small>20 分鐘</small></li>
+            <li class="min-10"><span>保養收尾</span><small>10 分鐘</small></li>
+          </ul>
         </li>
       </ul>
     </section>
@@ -139,11 +169,20 @@
       </ul>
     </section>
 
+    <!-- ========== 手機底部的聯絡列 ==========
+         只在手機出現：往下捲時貼在畫面底部，捲到地址就讓開。不需要就刪掉整段 <nav> -->
+    <nav class="quick" aria-label="快速聯絡">
+      <!-- 【修改】電話（共 4 處，這是第 2 處） -->
+      <a href="tel:0400000000">打電話預約</a>
+      <!-- 【修改】LINE 連結（共 2 處，這是第 2 處） -->
+      <a href="https://line.me/" target="_blank" rel="noopener">LINE 詢問</a>
+    </nav>
+
     <!-- ========== 地址與預約 ========== -->
     <section class="visit" id="visit">
       <!-- 【修改】地址 -->
       <h2><span>台中市西區</span> <span>示範路 36 號 3 樓</span></h2>
-      <!-- 【修改】電話（共 3 處，這是第 2、3 處）：tel: 後面和顯示的號碼都要改 -->
+      <!-- 【修改】電話（共 4 處，這是第 3、4 處）：tel: 後面和顯示的號碼都要改 -->
       <a class="phone" href="tel:0400000000">04-0000-0000</a>
       <!-- 【修改】交通方式 -->
       <p>大樓一樓是咖啡店，搭電梯到 3 樓。附近有收費停車場，機車可停騎樓。</p>

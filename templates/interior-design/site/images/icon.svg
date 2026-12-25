@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- 平面圖上的一扇門。換顏色就改 fill、stroke 後面的色碼 -->
+  <rect width="64" height="64" fill="#d9d3c7"/>
+  <path fill="#161616" d="M0 50h10v14H0ZM50 50h14v14H50Z"/>
+  <path fill="none" stroke="#161616" stroke-width="6" stroke-linecap="butt" d="M13 8v42M13 8a42 42 0 0 1 42 42"/>
+</svg>

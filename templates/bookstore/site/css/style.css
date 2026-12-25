@@ -26,6 +26,7 @@
   --gap: clamp(72px, 10vw, 150px);
   --title: clamp(36px, 5vw, 72px);
   --large: clamp(22px, 2.2vw, 30px);
+  --move: 180ms ease-out;   /* 滑過、按下的變化速度 */
 }
 
 * { box-sizing: border-box; }
@@ -73,7 +74,11 @@ a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
   color: #fff;
   font-weight: 700;
   text-decoration: none;
+  transition: background var(--move), color var(--move), transform var(--move);
 }
+
+.button:active,
+.quick a:active { transform: translateY(2px); }
 
 .button.alt { background: var(--yellow); color: var(--text); }
 
@@ -141,6 +146,27 @@ a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
 }
 
 a.spine:hover { background: var(--text); color: var(--page); }
+
+/* 能點的書背：頂端插一條書籤，看得出來可以點 */
+a.spine {
+  position: relative;
+  min-width: 44px;
+  transition: background var(--move), color var(--move), transform var(--move);
+}
+
+a.spine::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 12px;
+  width: 14px;
+  height: 34px;
+  background: var(--paper);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
+}
+
+a.spine:active { transform: translateY(-6px); }
+a.spine:focus-visible { outline-offset: -5px; }
 
 /* 店名：最厚也最高，字大小依店名字數計算 */
 .spine.name {
@@ -372,8 +398,11 @@ a.spine:hover { background: var(--text); color: var(--page); }
 /* ---------- 地址與聯絡 ---------- */
 .address {
   display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-flow: row;
   justify-items: start;
-  gap: 16px;
+  align-content: center;
+  gap: 16px var(--side);
   margin-top: var(--gap);
   padding: calc(var(--gap) * 0.6) var(--side);
   background: var(--green);
@@ -383,6 +412,8 @@ a.spine:hover { background: var(--text); color: var(--page); }
 .where { font-size: var(--large); font-weight: 700; }
 
 .phone {
+  padding: 4px 0;
+  transition: color var(--move);
   font-size: var(--title);
   font-weight: 700;
   line-height: 1.2;
@@ -390,7 +421,28 @@ a.spine:hover { background: var(--text); color: var(--page); }
 }
 
 .phone:hover { color: var(--yellow); }
-.address p:last-child { max-width: 32em; }
+.address > :nth-child(-n + 3) { grid-column: 1; }
+
+/* 右邊放交通方式和地圖按鈕 */
+.way {
+  grid-column: 2;
+  grid-row: 1 / 4;
+  align-self: center;
+  max-width: 28em;
+  padding-left: var(--side);
+  border-left: 6px solid var(--yellow);
+  font-size: var(--large);
+  line-height: 1.6;
+}
+
+.address .button {
+  grid-column: 2;
+  grid-row: 4;
+  margin-left: calc(var(--side) + 6px);
+}
+
+/* ---------- 手機底部的聯絡列（電腦不顯示） ---------- */
+.quick { display: none; }
 
 /* ---------- 頁尾 ---------- */
 .footer {
@@ -413,6 +465,12 @@ a.spine:hover { background: var(--text); color: var(--page); }
     .spine.name { width: 100px; }
 
   .week { grid-template-columns: 1fr; }
+
+  .address { grid-template-columns: 1fr; }
+  .address > *,
+  .way,
+  .address .button { grid-column: 1; grid-row: auto; margin-left: 0; }
+  .way { padding-left: 0; border-left: 0; font-size: 18px; max-width: 32em; }
 
   .week li {
     display: flex;
@@ -461,11 +519,70 @@ a.spine:hover { background: var(--text); color: var(--page); }
   }
 
   .date { padding: 0; }
+
+  /* 書擋：深色木板上放兩本書，貼在畫面底部 */
+  .quick {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    display: flex;
+    gap: 6px;
+    align-items: flex-end;
+    padding: 10px var(--side) 0;
+    background: var(--text);
+    border-top: 6px solid var(--yellow);
+  }
+
+  .quick a {
+    display: grid;
+    place-items: center;
+    flex: 3;
+    min-height: 56px;
+    background: var(--blue);
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background var(--move), transform var(--move);
+  }
+
+  .quick a + a { flex: 2; min-height: 48px; background: var(--yellow); color: var(--text); }
+  .quick a:hover { background: var(--coral); color: var(--text); }
 }
 
 /* ---------- 小螢幕手機 ---------- */
 @media (max-width: 420px) {
-  .spine { width: 40px; font-size: 18px; }
+  .spine { width: 44px; font-size: 18px; }
   .spine.name { width: 60px; }
   .shelf > .blank:nth-child(n + 8) { display: none; }
+}
+
+/* ---------- 動畫：不要的話整段刪掉 ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  /* 打開網頁時，書背一本一本從書架下面推上來站好 */
+  .shelf > .spine {
+    animation: push 520ms cubic-bezier(0.2, 0.9, 0.3, 1.05) backwards;
+  }
+
+  .shelf > .spine:nth-child(2) { animation-delay: 80ms; }
+  .shelf > .spine:nth-child(3) { animation-delay: 140ms; }
+  .shelf > .spine:nth-child(4) { animation-delay: 200ms; }
+  .shelf > .spine:nth-child(5) { animation-delay: 260ms; }
+  .shelf > .spine:nth-child(6) { animation-delay: 320ms; }
+  .shelf > .spine:nth-child(7) { animation-delay: 380ms; }
+  .shelf > .spine:nth-child(8) { animation-delay: 440ms; }
+  .shelf > .spine:nth-child(9) { animation-delay: 500ms; }
+  .shelf > .spine:nth-child(10) { animation-delay: 560ms; }
+  .shelf > .spine:nth-child(11) { animation-delay: 620ms; }
+  .shelf > .spine:nth-child(12) { animation-delay: 680ms; }
+  .shelf > .spine:nth-child(13) { animation-delay: 740ms; }
+  .shelf > .spine:nth-child(14) { animation-delay: 800ms; }
+
+  @keyframes push {
+    from { transform: translateY(105%); }
+  }
+
+  /* 滑鼠經過書背，把書抽出來一點 */
+  a.spine:hover { transform: translateY(-18px); }
 }

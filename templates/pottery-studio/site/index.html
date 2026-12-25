@@ -17,6 +17,9 @@
   <!-- 【修改】店名（共 4 處，這是第 2 處）和一句話介紹：顯示在搜尋結果 -->
   <meta name="description" content="手感陶作在新北鶯歌，提供拉坏體驗課、常態課程和陶器代燒，從揉土到釉燒陪你做完一件作品。">
 
+  <!-- 分頁上的小圖示：可以用自己的標誌覆蓋 images/icon.svg -->
+  <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -33,35 +36,33 @@
         <!-- 【修改】營業時間（共 2 處，這是第 1 處）、地址（共 2 處，這是第 1 處） -->
         <p>新北市鶯歌區窯場路 36 號<br>週三到週一 10:00–18:00，週二公休</p>
         <div class="actions">
-          <!-- 【修改】電話（共 3 處，這是第 1 處）：改 tel: 後面的號碼 -->
+          <!-- 【修改】電話（共 4 處，這是第 1 處）：改 tel: 後面的號碼 -->
           <a class="button" href="tel:0200000000">打電話預約</a>
-          <!-- 【修改】LINE 連結：貼上你的 LINE 官方帳號網址 -->
+          <!-- 【修改】LINE 連結（共 2 處，這是第 1 處）：貼上你的 LINE 官方帳號網址 -->
           <a class="button line" href="https://line.me/R/ti/p/@example" target="_blank" rel="noopener">LINE 詢問</a>
         </div>
       </div>
     </div>
 
-    <!-- 層板上的陶器剪影：碗、杯、瓶、盤，純裝飾，不需要修改 -->
+    <!-- 層板上的陶器剪影：碗、杯、瓶、盤，純裝飾，不需要修改（每件包在一個 <g> 裡，動畫才能一件一件放上去） -->
     <svg class="shelves" viewBox="0 0 900 540" aria-hidden="true" focusable="false">
       <g class="ink"><rect x="-2000" y="250" width="4900" height="16"/><rect x="-2000" y="500" width="4900" height="16"/></g>
       <g class="blue">
-        <path d="M50 250V220C50 200 90 130 120 100V50H140V100C170 130 210 190 210 220V250Z"/>
-        <path transform="translate(260 138)" d="M0 0H190C190 70 150 100 105 100H85C40 100 0 70 0 0Z M60 100H130V112H60Z"/>
-        <path transform="translate(350 270)" d="M40 0H70V75C70 90 110 105 110 160V218C110 227 105 230 95 230H15C5 230 0 227 0 218V160C0 105 40 90 40 75Z"/>
-        <path transform="translate(740 380)" d="M0 0H85L76 120H9Z"/>
-        <path transform="translate(740 380)" class="handle" d="M85 18H100C128 18 128 80 100 80H80"/>
+        <g><path d="M50 250V220C50 200 90 130 120 100V50H140V100C170 130 210 190 210 220V250Z"/></g>
+        <g><path transform="translate(260 138)" d="M0 0H190C190 70 150 100 105 100H85C40 100 0 70 0 0Z M60 100H130V112H60Z"/></g>
+        <g><path transform="translate(350 270)" d="M40 0H70V75C70 90 110 105 110 160V218C110 227 105 230 95 230H15C5 230 0 227 0 218V160C0 105 40 90 40 75Z"/></g>
+        <g><path transform="translate(740 380)" d="M0 0H85L76 120H9Z"/><path transform="translate(740 380)" class="handle" d="M85 18H100C128 18 128 80 100 80H80"/></g>
       </g>
       <g class="dark">
-        <path transform="translate(490 130)" d="M0 0H100L90 120H10Z"/>
-        <path transform="translate(490 130)" class="handle" d="M100 20H115C145 20 145 85 112 85H95"/>
-        <path transform="translate(645 100)" d="M10 40H140C165 70 165 120 140 150H10C-15 120 -15 70 10 40Z M20 20H130V40H20Z M65 0H85V20H65Z"/>
-        <path transform="translate(490 380)" d="M0 0H220C220 80 180 120 130 120H90C40 120 0 80 0 0Z"/>
+        <g><path transform="translate(490 130)" d="M0 0H100L90 120H10Z"/><path transform="translate(490 130)" class="handle" d="M100 20H115C145 20 145 85 112 85H95"/></g>
+        <g><path transform="translate(645 100)" d="M10 40H140C165 70 165 120 140 150H10C-15 120 -15 70 10 40Z M20 20H130V40H20Z M65 0H85V20H65Z"/></g>
+        <g><path transform="translate(490 380)" d="M0 0H220C220 80 180 120 130 120H90C40 120 0 80 0 0Z"/></g>
       </g>
       <g class="grey">
-        <path transform="translate(30 424)" d="M0 0H260C246 20 215 24 195 24H65C45 24 14 20 0 0Z"/>
-        <path transform="translate(30 450)" d="M0 0H260C246 20 215 24 195 24H65C45 24 14 20 0 0Z"/>
-        <path transform="translate(30 476)" d="M0 0H260C246 20 215 24 195 24H65C45 24 14 20 0 0Z"/>
-        <path transform="translate(830 420)" d="M0 0H60L54 80H6Z"/>
+        <g><path transform="translate(30 424)" d="M0 0H260C246 20 215 24 195 24H65C45 24 14 20 0 0Z"/></g>
+        <g><path transform="translate(30 450)" d="M0 0H260C246 20 215 24 195 24H65C45 24 14 20 0 0Z"/></g>
+        <g><path transform="translate(30 476)" d="M0 0H260C246 20 215 24 195 24H65C45 24 14 20 0 0Z"/></g>
+        <g><path transform="translate(830 420)" d="M0 0H60L54 80H6Z"/></g>
       </g>
     </svg>
   </header>
@@ -142,6 +143,15 @@
         <img src="images/cup.jpg" alt="一只鈷藍色釉的杯子" width="800" height="800" loading="lazy">
       </figure>
     </section>
+
+    <!-- ========== 手機底部的聯絡列 ==========
+         只在手機出現：往下捲時貼在畫面底部，捲到地址就讓開。不需要就刪掉整段 <nav> -->
+    <nav class="quick" aria-label="快速聯絡">
+      <!-- 【修改】電話（共 4 處，這是第 2 處） -->
+      <a href="tel:0200000000">打電話預約</a>
+      <!-- 【修改】LINE 連結（共 2 處，這是第 2 處） -->
+      <a href="https://line.me/R/ti/p/@example" target="_blank" rel="noopener">LINE 詢問</a>
+    </nav>
   </main>
 
   <!-- ========== 頁尾與聯絡 ========== -->
@@ -151,7 +161,7 @@
     <address>
       <!-- 【修改】營業時間（共 2 處，這是第 2 處）、地址（共 2 處，這是第 2 處） -->
       <p>新北市鶯歌區窯場路 36 號<br>週三到週一 10:00–18:00，週二公休</p>
-      <!-- 【修改】電話（共 3 處，這是第 2、3 處）：tel: 後面和顯示的號碼都要改 -->
+      <!-- 【修改】電話（共 4 處，這是第 3、4 處）：tel: 後面和顯示的號碼都要改 -->
       <a class="phone" href="tel:0200000000">02-0000-0000</a>
     </address>
     <!-- 【修改】Google 地圖連結：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->

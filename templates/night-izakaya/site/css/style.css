@@ -23,6 +23,7 @@
   --gap: clamp(72px, 9vw, 130px);     /* 區塊間距 */
   --title: clamp(34px, 4.6vw, 64px);
   --large: clamp(22px, 2.2vw, 30px);
+  --move: 180ms ease-out;             /* 滑過、按下的變化速度 */
 }
 
 * {
@@ -90,10 +91,16 @@ a:focus-visible {
   text-align: center;
   text-decoration: none;
   white-space: nowrap;
+  transition: background var(--move), transform var(--move);
 }
 
 .button:hover {
   background: var(--amber);
+}
+
+.button:active,
+.quick a:active {
+  transform: translateY(2px);
 }
 
 /* ---------- 店名與燈籠 ---------- */
@@ -124,7 +131,7 @@ a:focus-visible {
   align-items: center;
   flex: 1 1 0;
   min-width: 0;
-  max-width: 172px;
+  max-width: min(172px, 17vh);   /* 螢幕比較矮時縮小，按鈕才留在第一個畫面 */
 }
 
 .lanterns span:nth-child(even) { --drop: 64px; }
@@ -192,15 +199,19 @@ a:focus-visible {
 
 .hero-info {
   display: grid;
-  align-content: center;
+  align-content: end;
   justify-items: start;
   gap: 20px;
 }
 
 .lead {
-  font-size: var(--large);
+  font-size: clamp(24px, 2.6vw, 38px);
   font-weight: 700;
   line-height: 1.4;
+}
+
+.hero-info p:not(.lead) {
+  font-size: clamp(18px, 1.6vw, 24px);
 }
 
 .hero-body img {
@@ -255,6 +266,12 @@ a:focus-visible {
   border-left: 10px solid var(--amber);
   font-size: 21px;
   line-height: 1.4;
+  transition: background var(--move), transform var(--move);
+}
+
+.group li:hover {
+  background: #30333b;
+  transform: translateX(4px);
 }
 
 .group b {
@@ -361,13 +378,21 @@ a:focus-visible {
   font-size: var(--title);
   font-weight: 700;
   line-height: 1.2;
-  text-decoration: none;
+  padding: 4px 0;
+  text-decoration: underline transparent;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 8px;
   white-space: nowrap;
+  transition: text-decoration-color var(--move);
 }
 
 .phone:hover {
-  text-decoration: underline;
-  text-underline-offset: 8px;
+  text-decoration-color: currentColor;
+}
+
+/* ---------- 手機底部的聯絡列（電腦不顯示） ---------- */
+.quick {
+  display: none;
 }
 
 /* ---------- 頁尾 ---------- */
@@ -461,5 +486,76 @@ a:focus-visible {
 
   .contact .button {
     justify-self: stretch;
+  }
+
+  /* 底部聯絡列：兩盞小燈籠，紅色打電話、黃色看地圖，黑色底 */
+  .quick {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 10px;
+    padding: 10px;
+    background: var(--cap);
+  }
+
+  .quick a {
+    display: grid;
+    place-items: center;
+    min-height: 56px;
+    border-radius: 28px / 18px;
+    background: var(--red);
+    color: var(--cap);
+    font-size: 20px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background var(--move), transform var(--move);
+  }
+
+  .quick a + a {
+    background: var(--amber);
+  }
+
+  .quick a:hover {
+    background: var(--text);
+  }
+}
+
+/* ---------- 動畫：不要的話整段刪掉 ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* 打開網頁時，燈籠由左到右一盞一盞亮起，亮起時輕輕擺一下，最後「營業中」亮 */
+  .lanterns span {
+    transform-origin: 50% 0;
+    animation: light-up 1000ms ease-out both;
+  }
+
+  .lanterns span:nth-child(2) { animation-delay: 150ms; }
+  .lanterns span:nth-child(3) { animation-delay: 300ms; }
+  .lanterns span:nth-child(4) { animation-delay: 450ms; }
+  .lanterns span:nth-child(5) { animation-delay: 600ms; }
+  .lanterns span:nth-child(6) { animation-delay: 800ms; }
+  .lanterns span:nth-child(n+7) { animation-delay: 900ms; }
+
+  @keyframes light-up {
+    0% { filter: brightness(0.3); transform: rotate(0); }
+    35% { filter: brightness(1); transform: rotate(0); }
+    55% { transform: rotate(3deg); }
+    75% { transform: rotate(-2deg); }
+    100% { filter: brightness(1); transform: rotate(0); }
+  }
+
+  /* 滑過燈籠，輕輕再擺一下 */
+  .lanterns span:hover {
+    animation: sway 700ms ease-out 1;
+  }
+
+  @keyframes sway {
+    30% { transform: rotate(3deg); }
+    60% { transform: rotate(-2deg); }
   }
 }

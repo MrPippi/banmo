@@ -21,6 +21,7 @@
   --gap: clamp(72px, 9vw, 140px);     /* 區塊間距 */
   --title: clamp(36px, 5vw, 72px);
   --large: clamp(22px, 2vw, 28px);
+  --move: 180ms ease-out;             /* 滑過、按下的變化速度 */
 }
 
 * {
@@ -88,11 +89,17 @@ a:focus-visible {
   font-weight: 700;
   text-align: center;
   text-decoration: none;
+  transition: background var(--move), color var(--move), transform var(--move);
 }
 
 .button:hover {
   background: var(--green);
   color: var(--ink);
+}
+
+.button:active,
+.quick a:active {
+  transform: translateY(2px);
 }
 
 /* ---------- 視力表首屏 ---------- */
@@ -175,8 +182,16 @@ a:focus-visible {
 }
 
 .actions a:not(.button) {
+  min-width: 44px;
   padding: 8px 0;
   font-weight: 700;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  transition: text-decoration-thickness var(--move);
+}
+
+.actions a:not(.button):hover {
+  text-decoration-thickness: 4px;
 }
 
 /* ---------- 鏡框 ---------- */
@@ -350,15 +365,23 @@ a:focus-visible {
 }
 
 .phone {
+  padding: 4px 0;
   font-size: var(--title);
   font-weight: 700;
   line-height: 1.2;
   text-decoration: none;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-thickness var(--move);
 }
 
 .phone:hover {
   text-decoration: underline;
   text-decoration-thickness: 4px;
+}
+
+/* ---------- 手機底部的聯絡列（電腦不顯示） ---------- */
+.quick {
+  display: none;
 }
 
 /* ---------- 頁尾 ---------- */
@@ -396,6 +419,89 @@ a:focus-visible {
 
 /* ---------- 手機 ---------- */
 @media (max-width: 700px) {
+  /* 底部聯絡列：黑底和綠底，上面一條粗線，像鏡片價目的分隔線 */
+  .quick {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    border-top: 4px solid var(--ink);
+  }
+
+  .quick a {
+    display: grid;
+    place-items: center;
+    min-height: 56px;
+    background: var(--ink);
+    color: var(--page);
+    font-weight: 700;
+    text-decoration: none;
+    transition: background var(--move), color var(--move), transform var(--move);
+  }
+
+  .quick a + a {
+    background: var(--green);
+    color: var(--ink);
+  }
+
+  /* 鏡框：第一張鏡框牆維持全寬，三款推薦改成左照片、右文字 */
+  .frame-list {
+    gap: 24px;
+  }
+
+  .frame-list li {
+    display: grid;
+    grid-template-columns: 38% 1fr;
+    gap: 4px 16px;
+    align-content: center;
+  }
+
+  .frame-list img {
+    grid-row: 1 / 3;
+    margin-bottom: 0;
+    align-self: center;
+  }
+
+  .frame-list h3 {
+    align-self: end;
+  }
+
+  .frame-list p {
+    align-self: start;
+  }
+
+  /* 鏡片：名稱和說明在左，價格標籤貼齊右邊 */
+  .lens-list li {
+    grid-template-columns: 1fr auto;
+    gap: 4px 16px;
+    padding: 20px 0;
+  }
+
+  .lens-list b {
+    grid-column: 1;
+  }
+
+  /* 手機上名稱不要太大，才不會一個字掉到下一行 */
+  .lens-list li:nth-child(1) b { font-size: 28px; }
+  .lens-list li:nth-child(2) b { font-size: 26px; }
+  .lens-list li:nth-child(3) b { font-size: 24px; }
+  .lens-list li:nth-child(n+4) b { font-size: 22px; }
+
+  .lens-list span {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .lens-list em {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: center;
+    justify-self: end;
+    min-width: 6.5em;
+    text-align: center;
+  }
+
   .hero {
     padding: 16px;
   }
@@ -416,19 +522,6 @@ a:focus-visible {
 
   .wall {
     aspect-ratio: 4 / 3;
-  }
-
-  .lens-list li {
-    grid-template-columns: 1fr;
-  }
-
-  .lens-list em {
-    justify-self: start;
-  }
-
-  .lens-list span {
-    grid-column: auto;
-    grid-row: auto;
   }
 
   .steps li {
@@ -452,5 +545,39 @@ a:focus-visible {
 
   .glasses b {
     font-size: 24px;
+  }
+}
+
+/* ---------- 動畫：不要的話整段刪掉 ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* 打開網頁時，視力表從模糊慢慢對焦：最大的字先清楚，一行一行往下 */
+  .chart span,
+  .chart p {
+    animation: focus 600ms ease-out both;
+  }
+
+  .chart span:nth-child(1) { animation-delay: 0ms; }
+  .chart span:nth-child(2) { animation-delay: 150ms; }
+  .chart span:nth-child(3) { animation-delay: 300ms; }
+  .chart p:nth-of-type(1) { animation-delay: 450ms; }
+  .chart p:nth-of-type(2) { animation-delay: 600ms; }
+  .chart p:nth-of-type(3) { animation-delay: 750ms; }
+  .chart p:nth-of-type(4) { animation-delay: 900ms; }
+
+  @keyframes focus {
+    from { filter: blur(14px); opacity: 0.5; }
+  }
+
+  /* 滑鼠經過鏡片價目，那一行輕輕往右對準 */
+  .lens-list li {
+    transition: transform var(--move);
+  }
+
+  .lens-list li:hover {
+    transform: translateX(8px);
   }
 }

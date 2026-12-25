@@ -24,6 +24,7 @@
   --gap: clamp(72px, 10vw, 150px);
   --title: clamp(36px, 5vw, 72px);
   --large: clamp(22px, 2.2vw, 30px);
+  --move: 180ms ease-out;   /* 滑過、按下的變化速度 */
 }
 
 * { box-sizing: border-box; }
@@ -76,7 +77,11 @@ a:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
   font-weight: 700;
   text-align: center;
   text-decoration: none;
+  transition: background var(--move), color var(--move), transform var(--move);
 }
+
+.button:active,
+.quick a:active { transform: translateY(2px); }
 
 .button.alt {
   background: var(--text);
@@ -101,7 +106,14 @@ a:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
   font-weight: 700;
 }
 
-.nav a { padding: 6px 0; text-decoration: none; }
+.nav a {
+  display: inline-block;
+  min-width: 44px;
+  padding: 6px 0;
+  text-decoration: none;
+  transition: color var(--move);
+}
+
 .nav a:hover { color: var(--red); }
 
 /* 印樣：三條底片排滿第一個畫面 */
@@ -294,13 +306,18 @@ a:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
 .where { font-size: var(--large); font-weight: 700; line-height: 1.5; }
 
 .phone {
+  padding: 4px 0;
+  transition: color var(--move);
   font-size: var(--title);
   font-weight: 700;
   line-height: 1.2;
   text-decoration: none;
 }
 
-.phone:hover { text-decoration: underline; }
+.phone:hover { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 6px; }
+
+/* ---------- 手機底部的聯絡列（電腦不顯示） ---------- */
+.quick { display: none; }
 
 /* ---------- 頁尾 ---------- */
 .footer {
@@ -327,6 +344,22 @@ a:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
   .reel::after { right: 10px; }
   .steps { grid-template-columns: minmax(0, 1fr); }
   .roll-list { grid-template-columns: minmax(0, 1fr); }
+
+  /* 底片橫放：兩張照片並排，片孔在上下 */
+  .roll { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 30px 16px; }
+  .roll::before,
+  .roll::after {
+    top: auto;
+    bottom: auto;
+    left: 0;
+    right: 0;
+    width: auto;
+    height: 12px;
+    background: var(--hole);
+  }
+  .roll::before { top: 9px; }
+  .roll::after { bottom: 9px; }
+  .roll { --hole: repeating-linear-gradient(90deg, var(--page) 0 14px, transparent 14px 30px); }
   .address { grid-template-columns: minmax(0, 1fr); }
 }
 
@@ -339,4 +372,78 @@ a:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
   .pick::after { inset: -8% -4%; border-width: 5px; }
   .note p { font-size: 20px; }
   .frame .button { font-size: 18px; padding: 0 6px; }
+  .nav a { min-height: 44px; display: inline-grid; align-items: center; }
+  .roll { padding: 28px 12px; gap: 8px; }
+  .roll .frame-text { font-size: 16px; }
+
+  /* 底片貼在畫面底部：上緣一排片孔，兩顆按鈕像兩格底片 */
+  .quick {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 8px;
+    padding: 6px 12px 10px;
+    background: var(--film);
+    border-top: 10px dashed var(--page);
+  }
+
+  .quick a {
+    display: grid;
+    place-items: center;
+    min-height: 56px;
+    background: var(--red);
+    color: var(--page);
+    font-weight: 700;
+    text-decoration: none;
+    transition: background var(--move), color var(--move), transform var(--move);
+  }
+
+  .quick a + a { background: var(--text); }
+  .quick a:hover { background: var(--page); color: var(--text); }
+}
+
+/* ---------- 動畫：不要的話整段刪掉 ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  /* 按下快門：主照片閃一下白光 */
+  .pick::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: #fff;
+    opacity: 0;
+    pointer-events: none;
+    animation: flash 450ms ease-out 150ms backwards;
+  }
+
+  @keyframes flash {
+    0% { opacity: 0; }
+    15% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+
+  /* 紅筆圈從一點開始，像時鐘指針一樣畫一圈把照片圈起來 */
+  .pick::after {
+    animation: circle 900ms linear 500ms backwards;
+  }
+
+  @keyframes circle {
+    0%     { clip-path: polygon(50% 50%, 50% -50%, 50% -50%, 50% -50%, 50% -50%, 50% -50%, 50% -50%, 50% -50%, 50% -50%); }
+    12.5%  { clip-path: polygon(50% 50%, 50% -50%, 150% -50%, 150% -50%, 150% -50%, 150% -50%, 150% -50%, 150% -50%, 150% -50%); }
+    25%    { clip-path: polygon(50% 50%, 50% -50%, 150% -50%, 150% 50%, 150% 50%, 150% 50%, 150% 50%, 150% 50%, 150% 50%); }
+    37.5%  { clip-path: polygon(50% 50%, 50% -50%, 150% -50%, 150% 50%, 150% 150%, 150% 150%, 150% 150%, 150% 150%, 150% 150%); }
+    50%    { clip-path: polygon(50% 50%, 50% -50%, 150% -50%, 150% 50%, 150% 150%, 50% 150%, 50% 150%, 50% 150%, 50% 150%); }
+    62.5%  { clip-path: polygon(50% 50%, 50% -50%, 150% -50%, 150% 50%, 150% 150%, 50% 150%, -50% 150%, -50% 150%, -50% 150%); }
+    75%    { clip-path: polygon(50% 50%, 50% -50%, 150% -50%, 150% 50%, 150% 150%, 50% 150%, -50% 150%, -50% 50%, -50% 50%); }
+    87.5%  { clip-path: polygon(50% 50%, 50% -50%, 150% -50%, 150% 50%, 150% 150%, 50% 150%, -50% 150%, -50% 50%, -50% -50%); }
+    100%   { clip-path: polygon(50% 50%, 50% -50%, 150% -50%, 150% 50%, 150% 150%, 50% 150%, -50% 150%, -50% 50%, -50% -50%); }
+  }
+
+  /* 滑鼠經過作品，照片稍微亮起來 */
+  .roll img { transition: transform var(--move), filter var(--move); }
+  .roll img:hover { transform: scale(1.03); filter: brightness(1.15); }
 }

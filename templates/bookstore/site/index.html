@@ -17,6 +17,9 @@
   <!-- 【修改】店名（共 4 處，這是第 2 處）和一句話介紹：顯示在搜尋結果 -->
   <meta name="description" content="慢讀書店是一間獨立書店，賣文學、生活與繪本，每月有讀書會和小型講座。">
 
+  <!-- 分頁上的小圖示：可以用自己的標誌覆蓋 images/icon.svg -->
+  <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -27,9 +30,9 @@
       <!-- 【修改】賣什麼：一句話，25 個字以內 -->
       <p class="lead">文學、生活與繪本，一間可以坐下來慢慢翻的書店。</p>
       <div class="actions">
-        <!-- 【修改】LINE 連結：換成你的 LINE 官方帳號網址 -->
+        <!-- 【修改】LINE 連結（共 2 處，這是第 1 處）：換成你的 LINE 官方帳號網址 -->
         <a class="button" href="https://line.me" target="_blank" rel="noopener">LINE 詢問書籍</a>
-        <!-- 【修改】Google 地圖連結：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
+        <!-- 【修改】地圖連結（共 3 處，這是第 1 處）：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
         <a class="button alt" href="https://www.google.com/maps" target="_blank" rel="noopener">Google 地圖</a>
       </div>
     </div>
@@ -156,6 +159,15 @@
       </div>
     </section>
 
+    <!-- ========== 手機底部的聯絡列 ==========
+         只在手機出現：往下捲時像書擋一樣貼在畫面底部，捲到地址就讓開。不需要就刪掉整段 <nav> -->
+    <nav class="quick" aria-label="快速聯絡">
+      <!-- 【修改】LINE 連結（共 2 處，這是第 2 處） -->
+      <a href="https://line.me" target="_blank" rel="noopener">LINE 詢問書籍</a>
+      <!-- 【修改】地圖連結（共 3 處，這是第 2 處） -->
+      <a href="https://www.google.com/maps" target="_blank" rel="noopener">Google 地圖</a>
+    </nav>
+
     <!-- ========== 地址與聯絡 ========== -->
     <section class="address" id="address">
       <h2>來書店走走</h2>
@@ -164,7 +176,9 @@
       <!-- 【修改】電話（共 2 處，這是第 1、2 處）：tel: 後面和顯示的號碼都要改 -->
       <a class="phone" href="tel:0400000000">04-0000-0000</a>
       <!-- 【修改】交通方式：停車或附近明顯的地標 -->
-      <p>從讀冊街口的郵局往前走三十步，藍色的門就是。門口可以停腳踏車，汽車請停巷口的停車場。</p>
+      <p class="way">從讀冊街口的郵局往前走三十步，藍色的門就是。門口可以停腳踏車，汽車請停巷口的停車場。</p>
+      <!-- 【修改】地圖連結（共 3 處，這是第 3 處） -->
+      <a class="button alt" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
     </section>
   </main>
 

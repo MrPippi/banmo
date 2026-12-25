@@ -21,11 +21,12 @@
   --gap: clamp(72px, 9vw, 128px);    /* 區塊間距 */
   --title: clamp(30px, 4vw, 56px);
   --hero-h: max(720px, 100vh);
+  --move: 180ms ease-out;            /* 滑過、按下的變化速度 */
 }
 
 * { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
 body {
   margin: 0;
@@ -67,9 +68,13 @@ a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
   color: var(--ink);
   font-weight: 700;
   text-decoration: none;
+  transition: background var(--move), color var(--move), transform var(--move);
 }
 
 .button:hover { background: var(--ink); color: var(--page); }
+
+.button:active,
+.quick a:active { transform: translateY(2px); }
 
 /* ---------- 店名與身體部位索引 ---------- */
 .hero { display: grid; grid-template-columns: 1fr 1fr; min-height: var(--hero-h); }
@@ -84,7 +89,15 @@ a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
 .nav { display: flex; gap: 28px; }
 
-.nav a { padding: 6px 0; font-weight: 700; text-decoration: none; }
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: text-decoration-thickness var(--move);
+}
 
 .nav a:hover {
   text-decoration: underline;
@@ -139,6 +152,10 @@ h1 span { display: inline-block; }
 
 .mark { fill: var(--accent); stroke: var(--sage); stroke-width: 4; }
 
+/* 動畫用的圓圈：平常看不到 */
+.ping,
+.pong { fill: none; stroke: var(--accent); stroke-width: 5; opacity: 0; }
+
 .tag {
   position: absolute;
   display: flex;
@@ -151,6 +168,7 @@ h1 span { display: inline-block; }
   line-height: 1.2;
   text-decoration: none;
   transform: translateY(-50%);
+  transition: background var(--move);
 }
 
 .tag b { font-size: clamp(56px, 5.4vw, 84px); line-height: 1; }
@@ -311,11 +329,20 @@ dd p b { font-size: 26px; }
   line-height: 1.1;
   text-decoration: none;
   white-space: nowrap;
+  transition: text-decoration-thickness var(--move);
+}
+
+.phone {
+  display: inline-block;
+  padding: 4px 0;
 }
 
 .phone:hover { text-decoration: underline; text-decoration-thickness: 4px; }
 
 .notice { padding: 16px 20px; background: var(--ink); color: var(--page); }
+
+/* ---------- 手機底部的聯絡列（電腦不顯示） ---------- */
+.quick { display: none; }
 
 /* ---------- 頁尾 ---------- */
 .footer {
@@ -364,6 +391,12 @@ dd p b { font-size: 26px; }
 
   .button { width: 100%; text-align: center; }
 
+  :root { --gap: 40px; }
+
+  .hero-photo { aspect-ratio: 16 / 9; }
+
+  .body-map { padding: 24px 16px; }
+
   .figure { width: min(46vw, 190px); height: auto; }
 
   .tag { padding: 2px 4px; font-size: 16px; }
@@ -374,17 +407,154 @@ dd p b { font-size: 26px; }
 
   .mark { stroke-width: 6; }
 
-  dl > div { grid-template-columns: 1fr; gap: 0; }
+  /* 每個部位：小人、大字、標題排同一列，說明接在下面 */
+  .part {
+    grid-template-columns: auto 1fr;
+    gap: 16px 12px;
+    align-items: center;
+  }
 
-  dt, dd { padding: 12px 16px; }
+  .part-body { display: contents; }
 
-  .class-list li { grid-template-columns: 1fr auto; padding: 14px 16px; }
+  .part-side { gap: 8px; align-items: center; }
 
-  .class-list li > span:last-child { grid-column: 1 / -1; text-align: left; }
+  .mini { width: 48px; }
 
-  .parts { justify-content: flex-end; }
+  .part-char { font-size: 64px; }
 
-  .name { grid-column: 1 / -1; order: -1; }
+  .part-body h2 { font-size: clamp(22px, 6.4vw, 28px); }
 
-  .therapist img { max-width: none; }
+  .part-body dl { grid-column: 1 / -1; gap: 6px; }
+
+  /* 小標題用粗體接在同一段文字前面 */
+  dl > div {
+    display: block;
+    padding: 10px 14px;
+    background: var(--sage);
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  dt,
+  dd { display: inline; padding: 0; background: none; }
+
+  dt {
+    margin-right: 6px;
+    color: var(--ink);
+    border-bottom: 3px solid var(--accent);
+  }
+
+  dd p { margin-top: 4px; gap: 0 12px; }
+
+  dd p b { font-size: 18px; }
+
+  .therapist-text li { padding: 8px 14px; }
+
+  .hours { padding: 16px; }
+
+  .classes { gap: 14px; }
+
+  .class-list { gap: 6px; margin-top: 4px; }
+
+  .visit { gap: 20px; }
+
+  .visit-grid { gap: 16px; }
+
+  .footer { padding: 24px var(--side); }
+
+  .part-body dl { margin-bottom: 4px; }
+
+  /* 課表每堂兩行：第一行時間與課名，第二行部位與價錢 */
+  .class-list li {
+    grid-template-columns: auto 1fr;
+    gap: 6px 12px;
+    padding: 10px 14px;
+  }
+
+  .class-list li > b { grid-area: 1 / 1; font-size: 20px; }
+
+  .name { grid-area: 1 / 2; font-size: 20px; }
+
+  .parts { grid-area: 2 / 1; }
+
+  .class-list li > span:last-child { grid-area: 2 / 2; text-align: right; }
+
+  .parts i { width: 32px; height: 32px; font-size: 16px; }
+
+  .therapist img { max-width: none; aspect-ratio: 16 / 10; }
+
+  .classes { margin-top: var(--gap); }
+
+  .visit { margin-top: 0; }
+
+  /* 手機底部的聯絡列：像人形圖上的標記圓點 */
+  .quick {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 6px;
+    padding: 6px;
+    background: var(--ink);
+  }
+
+  .quick a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 56px;
+    background: var(--accent);
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: none;
+    transition: background var(--move), color var(--move), transform var(--move);
+  }
+
+  .quick a:first-child::before {
+    content: "";
+    width: 14px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--ink);
+  }
+
+  .quick a + a { background: var(--sage); }
+}
+
+/* ---------- 動畫：不要的話整段刪掉 ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* 打開網頁時，人形圖上五個痛點依序往外擴一圈（像雷達）再停住 */
+  .ping,
+  .pong {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .ping { animation: radar 900ms ease-out backwards; }
+
+  .p-neck.ping { animation-delay: 200ms; }
+  .p-shoulder.ping { animation-delay: 450ms; }
+  .p-waist.ping { animation-delay: 700ms; }
+  .p-knee.ping { animation-delay: 950ms; }
+  .p-ankle.ping { animation-delay: 1200ms; }
+
+  /* 滑過人形旁的文字，對應的點再擴一次 */
+  .figure:has(.tag-neck:hover) .pong.p-neck,
+  .figure:has(.tag-shoulder:hover) .pong.p-shoulder,
+  .figure:has(.tag-waist:hover) .pong.p-waist,
+  .figure:has(.tag-knee:hover) .pong.p-knee,
+  .figure:has(.tag-ankle:hover) .pong.p-ankle {
+    animation: radar 900ms ease-out;
+  }
+
+  @keyframes radar {
+    from { transform: scale(1); opacity: 0.9; }
+    to { transform: scale(3.4); opacity: 0; }
+  }
 }

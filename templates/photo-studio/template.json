@@ -7,7 +7,7 @@
   "publishedAt": "2026-12-25",
   "assets": [
     {
-      "files": ["images/shot-1.jpg", "images/shot-2.jpg", "images/shot-3.jpg", "images/shot-4.jpg", "images/shot-5.jpg", "images/shot-6.jpg", "images/shot-7.jpg", "images/shot-8.jpg"],
+      "files": ["images/shot-1.jpg", "images/shot-2.jpg", "images/shot-3.jpg", "images/shot-4.jpg", "images/shot-5.jpg", "images/shot-6.jpg", "images/shot-7.jpg", "images/shot-8.jpg", "images/icon.svg"],
       "type": "image",
       "author": "版模",
       "source": "self",

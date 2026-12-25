@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- 一朵五瓣的花。換顏色就改 fill 後面的色碼 -->
+  <rect width="64" height="64" fill="#b0304f"/>
+  <g fill="#eadfe0">
+    <circle cx="32" cy="15" r="11"/>
+    <circle cx="48.2" cy="26.8" r="11"/>
+    <circle cx="42" cy="45.8" r="11"/>
+    <circle cx="22" cy="45.8" r="11"/>
+    <circle cx="15.8" cy="26.8" r="11"/>
+  </g>
+  <circle cx="32" cy="32" r="8" fill="#e3d6a9"/>
+</svg>

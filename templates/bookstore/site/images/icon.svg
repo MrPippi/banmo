@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- 綠底和三本直立的書。換顏色就改 fill 後面的色碼 -->
+  <rect width="64" height="64" fill="#3d5a4c"/>
+  <rect x="9" y="16" width="14" height="40" fill="#f0c05a"/>
+  <rect x="25" y="8" width="14" height="48" fill="#ffffff"/>
+  <rect x="41" y="20" width="14" height="36" fill="#e2725b"/>
+</svg>

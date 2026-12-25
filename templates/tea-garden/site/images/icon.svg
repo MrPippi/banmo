@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- 茶葉一心二葉。換顏色就改 fill 後面的色碼 -->
+  <rect width="64" height="64" fill="#2f5d46"/>
+  <path fill="#a7bfa9" d="M28 54C12 52 6 38 8 26c14 2 22 12 20 28ZM36 54c16-2 22-16 20-28-14 2-22 12-20 28Z"/>
+  <path fill="#e8ece6" d="M32 7c9 10 9 24 0 38-9-14-9-28 0-38ZM30 44h4v14h-4Z"/>
+</svg>

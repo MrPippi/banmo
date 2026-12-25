@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- 閃亮的四角星。換顏色就改 fill 後面的色碼 -->
+  <rect width="64" height="64" fill="#00b4ac"/>
+  <path fill="#ffffff" d="M32 6C35 22 42 29 58 32 42 35 35 42 32 58 29 42 22 35 6 32 22 29 29 22 32 6Z"/>
+  <path fill="#17333b" d="M50 6c1 5 3 7 8 8-5 1-7 3-8 8-1-5-3-7-8-8 5-1 7-3 8-8Z"/>
+</svg>

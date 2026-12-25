@@ -17,6 +17,9 @@
   <!-- 【修改】店名（共 4 處，這是第 2 處）和一句話介紹：顯示在搜尋結果 -->
   <meta name="description" content="百草中醫診所在台中市西區，提供中醫內科、針灸與傷科門診，週一到週六看診。">
 
+  <!-- 分頁上的小圖示：可以用自己的標誌覆蓋 images/icon.svg -->
+  <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -33,8 +36,9 @@
         <p>中醫內科、針灸、傷科門診<br>台中市百草路 168 號</p>
       </li>
       <li class="cell-call">
-        <!-- 【修改】電話（共 2 處，這是第 1 處）：tel: 後面和顯示的號碼都要改 -->
+        <!-- 【修改】電話（共 3 處，這是第 1 處）：tel: 後面和顯示的號碼都要改 -->
         <a class="phone" href="tel:0400000000">04-0000-0000</a>
+        <!-- 【修改】地圖連結（共 3 處，這是第 1 處）：在 Google 地圖找到你的診所，按「分享」複製連結貼上 -->
         <a class="map" href="https://www.google.com/maps" target="_blank" rel="noopener">地圖</a>
       </li>
       <!-- 【修改】門診時間（共 2 處，這是第 1 處） -->
@@ -145,14 +149,24 @@
       </div>
     </section>
 
+    <!-- ========== 手機底部的聯絡列 ==========
+         只在手機出現：往下捲時貼在畫面底部，捲到地址就讓開。不需要就刪掉整段 <nav> -->
+    <nav class="quick" aria-label="快速聯絡">
+      <!-- 【修改】電話（共 3 處，這是第 2 處） -->
+      <a href="tel:0400000000">打電話詢問</a>
+      <!-- 【修改】地圖連結（共 3 處，這是第 2 處） -->
+      <a href="https://www.google.com/maps" target="_blank" rel="noopener">看地圖</a>
+    </nav>
+
     <!-- ========== 地址與電話 ========== -->
     <section class="visit" id="visit">
       <h2>來診所</h2>
       <div class="visit-body">
-        <!-- 【修改】電話（共 2 處，這是第 2 處）：tel: 後面和顯示的號碼都要改 -->
+        <!-- 【修改】電話（共 3 處，這是第 3 處）：tel: 後面和顯示的號碼都要改 -->
         <a class="phone" href="tel:0400000000">04-0000-0000</a>
         <!-- 【修改】地址（共 2 處，這是第 2 處）和交通方式 -->
         <p>台中市百草路 168 號。門口有招牌，旁邊是一間老式書店。附近有收費停車場，騎機車可停騎樓。</p>
+        <!-- 【修改】地圖連結（共 3 處，這是第 3 處） -->
         <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
       </div>
     </section>

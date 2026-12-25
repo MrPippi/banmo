@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- 海平線上的半顆太陽。換顏色就改 fill 後面的色碼 -->
+  <rect width="64" height="64" fill="#cfe4ea"/>
+  <path fill="#ffb84d" d="M10 38a22 22 0 0 1 44 0Z"/>
+  <rect y="38" width="64" height="26" fill="#0f5c78"/>
+</svg>

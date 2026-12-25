@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- 橘色底和一杯珍珠奶茶。換顏色就改 fill 後面的色碼 -->
+  <rect width="64" height="64" fill="#ff7a3d"/>
+  <path fill="#20302a" d="M34 2h5l2 14h-5z"/>
+  <rect x="11" y="14" width="42" height="7" rx="2" fill="#20302a"/>
+  <path fill="#eef3ee" d="M14 21h36l-5 37H19z"/>
+  <circle cx="26" cy="49" r="4" fill="#20302a"/>
+  <circle cx="38" cy="49" r="4" fill="#20302a"/>
+  <circle cx="32" cy="42" r="4" fill="#20302a"/>
+</svg>

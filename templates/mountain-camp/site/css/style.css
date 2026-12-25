@@ -24,6 +24,7 @@
   --gap: clamp(72px, 10vw, 150px);    /* 區塊間距 */
   --title: clamp(32px, 4.6vw, 64px);
   --large: clamp(22px, 2.2vw, 30px);
+  --move: 180ms ease-out;             /* 滑過、按下的變化速度 */
 }
 
 * {
@@ -94,10 +95,16 @@ a:focus-visible {
   color: var(--ink);
   font-weight: 700;
   text-decoration: none;
+  transition: background var(--move), color var(--move), transform var(--move);
 }
 
 .button:hover {
   background: var(--page);
+}
+
+.button:active,
+.quick a:active {
+  transform: translateY(2px);
 }
 
 .intro {
@@ -120,21 +127,43 @@ a:focus-visible {
 }
 
 .nav a {
-  padding: 8px 0;
+  display: grid;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
   font-weight: 700;
-  text-decoration: none;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+  transition: text-decoration-color var(--move);
 }
 
 .nav a:hover {
-  text-decoration: underline;
+  text-decoration-color: currentColor;
 }
 
 .sky {
+  position: relative;
   flex: 1;
   display: grid;
   align-content: center;
   gap: 16px;
   padding: 0 var(--side) 32px;
+}
+
+.sky h1,
+.lead {
+  position: relative;
+}
+
+/* 天空裡的雲：填滿右上角 */
+.drift {
+  position: absolute;
+  top: 6%;
+  right: 4vw;
+  width: min(40vw, 640px);
+  height: auto;
 }
 
 .sky h1 {
@@ -172,6 +201,14 @@ a:focus-visible {
 .ridge {
   position: relative;
   display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* 山腳的雲海：蓋在山的上面 */
+.sea {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
 }
@@ -379,6 +416,8 @@ a:focus-visible {
 }
 
 .phone {
+  padding: 4px 0;
+  transition: color var(--move);
   font-size: var(--title);
   font-weight: 700;
   line-height: 1.2;
@@ -388,6 +427,15 @@ a:focus-visible {
 .contact .button {
   background: var(--ink);
   color: var(--page);
+}
+
+.phone:hover {
+  color: var(--page);
+}
+
+/* ---------- 手機底部的聯絡列（電腦不顯示） ---------- */
+.quick {
+  display: none;
 }
 
 /* ---------- 頁尾 ---------- */
@@ -432,8 +480,12 @@ a:focus-visible {
 @media (max-width: 700px) {
   .nav {
     justify-content: space-between;
-    gap: 0 12px;
+    gap: 0 8px;
     font-size: 16px;
+  }
+
+  .drift {
+    display: none;
   }
 
   .sky h1 {
@@ -466,9 +518,20 @@ a:focus-visible {
     right: 8vw;
   }
 
+  /* 各區：第一列是字母和區名，第二列是帳數、地面、海拔三欄對齊，第三列是價格 */
   .zones li {
-    grid-template-columns: 72px 1fr 1fr;
-    gap: 4px 16px;
+    grid-template-columns: 1fr 1.1fr 1.2fr;
+    gap: 8px 12px;
+    padding: 16px 0;
+  }
+
+  .zones h3 {
+    grid-column: 2 / -1;
+  }
+
+  .zones .price {
+    grid-column: 1 / -1;
+    margin-top: 4px;
   }
 
   .letter {
@@ -477,4 +540,80 @@ a:focus-visible {
     font-size: 40px;
   }
 
+  /* 手機底部的聯絡列：山坡斜角的兩個按鈕 */
+  .quick {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 10px;
+    padding: 8px var(--side);
+    background: var(--ink);
+  }
+
+  .quick a {
+    display: grid;
+    place-items: center;
+    min-height: 56px;
+    background: var(--sun);
+    clip-path: polygon(0 18px, 30px 0, 100% 0, 100% 100%, 0 100%);
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: none;
+    transition: background var(--move), color var(--move), transform var(--move);
+  }
+
+  .quick a + a {
+    background: var(--forest);
+    clip-path: polygon(0 0, calc(100% - 30px) 0, 100% 18px, 100% 100%, 0 100%);
+    color: var(--forest-text);
+  }
+
+  .quick a:hover {
+    background: var(--page);
+    color: var(--ink);
+  }
+
+  .quick a:focus-visible {
+    outline-color: var(--page);
+    outline-offset: -6px;
+  }
+}
+
+/* ---------- 動畫：不要的話整段刪掉 ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* 打開網頁時，山腳的雲海從山腰橫向飄過來，停在山腳；天上的雲也飄到位 */
+  .cloud,
+  .sky-cloud {
+    animation: drift-in 3200ms cubic-bezier(0.2, 0.6, 0.3, 1) backwards;
+  }
+
+  .cloud:nth-child(1) { animation-delay: 0ms; }
+  .cloud:nth-child(2) { animation-delay: 150ms; }
+  .cloud:nth-child(3) { animation-delay: 300ms; }
+  .cloud:nth-child(4) { animation-delay: 450ms; }
+  .cloud:nth-child(5) { animation-delay: 600ms; }
+  .sky-cloud:nth-child(2) { animation-delay: 250ms; }
+
+  @keyframes drift-in {
+    from { transform: translate(-1500px, -110px); }
+  }
+
+  /* 滑鼠移到雲上，雲輕輕飄一下 */
+  .cloud {
+    transition: transform 600ms ease-out;
+  }
+
+  .sea:hover .cloud:nth-child(odd) {
+    transform: translateX(24px);
+  }
+
+  .sea:hover .cloud:nth-child(even) {
+    transform: translateX(-24px);
+  }
 }

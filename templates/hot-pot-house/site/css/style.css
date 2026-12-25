@@ -21,6 +21,7 @@
   --gap: clamp(72px, 9vw, 140px);    /* 區塊間距 */
   --title: clamp(40px, 5.4vw, 84px);
   --large: clamp(24px, 2.4vw, 34px);
+  --move: 180ms ease-out;            /* 滑過、按下的變化速度 */
 }
 
 * { box-sizing: border-box; }
@@ -77,7 +78,12 @@ b, .button, .phone { white-space: nowrap; }
   text-decoration: none;
 }
 
+.button { transition: background var(--move), color var(--move), transform var(--move); }
+
 .button:hover { background: var(--dark); }
+
+.button:active,
+.quick a:active { transform: translateY(2px); }
 
 /* ---------- 店名與鴛鴦鍋 ---------- */
 .hero {
@@ -95,7 +101,12 @@ b, .button, .phone { white-space: nowrap; }
   color: var(--cream);
 }
 
-.nav a { padding: 6px 0; font-weight: 700; text-decoration: none; }
+.nav a {
+  padding: 6px 0;
+  font-weight: 700;
+  text-decoration: none;
+  transition: text-decoration-thickness var(--move);
+}
 
 .nav a:hover {
   text-decoration: underline;
@@ -178,7 +189,7 @@ b, .button, .phone { white-space: nowrap; }
 }
 
 .sign p {
-  font-size: min(20px, calc(var(--pot) * 0.032));
+  font-size: max(14px, min(20px, calc(var(--pot) * 0.032)));
   font-weight: 700;
   white-space: nowrap;
 }
@@ -355,7 +366,12 @@ b, .button, .phone { white-space: nowrap; }
   text-decoration: none;
 }
 
+.phone { padding: 4px 0; transition: color var(--move); }
+
 .phone:hover { color: var(--dark); }
+
+/* ---------- 手機底部的聯絡列（電腦不顯示） ---------- */
+.quick { display: none; }
 
 /* ---------- 頁尾 ---------- */
 .footer {
@@ -409,6 +425,14 @@ b, .button, .phone { white-space: nowrap; }
 
   .nav { justify-content: space-between; gap: 8px; padding: 6px 20px; }
 
+  .nav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
   .halves { padding-top: calc(var(--pot) + 40px); }
 
   .halves::before { height: calc(var(--pot) + 40px); }
@@ -419,17 +443,54 @@ b, .button, .phone { white-space: nowrap; }
 
   .sign { padding: 10px 16px 8px; }
 
-  .call { flex-direction: column; align-items: stretch; padding: 20px; }
+  /* 首屏撐滿一個畫面，聯絡列才不會一開始就出現 */
+  .hero { grid-template-rows: auto auto 1fr; min-height: 100svh; }
+
+  .call { flex-direction: column; align-items: stretch; justify-content: center; padding: 20px; }
 
   .band { aspect-ratio: 16 / 9; }
 
-  .group { grid-template-columns: 1fr; }
+  /* 價目：盤子照片和類別標題同一列，菜單接在下面 */
+  .plates { gap: 36px var(--side); margin: 36px 0 32px; }
 
-  .group h3 { font-size: 28px; }
+  .group { grid-template-columns: auto 1fr; align-items: center; gap: 12px 16px; }
 
-  .plate-l { width: 200px; }
-  .plate-m { width: 170px; }
-  .plate-s { width: 140px; }
+  .group-body { display: contents; }
+
+  .group h3 { margin: 0; font-size: 28px; }
+
+  .group ul { grid-column: 1 / -1; }
+
+  .plate { border-width: 6px; font-size: 22px; }
+
+  .plate-l { width: 112px; }
+  .plate-m { width: 100px; }
+  .plate-s { width: 88px; }
+
+  .quick {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 4px solid var(--dark);
+  }
+
+  .quick a {
+    display: grid;
+    place-items: center;
+    min-height: 56px;
+    background: var(--red);
+    color: var(--cream);
+    font-size: 20px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .quick a + a {
+    background: var(--white);
+    color: var(--red);
+  }
 
   .heat-list li { grid-template-columns: 3.2em 1fr; gap: 2px 14px; }
 
@@ -438,4 +499,34 @@ b, .button, .phone { white-space: nowrap; }
   .split-r .button { justify-self: stretch; }
 
   .rule-list dt { width: 100%; }
+}
+
+/* ---------- 動畫：不要的話整段刪掉 ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  /* 湯滾了：鍋裡的泡泡冒出、變大、破掉，重複幾次後停住 */
+  .bubbles circle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: bubble 1300ms ease-out 3;
+  }
+
+  .bubbles circle:nth-child(2) { animation-delay: 150ms; }
+  .bubbles circle:nth-child(3) { animation-delay: 300ms; }
+  .bubbles circle:nth-child(4) { animation-delay: 100ms; }
+  .bubbles circle:nth-child(5) { animation-delay: 400ms; }
+  .bubbles circle:nth-child(6) { animation-delay: 650ms; }
+
+  @keyframes bubble {
+    0% { transform: scale(0.2); opacity: 0; }
+    50% { transform: scale(1); opacity: 1; }
+    78% { transform: scale(1.4); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  /* 滑過價目的盤子，盤子微微抬起 */
+  .plate { transition: transform var(--move); }
+
+  .plate:hover { transform: scale(1.05); }
 }

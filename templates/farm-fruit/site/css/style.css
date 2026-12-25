@@ -21,6 +21,7 @@
   --gap: clamp(72px, 9vw, 136px);       /* 區塊間距 */
   --title: clamp(34px, 4.4vw, 64px);
   --large: clamp(22px, 2vw, 30px);
+  --move: 180ms ease-out;               /* 滑過、按下的變化速度 */
   --serif: "Songti TC", "Noto Serif TC", "Noto Serif CJK TC", "PMingLiU", serif;
 }
 
@@ -78,7 +79,11 @@ a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
+  transition: background var(--move), border-color var(--move), color var(--move), transform var(--move);
 }
+
+.button:active,
+.quick a:active { transform: translateY(2px); }
 
 .button.ghost { background: transparent; color: var(--text); border-color: var(--text); }
 .button:hover { background: var(--text); border-color: var(--text); color: var(--page); }
@@ -340,8 +345,12 @@ dt { font-weight: 700; white-space: nowrap; }
   white-space: nowrap;
 }
 
+.phone { transition: background var(--move), transform var(--move); }
 .phone:hover { background: var(--text); }
 .order-text { display: grid; gap: 24px; }
+
+/* ---------- 手機底部的聯絡列（電腦不顯示） ---------- */
+.quick { display: none; }
 
 /* ---------- 頁尾 ---------- */
 .footer {
@@ -354,6 +363,19 @@ dt { font-weight: 700; white-space: nowrap; }
   line-height: 1.2;
 }
 
+/* ---------- 電腦版：月曆標題在左，說明在右，寬度對齊 ---------- */
+@media (min-width: 1001px) {
+  .calendar {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: end;
+    gap: 0 clamp(32px, 5vw, 80px);
+  }
+
+  .note { max-width: 28em; margin-top: 0; justify-self: end; }
+  .cal { grid-column: 1 / -1; }
+}
+
 /* ---------- 平板 ---------- */
 @media (max-width: 1000px) {
   .ship,
@@ -364,7 +386,8 @@ dt { font-weight: 700; white-space: nowrap; }
 
 /* ---------- 手機 ---------- */
 @media (max-width: 700px) {
-  .hero { grid-template-rows: auto auto auto; min-height: 0; }
+  /* 首屏撐滿一個畫面，聯絡列才不會一開始就出現 */
+  .hero { grid-template-rows: auto auto 1fr; min-height: 100svh; }
   .orchard { grid-row: 1; height: 240px; }
 
   .sticker {
@@ -374,22 +397,25 @@ dt { font-weight: 700; white-space: nowrap; }
     width: calc(100% - 2 * var(--side));
     aspect-ratio: 1.12;
     margin: -72px 0 0;
-    padding: 0 12%;
+    padding: 0 12% 12%;
   }
 
+  /* 小圓照片：貼在橢圓貼紙的右下角，不再壓在大照片上 */
   .round {
-    grid-row: 1;
-    align-self: start;
-    width: 96px;
-    margin: 20px var(--side) 0 0;
-    border-width: 5px;
+    grid-row: 2;
+    align-self: end;
+    width: 124px;
+    margin: 0 var(--side) -48px 0;
+    border-width: 6px;
+    z-index: 1;
   }
 
   .hero-info {
     grid-row: 3;
     display: grid;
     gap: 16px;
-    padding: 28px var(--side);
+    align-content: start;
+    padding: 56px var(--side) 28px;
   }
 
   .links .button { flex: 1 1 100%; text-align: center; }
@@ -432,4 +458,67 @@ dt { font-weight: 700; white-space: nowrap; }
   dd { margin-bottom: 12px; }
 
   .phone b { font-size: clamp(28px, 9vw, 52px); }
+
+  .links .button { display: grid; place-items: center; min-height: 56px; padding-block: 0; }
+
+  /* 手機聯絡列：兩顆橢圓貼紙，邊上留一圈框 */
+  .quick {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 10px;
+    padding: 8px 12px;
+    border-top: 3px solid var(--text);
+    background: var(--page);
+  }
+
+  .quick a {
+    display: grid;
+    place-items: center;
+    min-height: 56px;
+    border-radius: 999px;
+    background: var(--red);
+    outline: 3px solid var(--page);
+    outline-offset: -7px;
+    color: var(--page);
+    font-weight: 700;
+    text-decoration: none;
+    transition: background var(--move), color var(--move), transform var(--move);
+  }
+
+  .quick a + a {
+    background: var(--sun);
+    outline-color: var(--text);
+    color: var(--text);
+  }
+}
+
+/* ---------- 動畫：不要的話整段刪掉 ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  /* 貼紙貼上去：先翹起右下角、稍微放大，再壓平貼好 */
+  .sticker {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 100% 100%, 0 100%);
+    transition: clip-path var(--move);
+    animation: stick 800ms cubic-bezier(0.3, 0.7, 0.3, 1) 150ms backwards;
+  }
+
+  @keyframes stick {
+    from {
+      transform: rotate(-9deg) scale(1.1);
+      clip-path: polygon(0 0, 100% 0, 100% 55%, 55% 100%, 0 100%);
+    }
+    to {
+      transform: rotate(-4deg) scale(1);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 100% 100%, 0 100%);
+    }
+  }
+
+  /* 滑過貼紙，右下角翹起一點 */
+  .sticker:hover {
+    clip-path: polygon(0 0, 100% 0, 100% 62%, 62% 100%, 0 100%);
+  }
 }

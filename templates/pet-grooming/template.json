@@ -10,7 +10,8 @@
       "files": [
         "images/dog.jpg",
         "images/cat.jpg",
-        "images/shop.jpg"
+        "images/shop.jpg",
+        "images/icon.svg"
       ],
       "type": "image",
       "author": "版模",

@@ -17,6 +17,9 @@
   <!-- 【修改】店名（共 4 處，這是第 2 處）和一句話介紹：顯示在搜尋結果 -->
   <meta name="description" content="穩穩搬家提供住家與套房搬家，小貨車到 6.5 噸都有，價格、流程和搬家前的準備清單都寫清楚。">
 
+  <!-- 分頁上的小圖示：可以用自己的標誌覆蓋 images/icon.svg -->
+  <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -31,7 +34,7 @@
       <!-- 【修改】賣什麼：一句話，30 個字以內 -->
       <p class="lead">住家、套房、小型辦公室搬家。先估價，說好再簽約，當天不亂加價。</p>
 
-      <!-- 【修改】電話（共 2 處，這是第 1 處）：改 tel: 後面的號碼，和按鈕上顯示的號碼 -->
+      <!-- 【修改】電話（共 3 處，這是第 1 處）：改 tel: 後面的號碼，和按鈕上顯示的號碼 -->
       <a class="call" href="tel:0200000000"><span>預約估價</span>02-0000-0000</a>
 
       <nav class="tabs" aria-label="主選單">
@@ -151,15 +154,24 @@
       <p class="warn">瓦斯桶、噴霧罐、油漆和其他易燃物品，師傅不能運送，請自行處理。</p>
     </section>
 
+    <!-- ========== 手機底部的聯絡列 ==========
+         只在手機出現：往下捲時貼在畫面底部，捲到聯絡方式就讓開。不需要就刪掉整段 <nav> -->
+    <nav class="quick" aria-label="快速聯絡">
+      <!-- 【修改】電話（共 3 處，這是第 2 處） -->
+      <a class="dial" href="tel:0200000000">預約估價</a>
+      <!-- 【修改】LINE 連結（共 2 處，這是第 1 處）：換成你的 LINE 官方帳號網址 -->
+      <a class="chat" href="https://line.me/ti/p/example" target="_blank" rel="noopener">LINE 估價</a>
+    </nav>
+
     <!-- ========== 聯絡方式 ========== -->
     <section class="box contact" id="contact">
       <h2>想知道多少錢，先打電話</h2>
 
-      <!-- 【修改】電話（共 2 處，這是第 2 處）：tel: 後面和顯示的號碼都要改 -->
+      <!-- 【修改】電話（共 3 處，這是第 3 處）：tel: 後面和顯示的號碼都要改 -->
       <a class="call" href="tel:0200000000"><span>預約估價</span>02-0000-0000</a>
 
       <div class="contact-info">
-        <!-- 【修改】服務範圍、接聽時間、LINE 和地圖連結 -->
+        <!-- 【修改】服務範圍、接聽時間和地圖連結；LINE 連結（共 2 處，這是第 2 處） -->
         <p>服務範圍：台北市、新北市和桃園市。其他地區請先來電。</p>
         <p>接聽時間：每天 08:00–20:00。倉庫地址：新北市示範路 66 號。</p>
         <p class="links">

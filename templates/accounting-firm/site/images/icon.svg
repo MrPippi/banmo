@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- 綠色封面、白色內頁和一條紅色直線，像一本帳本。換顏色就改 fill 後面的色碼 -->
+  <rect width="64" height="64" fill="#1e6b43"/>
+  <rect x="12" y="8" width="40" height="48" fill="#ffffff"/>
+  <rect x="22" y="8" width="6" height="48" fill="#c8352b"/>
+</svg>

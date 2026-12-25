@@ -24,6 +24,7 @@
   --gap: clamp(72px, 9vw, 140px);       /* 區塊間距 */
   --title: clamp(36px, 5.4vw, 84px);
   --huge: clamp(52px, 10vw, 170px);
+  --move: 180ms ease-out;               /* 滑過、按下的變化速度 */
 }
 
 * { box-sizing: border-box; }
@@ -56,8 +57,10 @@ a { color: inherit; }
 a:focus-visible { outline: 4px solid var(--red); outline-offset: 3px; }
 
 .button {
-  display: inline-block;
-  padding: 16px 32px;
+  display: inline-grid;
+  place-items: center;
+  min-height: 56px;
+  padding: 10px 32px;
   border: 4px solid var(--ink);
   background: var(--ink);
   color: var(--on-color);
@@ -65,14 +68,17 @@ a:focus-visible { outline: 4px solid var(--red); outline-offset: 3px; }
   font-weight: 700;
   text-align: center;
   text-decoration: none;
+  transition: background var(--move), border-color var(--move), color var(--move), transform var(--move);
 }
+
+.button:active { transform: translateY(2px); }
 
 .button.alt { background: transparent; color: var(--ink); }
 
 .button:hover { background: var(--red); border-color: var(--red); color: var(--on-color); }
 
 /* ---------- 旋轉燈柱 ---------- */
-/* 紅白藍硬邊斜紋，貼著頁面左側、和整個網頁一樣高；斜紋會緩慢往上轉 */
+/* 紅白藍硬邊斜紋，貼著頁面左側、和整個網頁一樣高 */
 .pole {
   position: absolute;
   inset: 0 auto 0 0;
@@ -83,15 +89,6 @@ a:focus-visible { outline: 4px solid var(--red); outline-offset: 3px; }
     var(--red) 0 20px, var(--page) 20px 40px,
     var(--blue) 40px 60px, var(--page) 60px 80px);
   background-size: 100% 113.14px;
-  animation: spin 4s linear infinite;
-}
-
-@keyframes spin {
-  to { background-position: 0 113.14px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .pole { animation: none; }
 }
 
 .page { margin-left: calc(var(--pole-width) + 6px); }
@@ -108,13 +105,23 @@ a:focus-visible { outline: 4px solid var(--red); outline-offset: 3px; }
 .nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 32px;
-  padding: 24px 0;
+  gap: 0 28px;
+  padding: 16px 0;
   font-size: 20px;
   font-weight: 700;
 }
 
-.nav a { text-decoration: none; }
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  text-decoration: none;
+  text-underline-offset: 6px;
+  transition: text-decoration-thickness var(--move), transform var(--move);
+}
+
+.nav a:active { transform: translateY(2px); }
 
 .nav a:hover {
   text-decoration: underline;
@@ -242,26 +249,48 @@ a:focus-visible { outline: 4px solid var(--red); outline-offset: 3px; }
   color: var(--on-color);
 }
 
-.address h2 { padding: 56px var(--side); }
+.address h2 { padding: 56px var(--side); align-self: center; }
 
 .address h2 span,
 .address h2 b { display: block; }
 
 .address h2 b { font-size: var(--huge); line-height: 1.1; }
 
-.contact { display: grid; align-content: end; gap: 20px; padding: 56px var(--side); }
+/* 右邊是一塊白色的店面招牌：電話放大，交通說明跟著放大 */
+.contact {
+  display: grid;
+  align-content: center;
+  gap: 20px;
+  padding: 56px var(--side);
+  background: var(--page);
+  color: var(--ink);
+  border-left: 8px solid var(--ink);
+}
+
+.contact p { font-size: clamp(20px, 1.7vw, 26px); line-height: 1.6; }
 
 .phone {
-  font-size: clamp(30px, 3.6vw, 56px);
+  display: inline-grid;
+  align-items: center;
+  min-height: 44px;
+  color: var(--blue);
+  font-size: clamp(34px, 4.6vw, 72px);
   white-space: nowrap;
   font-weight: 700;
   line-height: 1.2;
   text-decoration: none;
+  text-underline-offset: 8px;
+  transition: color var(--move), transform var(--move);
 }
 
-.phone:hover { text-decoration: underline; text-decoration-thickness: 4px; }
+.phone:hover { color: var(--red); text-decoration: underline; text-decoration-thickness: 4px; }
 
-.address a:focus-visible { outline-color: var(--page); }
+.phone:active { transform: translateY(2px); }
+
+/* ---------- 手機底部的聯絡列（電腦不顯示） ---------- */
+.quick { display: none; }
+
+
 
 /* ---------- 頁尾 ---------- */
 .footer {
@@ -286,7 +315,9 @@ a:focus-visible { outline: 4px solid var(--red); outline-offset: 3px; }
 
   .address h2 { padding-bottom: 0; }
 
-  .contact { padding-top: 32px; }
+  .contact { padding-top: 32px; border-left: 0; border-top: 8px solid var(--ink); }
+
+  .address h2 { padding-bottom: 40px; }
 }
 
 /* ---------- 手機 ---------- */
@@ -322,6 +353,37 @@ a:focus-visible { outline: 4px solid var(--red); outline-offset: 3px; }
   .week b { margin: 0 8px 0 0; }
 
   .week span { align-self: center; padding: 0 10px 0 0; font-size: 18px; }
+
+  /* 聯絡列：深藍底、紅白藍三色的上緣，像燈柱的斜紋 */
+  .quick {
+    position: sticky;
+    bottom: 0;
+    z-index: 3;
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    border-top: 8px solid var(--red);
+    background: var(--ink);
+  }
+
+  .quick a {
+    display: grid;
+    place-items: center;
+    min-height: 56px;
+    background: var(--ink);
+    color: var(--on-color);
+    font-weight: 700;
+    text-decoration: none;
+    transition: background var(--move), transform var(--move);
+  }
+
+  .quick a + a {
+    background: var(--page);
+    color: var(--ink);
+    border-top: 0;
+  }
+
+  .quick a:hover { background: var(--red); color: var(--on-color); }
+  .quick a:active { transform: translateY(2px); }
 }
 
 /* ---------- 窄手機 ---------- */
@@ -331,4 +393,38 @@ a:focus-visible { outline: 4px solid var(--red); outline-offset: 3px; }
   .week b { width: 100%; margin: 0 0 8px; }
 
   .week span { padding: 0 0 0 14px; }
+}
+
+/* ---------- 動畫：不要的話整段刪掉 ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  /* 燈柱：載入後轉 4 秒就停下；滑鼠移到燈柱上再轉兩圈 */
+  .pole { overflow: hidden; }
+
+  .pole::before,
+  .pole::after {
+    content: "";
+    position: absolute;
+    inset: -113.14px 0 0 0;
+    background-image: repeating-linear-gradient(-45deg,
+      var(--red) 0 20px, var(--page) 20px 40px,
+      var(--blue) 40px 60px, var(--page) 60px 80px);
+    background-size: 100% 113.14px;
+    animation: pole-spin 1s linear 4;
+  }
+
+  .pole::after {
+    opacity: 0;
+    animation: none;
+  }
+
+  .pole:hover::after {
+    opacity: 1;
+    animation: pole-spin 800ms linear 2;
+  }
+
+  @keyframes pole-spin {
+    to { transform: translateY(113.14px); }
+  }
 }

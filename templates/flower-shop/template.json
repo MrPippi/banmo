@@ -7,7 +7,7 @@
   "publishedAt": "2026-12-25",
   "assets": [
     {
-      "files": ["images/bouquet.jpg", "images/shop.jpg", "images/wrap.jpg"],
+      "files": ["images/bouquet.jpg", "images/shop.jpg", "images/wrap.jpg", "images/icon.svg"],
       "type": "image",
       "author": "版模",
       "source": "self",

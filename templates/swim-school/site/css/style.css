@@ -23,6 +23,7 @@
   --gap: clamp(72px, 9vw, 140px);     /* 區塊間距 */
   --title: clamp(34px, 4.6vw, 68px);
   --large: clamp(22px, 2.2vw, 32px);
+  --move: 180ms ease-out;             /* 滑過、按下的變化速度 */
 }
 
 * {
@@ -101,11 +102,17 @@ a:focus-visible {
   font-weight: 700;
   text-align: center;
   text-decoration: none;
+  transition: background var(--move), color var(--move), transform var(--move);
 }
 
 .button:hover {
   background: var(--ink);
   color: var(--white);
+}
+
+.button:active,
+.quick a:active {
+  transform: translateY(2px);
 }
 
 /* 浮球繩：一整排紅白相間的圓點 */
@@ -142,9 +149,13 @@ a:focus-visible {
 }
 
 .nav a {
+  min-width: 44px;
   padding: 8px 0;
   font-weight: 700;
   text-decoration: none;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  transition: text-decoration-thickness var(--move);
 }
 
 .nav a:hover {
@@ -362,6 +373,7 @@ h1 span {
 .contact {
   display: grid;
   grid-template-columns: 5fr 7fr;
+  align-items: end;
   gap: var(--side);
   padding: var(--gap) var(--side);
   background: var(--red);
@@ -381,11 +393,40 @@ h1 span {
 }
 
 .phone {
-  font-size: var(--title);
+  padding: 4px 0;
+  font-size: clamp(40px, 5.6vw, 84px);
   font-weight: 700;
   line-height: 1.2;
   text-decoration: none;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 8px;
   white-space: nowrap;
+  transition: text-decoration-thickness var(--move), transform var(--move);
+}
+
+.phone:hover {
+  text-decoration: underline;
+}
+
+.phone:active {
+  transform: translateY(2px);
+}
+
+/* 池邊見：說明文字放大，和左邊大字的底部對齊 */
+.wall p {
+  max-width: 34em;
+  font-size: clamp(18px, 1.6vw, 24px);
+  line-height: 1.6;
+}
+
+.wall .button {
+  padding: 16px 32px;
+  font-size: clamp(18px, 1.5vw, 22px);
+}
+
+/* ---------- 手機底部的聯絡列（電腦不顯示） ---------- */
+.quick {
+  display: none;
 }
 
 .contact .button {
@@ -456,6 +497,11 @@ h1 span {
 
   .hero .button {
     align-self: stretch;
+    padding: 16px 28px;
+  }
+
+  .nav a {
+    padding: 10px 0;
   }
 
   .lanes li {
@@ -467,15 +513,26 @@ h1 span {
     padding: 14px var(--side);
   }
 
+  /* 每一項都是「左邊標籤、右邊內容」，四項長得一樣 */
   .lanes dl {
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    padding: 20px var(--side) 12px;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 18px var(--side) 12px;
   }
 
-  .lanes dl div:nth-child(2) {
-    grid-column: 1 / -1;
-    order: 4;
+  .lanes dl div {
+    display: grid;
+    grid-template-columns: 84px 1fr;
+    align-items: start;
+    gap: 12px;
+  }
+
+  .lanes dt {
+    padding-top: 3px;
+  }
+
+  .dots {
+    margin-bottom: 4px;
   }
 
   .facts li {
@@ -488,5 +545,77 @@ h1 span {
 
   .wall .button {
     align-self: stretch;
+  }
+
+  .button {
+    min-height: 56px;
+    display: grid;
+    place-items: center;
+  }
+
+  /* 聯絡列：像泳池邊的兩顆浮球，紅色是電話，白色是地圖 */
+  .quick {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 10px;
+    padding: 10px var(--side);
+    background: var(--deep);
+  }
+
+  .quick a {
+    display: grid;
+    place-items: center;
+    min-height: 56px;
+    border-radius: 999px;
+    background: var(--red);
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: none;
+    transition: background var(--move), transform var(--move);
+  }
+
+  .quick a + a {
+    background: var(--white);
+  }
+}
+
+/* ---------- 動畫：不要的話整段刪掉 ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .lanes li {
+    overflow: hidden;
+  }
+
+  /* 水道繩比水道寬一點，浮球漂動時兩邊不會露出空白 */
+  .lanes .rope {
+    right: -40px;
+    left: -40px;
+    width: calc(100% + 80px);
+    transition: transform 400ms ease-out;
+  }
+
+  .lanes li:hover .rope {
+    transform: translateX(20px);
+  }
+
+  /* 捲到每一條水道時，浮球繩橫向漂一小段再回來，一條接一條 */
+  @supports (animation-timeline: view()) {
+    .lanes .rope {
+      animation: drift linear;
+      animation-timeline: view();
+      animation-range: entry 20% cover 45%;
+    }
+
+    @keyframes drift {
+      0%   { transform: translateX(0); }
+      50%  { transform: translateX(28px); }
+      100% { transform: translateX(0); }
+    }
   }
 }

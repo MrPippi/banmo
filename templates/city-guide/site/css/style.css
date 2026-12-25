@@ -20,6 +20,7 @@
   --side: clamp(20px, 4vw, 64px);     /* 左右留白 */
   --title: clamp(34px, 4.6vw, 68px);
   --large: clamp(22px, 2.2vw, 32px);
+  --move: 180ms ease-out;             /* 滑過、按下的變化速度 */
 
   /* 路線的尺寸：線的粗細、圓點大小、離畫面邊緣的距離 */
   --line: 14px;
@@ -75,7 +76,11 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
   text-align: center;
   text-decoration: none;
   white-space: nowrap;
+  transition: background var(--move), border-color var(--move), color var(--move), transform var(--move);
 }
+
+.button:active,
+.quick a:active { transform: translateY(2px); }
 
 .button:hover { background: var(--red); border-color: var(--red); color: var(--ink); }
 
@@ -93,12 +98,20 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
   padding: 16px var(--side);
 }
 
-.nav a { padding: 8px 0; font-weight: 700; text-decoration: none; }
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  font-weight: 700;
+  text-decoration: none;
+  text-underline-offset: 6px;
+  transition: text-decoration-thickness var(--move);
+}
 
 .nav a:hover {
   text-decoration: underline;
   text-decoration-thickness: 3px;
-  text-underline-offset: 6px;
 }
 
 .hero-head {
@@ -176,19 +189,22 @@ h1 { font-size: clamp(48px, 7.4vw, 120px); line-height: 1.05; text-wrap: balance
 .stop:nth-child(even) h2::before { right: calc(var(--edge) + var(--line) / 2 - var(--dot) / 2); }
 
 /* 最後一站：線到圓點就停，圓點改成紅色實心 */
-.stop:last-child::after { display: none; }
-.stop:last-child::before { bottom: auto; height: calc(40px + var(--dot) / 2); }
-.stop:last-child h2::before { border-color: var(--sun); background: var(--red); }
+.end::after { display: none; }
+.end::before { bottom: auto; height: calc(40px + var(--dot) / 2); }
+.end h2::before { border-color: var(--sun); background: var(--red); }
 
 .text { display: grid; gap: 16px; }
 
-.stay { font-size: var(--large); font-weight: 700; }
+/* 每一站的說明文字：電腦版放大一點，和站名拉開層次 */
+.text p { font-size: clamp(18px, 1.5vw, 22px); }
+
+.text .stay { font-size: var(--large); font-weight: 700; }
 
 .stay b { padding: 0 10px; background: var(--sun); white-space: nowrap; }
 
 .rain { padding-left: 16px; border-left: 6px solid var(--red); }
 
-.address { font-size: var(--large); font-weight: 700; }
+.text .address { font-size: var(--large); font-weight: 700; }
 
 .text .button { justify-self: start; }
 
@@ -243,7 +259,14 @@ img.side {
   line-height: 1.2;
   text-decoration: none;
   white-space: nowrap;
+  padding: 4px 0;
+  transition: color var(--move), text-decoration-color var(--move);
 }
+
+.phone:hover { color: var(--page); text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 6px; }
+
+/* ---------- 手機底部的聯絡列（電腦不顯示） ---------- */
+.quick { display: none; }
 
 /* ---------- 頁尾 ---------- */
 .footer {
@@ -280,7 +303,7 @@ img.side {
   .stop:nth-child(odd) h2::before,
   .stop:nth-child(even) h2::before { top: 32px; }
 
-  .stop:last-child::before {
+  .end::before {
     height: calc(32px + var(--dot) / 2);
   }
 
@@ -292,7 +315,67 @@ img.side {
 
   h2 { font-size: 30px; }
 
-  .facts { grid-template-columns: 1fr 1fr; }
+  /* 時間、費用、人數上限：三格排同一列 */
+  .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 
-  .facts div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .facts div { padding: 10px 8px; }
+
+  .facts dt { font-size: 16px; }
+
+  .facts dd { font-size: 20px; }
+
+  /* 底部聯絡列：像路線的一段，上面一條紅線，兩格像兩個站牌 */
+  /* 聯絡列停在原位時，剛好蓋住上一段路線的轉彎線 */
+  .route:first-child { margin-bottom: -60px; }
+
+  .quick {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: var(--line) solid var(--red);
+    background: var(--ink);
+  }
+
+  .quick a {
+    display: grid;
+    place-items: center;
+    min-height: 60px;
+    background: var(--sun);
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: none;
+    transition: background var(--move), color var(--move), transform var(--move);
+  }
+
+  .quick a + a {
+    background: var(--ink);
+    color: var(--page);
+  }
+
+  .quick a:hover { background: var(--red); color: var(--ink); }
+}
+
+/* ---------- 動畫：不要的話整段刪掉 ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  /* 播放途中超出畫面的部分不顯示，頁面才不會左右滑 */
+  main { overflow-x: clip; }
+
+  /* 捲到某一站，路線上的圓點放大一下，像走到那一站 */
+  @supports (animation-timeline: view()) {
+    .stop h2::before {
+      animation: arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 20% entry 90%;
+    }
+
+    @keyframes arrive {
+      from { transform: scale(0.4); opacity: 0.3; }
+      70%  { transform: scale(1.3); opacity: 1; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+  }
 }

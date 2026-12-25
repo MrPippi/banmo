@@ -17,6 +17,9 @@
   <!-- 【修改】店名（共 4 處，這是第 2 處）和一句話介紹：顯示在搜尋結果 -->
   <meta name="description" content="雲海營地是海拔一千多公尺的露營區，分 A、B、C、D 四區共二十四帳，可租借裝備。">
 
+  <!-- 分頁上的小圖示：可以用自己的標誌覆蓋 images/icon.svg -->
+  <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -32,6 +35,16 @@
 
     <div class="sky">
       <!-- 【修改】店名（共 4 處，這是第 3 處）：2 到 8 個字都可以 -->
+      <!-- 天空裡的雲，純裝飾，不需要修改 -->
+      <svg class="drift" viewBox="0 0 520 220" aria-hidden="true" focusable="false">
+        <g class="sky-cloud"><g transform="translate(150 110)">
+          <rect x="-110" y="-30" width="220" height="30" rx="15" fill="#f6faf4"/><circle cx="-40" cy="-40" r="30" fill="#f6faf4"/><circle cx="14" cy="-54" r="42" fill="#f6faf4"/><circle cx="68" cy="-36" r="26" fill="#f6faf4"/>
+        </g></g>
+        <g class="sky-cloud"><g transform="translate(400 190)">
+          <rect x="-90" y="-26" width="180" height="26" rx="13" fill="#c9d8cb"/><circle cx="-30" cy="-34" r="26" fill="#c9d8cb"/><circle cx="18" cy="-44" r="34" fill="#c9d8cb"/><circle cx="56" cy="-30" r="20" fill="#c9d8cb"/>
+        </g></g>
+      </svg>
+
       <h1>雲海營地</h1>
       <!-- 【修改】賣什麼：一句話，20 個字以內 -->
       <p class="lead">海拔 1,200 公尺上下的草地營區，早上起來腳下是雲</p>
@@ -45,6 +58,24 @@
       <polygon points="0,300 0,210 200,110 400,220 650,100 900,230 1150,120 1440,230 1440,300" fill="#7fa088"/>
       <polygon points="0,300 0,250 240,160 480,260 760,170 1040,270 1280,190 1440,260 1440,300" fill="#3f6b4f"/>
     </svg>
+    <!-- 山腳的雲海：五朵雲，打開網頁時從山腰飄過來，停在山腳，不需要修改 -->
+    <svg class="sea" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+      <g class="cloud"><g transform="translate(260 300) scale(2)">
+        <rect x="-90" y="-26" width="180" height="26" rx="13" fill="#c9d8cb"/><circle cx="-30" cy="-34" r="26" fill="#c9d8cb"/><circle cx="18" cy="-44" r="34" fill="#c9d8cb"/><circle cx="56" cy="-30" r="20" fill="#c9d8cb"/>
+      </g></g>
+      <g class="cloud"><g transform="translate(760 300) scale(2.2)">
+        <rect x="-90" y="-26" width="180" height="26" rx="13" fill="#c9d8cb"/><circle cx="-30" cy="-34" r="26" fill="#c9d8cb"/><circle cx="18" cy="-44" r="34" fill="#c9d8cb"/><circle cx="56" cy="-30" r="20" fill="#c9d8cb"/>
+      </g></g>
+      <g class="cloud"><g transform="translate(1230 300) scale(2)">
+        <rect x="-90" y="-26" width="180" height="26" rx="13" fill="#c9d8cb"/><circle cx="-30" cy="-34" r="26" fill="#c9d8cb"/><circle cx="18" cy="-44" r="34" fill="#c9d8cb"/><circle cx="56" cy="-30" r="20" fill="#c9d8cb"/>
+      </g></g>
+      <g class="cloud"><g transform="translate(510 312) scale(1.7)">
+        <rect x="-90" y="-26" width="180" height="26" rx="13" fill="#f6faf4"/><circle cx="-30" cy="-34" r="26" fill="#f6faf4"/><circle cx="18" cy="-44" r="34" fill="#f6faf4"/><circle cx="56" cy="-30" r="20" fill="#f6faf4"/>
+      </g></g>
+      <g class="cloud"><g transform="translate(1010 312) scale(1.7)">
+        <rect x="-90" y="-26" width="180" height="26" rx="13" fill="#f6faf4"/><circle cx="-30" cy="-34" r="26" fill="#f6faf4"/><circle cx="18" cy="-44" r="34" fill="#f6faf4"/><circle cx="56" cy="-30" r="20" fill="#f6faf4"/>
+      </g></g>
+    </svg>
     </div>
 
     <div class="hero-foot">
@@ -52,7 +83,7 @@
       <p>南投縣仁愛鄉雲嶺路 66 號</p>
       <!-- 【修改】營業說明：一行 -->
       <p>全年營業，下午 2:00 進場，隔天中午 12:00 離場</p>
-      <!-- 【修改】電話（共 3 處，這是第 1 處）：改 tel: 後面的號碼 -->
+      <!-- 【修改】電話（共 4 處，這是第 1 處）：改 tel: 後面的號碼 -->
       <a class="button" href="tel:0900000000">打電話訂營位</a>
     </div>
   </header>
@@ -235,12 +266,21 @@
     </section>
 
     <!-- ========== 地址與電話 ========== -->
+    <!-- ========== 手機底部的聯絡列 ==========
+         只在手機出現：往下捲時貼在畫面底部，捲到地址就讓開。不需要就刪掉整段 <nav> -->
+    <nav class="quick" aria-label="快速聯絡">
+      <!-- 【修改】電話（共 4 處，這是第 2 處） -->
+      <a href="tel:0900000000">打電話訂營位</a>
+      <!-- 【修改】地圖連結（共 2 處，這是第 1 處）：在 Google 地圖找到你的營區，按「分享」複製連結貼上 -->
+      <a href="https://www.google.com/maps" target="_blank" rel="noopener">看地圖</a>
+    </nav>
+
     <section class="contact">
       <!-- 【修改】地址（共 2 處，這是第 2 處） -->
       <p>南投縣仁愛鄉雲嶺路 66 號</p>
-      <!-- 【修改】電話（共 3 處，這是第 2、3 處）：tel: 後面和顯示的號碼都要改 -->
+      <!-- 【修改】電話（共 4 處，這是第 3、4 處）：tel: 後面和顯示的號碼都要改 -->
       <a class="phone" href="tel:0900000000">0900-000-000</a>
-      <!-- 【修改】Google 地圖連結：在 Google 地圖找到你的營區，按「分享」複製連結貼上 -->
+      <!-- 【修改】地圖連結（共 2 處，這是第 2 處） -->
       <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
     </section>
   </main>

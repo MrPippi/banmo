@@ -26,6 +26,7 @@
   --gap: clamp(64px, 8vw, 120px);
   --title: clamp(34px, 4.4vw, 60px);
   --large: clamp(22px, 2.2vw, 30px);
+  --move: 180ms ease-out;             /* 滑過、按下的變化速度 */
 }
 
 * {
@@ -107,10 +108,17 @@ a:focus-visible {
   color: var(--page);
   font-weight: 700;
   text-decoration: none;
+  transition: background var(--move), color var(--move), transform var(--move);
 }
 
 .button:hover {
   background: var(--ink);
+}
+
+.button:active,
+.quick a:active,
+.scale a:active {
+  transform: translateY(2px);
 }
 
 /* ---------- 店名與日照刻度 ---------- */
@@ -156,6 +164,8 @@ a:focus-visible {
 .hero h1 {
   grid-area: leaf;
   place-self: center;
+  position: relative;
+  z-index: 1;
   writing-mode: vertical-rl;
   font-size: min(112px, 11vh);
   letter-spacing: 0.08em;
@@ -174,6 +184,8 @@ a:focus-visible {
 }
 
 .scale a {
+  min-height: 44px;
+  transition: transform var(--move);
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -359,7 +371,10 @@ a:focus-visible {
 
 .phone {
   display: block;
-  margin-top: 8px;
+  margin-top: 4px;
+  padding: 4px 0;
+  text-underline-offset: 6px;
+  transition: text-decoration-thickness var(--move);
   font-size: var(--large);
   font-weight: 800;
 }
@@ -371,6 +386,16 @@ a:focus-visible {
 
 .visit .button:hover {
   background: var(--page);
+}
+
+.phone:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 4px;
+}
+
+/* ---------- 手機底部的聯絡列（電腦不顯示） ---------- */
+.quick {
+  display: none;
 }
 
 /* ---------- 平板 ---------- */
@@ -459,8 +484,10 @@ a:focus-visible {
 
 /* ---------- 手機 ---------- */
 @media (max-width: 600px) {
+  .repot-top img { aspect-ratio: 2 / 1; }
+
   .leaf {
-    height: 340px;
+    height: 300px;
     padding: 12px 0;
   }
 
@@ -471,10 +498,15 @@ a:focus-visible {
 
   .band {
     grid-template-columns: 1fr;
+    padding-bottom: 40px;
   }
 
   .band::before {
-    margin-bottom: 32px;
+    margin-bottom: 24px;
+  }
+
+  .label {
+    margin-bottom: 16px;
   }
 
   .plants,
@@ -485,47 +517,127 @@ a:focus-visible {
 
   .band > img {
     height: auto;
-    aspect-ratio: 4 / 3;
-    margin-top: 16px;
+    aspect-ratio: 2 / 1;
+    margin-top: 12px;
   }
 
   .tip {
     margin-top: 16px;
   }
 
+  /* 每株植物兩行：第一行是名稱、貓狗標示、價格，第二行是澆水說明 */
   .plants li {
-    padding: 14px 16px;
+    grid-template-columns: 1fr auto auto;
+    gap: 2px 12px;
+    padding: 12px 16px;
   }
 
-  .plants li h3 { grid-area: 1 / 1; }
-  .plants li b { grid-area: 1 / 2; }
-  .plants li span { grid-area: 2 / 1 / 3 / 3; }
-  .plants li .pet { grid-area: 3 / 1 / 4 / 3; justify-self: start; margin-top: 6px; }
+  .plants li h3 { grid-area: 1 / 1; font-size: 22px; }
+  .plants li .pet { grid-area: 1 / 2; padding: 0 8px; }
+  .plants li b { grid-area: 1 / 3; font-size: 22px; }
+  .plants li span { grid-area: 2 / 1 / 3 / 4; }
 
+  /* 盆器尺寸：左邊圓圈、右邊一行名稱與換盆價、下面一行說明 */
   .pots {
     grid-template-columns: 1fr;
-    gap: 24px;
-    padding-bottom: 24px;
+    gap: 12px;
+    padding-bottom: 16px;
   }
 
   .pots li {
-    grid-template-columns: 96px 1fr;
+    grid-template-columns: 72px 1fr auto;
     grid-template-rows: auto;
-    grid-auto-flow: row;
+    gap: 0 16px;
     align-items: center;
     justify-items: start;
   }
 
   .pots i {
-    grid-row: 1 / 4;
+    grid-row: 1 / 3;
     align-self: center;
     justify-self: center;
     margin: 0;
-    width: calc(var(--d) * 0.75);
-    height: calc(var(--d) * 0.75);
+    width: calc(var(--d) * 0.5);
+    height: calc(var(--d) * 0.5);
+    border-width: 5px;
+  }
+
+  .pots h3 { grid-column: 2; grid-row: 1; }
+  .pots b { grid-column: 3; grid-row: 1; justify-self: end; }
+  .pots p { grid-column: 2 / 4; grid-row: 2; }
+  .pots br { display: none; }
+
+  /* 手機底部的聯絡列：深綠與黃，是日照刻度的兩端 */
+  .quick {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+  }
+
+  .quick a {
+    display: grid;
+    place-items: center;
+    min-height: 58px;
+    background: var(--leaf);
+    color: var(--page);
+    font-weight: 700;
+    text-decoration: none;
+    transition: background var(--move), transform var(--move);
+  }
+
+  .quick a + a {
+    background: var(--sun1);
+    color: var(--ink);
   }
 
   .visit {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- 動畫：不要的話整段刪掉 ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* 播放途中超出畫面的部分不顯示，頁面才不會左右滑 */
+  .hero {
+    overflow-x: clip;
+  }
+
+  /* 打開網頁時，大葉子以葉柄為軸輕輕擺兩下 */
+  .leaf {
+    transform-origin: 50% 97%;
+    animation: sway 1.6s 200ms ease-in-out both;
+  }
+
+  @keyframes sway {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-3deg); }
+    50% { transform: rotate(2.5deg); }
+    75% { transform: rotate(-1.5deg); }
+  }
+
+  /* 光線色帶由亮到暗，一條一條拉開 */
+  .scale a {
+    animation: pull 500ms ease-out both;
+  }
+
+  .scale .sun1 { animation-delay: 100ms; }
+  .scale .sun2 { animation-delay: 250ms; }
+  .scale .sun3 { animation-delay: 400ms; }
+  .scale .sun4 { animation-delay: 550ms; }
+  .scale .sun5 { animation-delay: 700ms; }
+
+  @keyframes pull {
+    from { clip-path: inset(0 100% 0 0); }
+  }
+
+  /* 滑過色帶，往葉子的方向縮進一點 */
+  .scale a:hover {
+    transform: translateX(-8px);
   }
 }

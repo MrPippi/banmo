@@ -17,6 +17,9 @@
   <!-- 【修改】店名（共 4 處，這是第 2 處）和一句話介紹：顯示在搜尋結果 -->
   <meta name="description" content="果園直送依產季寄送芒果、鳳梨、文旦、柿子等當季水果，採收後直接包裝出貨。">
 
+  <!-- 分頁上的小圖示：可以用自己的標誌覆蓋 images/icon.svg -->
+  <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -42,7 +45,7 @@
       <!-- 【修改】地址（共 2 處，這是第 1 處）和出貨說明 -->
       <p>台南市玉井區文旦路 18 號<br>每週二、週四採收出貨</p>
       <div class="links">
-        <!-- 【修改】電話（共 3 處，這是第 1 處）：改 tel: 後面的號碼 -->
+        <!-- 【修改】電話（共 4 處，這是第 1 處）：改 tel: 後面的號碼 -->
         <a class="button" href="tel:060000000">打電話訂水果</a>
         <a class="button ghost" href="#calendar">看產季月曆</a>
       </div>
@@ -105,10 +108,19 @@
       </div>
     </section>
 
+    <!-- ========== 手機底部的聯絡列 ==========
+         只在手機出現：往下捲時貼在畫面底部，捲到訂購電話就讓開。不需要就刪掉整段 <nav> -->
+    <nav class="quick" aria-label="快速聯絡">
+      <!-- 【修改】電話（共 4 處，這是第 2 處） -->
+      <a href="tel:060000000">打電話訂水果</a>
+      <!-- 【修改】地圖連結（共 2 處，這是第 1 處）：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
+      <a href="https://www.google.com/maps" target="_blank" rel="noopener">看地圖</a>
+    </nav>
+
     <!-- ========== 訂購電話 ========== -->
     <section class="order" id="order">
       <a class="phone" href="tel:060000000">
-        <!-- 【修改】電話（共 3 處，這是第 2、3 處）：tel: 後面和顯示的號碼都要改 -->
+        <!-- 【修改】電話（共 4 處，這是第 3、4 處）：tel: 後面和顯示的號碼都要改 -->
         <span>訂購專線</span>
         <b>06-000-0000</b>
       </a>
@@ -120,7 +132,7 @@
         <div class="links">
           <!-- 【修改】LINE 連結：貼上你的官方帳號連結 -->
           <a class="button" href="https://line.me/" target="_blank" rel="noopener">用 LINE 訂水果</a>
-          <!-- 【修改】Google 地圖連結：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
+          <!-- 【修改】地圖連結（共 2 處，這是第 2 處） -->
           <a class="button ghost" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
         </div>
       </div>

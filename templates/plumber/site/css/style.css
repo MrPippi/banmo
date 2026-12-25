@@ -31,6 +31,7 @@
   --gap: clamp(72px, 9vw, 130px);
   --title: clamp(32px, 4.4vw, 64px);
   --large: clamp(26px, 2.8vw, 40px);
+  --move: 180ms ease-out;                /* 滑過、按下的變化速度 */
 }
 
 * {
@@ -104,11 +105,18 @@ a:focus-visible {
   color: #ffffff;
   font-weight: 700;
   text-decoration: none;
+  transition: background var(--move), color var(--move), transform var(--move);
 }
 
 .button:hover {
   background: var(--valve);
   color: var(--ink);
+}
+
+.button:active,
+.call:active,
+.quick a:active {
+  transform: translateY(2px);
 }
 
 /* ---------- 左邊那條水管 ---------- */
@@ -249,6 +257,7 @@ h1 {
   line-height: 1.1;
   text-decoration: none;
   white-space: nowrap;
+  transition: background var(--move), color var(--move), transform var(--move);
 }
 
 .call span {
@@ -337,6 +346,10 @@ h1 {
   line-height: 1.1;
 }
 
+.fee-list li p:last-child {
+  font-size: clamp(18px, 1.5vw, 22px);
+}
+
 .fee-note {
   max-width: 40em;
   margin-top: 32px;
@@ -421,6 +434,11 @@ h1 {
   flex-wrap: wrap;
   gap: 16px;
   margin-top: 12px;
+}
+
+/* ---------- 手機底部的聯絡列（電腦不顯示） ---------- */
+.quick {
+  display: none;
 }
 
 /* ---------- 水管收尾與頁尾 ---------- */
@@ -517,6 +535,10 @@ h1 {
   :root {
     --faucet-top: 56px;
     --gap: 64px;
+    --side: 14px;        /* 水管細一點、靠邊一點，內容才有地方放 */
+    --left: 8px;
+    --pipe: 22px;
+    --lane-gap: 12px;
   }
 
   body {
@@ -526,7 +548,7 @@ h1 {
   .service-list li,
   .step-list li {
     grid-template-columns: 1fr;
-    padding: 24px 20px 28px;
+    padding: 24px 16px 28px;
   }
 
   .service-list li::before,
@@ -546,7 +568,7 @@ h1 {
   }
 
   .fee-list li {
-    padding: 24px 20px;
+    padding: 24px 16px;
   }
 
   .danger {
@@ -555,12 +577,84 @@ h1 {
   }
 
   .button {
+    min-height: 48px;
     padding: 12px 20px;
+  }
+
+  /* 底部聯絡列：一段水管，橘色閥門是電話，藍色管子是 LINE，中間用黑色接頭連起來 */
+  .quick {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 14px;
+    margin: 0 calc(var(--side) * -1) 0 calc(var(--lane) * -1);
+    padding: 0;
+    border-top: 8px solid var(--ink);
+    background: var(--ink);
+  }
+
+  .quick a {
+    display: grid;
+    place-items: center;
+    min-height: 60px;
+    background: var(--valve);
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: none;
+    transition: background var(--move), color var(--move), transform var(--move);
+  }
+
+  .quick .chat {
+    background: var(--pipe-color);
+    color: #ffffff;
+  }
+
+  .quick a:hover {
+    background: #ffffff;
+    color: var(--ink);
   }
 }
 
 @media (max-width: 700px) {
   .contact .call {
     font-size: clamp(28px, 9vw, 48px);
+  }
+}
+
+/* ---------- 動畫：不要的話整段刪掉 ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  /* 水龍頭滴三滴水：水滴長大、掉下去、消失，最後停在原本的樣子 */
+  .drop {
+    animation: drip 3500ms linear 200ms backwards;
+  }
+
+  @keyframes drip {
+    0%   { transform: rotate(45deg) scale(0.2); opacity: 0; }
+    8%   { transform: rotate(45deg) scale(1); opacity: 1; }
+    12%  { transform: rotate(45deg) scale(1); opacity: 1; animation-timing-function: ease-in; }
+    24%  { transform: translateY(130px) rotate(45deg); opacity: 0; }
+    26%  { transform: rotate(45deg) scale(0.2); opacity: 0; }
+    34%  { transform: rotate(45deg) scale(1); opacity: 1; }
+    38%  { transform: rotate(45deg) scale(1); opacity: 1; animation-timing-function: ease-in; }
+    50%  { transform: translateY(130px) rotate(45deg); opacity: 0; }
+    52%  { transform: rotate(45deg) scale(0.2); opacity: 0; }
+    60%  { transform: rotate(45deg) scale(1); opacity: 1; }
+    64%  { transform: rotate(45deg) scale(1); opacity: 1; animation-timing-function: ease-in; }
+    76%  { transform: translateY(130px) rotate(45deg); opacity: 0; }
+    78%  { transform: rotate(45deg) scale(0.2); opacity: 0; }
+    100% { transform: rotate(45deg) scale(1); opacity: 1; }
+  }
+
+  /* 滑鼠移到電話上，旋鈕轉一下 */
+  .handle {
+    transition: transform var(--move);
+  }
+
+  .hero:has(.call:hover) .handle {
+    transform: rotate(12deg);
   }
 }
