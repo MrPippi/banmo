@@ -1,0 +1,17 @@
+{
+  "name": "快門攝影工作室",
+  "summary": "給攝影工作室的一頁式網站，首屏是一張底片印樣，作品分類與方案價格寫得清楚。",
+  "category": "工作室與專業",
+  "industry": "攝影工作室",
+  "sections": ["底片印樣首屏", "作品", "方案與價格", "拍攝流程", "地址與預約"],
+  "publishedAt": "2026-12-25",
+  "assets": [
+    {
+      "files": ["images/shot-1.jpg", "images/shot-2.jpg", "images/shot-3.jpg", "images/shot-4.jpg", "images/shot-5.jpg", "images/shot-6.jpg", "images/shot-7.jpg", "images/shot-8.jpg"],
+      "type": "image",
+      "author": "版模",
+      "source": "self",
+      "license": "CC0-1.0"
+    }
+  ]
+}

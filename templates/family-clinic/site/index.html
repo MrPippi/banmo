@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<!--
+  怎麼改這個網頁
+  1. 用文字編輯器打開這個檔案，搜尋「【修改】」，逐一換成你的內容。
+  2. 照片放在 images 資料夾，用相同檔名覆蓋就會換掉。
+  3. 顏色在 css/style.css 最上面。
+  4. 不需要的區塊，從 <section> 刪到對應的 </section>。
+-->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- 【修改】店名（共 4 處，這是第 1 處）：顯示在瀏覽器分頁和搜尋結果 -->
+  <title>安心家醫科</title>
+
+  <!-- 【修改】店名（共 4 處，這是第 2 處）和一句話介紹：顯示在搜尋結果 -->
+  <meta name="description" content="安心家醫科提供大人小孩的一般門診、預防注射與健康檢查，週一到週六看診。">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========== 叫號燈 ========== -->
+  <header class="hero">
+    <div class="lamp">
+      <div class="lamp-main">
+        <!-- 【修改】店名（共 4 處，這是第 3 處） -->
+        <h1>安心家醫科</h1>
+        <!-- 【修改】賣什麼：一句話，20 個字以內 -->
+        <p class="lead">大人小孩的一般門診、預防注射與健康檢查</p>
+
+        <div class="actions">
+          <!-- 【修改】電話（共 2 處，這是第 1 處）：改 tel: 後面的號碼和顯示的號碼 -->
+          <a class="button" href="tel:060000000">電話掛號 06-000-0000</a>
+          <!-- 【修改】Google 地圖連結：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
+          <a class="button ghost" href="https://www.google.com/maps" target="_blank" rel="noopener">開啟地圖</a>
+        </div>
+
+        <!-- 【修改】門診外觀照片：用同檔名覆蓋 images/front.jpg，建議 1600×900 -->
+        <img class="front" src="images/front.jpg" alt="診所外觀與入口" width="1600" height="900">
+      </div>
+
+      <!-- 【修改】看診時間（共 2 處，這是第 1 處）：一個 <li> 是一個時段，可增減 -->
+      <ul class="slots">
+        <li><span class="when">上午診</span><b class="time">08:30–12:00</b><span class="days">週一到週六</span></li>
+        <li><span class="when">下午診</span><b class="time">14:30–17:30</b><span class="days">週一到週五</span></li>
+        <li><span class="when">晚上診</span><b class="time">18:30–21:00</b><span class="days">週一到週五，週日公休</span></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ========== 常見就診問題 ========== -->
+    <section class="faq">
+      <h2>看診前，常被問到的事</h2>
+
+      <!-- 【修改】問答：一個 <li> 是一題，可增減。說明請保持保守，不寫療效 -->
+      <ul class="qa">
+        <li>
+          <h3>發燒多久要看醫生？</h3>
+          <p>發燒只是身體的反應，不是診斷。三個月以下的嬰兒發燒、燒得很高、精神很差、呼吸急促或抽搐，請儘快就醫。其他情況若燒了兩三天沒有改善，建議來門診，由醫師判斷原因。</p>
+        </li>
+        <li>
+          <h3>疫苗怎麼約？</h3>
+          <p>成人和小孩的常規疫苗，可以電話預約，也可以現場詢問。請帶健康存摺或兒童健康手冊，醫師會先確認之前的施打紀錄。</p>
+        </li>
+        <li>
+          <h3>小孩咳嗽流鼻水可以來嗎？</h3>
+          <p>可以。請告訴醫師症狀從什麼時候開始、有沒有發燒、食慾和睡眠怎麼樣。有在吃的藥或過敏史也請一起說明。</p>
+        </li>
+        <li>
+          <h3>慢性病怎麼回診拿藥？</h3>
+          <p>有高血壓、糖尿病等長期用藥的人，請帶著藥袋或藥單回診，由醫師評估是否調整。是否開立連續處方，依醫師判斷。</p>
+        </li>
+        <li>
+          <h3>健康檢查要空腹嗎？</h3>
+          <p>部分抽血項目需要空腹，約 8 到 10 小時，可以喝水。預約時我們會告訴你要檢查的項目與注意事項。</p>
+        </li>
+        <li>
+          <h3>第一次來要帶什麼？</h3>
+          <p>健保卡、身分證件，和正在服用的藥物或藥單。小朋友請加帶兒童健康手冊。</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ========== 緊急狀況 ========== -->
+    <section class="urgent">
+      <!-- 119 只是文字，不要做成連結 -->
+      <p class="urgent-no">119</p>
+      <div>
+        <h2>緊急狀況，請直接撥 119</h2>
+        <p>呼吸困難、意識不清、胸痛、大量出血、抽搐等情況，不要等門診，請直接撥打 119 或前往急診。</p>
+      </div>
+    </section>
+
+    <!-- ========== 看診流程與環境 ========== -->
+    <section class="flow">
+      <!-- 【修改】候診室照片：用同檔名覆蓋 images/room.jpg，建議 800×600 -->
+      <img src="images/room.jpg" alt="明亮的候診區" width="800" height="600" loading="lazy">
+
+      <div>
+        <h2>來看診的流程</h2>
+        <!-- 【修改】流程：一個 <li> 是一步，可增減 -->
+        <ol class="steps">
+          <li><b>掛號</b><span>現場或電話掛號，出示健保卡。</span></li>
+          <li><b>候診</b><span>看候診區的叫號燈，輪到時會廣播。</span></li>
+          <li><b>看診</b><span>向醫師說明症狀，需要時安排檢查。</span></li>
+          <li><b>批價領藥</b><span>在櫃台繳費，藥師說明用法。</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ========== 門診時間與地址 ========== -->
+    <section class="visit" id="visit">
+      <div class="board">
+        <h2>門診時間</h2>
+        <!-- 【修改】看診時間（共 2 處，這是第 2 處）：休診日在 <li> 加上 class="closed" -->
+        <ul class="week">
+          <li><b>週一到週五</b><span>08:30–12:00</span><span>14:30–17:30</span><span>18:30–21:00</span></li>
+          <li><b>週六</b><span>08:30–12:00</span></li>
+          <li class="closed"><b>週日</b><span>休診</span></li>
+        </ul>
+      </div>
+
+      <div class="where">
+        <!-- 【修改】地址 -->
+        <p class="addr">台南市東區安心路 25 號</p>
+        <!-- 【修改】電話（共 2 處，這是第 2 處）：tel: 後面和顯示的號碼都要改 -->
+        <a class="phone" href="tel:060000000">06-000-0000</a>
+        <!-- 【修改】交通方式：停車或附近明顯的地標 -->
+        <p>診所在安心路的轉角，騎樓可停機車。附近有公有停車場，走路約 3 分鐘。</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== 頁尾 ========== -->
+  <footer class="footer">
+    <!-- 【修改】店名（共 4 處，這是第 4 處） -->
+    <p>安心家醫科</p>
+  </footer>
+
+</body>
+</html>

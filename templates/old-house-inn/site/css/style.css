@@ -1,0 +1,411 @@
+@charset "utf-8";
+
+/* ==================================================
+   【修改】顏色
+   改冒號後面的值就好，整個網頁會一起變。
+   ================================================== */
+:root {
+  --page: #d9e6df;      /* 網頁底色 */
+  --ink: #2a2a28;       /* 文字、房子的牆線、樓板 */
+  --green: #1f6f5c;     /* 鐵窗花、窗框、按鈕、住宿須知的底色 */
+  --orange: #e07a4f;    /* 窗花中心的圓點、價格、頁尾 */
+  --on-green: #ffffff;  /* 綠色底上的字 */
+}
+
+/* ==================================================
+   以下是版面設定，不熟 CSS 可以不用改
+   ================================================== */
+
+/* ---------- 共用 ---------- */
+:root {
+  --side: clamp(20px, 4vw, 64px);     /* 左右留白 */
+  --gap: clamp(64px, 9vw, 136px);     /* 區塊間距 */
+  --title: clamp(34px, 4.6vw, 68px);
+  --large: clamp(22px, 2.2vw, 32px);
+  --frame: clamp(10px, 1.2vw, 16px);  /* 窗框和牆線的粗細 */
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC",
+    "Noto Sans CJK TC", system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+h1, h2, h3, h4, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+
+/* 標題只在標點後面換行，內文照一般方式換行 */
+h1, h2, h3, h4, .button { word-break: keep-all; overflow-wrap: anywhere; }
+
+ul, ol { list-style: none; }
+
+h2 { font-size: var(--title); line-height: 1.2; text-wrap: balance; }
+
+h3, h4 { line-height: 1.3; text-wrap: balance; }
+
+p { text-wrap: pretty; }
+
+img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+a { color: inherit; }
+
+a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+.button {
+  display: inline-block;
+  padding: 14px 28px;
+  border: 3px solid var(--green);
+  background: var(--green);
+  color: var(--on-green);
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.button:hover { border-color: var(--ink); background: var(--ink); }
+
+.button.plain { border-color: var(--ink); background: transparent; color: var(--ink); }
+
+.button.plain:hover { background: var(--ink); color: var(--page); }
+
+/* ---------- 鐵窗花圖樣 ---------- */
+.defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  color: var(--green);  /* 窗花線條的顏色 */
+}
+
+.defs .dot { fill: var(--orange); }
+
+.strip {
+  display: block;
+  width: 100%;
+  height: clamp(48px, 6vw, 80px);
+  color: var(--green);
+}
+
+/* ---------- 店名與窗景 ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--side);
+  min-height: max(680px, 100vh);
+  padding: 0 calc(var(--side) + 28px) 36px var(--side);
+}
+
+.hero-text {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 24px;
+  padding-top: 20px;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  margin-bottom: clamp(16px, 4vh, 56px);
+}
+
+.nav a { padding: 8px 0; font-weight: 700; text-decoration: none; }
+
+.nav a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+
+h1 {
+  font-size: clamp(48px, 6.6vw, 104px);
+  text-wrap: balance;
+  line-height: 1.1;
+  color: var(--green);
+}
+
+.lead {
+  max-width: 17em;
+  font-size: var(--large);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.place { font-size: 20px; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 16px; }
+
+.window {
+  --size: min(44vw, calc(max(680px, 100vh) - 140px));
+  position: relative;
+  width: var(--size);
+  aspect-ratio: 1;
+  margin-top: 40px;
+  border: var(--frame) solid var(--green);
+  background: var(--green);
+}
+
+.window svg,
+.view svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--green);
+}
+
+.window::after {
+  content: "";
+  position: absolute;
+  right: -28px;
+  bottom: -40px;
+  left: -28px;
+  height: 24px;
+  background: var(--ink);
+}
+
+/* ---------- 老屋故事 ---------- */
+.story {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: var(--side) calc(var(--side) * 2);
+  padding: var(--gap) var(--side);
+}
+
+.story-head { display: grid; align-content: space-between; gap: 40px; }
+
+.ornament {
+  width: clamp(140px, 17vw, 240px);
+  aspect-ratio: 1;
+  border: var(--frame) solid var(--green);
+  color: var(--green);
+}
+
+.story-body {
+  display: grid;
+  align-content: start;
+  gap: 24px;
+  max-width: 34em;
+}
+
+.kept { display: grid; gap: 12px; margin-top: 16px; }
+
+.kept li,
+.rules dt { position: relative; padding-left: 40px; font-weight: 700; }
+
+/* 小窗花：菱形加圓點 */
+.kept li::before,
+.rules dt::before {
+  content: "";
+  position: absolute;
+  top: 0.45em;
+  left: 4px;
+  width: 16px;
+  height: 16px;
+  border: 3px solid var(--green);
+  background: var(--orange);
+  transform: rotate(45deg);
+}
+
+/* ---------- 樓層房間 ---------- */
+.rooms { padding: var(--gap) var(--side); }
+
+.rooms-note { max-width: 34em; margin: 24px 0 56px; }
+
+.house { max-width: 1120px; margin: 0 auto; }
+
+.roof {
+  position: relative;
+  height: clamp(56px, 9vw, 128px);
+  background: var(--ink);
+  clip-path: polygon(0 100%, 50% 0, 100% 100%);
+}
+
+.roof::after {
+  content: "";
+  position: absolute;
+  bottom: 18%;
+  left: 50%;
+  width: clamp(18px, 3vw, 40px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--orange);
+  transform: translateX(-50%);
+}
+
+.floors {
+  display: flex;
+  flex-direction: column-reverse;  /* 第一個 <li> 在最下面，一樓在下、頂樓在上 */
+  border: var(--frame) solid var(--ink);
+  border-top: 0;
+  border-bottom: 0;
+}
+
+.floor {
+  display: grid;
+  grid-template-columns: clamp(110px, 12vw, 150px) clamp(240px, 28vw, 320px) 1fr;
+  align-items: center;
+  border-bottom: calc(var(--frame) * 1.5) solid var(--ink);
+}
+
+.floor h3 {
+  display: grid;
+  place-content: center;
+  align-self: stretch;
+  background: var(--green);
+  color: var(--on-green);
+  font-size: clamp(32px, 3.6vw, 48px);
+  text-align: center;
+}
+
+.view {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  margin: 28px;
+  border: var(--frame) solid var(--green);
+}
+
+.info { display: grid; gap: 16px; padding: 28px clamp(20px, 3vw, 44px) 28px 8px; }
+
+.info h4 { font-size: var(--large); }
+
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.tags li {
+  padding: 2px 12px;
+  border: 3px solid var(--ink);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.price { white-space: nowrap; }
+
+.price b { padding: 2px 12px; background: var(--orange); font-size: var(--large); }
+
+/* 照片下緣疊一段窗花，不擋住房間 */
+.view svg { top: auto; height: 22%; }
+
+/* ---------- 住宿須知 ---------- */
+.rules {
+  display: grid;
+  grid-template-columns: 4fr 8fr;
+  gap: var(--side) calc(var(--side) * 2);
+  padding: var(--gap) var(--side);
+  background: var(--green);
+  color: var(--on-green);
+}
+
+.rules dl { display: grid; gap: 8px; }
+
+.rules dt { margin-top: 24px; font-size: var(--large); }
+
+.rules dt:first-child { margin-top: 0; }
+
+.rules dd { padding-left: 40px; max-width: 36em; }
+
+/* ---------- 交通與訂房 ---------- */
+.contact { display: grid; grid-template-columns: 7fr 5fr; }
+
+.contact-text {
+  display: grid;
+  align-content: start;
+  gap: 24px;
+  padding: var(--gap) var(--side);
+}
+
+.address { font-size: var(--large); font-weight: 700; }
+
+.contact-text p:last-child { max-width: 30em; }
+
+.contact-call {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 24px;
+  padding: var(--gap) var(--side);
+  background: var(--ink);
+  color: var(--page);
+}
+
+.contact-call .button { border-color: var(--orange); background: var(--orange); color: var(--ink); }
+
+.contact-call .button:hover { border-color: var(--page); background: var(--page); }
+
+.phone {
+  font-size: clamp(36px, 4.4vw, 64px);
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* ---------- 頁尾 ---------- */
+.footer {
+  padding: 32px var(--side);
+  background: var(--orange);
+  font-size: var(--title);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* ---------- 平板 ---------- */
+@media (max-width: 1000px) {
+  .hero { grid-template-columns: 1fr; min-height: 0; padding: 0 var(--side) 64px; }
+
+  .window { --size: 100%; margin: 24px 0 0; }
+
+  .window::after { right: -12px; left: -12px; }
+
+  .story,
+  .rules,
+  .contact { grid-template-columns: 1fr; }
+
+  .story-head { grid-template-columns: 1fr auto; align-items: end; }
+
+  .floor { grid-template-columns: clamp(96px, 14vw, 120px) 1fr; }
+
+  .info { padding: 28px 28px 28px 0; }
+}
+
+/* ---------- 手機 ---------- */
+@media (max-width: 700px) {
+  .hero-text { gap: 16px; }
+
+  .nav { gap: 4px 20px; margin-bottom: 8px; }
+
+  .actions { display: grid; width: 100%; }
+
+  .story-head { grid-template-columns: 1fr; gap: 24px; }
+
+  .floors { border-width: 0 8px; }
+
+  .floor { grid-template-columns: 1fr; gap: 0; border-bottom-width: 12px; }
+
+  .floor h3 {
+    padding: 4px 20px;
+    text-align: left;
+    place-content: center start;
+    font-size: 32px;
+  }
+
+  .view { aspect-ratio: 1; margin: 20px; }
+
+  .info { padding: 0 20px 28px; }
+
+  .contact-call .button { width: 100%; }
+}

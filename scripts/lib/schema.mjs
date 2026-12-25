@@ -24,6 +24,7 @@ export const assetsSchema = z.array(
 export const templateSchema = z.strictObject({
   name: text(),
   summary: text().refine((value) => [...value].length <= SUMMARY_MAX_LENGTH, `最多 ${SUMMARY_MAX_LENGTH} 字`),
+  category: text(),
   industry: text(),
   sections: list(text()),
   publishedAt: date(),

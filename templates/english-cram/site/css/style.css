@@ -1,0 +1,338 @@
+@charset "utf-8";
+
+/* ==================================================
+   【修改】顏色
+   改冒號後面的值就好，整個網頁會一起變。
+   ================================================== */
+:root {
+  --page: #eaf2ff;      /* 網頁底色 */
+  --ink: #14213d;       /* 文字、橘色泡泡上的字 */
+  --blue: #1d4ed8;      /* 補習班回答的泡泡（字是白色） */
+  --orange: #ff8a3d;    /* 家長提問的泡泡、按鈕 */
+  --white: #ffffff;     /* 泡泡裡的白色小格子 */
+}
+
+/* ==================================================
+   以下是版面設定，不熟 CSS 可以不用改
+   ================================================== */
+
+/* ---------- 共用 ---------- */
+:root {
+  --side: clamp(16px, 3vw, 48px);     /* 左右留白 */
+  --title: clamp(30px, 4vw, 60px);
+  --large: clamp(22px, 2.2vw, 32px);
+  --tail: 28px;                        /* 對話框小三角的大小 */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC",
+    "Noto Sans CJK TC", system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+h1, h2, p, ul, ol {
+  margin: 0;
+  padding: 0;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+h1, h2 {
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.button {
+  display: inline-block;
+  padding: 14px 28px;
+  background: var(--orange);
+  color: var(--ink);
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: var(--white);
+}
+
+/* ---------- 對話 ---------- */
+.chat {
+  display: grid;
+  gap: clamp(20px, 3vw, 40px);
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: clamp(32px, 5vw, 72px) var(--side) clamp(48px, 7vw, 104px);
+}
+
+.chat > li {
+  position: relative;
+  min-width: 0;
+  padding: clamp(24px, 3vw, 44px);
+  border-radius: 36px;
+}
+
+/* 家長提問：靠左、橘色 */
+.ask {
+  justify-self: start;
+  max-width: 68%;
+  background: var(--orange);
+  border-bottom-left-radius: 0;
+}
+
+.ask h2 {
+  font-size: var(--title);
+  /* 太長時只在 HTML 的 <wbr> 位置換行 */
+  word-break: keep-all;
+  line-break: strict;
+  overflow-wrap: anywhere;
+}
+
+.first h2 {
+  font-size: clamp(42px, 8.4vw, 136px);
+  line-height: 1.1;
+}
+
+/* 補習班回答：靠右、藍色 */
+.reply {
+  display: grid;
+  justify-self: end;
+  gap: 20px;
+  width: min(100%, 880px);
+  background: var(--blue);
+  color: var(--white);
+  border-bottom-right-radius: 0;
+}
+
+.ask::after,
+.reply::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  border: var(--tail) solid transparent;
+}
+
+.ask::after {
+  left: calc(var(--tail) * -1);
+  border-right-color: var(--orange);
+  border-bottom-color: var(--orange);
+}
+
+.reply::after {
+  right: calc(var(--tail) * -1);
+  border-bottom-color: var(--blue);
+  border-left-color: var(--blue);
+}
+
+.reply:first-of-type {
+  width: min(100%, 1000px);
+}
+
+h1 {
+  font-size: clamp(56px, 8vw, 128px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.big {
+  font-size: var(--large);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.reply .button {
+  justify-self: start;
+}
+
+/* 班級對照表：每一列是一張白色小卡 */
+table,
+tbody {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+tr {
+  display: grid;
+  grid-template-columns: 11em 9em 1fr;
+  align-items: center;
+  gap: 4px 20px;
+  padding: 14px 20px;
+  background: var(--white);
+  color: var(--ink);
+}
+
+th {
+  font-size: 20px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+td:first-of-type {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* 費用與時間 */
+.rows {
+  display: grid;
+  gap: 8px;
+}
+
+.rows li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 24px;
+  padding: 14px 20px;
+  background: var(--white);
+  color: var(--ink);
+}
+
+.rows b {
+  font-size: var(--large);
+  white-space: nowrap;
+}
+
+/* 老師與教室 */
+.teacher {
+  grid-template-columns: 200px 1fr;
+  align-items: center;
+  gap: 28px;
+}
+
+.teacher img {
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.teacher p,
+.photo p {
+  font-size: var(--large);
+  line-height: 1.5;
+}
+
+.photo img {
+  aspect-ratio: 3 / 2;
+  border-radius: 20px;
+}
+
+.phone {
+  font-size: var(--title);
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* ---------- 頁尾 ---------- */
+.footer {
+  padding: 32px var(--side);
+  background: var(--ink);
+  color: var(--page);
+  font-size: var(--title);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* ---------- 平板 ---------- */
+@media (max-width: 1000px) {
+  .ask {
+    max-width: 85%;
+  }
+
+  tr {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  td:last-of-type {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- 手機 ---------- */
+@media (max-width: 700px) {
+  .chat {
+    --tail: 18px;
+    gap: 18px;
+    padding-right: calc(var(--side) + 8px);
+    padding-left: calc(var(--side) + 8px);
+  }
+
+  .chat > li {
+    padding: 22px 20px;
+    border-radius: 26px;
+  }
+
+  .ask {
+    max-width: 92%;
+  }
+
+  .reply {
+    width: 100%;
+  }
+
+  .teacher {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .teacher img {
+    width: 140px;
+  }
+
+  .rows li {
+    flex-direction: column;
+  }
+
+  tr {
+    grid-template-columns: 1fr;
+  }
+
+  th {
+    font-size: 18px;
+  }
+
+  .reply .button {
+    justify-self: stretch;
+  }
+}

@@ -1,0 +1,410 @@
+@charset "utf-8";
+
+/* ==================================================
+   【修改】顏色
+   改冒號後面的值就好，整個網頁會一起變。
+   ================================================== */
+:root {
+  --wood: #5a3a22;    /* 藥櫃的木框、深色區塊底色 */
+  --cream: #f7efe2;   /* 網頁底色、藥名標籤 */
+  --gold: #e0b050;    /* 抽屜拉環、強調色 */
+  --green: #2f4f3e;   /* 店名格、醫師區塊底色 */
+  --drawer: #6b4529;  /* 抽屜面板（木框顏色稍微調亮） */
+}
+
+/* ==================================================
+   以下是版面設定，不熟 CSS 可以不用改
+   ================================================== */
+
+/* ---------- 共用 ---------- */
+:root {
+  --side: clamp(20px, 4vw, 64px);   /* 左右留白 */
+  --gap: clamp(72px, 9vw, 128px);   /* 區塊間距 */
+  --title: clamp(32px, 4.4vw, 64px);
+  --hero-h: max(640px, 100vh);
+  --serif: "Songti TC", "Noto Serif TC", "Noto Serif CJK TC", "PMingLiU", serif;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--wood);
+  font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC",
+    "Noto Sans CJK TC", system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+
+ul, ol { list-style: none; }
+
+h1, h2, h3 {
+  font-family: var(--serif);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+h2 { font-size: var(--title); line-height: 1.2; }
+
+p { text-wrap: pretty; }
+
+b { white-space: nowrap; }
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+a { color: inherit; }
+
+a:focus-visible { outline: 3px solid var(--gold); outline-offset: -6px; }
+
+.button {
+  display: inline-block;
+  padding: 14px 28px;
+  background: var(--wood);
+  color: var(--cream);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.button:hover { background: var(--green); }
+
+/* ---------- 店名與藥櫃 ---------- */
+.cabinet {
+  --cell: calc(var(--hero-h) / 5);   /* 一格抽屜的高度 */
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-auto-rows: minmax(var(--cell), auto);
+  background: var(--wood);
+}
+
+.cabinet li {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+  padding: 12px;
+  border: 5px solid var(--wood);
+  background: var(--drawer);
+}
+
+/* 藥名標籤 */
+.cabinet span {
+  padding: 2px 14px;
+  border: 2px solid var(--gold);
+  background: var(--cream);
+  color: var(--wood);
+  font-family: var(--serif);
+  font-size: clamp(18px, 1.7vw, 26px);
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+/* 圓形拉環 */
+.cabinet li::after {
+  content: "";
+  width: clamp(24px, 2.4vw, 36px);
+  aspect-ratio: 1;
+  border: clamp(5px, 0.6vw, 8px) solid var(--gold);
+  border-radius: 50%;
+}
+
+.cabinet .cell-name,
+.cabinet .cell-call,
+.cabinet .cell-time {
+  justify-items: start;
+  place-content: center start;
+  padding: clamp(16px, 2vw, 32px);
+  border: 0;
+}
+
+.cabinet .cell-name::after,
+.cabinet .cell-call::after,
+.cabinet .cell-time::after { display: none; }
+
+.cabinet .cell-name { grid-area: 1 / 1 / 3 / 5; background: var(--green); color: var(--cream); }
+
+.cabinet .cell-name h1 { font-size: clamp(48px, 6.6vw, 112px); line-height: 1.15; }
+
+.cabinet .cell-name p { font-size: clamp(18px, 1.6vw, 24px); font-weight: 700; line-height: 1.6; }
+
+.cabinet .cell-time {
+  grid-area: 1 / 5 / 3 / 7;
+  gap: 12px;
+  background: var(--cream);
+  color: var(--wood);
+  line-height: 1.5;
+}
+
+.cabinet .cell-call {
+  grid-area: 1 / 7 / 3 / 9;
+  gap: 20px;
+  background: var(--gold);
+  color: var(--wood);
+}
+
+.phone {
+  font-family: var(--serif);
+  font-size: clamp(28px, 2.7vw, 46px);
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.phone:hover { text-decoration: underline; text-decoration-thickness: 3px; }
+
+.map {
+  padding: 8px 24px;
+  background: var(--wood);
+  color: var(--cream);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* ---------- 門診表 ---------- */
+.schedule { display: grid; gap: 20px; padding: var(--gap) var(--side); }
+
+.times { font-weight: 700; }
+
+/* 一個時段不拆成兩行 */
+.times span { white-space: nowrap; }
+
+.week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; }
+
+.week li { display: grid; gap: 10px; }
+
+.week b {
+  padding: 8px;
+  background: var(--wood);
+  color: var(--gold);
+  font-family: var(--serif);
+  font-size: 26px;
+  text-align: center;
+}
+
+/* 有看診的格子是拉開的抽屜（金色），休診的是關起來的抽屜 */
+.week span {
+  display: grid;
+  gap: 2px;
+  padding: 16px 8px;
+  background: var(--gold);
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.week em {
+  font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+}
+
+.week .off { background: var(--drawer); color: var(--cream); }
+
+/* ---------- 看診流程 ---------- */
+.steps {
+  display: grid;
+  gap: 40px;
+  padding: var(--gap) var(--side);
+  background: var(--wood);
+  color: var(--cream);
+}
+
+.drawers { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+.drawers li {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  padding: 28px 104px 32px 28px;
+  background: var(--drawer);
+}
+
+.drawers li::after {
+  content: "";
+  position: absolute;
+  top: 28px;
+  right: 28px;
+  width: 48px;
+  aspect-ratio: 1;
+  border: 9px solid var(--gold);
+  border-radius: 50%;
+}
+
+.drawers h3 {
+  justify-self: start;
+  padding: 4px 20px;
+  border: 2px solid var(--gold);
+  background: var(--cream);
+  color: var(--wood);
+  font-size: 28px;
+  line-height: 1.4;
+}
+
+/* ---------- 看診項目 ---------- */
+.services { display: grid; gap: 40px; padding: var(--gap) var(--side); }
+
+.service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+
+.service-grid article {
+  display: grid;
+  align-content: space-between;
+  gap: 20px;
+  padding: clamp(24px, 3vw, 44px);
+  background: var(--wood);
+  color: var(--cream);
+}
+
+.service-grid h3 { color: var(--gold); font-size: clamp(40px, 4.4vw, 64px); line-height: 1.1; }
+
+.service-grid article:nth-child(1) { grid-area: 1 / 1 / 2 / 3; }
+.service-grid article:nth-child(2) { grid-area: 1 / 3; }
+.service-grid article:nth-child(3) { grid-area: 2 / 2 / 3 / 4; }
+.service-grid img { grid-area: 2 / 1; height: 100%; min-height: 280px; }
+
+.fee {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+/* ---------- 醫師 ---------- */
+.doctor {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  align-items: stretch;
+  background: var(--green);
+  color: var(--cream);
+}
+
+.doctor img { height: 100%; min-height: 360px; }
+
+.doctor-text {
+  display: grid;
+  align-content: center;
+  gap: 20px;
+  padding: var(--gap) var(--side);
+}
+
+.doctor-text ul { display: grid; gap: 12px; }
+
+.doctor-text li { position: relative; padding-left: 36px; }
+
+.doctor-text li::before {
+  content: "";
+  position: absolute;
+  top: 0.5em;
+  left: 0;
+  width: 18px;
+  aspect-ratio: 1;
+  border: 4px solid var(--gold);
+  border-radius: 50%;
+}
+
+/* ---------- 地址與電話 ---------- */
+.visit {
+  display: grid;
+  gap: 32px;
+  padding: var(--gap) var(--side);
+  background: var(--gold);
+}
+
+.visit-body {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 24px 64px;
+}
+
+.visit .phone { font-size: clamp(36px, 6vw, 96px); }
+
+.visit .button { justify-self: start; grid-column: 1 / -1; }
+
+/* ---------- 頁尾 ---------- */
+.footer {
+  padding: 32px var(--side);
+  background: var(--wood);
+  color: var(--cream);
+  font-family: var(--serif);
+  font-size: var(--title);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* ---------- 平板 ---------- */
+@media (max-width: 1000px) {
+  .cabinet { --cell: calc(100vw / 6); grid-template-columns: repeat(6, minmax(0, 1fr)); }
+
+  /* 前 3 格是診所資訊，再加 18 格抽屜，其餘在平板上先收起來 */
+  .cabinet li:nth-child(n+22) { display: none; }
+
+  .cabinet .cell-name { grid-area: 1 / 1 / 3 / 5; }
+  .cabinet .cell-time { grid-area: 1 / 5 / 3 / 7; padding: 16px; }
+  .cabinet .cell-call { grid-area: 3 / 1 / 4 / 7; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; }
+
+  .week { grid-template-columns: 1fr; }
+
+  .week li { grid-template-columns: 80px repeat(3, 1fr); gap: 8px; }
+
+  .week b { display: grid; place-items: center; padding: 0; }
+
+  .drawers,
+  .doctor,
+  .visit-body { grid-template-columns: 1fr; }
+
+  .service-grid { grid-template-columns: 1fr; }
+
+  .service-grid article:nth-child(n),
+  .service-grid img { grid-area: auto; }
+
+  .service-grid img { aspect-ratio: 3 / 2; min-height: 0; }
+
+  .doctor img { height: auto; aspect-ratio: 3 / 2; }
+}
+
+/* ---------- 手機 ---------- */
+@media (max-width: 700px) {
+  .cabinet { --cell: calc(100vw / 4); grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+  /* 手機上只留 3 格診所資訊和 12 格抽屜 */
+  .cabinet li:nth-child(n+16) { display: none; }
+
+  .cabinet .cell-name { grid-area: 1 / 1 / 3 / 5; }
+  .cabinet .cell-call { grid-area: 3 / 1 / 4 / 5; }
+  .cabinet .cell-time { grid-area: 4 / 1 / 6 / 5; }
+
+  .cabinet .cell-name h1 { font-size: clamp(40px, 13vw, 56px); }
+
+  .cabinet span { padding: 2px 8px; font-size: 18px; }
+
+  .week li { grid-template-columns: 56px repeat(3, 1fr); gap: 6px; }
+
+  .week b { font-size: 20px; writing-mode: vertical-rl; letter-spacing: 0.2em; }
+
+  .week span { padding: 12px 4px; font-size: 20px; }
+
+  .week em { font-size: 16px; }
+
+  .drawers li { padding: 20px 80px 24px 20px; }
+
+  .drawers li::after { top: 20px; right: 20px; width: 40px; }
+
+  .drawers h3 { font-size: 24px; }
+}

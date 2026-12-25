@@ -1,0 +1,543 @@
+@charset "utf-8";
+
+/* ==================================================
+   【修改】顏色
+   改冒號後面的值就好，整個網頁會一起變。
+   ================================================== */
+:root {
+  --page: #dcd6cf;      /* 網頁底色、深色色塊上的文字 */
+  --ink: #2b2523;       /* 文字、釉燒的色塊 */
+  --blue: #2b4c7e;      /* 鈷藍：按鈕、素燒的色塊 */
+  --cool: #8fa3a8;      /* 灰藍：室溫的色塊 */
+}
+
+/* ==================================================
+   以下是版面設定，不熟 CSS 可以不用改
+   ================================================== */
+
+/* ---------- 共用 ---------- */
+:root {
+  --side: clamp(20px, 3vw, 48px);
+  --gap: clamp(72px, 9vw, 130px);
+  --title: clamp(34px, 4.6vw, 64px);
+  --large: clamp(22px, 2.2vw, 30px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC",
+    "Noto Sans CJK TC", system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+h1, h2, h3, p, ul, ol, figure, address {
+  margin: 0;
+  padding: 0;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+address {
+  font-style: normal;
+}
+
+h1, h2, h3 {
+  line-height: 1.2;
+  text-wrap: balance;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+h2 {
+  font-size: var(--title);
+  letter-spacing: -0.02em;
+}
+
+h3 {
+  font-size: var(--large);
+}
+
+p {
+  text-wrap: pretty;
+}
+
+b, .phone {
+  white-space: nowrap;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+.button {
+  display: inline-block;
+  padding: 14px 28px;
+  background: var(--blue);
+  color: var(--page);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.button.line {
+  background: var(--ink);
+}
+
+.button:hover {
+  background: var(--cool);
+  color: var(--ink);
+}
+
+.head {
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  gap: 16px var(--side);
+  align-items: end;
+  padding: 0 var(--side) 40px;
+}
+
+/* ---------- 店名與層板上的陶器 ---------- */
+.hero {
+  display: flex;
+  flex-direction: column;
+  height: max(660px, 100vh);
+  overflow: hidden;
+}
+
+.hero-top {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px var(--side);
+  align-items: end;
+  padding: 40px var(--side) 0;
+}
+
+.hero h1 {
+  font-size: clamp(72px, 11vw, 176px);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.hero-info {
+  display: grid;
+  gap: 12px;
+  max-width: 24em;
+  padding-bottom: 12px;
+}
+
+.lead {
+  font-size: var(--large);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.shelves {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  overflow: visible;
+  margin-top: 16px;
+}
+
+.shelves .ink { fill: var(--ink); }
+.shelves .blue { fill: var(--blue); color: var(--blue); }
+.shelves .dark { fill: var(--ink); color: var(--ink); }
+.shelves .grey { fill: var(--cool); color: var(--cool); }
+
+.shelves .handle {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 14;
+  stroke-linecap: round;
+}
+
+/* ---------- 步驟與溫度（製作過程、取件時間共用） ---------- */
+.process {
+  padding-top: var(--gap);
+}
+
+.stages {
+  position: relative;
+  margin-left: calc(var(--side) + 56px);
+}
+
+/* 左邊的刻度尺 */
+.stages::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -56px;
+  width: 28px;
+  background: repeating-linear-gradient(to bottom, var(--ink) 0 3px, transparent 3px 20px);
+}
+
+.stages li {
+  display: grid;
+  grid-template-columns: clamp(190px, 28vw, 420px) 1fr;
+  gap: 8px var(--side);
+  align-items: center;
+  padding: 28px var(--side) 28px 28px;
+  background: var(--cool);
+}
+
+.stages li:nth-child(4),
+.stages.mini li:nth-child(2) {
+  background: var(--blue);
+  color: var(--page);
+}
+
+.stages li:nth-child(6),
+.stages.mini li:nth-child(3) {
+  background: var(--ink);
+  color: var(--page);
+}
+
+.stages.mini li:nth-child(4),
+.stages.mini li:nth-child(6) {
+  background: var(--cool);
+  color: var(--ink);
+}
+
+.stages b {
+  font-size: clamp(56px, 7.4vw, 112px);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.stages i {
+  margin-left: 4px;
+  font-size: 0.34em;
+  font-style: normal;
+}
+
+.stages h3 {
+  margin-bottom: 4px;
+  font-size: clamp(26px, 2.8vw, 40px);
+}
+
+.stages.mini li {
+  padding-block: 20px;
+}
+
+.stages.mini b {
+  font-size: clamp(48px, 5vw, 72px);
+}
+
+/* ---------- 體驗課與常態課 ---------- */
+.classes {
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  gap: var(--side);
+  align-items: center;
+  padding-top: var(--gap);
+}
+
+.classes > img {
+  aspect-ratio: 4 / 5;
+  height: 100%;
+  max-height: 760px;
+}
+
+.classes-text {
+  display: grid;
+  gap: 28px;
+  padding-right: var(--side);
+}
+
+.tickets {
+  display: grid;
+  gap: 8px;
+}
+
+.tickets li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 20px;
+  align-items: center;
+  padding: 18px 22px;
+  background: var(--cool);
+}
+
+.tickets li:nth-child(2) {
+  background: var(--blue);
+  color: var(--page);
+}
+
+.tickets li:nth-child(3) {
+  background: var(--ink);
+  color: var(--page);
+}
+
+.tickets p {
+  grid-column: 1;
+}
+
+.tickets b {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  font-size: var(--large);
+}
+
+/* ---------- 代燒價格 ---------- */
+.firing {
+  padding-top: var(--gap);
+}
+
+.rates {
+  display: grid;
+  gap: 8px;
+  margin: 0 var(--side);
+}
+
+.rates li {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1fr;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.rates h3,
+.rates span {
+  padding: 20px 24px;
+}
+
+.rates h3 {
+  display: flex;
+  align-items: center;
+  background: var(--cool);
+}
+
+.rates span {
+  display: grid;
+  gap: 4px;
+  font-weight: 700;
+  color: var(--page);
+}
+
+.rates .low { background: var(--blue); }
+.rates .high { background: var(--ink); }
+
+.rates .all {
+  grid-column: 2 / -1;
+  align-content: center;
+  background: var(--ink);
+}
+
+.rates span b {
+  font-size: clamp(30px, 3.4vw, 48px);
+  line-height: 1.1;
+}
+
+/* ---------- 取件時間 ---------- */
+.pickup {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: var(--side);
+  align-items: start;
+  padding: var(--gap) var(--side) 0;
+}
+
+.pickup-text {
+  display: grid;
+  gap: 28px;
+}
+
+.pickup .stages {
+  margin-left: 56px;
+}
+
+.pickup .stages li {
+  grid-template-columns: clamp(150px, 15vw, 220px) 1fr;
+  padding-right: 20px;
+}
+
+.pickup figure {
+  display: grid;
+  gap: 8px;
+}
+
+.pickup figure img:first-child {
+  aspect-ratio: 16 / 10;
+}
+
+.pickup figure img:last-child {
+  aspect-ratio: 4 / 3;
+}
+
+/* ---------- 頁尾與聯絡 ---------- */
+.visit {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 24px var(--side);
+  align-items: center;
+  margin-top: var(--gap);
+  padding: 56px var(--side);
+  background: var(--ink);
+  color: var(--page);
+}
+
+.shop {
+  font-size: var(--title);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.phone {
+  display: block;
+  margin-top: 8px;
+  font-size: var(--large);
+  font-weight: 800;
+}
+
+.visit .button {
+  background: var(--page);
+  color: var(--ink);
+}
+
+.visit .button:hover {
+  background: var(--cool);
+}
+
+/* ---------- 平板 ---------- */
+@media (max-width: 960px) {
+  .hero {
+    height: auto;
+  }
+
+  .hero-top {
+    grid-template-columns: 1fr;
+  }
+
+  .shelves {
+    flex: none;
+    height: auto;
+    margin-top: 32px;
+  }
+
+  .head {
+    grid-template-columns: 1fr;
+  }
+
+  .classes,
+  .pickup {
+    grid-template-columns: 1fr;
+  }
+
+  .classes > img {
+    aspect-ratio: 3 / 2;
+    max-height: none;
+  }
+
+  .classes-text {
+    padding: 0 var(--side);
+  }
+
+  .rates li {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .rates h3 {
+    grid-column: 1 / -1;
+  }
+
+  .rates .all {
+    grid-column: 1 / -1;
+  }
+
+  .pickup figure {
+    grid-template-columns: 2fr 1fr;
+  }
+
+  .pickup figure img {
+    height: 100%;
+    aspect-ratio: auto !important;
+  }
+
+  .visit {
+    grid-template-columns: 1fr auto;
+  }
+
+  .visit .button {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}
+
+/* ---------- 手機 ---------- */
+@media (max-width: 600px) {
+  .hero h1 {
+    font-size: 76px;
+  }
+
+  .stages {
+    margin: 0 var(--side);
+  }
+
+  .stages::before {
+    display: none;
+  }
+
+  .stages li,
+  .pickup .stages li {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+
+  .pickup .stages {
+    margin-left: 0;
+  }
+
+  .stages b {
+    font-size: 64px;
+  }
+
+  .rates li {
+    grid-template-columns: 1fr;
+  }
+
+  .pickup figure {
+    grid-template-columns: 1fr;
+  }
+
+  .pickup figure img {
+    height: auto;
+    aspect-ratio: 4 / 3 !important;
+  }
+
+  .visit {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<!--
+  怎麼改這個網頁
+  1. 用文字編輯器打開這個檔案，搜尋「【修改】」，逐一換成你的內容。
+  2. 照片放在 images 資料夾，用相同檔名覆蓋就會換掉。
+  3. 顏色在 css/style.css 最上面。
+  4. 不需要的區塊，從 <section> 刪到對應的 </section>。
+-->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- 【修改】店名（共 4 處，這是第 1 處）：顯示在瀏覽器分頁和搜尋結果 -->
+  <title>動起來物理治療所</title>
+
+  <!-- 【修改】店名（共 4 處，這是第 2 處）和一句話介紹：顯示在搜尋結果 -->
+  <meta name="description" content="動起來物理治療所在台北安和路，提供頸、肩、腰、膝、踝的物理治療評估與運動指導，全預約制。">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========== 店名與身體部位索引 ========== -->
+  <header class="hero">
+    <div class="hero-copy">
+      <nav class="nav" aria-label="主選單">
+        <a href="#classes">運動課表</a>
+        <a href="#therapist">治療師</a>
+        <a href="#visit">預約與交通</a>
+      </nav>
+
+      <!-- 【修改】店名（共 4 處，這是第 3 處）：兩段各包一個 <span>，會在中間換行 -->
+      <h1><span>動起來</span><span>物理治療所</span></h1>
+
+      <!-- 【修改】賣什麼：一句話，20 個字以內 -->
+      <p class="lead">不舒服的地方，從哪裡開始看？點人形圖上的部位，直接看說明。</p>
+
+      <!-- 【修改】地址（共 2 處，這是第 1 處）、電話（共 3 處，這是第 1 處）：改 tel: 後面的號碼 -->
+      <p class="where">台北市動起路 88 號 2 樓，全預約制</p>
+      <a class="button" href="tel:0200000000">打電話預約</a>
+
+      <!-- 【修改】主圖：用同檔名覆蓋 images/hero.jpg，建議 1200×800；alt 寫照片內容 -->
+      <img class="hero-photo" src="images/hero.jpg" alt="治療室裡的治療床與運動墊" width="1200" height="800">
+    </div>
+
+    <!-- 這個人形是用簡單的圖形畫成的，不需要修改。下面每個部位的小人形也是用它，請不要刪掉 -->
+    <div class="body-map">
+      <div class="figure">
+        <svg viewBox="0 0 400 820" role="img" aria-label="側身站立的人形，標出頸、肩、腰、膝、踝五個部位">
+          <defs>
+            <g id="body" fill="currentColor">
+              <ellipse cx="206" cy="60" rx="40" ry="46"/>
+              <circle cx="244" cy="66" r="8"/>
+              <rect x="189" y="98" width="32" height="48" rx="12"/>
+              <rect x="158" y="132" width="82" height="262" rx="38"/>
+              <circle cx="200" cy="398" r="46"/>
+              <line x1="200" y1="400" x2="208" y2="578" stroke="currentColor" stroke-width="58" stroke-linecap="round"/>
+              <line x1="208" y1="578" x2="203" y2="745" stroke="currentColor" stroke-width="42" stroke-linecap="round"/>
+              <rect x="180" y="762" width="110" height="32" rx="16"/>
+              <path class="gap" d="M198 162 L206 292 L222 408" fill="none" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M198 162 L206 292 L222 408" fill="none" stroke="currentColor" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="224" cy="422" r="15"/>
+            </g>
+          </defs>
+          <rect x="30" y="794" width="340" height="6" fill="currentColor"/>
+          <use href="#body"/>
+          <path class="leader" d="M202 124 H0 M198 162 H400 M198 338 H0 M206 578 H400 M203 745 H0"/>
+          <circle class="mark" cx="202" cy="124" r="15"/>
+          <circle class="mark" cx="198" cy="162" r="15"/>
+          <circle class="mark" cx="198" cy="338" r="15"/>
+          <circle class="mark" cx="206" cy="578" r="15"/>
+          <circle class="mark" cx="203" cy="745" r="15"/>
+        </svg>
+        <a class="tag tag-neck" href="#neck"><b>頸</b>頸部</a>
+        <a class="tag tag-shoulder" href="#shoulder"><b>肩</b>肩膀</a>
+        <a class="tag tag-waist" href="#waist"><b>腰</b>下背</a>
+        <a class="tag tag-knee" href="#knee"><b>膝</b>膝蓋</a>
+        <a class="tag tag-ankle" href="#ankle"><b>踝</b>腳踝</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ========== 五個身體部位 ==========
+         【修改】每個部位一段：適合來的情況、第一次會做什麼、時間與費用。
+         不要寫「治好」「保證」這類說法。不需要的部位，整段 <section> 刪掉，
+         並把最上面人形旁對應的 <a class="tag …"> 一起刪掉 -->
+    <section class="part" id="neck">
+      <div class="part-side">
+        <svg class="mini" viewBox="0 0 400 820" aria-hidden="true"><use href="#body"/><circle class="mark" cx="202" cy="124" r="28"/></svg>
+        <p class="part-char" aria-hidden="true">頸</p>
+      </div>
+      <div class="part-body">
+        <h2>低頭太久，頸部卡卡的</h2>
+        <dl>
+          <div><dt>適合來的情況</dt><dd>長時間看電腦或手機後，覺得頸部僵硬、轉頭不順，或想了解自己的坐姿和工作桌高度合不合適。</dd></div>
+          <div><dt>第一次會做什麼</dt><dd>先聊日常姿勢和不舒服的情況，再檢查頸部與肩膀的活動範圍，最後示範兩三個在家就能做的動作。</dd></div>
+          <div><dt>時間與費用</dt><dd><p><span>初次評估</span> <b>60 分鐘</b> <b>1,500 元</b></p><p><span>之後每次</span> <b>40 分鐘</b> <b>1,200 元</b></p></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="part" id="shoulder">
+      <div class="part-side">
+        <svg class="mini" viewBox="0 0 400 820" aria-hidden="true"><use href="#body"/><circle class="mark" cx="198" cy="162" r="28"/></svg>
+        <p class="part-char" aria-hidden="true">肩</p>
+      </div>
+      <div class="part-body">
+        <h2>手舉高時，肩膀會痠</h2>
+        <dl>
+          <div><dt>適合來的情況</dt><dd>手臂抬高、往後伸時覺得卡住或痠痛，或提重物、運動後肩膀一直不舒服，想知道怎麼調整動作。</dd></div>
+          <div><dt>第一次會做什麼</dt><dd>請你抬手、轉動手臂，看看哪個角度會不舒服，並了解你的工作與運動習慣，再一起訂出接下來的練習。</dd></div>
+          <div><dt>時間與費用</dt><dd><p><span>初次評估</span> <b>60 分鐘</b> <b>1,500 元</b></p><p><span>之後每次</span> <b>40 分鐘</b> <b>1,200 元</b></p></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="part" id="waist">
+      <div class="part-side">
+        <svg class="mini" viewBox="0 0 400 820" aria-hidden="true"><use href="#body"/><circle class="mark" cx="198" cy="338" r="28"/></svg>
+        <p class="part-char" aria-hidden="true">腰</p>
+      </div>
+      <div class="part-body">
+        <h2>久坐之後，腰很痠</h2>
+        <dl>
+          <div><dt>適合來的情況</dt><dd>坐久了或站久了腰會痠，彎腰搬東西、起身時覺得不順，或想學習怎麼用更省力的方式活動。</dd></div>
+          <div><dt>第一次會做什麼</dt><dd>先確認有沒有需要先轉介給醫師的情況，再檢查彎腰、後仰與髖部的活動，並教你保護腰部的日常動作。</dd></div>
+          <div><dt>時間與費用</dt><dd><p><span>初次評估</span> <b>60 分鐘</b> <b>1,600 元</b></p><p><span>之後每次</span> <b>50 分鐘</b> <b>1,300 元</b></p></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="part" id="knee">
+      <div class="part-side">
+        <svg class="mini" viewBox="0 0 400 820" aria-hidden="true"><use href="#body"/><circle class="mark" cx="206" cy="578" r="28"/></svg>
+        <p class="part-char" aria-hidden="true">膝</p>
+      </div>
+      <div class="part-body">
+        <h2>上下樓梯，膝蓋不舒服</h2>
+        <dl>
+          <div><dt>適合來的情況</dt><dd>爬樓梯、蹲下或久站後膝蓋不舒服，想開始運動或跑步，又擔心膝蓋負擔太大的人。</dd></div>
+          <div><dt>第一次會做什麼</dt><dd>觀察你站立、蹲下和走路的樣子，檢查膝蓋與大腿的力量，接著安排適合你程度的肌力練習。</dd></div>
+          <div><dt>時間與費用</dt><dd><p><span>初次評估</span> <b>60 分鐘</b> <b>1,500 元</b></p><p><span>之後每次</span> <b>40 分鐘</b> <b>1,200 元</b></p></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="part" id="ankle">
+      <div class="part-side">
+        <svg class="mini" viewBox="0 0 400 820" aria-hidden="true"><use href="#body"/><circle class="mark" cx="203" cy="745" r="28"/></svg>
+        <p class="part-char" aria-hidden="true">踝</p>
+      </div>
+      <div class="part-body">
+        <h2>扭傷之後，腳踝沒把握</h2>
+        <dl>
+          <div><dt>適合來的情況</dt><dd>腳踝扭傷後，經醫師檢查沒有需要處理的骨折，但走路或運動時仍覺得不穩、不敢用力的人。</dd></div>
+          <div><dt>第一次會做什麼</dt><dd>了解受傷經過，檢查腳踝活動與單腳站立的穩定度，並說明回到日常活動與運動的循序步驟。</dd></div>
+          <div><dt>時間與費用</dt><dd><p><span>初次評估</span> <b>60 分鐘</b> <b>1,500 元</b></p><p><span>之後每次</span> <b>40 分鐘</b> <b>1,200 元</b></p></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ========== 運動課表 ==========
+         【修改】一行 <li> 是一堂課。圓圈裡的字是這堂課練習的部位，可以放一到三個 -->
+    <section class="classes" id="classes">
+      <h2>小班運動課表</h2>
+      <p class="intro">每班最多 6 人，上課前請先完成一次初次評估，治療師才能依你的狀況調整動作。</p>
+      <ul class="class-list">
+        <li><b>週一 19:30</b> <span class="name">頸肩伸展小班</span> <span class="parts"><i>頸</i><i>肩</i></span> <span>每堂 <b>350 元</b></span></li>
+        <li><b>週二 10:00</b> <span class="name">腰與核心穩定</span> <span class="parts"><i>腰</i></span> <span>每堂 <b>350 元</b></span></li>
+        <li><b>週三 19:30</b> <span class="name">下肢肌力入門</span> <span class="parts"><i>膝</i><i>踝</i></span> <span>每堂 <b>350 元</b></span></li>
+        <li><b>週四 10:00</b> <span class="name">肩膀活動度練習</span> <span class="parts"><i>肩</i></span> <span>每堂 <b>350 元</b></span></li>
+        <li><b>週五 19:30</b> <span class="name">久坐族全身放鬆</span> <span class="parts"><i>頸</i><i>腰</i></span> <span>每堂 <b>350 元</b></span></li>
+        <li><b>週六 09:30</b> <span class="name">跑步前後的腳與膝</span> <span class="parts"><i>膝</i><i>踝</i></span> <span>每堂 <b>350 元</b></span></li>
+      </ul>
+    </section>
+
+    <!-- ========== 治療師 ========== -->
+    <section class="therapist" id="therapist">
+      <!-- 【修改】治療師照片：用同檔名覆蓋 images/therapist.jpg，建議 800×1000 -->
+      <img src="images/therapist.jpg" alt="物理治療師林子晴" width="800" height="1000" loading="lazy">
+      <div class="therapist-text">
+        <!-- 【修改】治療師姓名、資歷與想法。不要寫真實的學校或醫院名稱 -->
+        <h2>治療師林子晴</h2>
+        <p>領有物理治療師證照，從事臨床工作十二年，平常接觸最多的是上班族、運動愛好者和長輩。</p>
+        <p>每次見面前會先聽你說，再動手檢查。解釋會盡量用一般人聽得懂的話，每個動作也會說明為什麼要做。</p>
+        <ul>
+          <li>不保證效果，每個人的情況和恢復速度都不同。</li>
+          <li>需要時會建議你先回醫院或診所，讓醫師評估。</li>
+          <li>不勉強、不推銷課程，覺得不適合可以隨時說。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== 預約與交通 ========== -->
+    <section class="visit" id="visit">
+      <h2>預約與交通</h2>
+      <div class="visit-grid">
+        <div class="hours">
+          <!-- 【修改】營業時間 -->
+          <h3>看診時間</h3>
+          <p><b>週一到週五</b> 09:00–12:00、14:00–21:00</p>
+          <p><b>週六</b> 09:00–17:00</p>
+          <p><b>週日</b> 公休</p>
+        </div>
+        <div class="contact">
+          <!-- 【修改】電話（共 3 處，這是第 2、3 處）：tel: 後面和顯示的號碼都要改 -->
+          <a class="phone" href="tel:0200000000">02-0000-0000</a>
+          <!-- 【修改】地址（共 2 處，這是第 2 處）和交通方式 -->
+          <p>台北市動起路 88 號 2 樓。捷運站步行約 5 分鐘，大樓有電梯，附近有收費停車場。</p>
+          <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
+        </div>
+      </div>
+      <p class="notice">如果突然劇烈疼痛、手腳麻木無力，或受傷後無法踩地，請先到急診就醫，緊急狀況請撥 119。</p>
+    </section>
+  </main>
+
+  <!-- ========== 頁尾 ========== -->
+  <footer class="footer">
+    <!-- 【修改】店名（共 4 處，這是第 4 處） -->
+    <p>動起來物理治療所</p>
+  </footer>
+
+</body>
+</html>

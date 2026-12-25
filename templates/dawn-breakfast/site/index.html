@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<!--
+  怎麼改這個網頁
+  1. 用文字編輯器打開這個檔案，搜尋「【修改】」，逐一換成你的內容。
+  2. 照片放在 images 資料夾，用相同檔名覆蓋就會換掉。
+  3. 顏色在 css/style.css 最上面。
+  4. 不需要的區塊，從 <section> 刪到對應的 </section>。
+-->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- 【修改】店名（共 4 處，這是第 1 處）：顯示在瀏覽器分頁和搜尋結果 -->
+  <title>晨光早餐店</title>
+
+  <!-- 【修改】店名（共 4 處，這是第 2 處）和一句話介紹：顯示在搜尋結果 -->
+  <meta name="description" content="晨光早餐店賣蛋餅、吐司漢堡、鐵板麵和手搖現做飲料，天還沒亮就開門。">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========== 店名與主圖 ========== -->
+  <header class="slip">
+
+    <div class="title-row">
+      <!-- 【修改】店名（共 4 處，這是第 3 處）：2 到 8 個字都可以 -->
+      <h1>晨光早餐店</h1>
+
+      <!-- 右上角的荷包蛋是 CSS 畫的，不用換 -->
+      <div class="egg" aria-hidden="true"><i></i></div>
+    </div>
+
+    <p class="lead">
+      <!-- 【修改】賣什麼：一句話，20 個字以內 -->
+      <span>蛋餅、吐司漢堡、<br>鐵板麵，現點現煎</span>
+      <!-- 【修改】營業時間（共 2 處，這是第 1 處）：要和下面「營業時間」區塊的開門、收攤時間一致 -->
+      <b>05:30–11:30</b>
+    </p>
+
+    <!-- 【修改】主圖：用同檔名覆蓋 images/hero.jpg，建議 1600×900；alt 寫照片內容 -->
+    <img class="hero-photo" src="images/hero.jpg" alt="早餐店的鐵板煎台" width="1600" height="900">
+
+    <!-- 【修改】地址（共 2 處，這是第 1 處） -->
+    <p class="field"><b>地址</b>台中市晨光路 8 號</p>
+
+    <!-- 【修改】電話（共 3 處，這是第 1 處）：改 tel: 後面的號碼 -->
+    <a class="button" href="tel:0400000000">打電話先點餐</a>
+  </header>
+
+  <main>
+
+    <!-- ========== 點菜單 ========== -->
+    <section class="order" id="menu">
+      <h2>點菜單</h2>
+      <!-- 【修改】說明文字：告訴客人怎麼點餐，沒有就刪掉這一行 -->
+      <p class="order-note">看好想吃的，直接告訴老闆；電話預訂的朋友，到店就能拿。</p>
+
+      <!-- 【修改】菜單：一行 <li> 是一道餐點，格式是「品名、價格、空白數量格」。
+           加菜就複製一行，不賣就刪掉一行；整類不要就刪掉一整個 <div class="group"> -->
+      <div class="sheet">
+        <div class="group">
+          <h3>蛋餅</h3>
+          <ul>
+            <li class="head"><span>品名</span><b>價格</b><i>數量</i></li>
+            <li><span>原味蛋餅</span><b>30 元</b><i></i></li>
+            <li><span>起司蛋餅</span><b>40 元</b><i></i></li>
+            <li><span>火腿蛋餅</span><b>40 元</b><i></i></li>
+            <li><span>玉米蛋餅</span><b>40 元</b><i></i></li>
+            <li><span>培根蛋餅</span><b>45 元</b><i></i></li>
+            <li><span>鮪魚蛋餅</span><b>45 元</b><i></i></li>
+            <li><span>蘿蔔糕加蛋</span><b>40 元</b><i></i></li>
+          </ul>
+        </div>
+
+        <div class="group">
+          <h3>吐司漢堡</h3>
+          <ul>
+            <li class="head"><span>品名</span><b>價格</b><i>數量</i></li>
+            <li><span>火腿蛋吐司</span><b>40 元</b><i></i></li>
+            <li><span>培根蛋吐司</span><b>45 元</b><i></i></li>
+            <li><span>豬排蛋吐司</span><b>55 元</b><i></i></li>
+            <li><span>花生厚片</span><b>30 元</b><i></i></li>
+            <li><span>薯餅蛋漢堡</span><b>50 元</b><i></i></li>
+            <li><span>雞腿排漢堡</span><b>70 元</b><i></i></li>
+            <li><span>總匯三明治</span><b>60 元</b><i></i></li>
+          </ul>
+        </div>
+
+        <div class="group">
+          <h3>鐵板麵</h3>
+          <ul>
+            <li class="head"><span>品名</span><b>價格</b><i>數量</i></li>
+            <li><span>黑胡椒鐵板麵</span><b>55 元</b><i></i></li>
+            <li><span>蘑菇鐵板麵</span><b>55 元</b><i></i></li>
+            <li><span>番茄肉醬麵</span><b>55 元</b><i></i></li>
+            <li><span>豬排鐵板麵</span><b>75 元</b><i></i></li>
+            <li><span>加蛋</span><b>10 元</b><i></i></li>
+            <li><span>加起司</span><b>10 元</b><i></i></li>
+          </ul>
+        </div>
+
+        <div class="group">
+          <h3>飲料</h3>
+          <ul>
+            <li class="head"><span>品名</span><b>價格</b><i>數量</i></li>
+            <li><span>古早味紅茶</span><b>20 元</b><i></i></li>
+            <li><span>豆漿（冷熱）</span><b>20 元</b><i></i></li>
+            <li><span>奶茶</span><b>30 元</b><i></i></li>
+            <li><span>鮮奶茶</span><b>40 元</b><i></i></li>
+            <li><span>冰美式咖啡</span><b>35 元</b><i></i></li>
+            <li><span>柳橙汁</span><b>45 元</b><i></i></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 【修改】菜單備註：沒有就刪掉這一行 -->
+      <p class="note">內用外帶同價。餐點可以不加蔥、不加辣，點餐時告訴我們就好。</p>
+    </section>
+
+    <!-- ========== 營業時間與套餐 ========== -->
+    <section class="open" id="hours">
+      <h2 class="hours-title">早起的人，這裡先亮燈</h2>
+
+      <!-- 【修改】營業時間（共 2 處，這是第 2 處）：兩個大數字，開門和收攤時間都在這裡改 -->
+      <div class="clock">
+        <p class="time"><b>05:30</b><span>開門</span></p>
+        <p class="time"><b>11:30</b><span>收攤</span></p>
+      </div>
+
+      <!-- 【修改】公休與提醒 -->
+      <p class="days">週一到週六營業，週日公休。餐點賣完就提早收攤，想吃的朋友記得早點來。</p>
+
+      <figure class="set">
+        <!-- 【修改】招牌套餐照片：用同檔名覆蓋 images/set.jpg，建議 800×800 -->
+        <img src="images/set.jpg" alt="招牌套餐" width="800" height="800" loading="lazy">
+        <!-- 【修改】招牌套餐的名稱、內容和價格 -->
+        <figcaption>
+          <b>招牌套餐 65 元</b>
+          <span>蛋餅、薯餅和一杯古早味紅茶，上班前拿了就走。</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- ========== 地址與電話 ========== -->
+    <section class="where" id="address">
+      <div class="where-info">
+        <!-- 【修改】地址（共 2 處，這是第 2 處） -->
+        <h2 class="place">台中市晨光路 8 號</h2>
+
+        <!-- 【修改】交通方式：停車或附近明顯的地標 -->
+        <p class="way">在晨光路和市場街口，看到橘色遮陽棚就是。店門口可以停機車。</p>
+
+        <!-- 【修改】Google 地圖連結：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
+        <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
+      </div>
+
+      <!-- 【修改】電話（共 3 處，這是第 2、3 處）：tel: 後面和顯示的號碼都要改 -->
+      <a class="phone" href="tel:0400000000">04-0000-0000</a>
+    </section>
+  </main>
+
+  <!-- ========== 頁尾 ========== -->
+  <footer class="footer">
+    <!-- 【修改】店名（共 4 處，這是第 4 處） -->
+    <p>晨光早餐店</p>
+  </footer>
+
+</body>
+</html>

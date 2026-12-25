@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<!--
+  怎麼改這個網頁
+  1. 用文字編輯器打開這個檔案，搜尋「【修改】」，逐一換成你的內容。
+  2. 照片放在 images 資料夾，用相同檔名覆蓋就會換掉。
+  3. 顏色在 css/style.css 最上面，左邊燈柱的紅白藍也在那裡。
+  4. 不需要的區塊，從 <section> 刪到對應的 </section>。
+-->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- 【修改】店名（共 4 處，這是第 1 處）：顯示在瀏覽器分頁和搜尋結果 -->
+  <title>老派理髮廳</title>
+
+  <!-- 【修改】店名（共 4 處，這是第 2 處）和一句話介紹：顯示在搜尋結果 -->
+  <meta name="description" content="老派理髮廳提供剪髮、修容、染黑和洗頭，現場排隊、不接受預約，週二到週日營業。">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- 左邊的燈柱：固定在畫面左側，不需要修改 -->
+  <div class="pole" aria-hidden="true"></div>
+
+  <div class="page">
+
+    <!-- ========== 店名與服務 ========== -->
+    <header class="hero">
+      <nav class="nav" aria-label="主選單">
+        <a href="#price">價格</a>
+        <a href="#masters">師傅</a>
+        <a href="#queue">排隊</a>
+        <a href="#address">地址</a>
+      </nav>
+
+      <!-- 【修改】店名（共 4 處，這是第 3 處）：2 到 8 個字都可以 -->
+      <h1>老派理髮廳</h1>
+
+      <!-- 【修改】賣什麼：幾個服務項目，一句話 -->
+      <p class="lead"><span>剪髮、修容、染黑、洗頭。</span> <span>現場排隊，不用預約。</span></p>
+
+      <div class="actions">
+        <!-- 【修改】電話（共 3 處，這是第 1 處）：改 tel: 後面的號碼 -->
+        <a class="button" href="tel:0400000000">打電話問排隊</a>
+
+        <!-- 【修改】Google 地圖連結：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
+        <a class="button alt" href="https://www.google.com/maps" target="_blank" rel="noopener">看地圖</a>
+      </div>
+    </header>
+
+    <main>
+
+      <!-- ========== 店內照片 ========== -->
+      <section class="shop">
+        <!-- 【修改】店內照片：用同檔名覆蓋 images/chair.jpg，建議 1200×800 -->
+        <img src="images/chair.jpg" alt="店內的理髮椅和鏡子" width="1200" height="800">
+
+        <!-- 【修改】營業時間：一句話，標示在照片旁邊 -->
+        <p class="hours-tag">週二到週日<br>10:00–20:00<br>週一公休</p>
+      </section>
+
+      <!-- ========== 服務與價格 ========== -->
+      <section class="price" id="price">
+        <h2>服務與價格</h2>
+
+        <!-- 【修改】服務：一個 <li> 是一項，h3 是名稱，p 是一句說明，b 是價格。
+             多一項就複製一個 <li>，不做的就刪掉 -->
+        <ul class="service">
+          <li>
+            <h3>剪髮</h3>
+            <p>含洗頭、吹整，不另外收費。</p>
+            <b>350 元</b>
+          </li>
+          <li>
+            <h3>修容</h3>
+            <p>熱毛巾、刮鬍、修整鬢角。</p>
+            <b>250 元</b>
+          </li>
+          <li>
+            <h3>染黑</h3>
+            <p>蓋白髮、染回自然黑色，含洗頭。</p>
+            <b>700 元</b>
+          </li>
+          <li>
+            <h3>洗頭</h3>
+            <p>洗頭和簡單吹乾。</p>
+            <b>120 元</b>
+          </li>
+        </ul>
+
+        <!-- 【修改】價格備註：沒有就刪掉這一行 -->
+        <p class="note">國中以下剪髮 300 元。頭髮特別長或需要加時間的，師傅會先告訴你再動手。</p>
+      </section>
+
+      <!-- ========== 師傅輪值 ========== -->
+      <section class="masters" id="masters">
+        <h2>師傅輪值</h2>
+
+        <!-- 【修改】輪值表：一個 <li> 是一天，師傅姓名用 <span> 分開。
+             公休日在 <li> 加上 class="closed"，營業日不用加 -->
+        <ul class="week">
+          <li class="closed"><b>週一</b> <span>公休</span></li>
+          <li><b>週二</b> <span>陳師傅</span> <span>黃師傅</span></li>
+          <li><b>週三</b> <span>陳師傅</span> <span>林師傅</span></li>
+          <li><b>週四</b> <span>黃師傅</span> <span>林師傅</span></li>
+          <li><b>週五</b> <span>陳師傅</span> <span>黃師傅</span> <span>林師傅</span></li>
+          <li><b>週六</b> <span>陳師傅</span> <span>黃師傅</span> <span>林師傅</span></li>
+          <li><b>週日</b> <span>陳師傅</span> <span>林師傅</span></li>
+        </ul>
+      </section>
+
+      <!-- ========== 排隊規則 ========== -->
+      <section class="queue" id="queue">
+        <div class="queue-text">
+          <h2>現場排隊，不接受預約</h2>
+
+          <!-- 【修改】排隊規則：一個 <li> 是一條，寫短一點 -->
+          <ul class="rules">
+            <li>進門先抽號碼牌，叫到號碼再入座。</li>
+            <li>電話和網路都不接受預約，但可以來電問現在排到幾號。</li>
+            <li>最後一個號碼牌在 19:30 發出，發完就不再收。</li>
+            <li>叫號時沒有回應會跳到下一位，回來可以重抽。</li>
+          </ul>
+        </div>
+
+        <!-- 【修改】工具照片：用同檔名覆蓋 images/tools.jpg，建議 800×600 -->
+        <img src="images/tools.jpg" alt="剪刀、梳子和剃刀" width="800" height="600" loading="lazy">
+      </section>
+
+      <!-- ========== 地址與電話 ========== -->
+      <section class="address" id="address">
+        <!-- 【修改】地址：縣市路名放上面，門牌號碼放下面 -->
+        <h2>
+          <span>台中市中正路</span>
+          <b>27 號</b>
+        </h2>
+
+        <div class="contact">
+          <!-- 【修改】電話（共 3 處，這是第 2、3 處）：tel: 後面和顯示的號碼都要改 -->
+          <a class="phone" href="tel:0400000000">04-0000-0000</a>
+
+          <!-- 【修改】交通方式：停車或附近明顯的地標 -->
+          <p>門口有紅白藍旋轉燈柱就是我們。附近有收費停車場，機車可停騎樓外側。</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- ========== 頁尾 ========== -->
+    <footer class="footer">
+      <!-- 【修改】店名（共 4 處，這是第 4 處） -->
+      <p>老派理髮廳</p>
+    </footer>
+
+  </div>
+</body>
+</html>

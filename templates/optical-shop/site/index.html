@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<!--
+  怎麼改這個網頁
+  1. 用文字編輯器打開這個檔案，搜尋「【修改】」，逐一換成你的內容。
+  2. 照片放在 images 資料夾，用相同檔名覆蓋就會換掉。
+  3. 顏色在 css/style.css 最上面。
+  4. 不需要的區塊，從 <section> 刪到對應的 </section>。
+-->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- 【修改】店名（共 4 處，這是第 1 處）：顯示在瀏覽器分頁和搜尋結果 -->
+  <title>看清楚眼鏡行</title>
+
+  <!-- 【修改】店名（共 4 處，這是第 2 處）和一句話介紹：顯示在搜尋結果 -->
+  <meta name="description" content="看清楚眼鏡行提供電腦驗光、配鏡、隱形眼鏡和眼鏡維修，每天營業到晚上八點。">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========== 視力表首屏 ========== -->
+  <header class="hero">
+
+    <!-- 【修改】視力表：由上到下字越來越小，右邊的 0.1 到 1.0 是自動加的。
+         第 1 到 3 行合起來是店名，最好是 1 個字、2 個字、3 個字（共 6 個字）；
+         店名字數不同時，照字數分成三行也可以，第一行放最少的字。
+         第 4 行寫服務，第 5 行寫更多服務，第 6 行寫地址，第 7 行寫營業時間與電話。 -->
+    <div class="chart">
+      <!-- 【修改】店名（共 4 處，這是第 3 處） -->
+      <h1><span>看</span><span>清楚</span><span>眼鏡行</span></h1>
+      <p>驗光　配鏡　隱形眼鏡</p>
+      <p>兒童配鏡　老花　濾藍光鏡片　眼鏡維修</p>
+      <!-- 【修改】地址（共 2 處，這是第 1 處） -->
+      <p>高雄市看清路 66 號</p>
+      <p>每天 10:00–20:00　07-000-0000</p>
+    </div>
+
+    <nav class="actions" aria-label="聯絡與選單">
+      <!-- 【修改】電話（共 4 處，這是第 1、2 處）：tel: 後面和顯示的號碼都要改 -->
+      <a class="button" href="tel:070000000">打電話預約驗光 07-000-0000</a>
+      <a href="#frames">鏡框</a>
+      <a href="#lenses">鏡片價格</a>
+      <a href="#process">驗光流程</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ========== 鏡框 ========== -->
+    <section class="frames" id="frames">
+      <h2>鏡框</h2>
+
+      <!-- 【修改】鏡框牆照片：用同檔名覆蓋 images/frames.jpg，建議 1600×900 -->
+      <img class="wall" src="images/frames.jpg" alt="牆上陳列的鏡框" width="1600" height="900" loading="lazy">
+
+      <!-- 【修改】三款推薦鏡框：照片 images/frame-1.jpg 到 frame-3.jpg，建議 800×600。
+           不需要就刪掉整個 <li>，或複製增加 -->
+      <ul class="frame-list">
+        <li>
+          <img src="images/frame-1.jpg" alt="黑色圓框" width="800" height="600" loading="lazy">
+          <h3>黑色圓框</h3>
+          <p>醋酸纖維材質，鏡框 1,800 元起。</p>
+        </li>
+        <li>
+          <img src="images/frame-2.jpg" alt="細金屬方框" width="800" height="600" loading="lazy">
+          <h3>細金屬方框</h3>
+          <p>鈦金屬鏡架，重量輕，2,800 元起。</p>
+        </li>
+        <li>
+          <img src="images/frame-3.jpg" alt="透明茶色半框" width="800" height="600" loading="lazy">
+          <h3>透明茶色半框</h3>
+          <p>日本進口板材，3,600 元起。</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ========== 鏡片種類與價格 ========== -->
+    <section class="lenses" id="lenses">
+      <h2>鏡片種類與價格</h2>
+
+      <!-- 【修改】鏡片價目：一個 <li> 是一種鏡片，價格是一副（兩片）的價錢。
+           字會由上到下越來越小，像視力表；最常賣的放最上面 -->
+      <ul class="lens-list">
+        <li><b>基本單焦鏡片</b><span>日常近視、遠視、散光。</span><em>1,200 元起</em></li>
+        <li><b>薄型高折射鏡片</b><span>度數較深時，鏡片邊緣比較薄。</span><em>2,800 元起</em></li>
+        <li><b>濾藍光鏡片</b><span>常看電腦和手機的人可以選。</span><em>3,200 元起</em></li>
+        <li><b>變色鏡片</b><span>室外會自動變深，回到室內恢復透明。</span><em>4,500 元起</em></li>
+        <li><b>漸進多焦點鏡片</b><span>遠、中、近距離同一副眼鏡，需要適應期。</span><em>8,000 元起</em></li>
+        <li><b>兒童鏡片</b><span>耐撞材質，附一年內免費調整鏡架。</span><em>1,800 元起</em></li>
+      </ul>
+      <!-- 【修改】價格備註：沒有就刪掉這一行 -->
+      <p>實際價格依度數與鏡框而定，驗光後會先報價，同意再製作。</p>
+    </section>
+
+    <!-- ========== 驗光流程與時間 ========== -->
+    <section class="process" id="process">
+      <h2>驗光流程與時間</h2>
+
+      <!-- 【修改】兩個鏡框裡的字：左邊寫驗光要多久，右邊寫配鏡要多久 -->
+      <div class="glasses">
+        <p><b>25 分鐘</b><span>驗光與試戴</span></p>
+        <p><b>15 分鐘</b><span>挑鏡框與報價</span></p>
+      </div>
+
+      <!-- 【修改】驗光流程：左邊是花的時間，右邊是做什麼。一個 <li> 是一個步驟 -->
+      <ol class="steps">
+        <li><b>5 分鐘</b><span>先聊聊平常的用眼習慣，是否頭痛、眼睛痠，以及目前戴的眼鏡。</span></li>
+        <li><b>5 分鐘</b><span>電腦驗光，量出大致的度數和角膜弧度。</span></li>
+        <li><b>15 分鐘</b><span>驗光師用試戴鏡片，一邊問你「這樣比較清楚，還是那樣？」調整出最舒服的度數。</span></li>
+        <li><b>10 分鐘</b><span>挑選鏡框，量瞳距與鏡片中心，確認鏡片種類和價格。</span></li>
+        <li><b>約 40 分鐘</b><span>一般度數可以現場等候取件；特殊鏡片約 5 到 7 天，到店前會先通知。</span></li>
+      </ol>
+      <p>驗光不需要預約也可以，但假日人多，預約可以少等一點。</p>
+    </section>
+
+    <!-- ========== 營業時間與地址 ========== -->
+    <section class="visit">
+      <div class="visit-info">
+        <h2>來店</h2>
+        <!-- 【修改】營業時間、地址（共 2 處，這是第 2 處） -->
+        <p class="address">高雄市看清路 66 號</p>
+        <p>每天 10:00–20:00，農曆除夕到初二休息。</p>
+        <p>店門口可以停機車，汽車請停巷口的收費停車場。</p>
+      </div>
+
+      <div class="contact">
+        <!-- 【修改】電話（共 4 處，這是第 3、4 處）：tel: 後面和顯示的號碼都要改 -->
+        <a class="phone" href="tel:070000000">07-000-0000</a>
+
+        <!-- 【修改】Google 地圖連結：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
+        <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== 頁尾 ========== -->
+  <footer class="footer">
+    <!-- 【修改】店名（共 4 處，這是第 4 處） -->
+    <p>看清楚眼鏡行</p>
+  </footer>
+
+</body>
+</html>

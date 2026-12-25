@@ -5,6 +5,7 @@ import path from 'node:path';
 export const validData = Object.freeze({
   name: '測試小館',
   summary: '測試用的一頁式模板。',
+  category: '餐飲小吃',
   industry: '餐廳／小店家',
   sections: ['主圖', '菜單'],
   publishedAt: '2027-01-15',

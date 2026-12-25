@@ -1,0 +1,17 @@
+{
+  "name": "金旺來餅舖",
+  "summary": "給鳳梨酥與伴手禮餅店的一頁式網站，禮盒大小、價格、保存期限和宅配方式一次看清楚。",
+  "category": "烘焙與農產",
+  "industry": "伴手禮餅店",
+  "sections": ["店名與禮盒", "禮盒規格與價格", "成分與過敏原", "宅配與大量訂購", "店面與電話"],
+  "publishedAt": "2026-12-25",
+  "assets": [
+    {
+      "files": ["images/cake.jpg", "images/box.jpg"],
+      "type": "image",
+      "author": "版模",
+      "source": "self",
+      "license": "CC0-1.0"
+    }
+  ]
+}

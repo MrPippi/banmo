@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<!--
+  怎麼改這個網頁
+  1. 用文字編輯器打開這個檔案，搜尋「【修改】」，逐一換成你的內容。
+  2. 照片放在 images 資料夾，用相同檔名覆蓋就會換掉。
+  3. 顏色在 css/style.css 最上面。
+  4. 不需要的區塊，從 <section> 刪到對應的 </section>。
+-->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- 【修改】店名（共 4 處，這是第 1 處）：顯示在瀏覽器分頁和搜尋結果 -->
+  <title>慢讀書店</title>
+
+  <!-- 【修改】店名（共 4 處，這是第 2 處）和一句話介紹：顯示在搜尋結果 -->
+  <meta name="description" content="慢讀書店是一間獨立書店，賣文學、生活與繪本，每月有讀書會和小型講座。">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========== 書背首屏 ========== -->
+  <header class="hero">
+    <div class="intro">
+      <!-- 【修改】賣什麼：一句話，25 個字以內 -->
+      <p class="lead">文學、生活與繪本，一間可以坐下來慢慢翻的書店。</p>
+      <div class="actions">
+        <!-- 【修改】LINE 連結：換成你的 LINE 官方帳號網址 -->
+        <a class="button" href="https://line.me" target="_blank" rel="noopener">LINE 詢問書籍</a>
+        <!-- 【修改】Google 地圖連結：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
+        <a class="button alt" href="https://www.google.com/maps" target="_blank" rel="noopener">Google 地圖</a>
+      </div>
+    </div>
+
+    <!-- 【修改】書背：第一本是店名（最厚的那本），後面四本是連結。
+         空白的書背只是裝飾，可以自由增減；店名請照字數改 css/style.css 最上面的「店名字數」 -->
+    <div class="shelf">
+      <!-- 【修改】店名（共 4 處，這是第 3 處）：2 到 8 個字都可以 -->
+      <h1 class="spine name">慢讀書店</h1>
+      <span class="spine blank" aria-hidden="true"></span>
+      <a class="spine" href="#picks">本月選書</a>
+      <span class="spine blank" aria-hidden="true"></span>
+      <span class="spine blank" aria-hidden="true"></span>
+      <a class="spine" href="#events">活動</a>
+      <span class="spine blank" aria-hidden="true"></span>
+      <a class="spine" href="#hours">營業時間</a>
+      <span class="spine blank" aria-hidden="true"></span>
+      <span class="spine blank" aria-hidden="true"></span>
+      <a class="spine" href="#address">地址</a>
+      <span class="spine blank" aria-hidden="true"></span>
+      <span class="spine blank" aria-hidden="true"></span>
+      <span class="spine blank" aria-hidden="true"></span>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ========== 本月選書 ========== -->
+    <section class="picks" id="picks">
+      <div class="picks-head">
+        <h2>本月選書</h2>
+        <!-- 【修改】店員的一段話：說說為什麼選這三本，約 80 到 120 字 -->
+        <p class="note">這個月雨水多，我們挑了三本適合窩在椅子上讀的書：一本寫信，一本寫河，一本寫迷路。都不厚，一個下午可以讀完，也值得放在床邊慢慢重讀。——店員 小禾</p>
+      </div>
+
+      <!-- 【修改】三本選書：封面是用 CSS 畫的，書名、作者和一句介紹直接改文字就好。
+           以下書名和作者都是虛構的 -->
+      <ul class="books">
+        <li>
+          <div class="cover c1" aria-hidden="true"><b>雨季的<br>第十一封信</b><i>陳予安</i></div>
+          <h3>雨季的第十一封信</h3>
+          <p>陳予安｜散文集。一位郵局退休員工整理未寄出的信件，語氣輕，後勁很長。</p>
+          <p class="price">320 元</p>
+        </li>
+        <li>
+          <div class="cover c2" aria-hidden="true"><b>河岸的燈</b><i>周書妍</i></div>
+          <h3>河岸的燈</h3>
+          <p>周書妍｜長篇小說。沿著一條河寫三代人的生活，適合晚上一章一章讀。</p>
+          <p class="price">380 元</p>
+        </li>
+        <li>
+          <div class="cover c3" aria-hidden="true"><b>沒有地圖的城市</b><i>許明哲</i></div>
+          <h3>沒有地圖的城市</h3>
+          <p>許明哲｜旅行隨筆。作者故意不看導航走了十座城市，寫下迷路後遇見的人。</p>
+          <p class="price">350 元</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ========== 店內照片 ========== -->
+    <section class="inside">
+      <!-- 【修改】店內照片：用同檔名覆蓋 images/inside.jpg，建議 1600×900 -->
+      <img src="images/inside.jpg" alt="書店內部一排排書架" width="1600" height="900" loading="lazy">
+      <!-- 【修改】店的介紹：兩三句話 -->
+      <p>書店有三面牆的書，中間放著一張長桌。買不買都可以坐，翻書前請先洗手，咖啡和書請分開放。</p>
+    </section>
+
+    <!-- ========== 活動時間表 ========== -->
+    <section class="events" id="events">
+      <h2>活動時間表</h2>
+
+      <!-- 【修改】活動：一個 <li> 是一本平放的書（一場活動），複製就能增加，不辦的就刪掉；日期寫「每月第幾個週幾」就不會過期 -->
+      <ul class="event-list">
+        <li>
+          <b class="date">每月第二個<small>週日</small></b>
+          <div>
+            <h3>週日讀書會：《河岸的燈》</h3>
+            <p>14:00–16:00｜先讀完前三章再來，我們一起聊。名額 12 人，費用 150 元含飲料。</p>
+          </div>
+        </li>
+        <li>
+          <b class="date">每月第三個<small>週日</small></b>
+          <div>
+            <h3>親子繪本時間</h3>
+            <p>10:30–11:30｜適合 4 到 7 歲，大人可以陪同。免費參加，請先用 LINE 報名。</p>
+          </div>
+        </li>
+        <li>
+          <b class="date">每月第四個<small>週六</small></b>
+          <div>
+            <h3>小型講座：怎麼寫一封好信</h3>
+            <p>19:30–21:00｜邀請作者陳予安分享寫信習慣，現場可以買書和簽名。費用 200 元。</p>
+          </div>
+        </li>
+        <li>
+          <b class="date">每月最後一個<small>週六</small></b>
+          <div>
+            <h3>安靜閱讀夜</h3>
+            <p>19:00–21:30｜全場不說話，只翻書。自備一本書或在店裡挑一本，入場費 100 元含茶。</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ========== 營業時間 ========== -->
+    <section class="hours" id="hours">
+      <!-- 【修改】閱讀角照片：用同檔名覆蓋 images/reading.jpg，建議 800×600 -->
+      <img src="images/reading.jpg" alt="窗邊的閱讀座位" width="800" height="600" loading="lazy">
+
+      <div class="hours-box">
+        <h2>營業時間</h2>
+        <!-- 【修改】營業時間：公休日在 <li> 加上 class="closed"，營業日不用加 -->
+        <ul class="week">
+          <li class="closed"><b>週一</b> <span>公休</span></li>
+          <li><b>週二</b> <span>12:00–20:00</span></li>
+          <li><b>週三</b> <span>12:00–20:00</span></li>
+          <li><b>週四</b> <span>12:00–20:00</span></li>
+          <li><b>週五</b> <span>12:00–21:00</span></li>
+          <li><b>週六</b> <span>10:00–21:00</span></li>
+          <li><b>週日</b> <span>10:00–18:00</span></li>
+        </ul>
+        <!-- 【修改】備註：沒有就刪掉這一行 -->
+        <p>國定假日照常營業，活動日營業到活動結束。</p>
+      </div>
+    </section>
+
+    <!-- ========== 地址與聯絡 ========== -->
+    <section class="address" id="address">
+      <h2>來書店走走</h2>
+      <!-- 【修改】地址：縣市、路名、門牌號碼 -->
+      <p class="where">台中市讀冊街 28 號 1 樓</p>
+      <!-- 【修改】電話（共 2 處，這是第 1、2 處）：tel: 後面和顯示的號碼都要改 -->
+      <a class="phone" href="tel:0400000000">04-0000-0000</a>
+      <!-- 【修改】交通方式：停車或附近明顯的地標 -->
+      <p>從讀冊街口的郵局往前走三十步，藍色的門就是。門口可以停腳踏車，汽車請停巷口的停車場。</p>
+    </section>
+  </main>
+
+  <!-- ========== 頁尾 ========== -->
+  <footer class="footer">
+    <!-- 【修改】店名（共 4 處，這是第 4 處） -->
+    <p>慢讀書店</p>
+  </footer>
+
+</body>
+</html>

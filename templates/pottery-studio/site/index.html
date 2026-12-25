@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<!--
+  怎麼改這個網頁
+  1. 用文字編輯器打開這個檔案，搜尋「【修改】」，逐一換成你的內容。
+  2. 照片放在 images 資料夾，用相同檔名覆蓋就會換掉。
+  3. 顏色在 css/style.css 最上面。
+  4. 不需要的區塊，從 <section> 刪到對應的 </section>。
+-->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- 【修改】店名（共 4 處，這是第 1 處）：顯示在瀏覽器分頁和搜尋結果 -->
+  <title>手感陶作</title>
+
+  <!-- 【修改】店名（共 4 處，這是第 2 處）和一句話介紹：顯示在搜尋結果 -->
+  <meta name="description" content="手感陶作在新北鶯歌，提供拉坏體驗課、常態課程和陶器代燒，從揉土到釉燒陪你做完一件作品。">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========== 店名與層板上的陶器 ========== -->
+  <header class="hero">
+    <div class="hero-top">
+      <!-- 【修改】店名（共 4 處，這是第 3 處）：2 到 8 個字都可以 -->
+      <h1>手感陶作</h1>
+
+      <div class="hero-info">
+        <!-- 【修改】賣什麼：一句話，20 個字以內 -->
+        <p class="lead">拉坏體驗、常態課程、陶器代燒。</p>
+        <!-- 【修改】營業時間（共 2 處，這是第 1 處）、地址（共 2 處，這是第 1 處） -->
+        <p>新北市鶯歌區窯場路 36 號<br>週三到週一 10:00–18:00，週二公休</p>
+        <div class="actions">
+          <!-- 【修改】電話（共 3 處，這是第 1 處）：改 tel: 後面的號碼 -->
+          <a class="button" href="tel:0200000000">打電話預約</a>
+          <!-- 【修改】LINE 連結：貼上你的 LINE 官方帳號網址 -->
+          <a class="button line" href="https://line.me/R/ti/p/@example" target="_blank" rel="noopener">LINE 詢問</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 層板上的陶器剪影：碗、杯、瓶、盤，純裝飾，不需要修改 -->
+    <svg class="shelves" viewBox="0 0 900 540" aria-hidden="true" focusable="false">
+      <g class="ink"><rect x="-2000" y="250" width="4900" height="16"/><rect x="-2000" y="500" width="4900" height="16"/></g>
+      <g class="blue">
+        <path d="M50 250V220C50 200 90 130 120 100V50H140V100C170 130 210 190 210 220V250Z"/>
+        <path transform="translate(260 138)" d="M0 0H190C190 70 150 100 105 100H85C40 100 0 70 0 0Z M60 100H130V112H60Z"/>
+        <path transform="translate(350 270)" d="M40 0H70V75C70 90 110 105 110 160V218C110 227 105 230 95 230H15C5 230 0 227 0 218V160C0 105 40 90 40 75Z"/>
+        <path transform="translate(740 380)" d="M0 0H85L76 120H9Z"/>
+        <path transform="translate(740 380)" class="handle" d="M85 18H100C128 18 128 80 100 80H80"/>
+      </g>
+      <g class="dark">
+        <path transform="translate(490 130)" d="M0 0H100L90 120H10Z"/>
+        <path transform="translate(490 130)" class="handle" d="M100 20H115C145 20 145 85 112 85H95"/>
+        <path transform="translate(645 100)" d="M10 40H140C165 70 165 120 140 150H10C-15 120 -15 70 10 40Z M20 20H130V40H20Z M65 0H85V20H65Z"/>
+        <path transform="translate(490 380)" d="M0 0H220C220 80 180 120 130 120H90C40 120 0 80 0 0Z"/>
+      </g>
+      <g class="grey">
+        <path transform="translate(30 424)" d="M0 0H260C246 20 215 24 195 24H65C45 24 14 20 0 0Z"/>
+        <path transform="translate(30 450)" d="M0 0H260C246 20 215 24 195 24H65C45 24 14 20 0 0Z"/>
+        <path transform="translate(30 476)" d="M0 0H260C246 20 215 24 195 24H65C45 24 14 20 0 0Z"/>
+        <path transform="translate(830 420)" d="M0 0H60L54 80H6Z"/>
+      </g>
+    </svg>
+  </header>
+
+  <main>
+
+    <!-- ========== 一件陶器的溫度 ========== -->
+    <section class="process" id="process">
+      <div class="head">
+        <h2>從 25°C 到 1230°C</h2>
+        <!-- 【修改】製作過程說明 -->
+        <p>一件陶器要經過六個步驟，前面三步都在室溫完成，之後要進窯燒兩次。左邊的數字，就是那一步的溫度。</p>
+      </div>
+
+      <!-- 【修改】六個步驟：溫度、名稱、一句說明；色塊顏色依溫度自動變深 -->
+      <ol class="stages">
+        <li><b>25<i>°C</i></b><div><h3>揉土</h3><p>把陶土反覆揉開、擠出空氣，燒的時候才不會裂開。</p></div></li>
+        <li><b>25<i>°C</i></b><div><h3>拉坏</h3><p>土放在轉盤中心，用手慢慢拉高，做成碗、杯或瓶子。</p></div></li>
+        <li><b>25<i>°C</i></b><div><h3>修坏</h3><p>等作品半乾，修整底部和邊緣，再陰乾約一週。</p></div></li>
+        <li><b>800<i>°C</i></b><div><h3>素燒</h3><p>第一次入窯，作品變硬但還吸水，上釉才會均勻。</p></div></li>
+        <li><b>25<i>°C</i></b><div><h3>上釉</h3><p>用浸、淋或刷的方式上釉，底部要擦乾淨，才不會黏在窯板上。</p></div></li>
+        <li><b>1230<i>°C</i></b><div><h3>釉燒</h3><p>第二次入窯，釉料融成玻璃般的表面，冷卻約兩天後才能開窯。</p></div></li>
+      </ol>
+    </section>
+
+    <!-- ========== 體驗課與常態課 ========== -->
+    <section class="classes" id="classes">
+      <!-- 【修改】教室照片：用同檔名覆蓋 images/wheel.jpg，建議 1200×800 -->
+      <img src="images/wheel.jpg" alt="在轉盤上拉坏的雙手" width="1200" height="800" loading="lazy">
+
+      <div class="classes-text">
+        <h2>體驗課與常態課</h2>
+        <!-- 【修改】課程：一行 <li> 是一種課，複製就能增加 -->
+        <ul class="tickets">
+          <li><h3>單人體驗</h3><p>2.5 小時，拉一件碗或杯，作品由老師代燒。</p><b>1,200 元</b></li>
+          <li><h3>雙人體驗</h3><p>兩人同一堂，適合朋友或情侶，各做一件作品。</p><b>2,200 元</b></li>
+          <li><h3>常態課</h3><p>每月 4 堂，每堂 3 小時，含土 3 公斤，燒製另計。</p><b>4,800 元</b></li>
+        </ul>
+        <!-- 【修改】上課時間與報名說明 -->
+        <p>體驗課除了週二都有場次，需要提前三天預約。常態課在週三晚上 19:00 到 22:00，以及週六下午 14:00 到 17:00，每班最多 6 人。</p>
+      </div>
+    </section>
+
+    <!-- ========== 代燒價格 ========== -->
+    <section class="firing" id="firing">
+      <div class="head">
+        <h2>代燒價格</h2>
+        <!-- 【修改】代燒說明 -->
+        <p>自己在家做的作品、或在別處上完釉的作品，都可以送來燒。價格依作品的高度計算，素燒和釉燒分開收費。</p>
+      </div>
+
+      <!-- 【修改】代燒價格：一行 <li> 是一種大小 -->
+      <ul class="rates">
+        <li><h3>高 10 公分以下</h3><span class="low">素燒 800°C<b>40 元</b></span><span class="high">釉燒 1230°C<b>60 元</b></span></li>
+        <li><h3>高 10 到 20 公分</h3><span class="low">素燒 800°C<b>80 元</b></span><span class="high">釉燒 1230°C<b>120 元</b></span></li>
+        <li><h3>高 20 到 30 公分</h3><span class="low">素燒 800°C<b>150 元</b></span><span class="high">釉燒 1230°C<b>220 元</b></span></li>
+        <li><h3>高 30 公分以上</h3><span class="all">請拍照傳 LINE 或來電報價</span></li>
+      </ul>
+    </section>
+
+    <!-- ========== 取件時間 ========== -->
+    <section class="pickup" id="pickup">
+      <div class="pickup-text">
+        <h2>送件與取件</h2>
+        <!-- 【修改】取件時間：依窯爐排程調整 -->
+        <ol class="stages mini">
+          <li><b>25<i>°C</i></b><div><h3>送件</h3><p>填寫件數，一週內會排入素燒。</p></div></li>
+          <li><b>800<i>°C</i></b><div><h3>素燒完成</h3><p>約 7 天，通知你來上釉，或請我們代上釉。</p></div></li>
+          <li><b>1230<i>°C</i></b><div><h3>釉燒完成</h3><p>再約 14 天，通知取件，保管 30 天。</p></div></li>
+        </ol>
+        <p>窯爐滿了會順延幾天，我們會先用 LINE 告訴你。作品在窯裡偶爾會有變形或裂開，這是陶器的特性，請先了解。</p>
+      </div>
+
+      <figure>
+        <!-- 【修改】取件架照片：用同檔名覆蓋 images/shelf.jpg，建議 1600×900 -->
+        <img src="images/shelf.jpg" alt="排滿燒好作品的取件架" width="1600" height="900" loading="lazy">
+        <!-- 【修改】杯子照片：用同檔名覆蓋 images/cup.jpg，建議 800×800 -->
+        <img src="images/cup.jpg" alt="一只鈷藍色釉的杯子" width="800" height="800" loading="lazy">
+      </figure>
+    </section>
+  </main>
+
+  <!-- ========== 頁尾與聯絡 ========== -->
+  <footer class="visit" id="visit">
+    <!-- 【修改】店名（共 4 處，這是第 4 處） -->
+    <p class="shop">手感陶作</p>
+    <address>
+      <!-- 【修改】營業時間（共 2 處，這是第 2 處）、地址（共 2 處，這是第 2 處） -->
+      <p>新北市鶯歌區窯場路 36 號<br>週三到週一 10:00–18:00，週二公休</p>
+      <!-- 【修改】電話（共 3 處，這是第 2、3 處）：tel: 後面和顯示的號碼都要改 -->
+      <a class="phone" href="tel:0200000000">02-0000-0000</a>
+    </address>
+    <!-- 【修改】Google 地圖連結：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
+    <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
+  </footer>
+
+</body>
+</html>

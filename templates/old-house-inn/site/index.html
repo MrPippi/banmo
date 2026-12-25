@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<!--
+  怎麼改這個網頁
+  1. 用文字編輯器打開這個檔案，搜尋「【修改】」，逐一換成你的內容。
+  2. 照片放在 images 資料夾，用相同檔名覆蓋就會換掉。
+  3. 顏色在 css/style.css 最上面。
+  4. 不需要的區塊，從 <section> 刪到對應的 </section>。
+  5. 最上面有一段 <svg class="defs">，是鐵窗花的圖樣，所有窗框都靠它，請不要刪掉。
+-->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- 【修改】店名（共 4 處，這是第 1 處）：顯示在瀏覽器分頁和搜尋結果 -->
+  <title>窗花老屋旅店</title>
+
+  <!-- 【修改】店名（共 4 處，這是第 2 處）和一句話介紹：顯示在搜尋結果 -->
+  <meta name="description" content="窗花老屋旅店是一棟三層樓的老房子改成的小旅店，有三間房，位在台南市中西區。">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- 鐵窗花圖樣：一格 100×100，四個角是海棠弧，中間是菱形和同心圓。其他地方的窗框都用它填滿 -->
+  <svg class="defs" aria-hidden="true" focusable="false">
+    <defs>
+      <pattern id="grille" width="100" height="100" patternUnits="userSpaceOnUse">
+        <g fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M50 0 L100 50 L50 100 L0 50 Z"/>
+          <path d="M50 22 L78 50 L50 78 L22 50 Z"/>
+          <circle cx="50" cy="50" r="12"/>
+          <path d="M28 0 A28 28 0 0 1 0 28"/>
+          <path d="M100 28 A28 28 0 0 1 72 0"/>
+          <path d="M72 100 A28 28 0 0 1 100 72"/>
+          <path d="M0 72 A28 28 0 0 1 28 100"/>
+        </g>
+        <circle cx="50" cy="50" r="5" class="dot"/>
+      </pattern>
+    </defs>
+  </svg>
+
+  <!-- ========== 店名與窗景 ========== -->
+  <header class="hero">
+    <div class="hero-text">
+      <nav class="nav" aria-label="主選單">
+        <a href="#story">老屋故事</a>
+        <a href="#rooms">房間</a>
+        <a href="#rules">住宿須知</a>
+        <a href="#contact">交通</a>
+      </nav>
+
+      <!-- 【修改】店名（共 4 處，這是第 3 處）：2 到 8 個字都可以 -->
+      <h1>窗花老屋旅店</h1>
+
+      <!-- 【修改】賣什麼：一句話，25 個字以內 -->
+      <p class="lead">三層樓老房子裡的三間房，從窗花後面看出去，是安靜的巷子。</p>
+
+      <!-- 【修改】地址（共 2 處，這是第 1 處） -->
+      <p class="place">台南市中西區窗花巷 8 號</p>
+
+      <div class="actions">
+        <!-- 【修改】電話（共 3 處，這是第 1 處）：改 tel: 後面的號碼 -->
+        <a class="button" href="tel:060000000">打電話訂房</a>
+        <!-- 【修改】LINE 連結：換成你的 LINE 官方帳號網址 -->
+        <a class="button plain" href="https://line.me" target="_blank" rel="noopener">LINE 詢問空房</a>
+      </div>
+    </div>
+
+    <!-- 【修改】窗外的景：用同檔名覆蓋 images/house.jpg，建議 1200×800，裁成正方形顯示，主角放中間 -->
+    <div class="window">
+      <img src="images/house.jpg" alt="旅店的老房子外觀" width="1200" height="800">
+      <svg viewBox="0 0 300 300" aria-hidden="true"><rect width="300" height="300" fill="url(#grille)"/></svg>
+    </div>
+  </header>
+
+  <svg class="strip" viewBox="0 0 3000 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="3000" height="100" fill="url(#grille)"/></svg>
+
+  <main>
+
+    <!-- ========== 老屋故事 ========== -->
+    <section class="story" id="story">
+      <div class="story-head">
+        <!-- 【修改】老屋故事：請改成你的故事。不確定的年份不要寫，寫你知道的事就好 -->
+        <h2>一棟老房子，慢慢修成了旅店</h2>
+        <svg class="ornament" viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="url(#grille)"/></svg>
+      </div>
+
+      <div class="story-body">
+        <p>這棟房子原本是家人住的透天厝。一樓做生意，二樓是房間，頂樓曬衣服。後來家人搬走，房子空了幾年，我們把它整理成現在的樣子。</p>
+        <p>我們盡量把原來的東西留下來：樓梯的磨石子扶手、木格窗，還有每扇窗上的鐵窗花。壞掉的地方請師傅一件一件補，所以有些地方不太平整，那也是這棟房子的樣子。</p>
+
+        <!-- 【修改】老屋留下來的東西：一行 <li> 是一項，可以增減 -->
+        <ul class="kept">
+          <li>每一扇窗的鐵窗花都保留，只重新上漆</li>
+          <li>一樓的磨石子地板，用手工慢慢打磨</li>
+          <li>老木門與木格窗，換上新的紗窗</li>
+        </ul>
+      </div>
+    </section>
+
+    <svg class="strip" viewBox="0 0 3000 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="3000" height="100" fill="url(#grille)"/></svg>
+
+    <!-- ========== 樓層房間 ========== -->
+    <section class="rooms" id="rooms">
+      <h2>三層樓，三間房</h2>
+      <p class="rooms-note">房子由下往上看：一樓離庭院最近，頂樓看得最遠。每間房都是整層包下，不會有陌生人從房門口經過。</p>
+
+      <!-- 【修改】房間：一個 <li class="floor"> 是一層樓，由「一樓」寫到「頂樓」，畫面上會自動由下往上排。
+           照片 images/room-1.jpg 到 room-3.jpg，建議 800×1000 -->
+      <div class="house">
+        <div class="roof" aria-hidden="true"></div>
+        <ol class="floors">
+          <li class="floor">
+            <h3>一樓</h3>
+            <div class="view">
+              <img src="images/room-1.jpg" alt="一樓家庭房" width="800" height="1000" loading="lazy">
+              <svg viewBox="0 0 200 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="300" fill="url(#grille)"/></svg>
+            </div>
+            <div class="info">
+              <h4>庭院家庭房</h4>
+              <p>推開木門就是小庭院，適合帶小孩或三到四位朋友同住。一張雙人床加兩張單人床，有獨立衛浴。</p>
+              <ul class="tags">
+                <li>最多 4 人</li>
+                <li>獨立衛浴</li>
+                <li>庭院座位</li>
+              </ul>
+              <p class="price"><b>3,800 元</b> / 晚</p>
+            </div>
+          </li>
+          <li class="floor">
+            <h3>二樓</h3>
+            <div class="view">
+              <img src="images/room-2.jpg" alt="二樓雙人房" width="800" height="1000" loading="lazy">
+              <svg viewBox="0 0 200 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="300" fill="url(#grille)"/></svg>
+            </div>
+            <div class="info">
+              <h4>木格窗雙人房</h4>
+              <p>保留原本的木格窗和鐵窗花，早上的光會從窗花的縫隙照進來。一張雙人床，有獨立衛浴。</p>
+              <ul class="tags">
+                <li>最多 2 人</li>
+                <li>獨立衛浴</li>
+                <li>面向巷子</li>
+              </ul>
+              <p class="price"><b>2,800 元</b> / 晚</p>
+            </div>
+          </li>
+          <li class="floor">
+            <h3>頂樓</h3>
+            <div class="view">
+              <img src="images/room-3.jpg" alt="頂樓閣樓房" width="800" height="1000" loading="lazy">
+              <svg viewBox="0 0 200 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="300" fill="url(#grille)"/></svg>
+            </div>
+            <div class="info">
+              <h4>閣樓景觀房</h4>
+              <p>斜屋頂下的小閣樓，有一整面窗戶可以看到附近的屋頂。一張雙人床，另有小陽台可以坐。</p>
+              <ul class="tags">
+                <li>最多 2 人</li>
+                <li>獨立衛浴</li>
+                <li>小陽台</li>
+              </ul>
+              <p class="price"><b>3,200 元</b> / 晚</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <svg class="strip" viewBox="0 0 3000 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="3000" height="100" fill="url(#grille)"/></svg>
+
+    <!-- ========== 住宿須知 ========== -->
+    <section class="rules" id="rules">
+      <h2>住宿須知</h2>
+
+      <!-- 【修改】住宿須知：一組 <dt> 加 <dd> 是一項，可以增減 -->
+      <dl>
+        <dt>入住與退房</dt>
+        <dd>下午 3 點後入住，隔天中午 11 點前退房。要提早到，可以先把行李放在一樓。</dd>
+        <dt>早餐</dt>
+        <dd>每天早上 8 點到 9:30，在一樓的長桌供應，有蛋餅、豆漿和當季水果。素食請提前告訴我們。</dd>
+        <dt>取消與改期</dt>
+        <dd>入住前 7 天以前取消，全額退費；3 到 6 天前取消，退一半；2 天內取消，不退費。</dd>
+        <dt>老房子的小提醒</dt>
+        <dd>樓梯比較陡，沒有電梯，行李重的話請告訴我們，我們幫你搬。木地板隔音普通，晚上 10 點後請放輕腳步。</dd>
+        <dt>寵物與停車</dt>
+        <dd>不能帶寵物。巷口有收費停車場，步行約 3 分鐘；機車可以停在門口。</dd>
+      </dl>
+    </section>
+
+    <svg class="strip" viewBox="0 0 3000 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="3000" height="100" fill="url(#grille)"/></svg>
+
+    <!-- ========== 交通與訂房 ========== -->
+    <section class="contact" id="contact">
+      <div class="contact-text">
+        <h2>來住一晚吧</h2>
+
+        <!-- 【修改】地址（共 2 處，這是第 2 處） -->
+        <p class="address">台南市中西區窗花巷 8 號</p>
+
+        <!-- 【修改】交通方式：停車或附近明顯的地標 -->
+        <p>從火車站搭公車約 15 分鐘，在「老街口」下車後往巷子走 3 分鐘，綠色木門就是我們。</p>
+      </div>
+
+      <div class="contact-call">
+        <!-- 【修改】電話（共 3 處，這是第 2、3 處）：tel: 後面和顯示的號碼都要改 -->
+        <a class="phone" href="tel:060000000">06-000-0000</a>
+        <p>每天上午 9 點到晚上 9 點可以接電話。</p>
+
+        <!-- 【修改】Google 地圖連結：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
+        <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== 頁尾 ========== -->
+  <footer class="footer">
+    <!-- 【修改】店名（共 4 處，這是第 4 處） -->
+    <p>窗花老屋旅店</p>
+  </footer>
+
+</body>
+</html>

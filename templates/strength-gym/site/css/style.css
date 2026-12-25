@@ -1,0 +1,485 @@
+@charset "utf-8";
+
+/* ==================================================
+   【修改】顏色與店名字數
+   改冒號後面的值就好，整個網頁會一起變。
+   ================================================== */
+:root {
+  --name-length: 5;     /* 店名字數：鐵磅健身房是 5 個字 */
+
+  --black: #101211;     /* 網頁底色、槓片上的字 */
+  --white: #f2f4f0;     /* 文字、白色槓片 */
+  --lime: #c6ff3d;      /* 螢光綠：按鈕、重點、綠色槓片 */
+  --steel: #2b302d;     /* 槓鈴的桿子、卡片底色 */
+}
+
+/* ==================================================
+   以下是版面設定，不熟 CSS 可以不用改
+   ================================================== */
+
+/* ---------- 共用 ---------- */
+:root {
+  --side: clamp(20px, 3vw, 48px);
+  --gap: clamp(72px, 10vw, 144px);
+  --title: clamp(34px, 4.6vw, 64px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--black);
+  color: var(--white);
+  font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC",
+    "Noto Sans CJK TC", system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+h1, h2, h3, p, ul, ol {
+  margin: 0;
+  padding: 0;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+h1, h2, h3 {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+h2 {
+  font-size: var(--title);
+  font-weight: 900;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+h3 {
+  font-size: clamp(26px, 2.6vw, 36px);
+  line-height: 1.3;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--lime);
+  outline-offset: 3px;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.button {
+  display: inline-block;
+  padding: 14px 28px;
+  background: var(--lime);
+  color: var(--black);
+  font-weight: 900;
+  text-decoration: none;
+}
+
+.button.line {
+  background: transparent;
+  color: var(--white);
+  outline: 3px solid var(--white);
+  outline-offset: -3px;
+}
+
+.button:hover {
+  background: var(--white);
+  color: var(--black);
+}
+
+/* ---------- 店名與槓鈴 ---------- */
+.hero {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: max(640px, 100vh);
+}
+
+.nav {
+  display: flex;
+  gap: 32px;
+  padding: 16px var(--side);
+}
+
+.nav a {
+  padding: 8px 0;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nav a:hover {
+  color: var(--lime);
+}
+
+/* 槓鈴：左槓片、桿子（店名）、右槓片排成一橫列 */
+.barbell {
+  --plate-w: clamp(30px, 6vw, 104px);
+  --bar-h: clamp(260px, calc(100vh - 300px), 640px);
+  container-type: inline-size;
+  display: flex;
+  align-items: center;
+  height: var(--bar-h);
+  align-self: center;
+}
+
+.stack {
+  display: flex;
+  align-items: center;
+  flex: none;
+  /* 四片槓片加三個間隔；寫明寬度，Safari 轉向時才會跟著變窄 */
+  width: calc(var(--plate-w) * 4 + 12px);
+  height: 100%;
+  gap: 4px;
+}
+
+.stack.right {
+  flex-direction: row;
+}
+
+.stack li {
+  display: grid;
+  place-content: center;
+  width: var(--plate-w);
+  border-radius: 14px;
+  background: var(--lime);
+  color: var(--black);
+  font-size: clamp(14px, 1.6vw, 26px);
+  font-weight: 900;
+  line-height: 1;
+  writing-mode: vertical-rl;
+}
+
+.stack li:nth-child(even) {
+  background: var(--white);
+}
+
+/* 槓片由大到小：左邊從外往內變小，右邊相反 */
+.left li:nth-child(1), .right li:nth-child(4) { height: 100%; }
+.left li:nth-child(2), .right li:nth-child(3) { height: 80%; }
+.left li:nth-child(3), .right li:nth-child(2) { height: 62%; }
+.left li:nth-child(4), .right li:nth-child(1) { height: 44%; }
+
+.bar {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  place-content: center;
+  padding: 0.1em 0.15em;
+  margin: 0 -2px;
+  background: var(--steel);
+  /* 字的大小依店名字數計算，剛好排滿桿子（桿子寬度約為整排的一半） */
+  font-size: min(calc(46cqw / var(--name-length)), calc(var(--bar-h) * 0.5));
+  font-weight: 900;
+  line-height: 1;
+  white-space: nowrap;
+  text-align: center;
+  overflow: visible;
+}
+
+.hero-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 48px;
+  padding: 32px var(--side) 48px;
+}
+
+.lead {
+  max-width: 28em;
+  font-size: clamp(20px, 2vw, 28px);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* ---------- 會籍價格 ---------- */
+.plans {
+  padding: var(--gap) var(--side);
+}
+
+/* 會籍：每個方案是一片槓片，越貴越高 */
+.plate-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: end;
+  gap: 16px;
+  margin-top: 56px;
+}
+
+.plate-list li {
+  display: grid;
+  align-content: end;
+  gap: 8px;
+  padding: 24px 20px 32px;
+  border-radius: 28px;
+  background: var(--steel);
+}
+
+.plate-list li:nth-child(1) { min-height: 320px; }
+.plate-list li:nth-child(2) { min-height: 400px; }
+.plate-list li:nth-child(3) { min-height: 480px; }
+.plate-list li:nth-child(4) { min-height: 560px; background: var(--lime); color: var(--black); }
+
+.weight {
+  white-space: nowrap;
+  font-size: clamp(56px, 6.5vw, 104px);
+  font-weight: 900;
+  line-height: 1;
+  color: var(--lime);
+}
+
+.weight small {
+  font-size: 0.34em;
+}
+
+.plate-list li:nth-child(4) .weight {
+  color: var(--black);
+}
+
+.price {
+  white-space: nowrap;
+  font-size: clamp(28px, 3vw, 44px);
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.plans-note {
+  max-width: 36em;
+  margin-top: 40px;
+}
+
+/* ---------- 器材 ---------- */
+.gear {
+  display: grid;
+  gap: 48px;
+  padding: var(--gap) var(--side);
+  background: var(--steel);
+}
+
+.gear-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.4em;
+  font-size: clamp(40px, 8vw, 128px);
+  font-weight: 900;
+  line-height: 1.15;
+}
+
+.gear-list li:nth-child(odd) {
+  color: var(--lime);
+}
+
+.gear img {
+  aspect-ratio: 16 / 7;
+}
+
+/* ---------- 教練 ---------- */
+.coach {
+  padding: var(--gap) var(--side);
+}
+
+.coach-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 48px var(--side);
+  margin-top: 56px;
+}
+
+.coach-list li {
+  display: grid;
+  grid-template-columns: minmax(120px, 2fr) 3fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.coach-list li > div {
+  display: grid;
+  gap: 12px;
+}
+
+.coach-list img {
+  aspect-ratio: 4 / 5;
+}
+
+.coach-list p {
+  text-wrap: pretty;
+}
+
+.time {
+  color: var(--lime);
+  font-weight: 700;
+}
+
+.slots {
+  padding: 12px 16px;
+  background: var(--steel);
+}
+
+/* ---------- 營業時間與地址 ---------- */
+.visit {
+  display: grid;
+  gap: 24px;
+  justify-items: start;
+  padding: var(--gap) var(--side);
+  background: var(--lime);
+  color: var(--black);
+}
+
+.visit h2 {
+  max-width: 16em;
+}
+
+.visit p {
+  max-width: 34em;
+  font-weight: 700;
+}
+
+.visit .address {
+  font-size: clamp(28px, 3.4vw, 48px);
+  font-weight: 900;
+}
+
+.visit .button {
+  background: var(--black);
+  color: var(--white);
+}
+
+.visit .button.line {
+  background: transparent;
+  color: var(--black);
+  outline-color: var(--black);
+}
+
+.visit .button:hover {
+  background: var(--white);
+  color: var(--black);
+}
+
+/* ---------- 頁尾 ---------- */
+.footer {
+  padding: 32px var(--side);
+  font-size: var(--title);
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+/* ---------- 平板 ---------- */
+@media (max-width: 1000px) {
+  .plate-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .plate-list li:nth-child(n) {
+    min-height: 0;
+  }
+
+  .plate-list li:nth-child(odd) {
+    min-height: 260px;
+  }
+}
+
+/* ---------- 手機 ---------- */
+@media (max-width: 700px) {
+  .hero {
+    min-height: 0;
+  }
+
+  .nav {
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  /* 手機：槓片固定寬度，桿子在中間放店名 */
+  .barbell {
+    --plate-w: 22px;
+    --bar-h: 260px;
+    margin: 24px 0;
+  }
+
+  .stack li {
+    font-size: 14px;
+    border-radius: 8px;
+  }
+
+  .bar {
+    font-size: min(calc(44cqw / var(--name-length)), 56px);
+  }
+
+  .hero-info {
+    padding-bottom: 40px;
+  }
+
+  .buttons .button {
+    flex: 1 1 100%;
+    text-align: center;
+  }
+
+  .plate-list {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .plate-list li {
+    padding: 20px 16px 24px;
+    border-radius: 20px;
+  }
+
+  .plate-list li:nth-child(n) {
+    min-height: 0;
+  }
+
+  .weight {
+    font-size: 52px;
+  }
+
+  .price {
+    font-size: 22px;
+  }
+
+  .plate-list li {
+    min-width: 0;
+  }
+
+  .weight small {
+    display: block;
+    font-size: 22px;
+  }
+
+  .coach-list {
+    grid-template-columns: 1fr;
+  }
+
+  .coach-list li {
+    grid-template-columns: 1fr 2fr;
+    gap: 16px;
+  }
+
+  .gear img {
+    aspect-ratio: 4 / 3;
+  }
+}

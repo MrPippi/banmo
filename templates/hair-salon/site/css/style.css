@@ -1,0 +1,379 @@
+@charset "utf-8";
+
+/* ==================================================
+   【修改】顏色
+   改冒號後面的值就好，整個網頁會一起變。
+   ================================================== */
+:root {
+  --page: #efeceb;      /* 網頁底色、色票下方的標籤 */
+  --ink: #1c1a1a;       /* 文字、按鈕、頁尾 */
+  --ink-text: #efeceb;  /* 深色區塊上的字 */
+
+  /* 首屏的髮束顏色，由左到右依序使用；超過 6 束會從第一個顏色重來 */
+  --hair-1: #1c1a1a;    /* 自然黑 */
+  --hair-2: #4a2f23;    /* 深可可 */
+  --hair-3: #8a5a3b;    /* 焦糖棕 */
+  --hair-4: #b98d62;    /* 亞麻金 */
+  --hair-5: #8c8f94;    /* 霧灰 */
+  --hair-6: #c08a86;    /* 粉棕 */
+}
+
+/* ==================================================
+   以下是版面設定，不熟 CSS 可以不用改
+   ================================================== */
+
+/* ---------- 共用 ---------- */
+:root {
+  --side: clamp(20px, 3.4vw, 56px);   /* 左右留白 */
+  --gap: clamp(72px, 10vw, 150px);    /* 區塊間距 */
+  --title: clamp(34px, 4.6vw, 68px);
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC",
+    "Noto Sans CJK TC", system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+
+ul { list-style: none; }
+
+p { text-wrap: pretty; }
+h2 span { display: inline-block; }
+h1, h2 { word-break: keep-all; overflow-wrap: anywhere; }
+
+h2 { font-size: var(--title); line-height: 1.2; text-wrap: balance; }
+
+img { display: block; width: 100%; height: auto; object-fit: cover; }
+
+a { color: inherit; }
+
+a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+.button {
+  display: inline-block;
+  padding: 14px 28px;
+  border: 3px solid var(--ink);
+  background: var(--ink);
+  color: var(--ink-text);
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+
+.button.alt { background: transparent; color: var(--ink); }
+
+.button:hover { background: var(--hair-3); border-color: var(--hair-3); color: #fff; }
+
+/* ---------- 店名與髮束色票 ---------- */
+.hero {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: max(640px, 100vh);
+  padding: 0 var(--side) var(--side);
+  overflow: hidden;
+}
+
+.nav { display: flex; gap: 32px; padding: 14px 0 18px; }
+
+.nav a { padding: 6px 0; font-weight: 700; text-decoration: none; }
+
+.nav a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+
+/* 一排掛著的髮束：上面一條黑色夾條，每束長度不同 */
+.swatches,
+.tape { grid-area: 2 / 1; }
+
+.swatches {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(6px, 1.1vw, 18px);
+  border-top: 28px solid var(--ink);
+  min-height: 0;
+}
+
+.swatches li {
+  --hair: var(--hair-1);
+  --len: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: var(--len);
+  padding: 0 clamp(6px, 0.8vw, 12px) clamp(6px, 0.8vw, 12px);
+  background: var(--hair);
+  /* 髮絲：硬邊的細直條 */
+  background-image: repeating-linear-gradient(90deg,
+    rgba(255, 255, 255, 0.1) 0 3px, transparent 3px 11px);
+}
+
+.swatches li:nth-child(6n+2) { --hair: var(--hair-2); --len: 99%; }
+.swatches li:nth-child(6n+3) { --hair: var(--hair-3); --len: 100%; }
+.swatches li:nth-child(6n+4) { --hair: var(--hair-4); --len: 96%; }
+.swatches li:nth-child(6n+5) { --hair: var(--hair-5); --len: 99%; }
+.swatches li:nth-child(6n+6) { --hair: var(--hair-6); --len: 97%; }
+
+/* 色票底部的標籤 */
+.swatches b,
+.swatches span { display: block; background: var(--page); padding: 0 12px; }
+
+.swatches b { padding-top: 14px; font-size: clamp(20px, 2.2vw, 32px); line-height: 1.3; }
+
+.swatches span { padding-bottom: 14px; font-size: 16px; line-height: 1.5; }
+
+/* 橫跨色票的店名標籤帶 */
+.tape {
+  z-index: 1;
+  align-self: start;
+  margin: clamp(36px, 20vh, 220px) calc(var(--side) * -1) 0;
+  padding: clamp(20px, 3vw, 36px) var(--side);
+  background: var(--page);
+  border-block: 4px solid var(--ink);
+}
+
+.tape h1 { font-size: clamp(40px, 11.5vw, 190px); line-height: 1.05; letter-spacing: 0.04em; }
+
+.tape-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 40px;
+  margin-top: clamp(12px, 1.6vw, 24px);
+}
+
+.lead { font-size: clamp(20px, 2.2vw, 30px); font-weight: 700; line-height: 1.4; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* ---------- 關於本店 ---------- */
+.about {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: var(--side);
+  align-items: end;
+  padding: clamp(32px, 5vw, 72px) var(--side) 0 0;
+}
+
+.about img { aspect-ratio: 3 / 2; }
+
+.about-text h2 { font-size: clamp(30px, 3.6vw, 52px); }
+.about-text { display: grid; gap: 24px; max-width: 28em; }
+
+/* ---------- 價目表 ---------- */
+.price { padding: var(--gap) var(--side) 0; }
+
+.price table { width: 100%; margin-top: 40px; border-collapse: collapse; text-align: left; }
+
+.price thead th {
+  vertical-align: bottom;
+  padding: 0 16px 16px;
+  font-size: clamp(22px, 2.4vw, 34px);
+  line-height: 1.3;
+}
+
+/* 標題上方的長條：愈往右頭髮愈長 */
+.price thead th::before {
+  content: "";
+  display: block;
+  width: 14px;
+  height: 0;
+  margin-bottom: 14px;
+  background: var(--hair-3);
+}
+
+.price thead th:nth-child(2)::before { height: 24px; }
+.price thead th:nth-child(3)::before { height: 56px; }
+.price thead th:nth-child(4)::before { height: 96px; }
+.price thead th:nth-child(5)::before { height: 144px; }
+
+.price small { display: block; font-size: 16px; font-weight: 400; }
+
+.price tbody tr:nth-child(odd) { background: rgba(28, 26, 26, 0.07); }
+
+.price tbody th,
+.price tbody td { padding: 18px 16px; }
+
+.price tbody th { font-size: 20px; }
+
+.price td::after { content: " 元"; font-size: 16px; font-weight: 400; }
+.price td { white-space: nowrap; font-size: clamp(22px, 2.6vw, 38px); font-weight: 700; }
+
+.note { max-width: 40em; margin-top: 28px; }
+
+/* ---------- 設計師 ---------- */
+.stylists { padding: var(--gap) var(--side) 0; }
+
+.team {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--side);
+  margin-top: 48px;
+  align-items: start;
+}
+
+/* 中間那位往下錯開，像三束長短不一的頭髮 */
+.team li:nth-child(2) { margin-top: clamp(40px, 6vw, 96px); }
+
+.team img { aspect-ratio: 4 / 5; margin-bottom: 20px; }
+
+.team h3 { font-size: clamp(28px, 3vw, 42px); line-height: 1.3; }
+
+.team p { margin-top: 8px; }
+
+.team .days span { display: inline-block; white-space: nowrap; }
+
+.team .days {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 6px 14px;
+  background: var(--ink);
+  color: var(--ink-text);
+  font-weight: 700;
+}
+
+/* ---------- 預約與地址 ---------- */
+.booking {
+  display: grid;
+  grid-template-columns: 6fr 5fr;
+  gap: var(--gap) var(--side);
+  margin-top: var(--gap);
+  padding: var(--gap) var(--side);
+  background: var(--ink);
+  color: var(--ink-text);
+}
+
+.booking-main {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 24px;
+  max-width: 28em;
+}
+
+.booking .button { background: var(--page); border-color: var(--page); color: var(--ink); }
+
+.booking .button:hover {
+  background: var(--hair-4);
+  border-color: var(--hair-4);
+  color: var(--ink);
+}
+
+.booking a:focus-visible { outline-color: var(--page); }
+
+.info { display: grid; gap: 28px; align-content: start; }
+
+.info dt { color: var(--hair-4); font-weight: 700; }
+
+.info dd { font-size: clamp(20px, 2vw, 28px); line-height: 1.5; }
+
+/* ---------- 頁尾 ---------- */
+.footer {
+  padding: 28px var(--side);
+  background: var(--hair-2);
+  color: var(--ink-text);
+  font-size: var(--title);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* ---------- 平板 ---------- */
+@media (max-width: 1000px) {
+  .about,
+  .booking { grid-template-columns: 1fr; }
+
+  .about { padding-right: 0; }
+
+  .about-text { padding: 0 var(--side); }
+
+  .team { grid-template-columns: repeat(2, 1fr); }
+
+  .team li:nth-child(2) { margin-top: 0; }
+
+  .team li:nth-child(even) { margin-top: 56px; }
+}
+
+/* ---------- 手機 ---------- */
+@media (max-width: 700px) {
+  /* 店名標籤帶放到最上面，色票改成兩排三束 */
+  .hero { display: flex; flex-direction: column; height: auto; padding: 0 0 var(--side); }
+
+  .nav { gap: 20px; padding: 10px var(--side) 14px; }
+
+  .tape { order: 1; align-self: stretch; margin: 0; }
+
+  .tape-row { display: grid; }
+
+  .actions .button { flex: 1; padding-inline: 12px; }
+
+  .swatches {
+    order: 2;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: start;
+    align-content: start;
+    gap: 12px 8px;
+    margin: 20px var(--side) 0;
+  }
+
+  .swatches li { height: 168px; }
+
+  .swatches b,
+  .swatches span { padding-inline: 8px; }
+
+  .swatches b { font-size: 19px; }
+
+  .swatches span { font-size: 16px; line-height: 1.4; }
+
+  /* 價目表：每項服務變成一張小卡，髮長直接寫在價格前面 */
+  .price thead { display: none; }
+
+  .price table,
+  .price tbody,
+  .price tr,
+  .price th,
+  .price td { display: block; }
+
+  .price tbody tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-bottom: 16px;
+    padding: 16px;
+  }
+
+  .price tbody tr:nth-child(even) { background: rgba(28, 26, 26, 0.07); }
+
+  .price tbody th { grid-column: 1 / -1; padding: 0 0 8px; font-size: 22px; }
+
+  .price tbody td { padding: 4px 0; font-size: 24px; }
+
+  .price td::before { display: block; font-size: 16px; font-weight: 400; line-height: 1.4; }
+
+  .price td:nth-of-type(1)::before { content: "短髮"; }
+  .price td:nth-of-type(2)::before { content: "中髮"; }
+  .price td:nth-of-type(3)::before { content: "長髮"; }
+  .price td:nth-of-type(4)::before { content: "特長"; }
+
+  .team { grid-template-columns: 1fr; gap: 48px; }
+
+  .team li:nth-child(even) { margin-top: 0; }
+
+  .team li { display: grid; grid-template-columns: 38% 1fr; gap: 0 20px; align-items: start; }
+
+  .team img { grid-row: 1 / 5; margin: 0; }
+
+  .team .days { justify-self: start; }
+}

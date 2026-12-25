@@ -13,21 +13,22 @@ const links = templateLinks(template.id, site.repoUrl);
 ---
 
 <li>
-  <img src={links.cover} alt="" width="1200" height="750" />
+  <img src={links.cover} alt="" width="1200" height="750" loading="lazy" />
   <div>
-    <h3><a href={links.detail}>{name}</a></h3>
+    <h4><a href={links.detail}>{name}</a></h4>
+    <p class="industry">{industry}</p>
     <p>{summary}</p>
-    <p>適合：{industry}</p>
-    <span class="button" aria-hidden="true">看模板</span>
   </div>
 </li>
 
 <style>
   li {
     position: relative;
-    display: grid;
-    grid-template-columns: 8fr 4fr;
     background: var(--color-white);
+  }
+
+  li:hover {
+    background: var(--color-safety);
   }
 
   img {
@@ -36,49 +37,36 @@ const links = templateLinks(template.id, site.repoUrl);
   }
 
   div {
-    display: grid;
-    align-content: end;
-    justify-items: start;
-    gap: 1rem;
-    padding: var(--side);
+    padding: 1.25rem 1.5rem 1.75rem;
   }
 
-  h3 {
-    font-size: var(--text-title);
+  h4 {
+    font-size: var(--text-large);
+    line-height: 1.3;
   }
 
-  h3 a {
+  h4 a {
     text-decoration: none;
   }
 
   /* 整張卡片都能點 */
-  h3 a::after {
+  h4 a::after {
     content: "";
     position: absolute;
     inset: 0;
   }
 
-  h3 a:focus-visible {
+  h4 a:focus-visible {
     outline: none;
   }
 
-  h3 a:focus-visible::after {
+  h4 a:focus-visible::after {
     outline: 3px solid var(--color-ink);
     outline-offset: 3px;
   }
 
-  li:hover .button {
-    background: var(--color-safety);
-    color: var(--color-ink);
-  }
-
-  .button {
-    margin-top: 1rem;
-  }
-
-  @media (max-width: 900px) {
-    li {
-      grid-template-columns: 1fr;
-    }
+  .industry {
+    margin-bottom: 0.5rem;
+    font-weight: 700;
   }
 </style>

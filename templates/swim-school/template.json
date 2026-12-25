@@ -1,0 +1,17 @@
+{
+  "name": "水花游泳教室",
+  "summary": "給游泳教室和水上運動班的一頁式網站，像俯視泳池，每個班別一條水道。",
+  "category": "教室與運動",
+  "industry": "游泳教室",
+  "sections": ["店名與主圖", "班別與費用", "水溫與教練", "帶什麼來", "地址與電話"],
+  "publishedAt": "2026-12-25",
+  "assets": [
+    {
+      "files": ["images/pool.jpg", "images/kid.jpg"],
+      "type": "image",
+      "author": "版模",
+      "source": "self",
+      "license": "CC0-1.0"
+    }
+  ]
+}

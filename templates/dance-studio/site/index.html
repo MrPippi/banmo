@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<!--
+  怎麼改這個網頁
+  1. 用文字編輯器打開這個檔案，搜尋「【修改】」，逐一換成你的內容。
+  2. 照片放在 images 資料夾，用相同檔名覆蓋就會換掉。
+  3. 顏色在 css/style.css 最上面。
+  4. 不需要的區塊，從 <section> 刪到對應的 </section>。
+-->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- 【修改】店名（共 4 處，這是第 1 處）：顯示在瀏覽器分頁和搜尋結果 -->
+  <title>節拍舞蹈教室</title>
+
+  <!-- 【修改】店名（共 4 處，這是第 2 處）和一句話介紹：顯示在搜尋結果 -->
+  <meta name="description" content="節拍舞蹈教室在高雄三民區，開街舞、芭蕾、K-POP 和成人有氧課，教室也可以租借。">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========== 店名與五六七八 ========== -->
+  <header class="hero">
+    <div class="bar">
+      <div>
+        <!-- 【修改】店名（共 4 處，這是第 3 處）和一句話介紹 -->
+        <h1>節拍舞蹈教室</h1>
+        <p>街舞、芭蕾、K-POP、成人有氧，從五六七八開始跳。</p>
+      </div>
+      <div class="bar-info">
+        <!-- 【修改】地址（共 2 處，這是第 1 處） -->
+        <p>高雄市節拍路 66 號 3 樓</p>
+        <!-- 【修改】電話（共 3 處，這是第 1 處）：改 tel: 後面的號碼，顯示的號碼也要改 -->
+        <a class="button" href="tel:070000000">07-000-0000</a>
+      </div>
+    </div>
+
+    <!-- 【修改】照片：用同檔名覆蓋 images 裡的檔案。
+         hero.jpg 建議 1200×800，class-1.jpg 和 class-2.jpg 建議 800×600 -->
+    <div class="count" aria-label="五六七八">
+      <b class="n n5">5</b>
+      <img class="p1" src="images/class-1.jpg" alt="學員在教室練習街舞" width="800" height="600">
+      <b class="n n6">6</b>
+      <img class="p2" src="images/hero.jpg" alt="舞蹈教室的鏡牆與木地板" width="1200" height="800">
+      <b class="n n7">7</b>
+      <img class="p3" src="images/class-2.jpg" alt="學員在把杆前暖身" width="800" height="600">
+      <b class="n n8">8</b>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ========== 課程 ========== -->
+    <section class="classes" id="classes">
+      <h2>四種舞風，<br>從哪一種開始？</h2>
+
+      <!-- 【修改】課程：一個 <li> 是一種舞風，複製就能增加。
+           顏色依序輪流用 CSS 最上面的四個顏色，不用自己設定 -->
+      <ul class="bands">
+        <li>
+          <h3>街舞</h3>
+          <dl>
+            <div><dt>對象</dt><dd>國小三年級到高中</dd></div>
+            <div><dt>時間</dt><dd>週二 18:30–19:30</dd></div>
+            <div><dt>費用</dt><dd>每月 4 堂 1,600 元</dd></div>
+          </dl>
+        </li>
+        <li>
+          <h3>芭蕾</h3>
+          <dl>
+            <div><dt>對象</dt><dd>4 歲到國小</dd></div>
+            <div><dt>時間</dt><dd>週三 16:30–17:30</dd></div>
+            <div><dt>費用</dt><dd>每月 4 堂 1,800 元</dd></div>
+          </dl>
+        </li>
+        <li>
+          <h3>K-POP</h3>
+          <dl>
+            <div><dt>對象</dt><dd>國中到成人</dd></div>
+            <div><dt>時間</dt><dd>週五 19:00–20:30</dd></div>
+            <div><dt>費用</dt><dd>每月 4 堂 2,000 元</dd></div>
+          </dl>
+        </li>
+        <li>
+          <h3>成人有氧</h3>
+          <dl>
+            <div><dt>對象</dt><dd>18 歲以上</dd></div>
+            <div><dt>時間</dt><dd>週一、週四 20:00–21:00</dd></div>
+            <div><dt>費用</dt><dd>每月 8 堂 2,400 元</dd></div>
+          </dl>
+        </li>
+      </ul>
+      <!-- 【修改】備註：沒有就刪掉這一行 -->
+      <p class="note">每堂課 60 到 90 分鐘。第一次來可以單堂體驗，一堂 400 元，報名當月月費時折抵。</p>
+    </section>
+
+    <!-- ========== 場地租借 ========== -->
+    <section class="rent" id="rent">
+      <h2>教室也可以租</h2>
+
+      <!-- 【修改】租借價格：一個 <li> 是一種場地或方案。價格要寫成「數字＋元」 -->
+      <ul class="rooms">
+        <li>
+          <h3>小教室</h3>
+          <p>30 平方公尺，可容納 12 人。鏡牆、音響、藍牙喇叭。</p>
+          <p class="price">400 元<span>每小時</span></p>
+        </li>
+        <li>
+          <h3>大教室</h3>
+          <p>60 平方公尺，可容納 25 人。鏡牆、木地板、音響、更衣室。</p>
+          <p class="price">700 元<span>每小時</span></p>
+        </li>
+        <li>
+          <h3>整天包場</h3>
+          <p>大教室使用 8 小時，適合成果發表前集訓和拍影片。</p>
+          <p class="price">4,800 元<span>每天</span></p>
+        </li>
+      </ul>
+      <!-- 【修改】電話（共 3 處，這是第 2 處）：改 tel: 後面的號碼 -->
+      <a class="button" href="tel:070000000">打電話問檔期</a>
+    </section>
+
+    <!-- ========== 地址與聯絡 ========== -->
+    <section class="contact" id="contact">
+      <h2>來跳一堂</h2>
+      <!-- 【修改】電話（共 3 處，這是第 3 處）：tel: 後面和顯示的號碼都要改 -->
+      <a class="phone" href="tel:070000000">07-000-0000</a>
+      <!-- 【修改】地址（共 2 處，這是第 2 處）和交通方式 -->
+      <p>高雄市節拍路 66 號 3 樓。捷運站步行約 5 分鐘，大樓有電梯，機車可以停騎樓。</p>
+      <div class="links">
+        <!-- 【修改】Google 地圖連結：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
+        <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
+        <!-- 【修改】LINE 連結：貼上你的官方帳號連結 -->
+        <a class="button" href="https://line.me/" target="_blank" rel="noopener">LINE 詢問課程</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== 頁尾 ========== -->
+  <footer class="footer">
+    <!-- 【修改】店名（共 4 處，這是第 4 處） -->
+    <p>節拍舞蹈教室</p>
+  </footer>
+
+</body>
+</html>

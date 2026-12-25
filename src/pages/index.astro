@@ -4,9 +4,10 @@ import Slogan from '../components/Slogan.astro';
 import Steps from '../components/Steps.astro';
 import TemplateCard from '../components/TemplateCard.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { sortByNewest } from '../lib/template-info';
+import { groupByCategory, sortByNewest } from '../lib/template-info';
 
 const templates = sortByNewest(await getCollection('templates'));
+const groups = groupByCategory(templates);
 ---
 
 <BaseLayout>
@@ -18,9 +19,27 @@ const templates = sortByNewest(await getCollection('templates'));
 
   <section id="templates" class="templates">
     <h2>挑一款模板</h2>
-    <ul>
-      {templates.map((template) => <TemplateCard template={template} />)}
-    </ul>
+    <nav aria-label="模板分類">
+      {
+        groups.map(({ category, entries }) => (
+          <a href={`#${category}`}>
+            {category} <span>{entries.length} 款</span>
+          </a>
+        ))
+      }
+    </nav>
+    {
+      groups.map(({ category, entries }) => (
+        <section id={category}>
+          <h3>{category}</h3>
+          <ul>
+            {entries.map((template) => (
+              <TemplateCard template={template} />
+            ))}
+          </ul>
+        </section>
+      ))
+    }
   </section>
 
   <section id="how" class="how">
@@ -64,10 +83,37 @@ const templates = sortByNewest(await getCollection('templates'));
     padding: calc(var(--gap) * 0.6) var(--side) var(--gap);
   }
 
+  .templates nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 2rem;
+  }
+
+  .templates nav a {
+    padding: 0.625rem 1.25rem;
+    background: var(--color-white);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .templates nav a:hover {
+    background: var(--color-safety);
+  }
+
+  .templates nav span {
+    font-weight: 400;
+  }
+
+  .templates section {
+    padding-top: 4rem;
+  }
+
   .templates ul {
     display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
     gap: var(--side);
-    margin-top: 2.5rem;
+    margin-top: 1.5rem;
   }
 
   .how {

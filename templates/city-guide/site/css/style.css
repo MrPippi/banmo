@@ -1,0 +1,298 @@
+@charset "utf-8";
+
+/* ==================================================
+   【修改】顏色
+   改冒號後面的值就好，整個網頁會一起變。
+   ================================================== */
+:root {
+  --page: #f2f2ee;      /* 網頁底色、深色區塊上的字 */
+  --ink: #20242a;       /* 文字、按鈕、電話區塊 */
+  --red: #e63946;       /* 那條路線（粗線和圓點的外圈） */
+  --sun: #ffd23f;       /* 圓點的中心、重點數字的底色 */
+}
+
+/* ==================================================
+   以下是版面設定，不熟 CSS 可以不用改
+   ================================================== */
+
+/* ---------- 共用 ---------- */
+:root {
+  --side: clamp(20px, 4vw, 64px);     /* 左右留白 */
+  --title: clamp(34px, 4.6vw, 68px);
+  --large: clamp(22px, 2.2vw, 32px);
+
+  /* 路線的尺寸：線的粗細、圓點大小、離畫面邊緣的距離 */
+  --line: 14px;
+  --dot: 64px;
+  --edge: calc(var(--dot) / 2 + 8px - var(--line) / 2);
+  --pad: calc(var(--edge) + var(--line) / 2 + var(--dot) / 2 + 32px);  /* 內容離左右邊的距離 */
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC",
+    "Noto Sans CJK TC", system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+h1, h2, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+
+/* 標題只在標點後面換行，內文照一般方式換行 */
+h1, h2, h3, h4, .button { word-break: keep-all; overflow-wrap: anywhere; }
+
+ul, ol { list-style: none; }
+
+h2 { font-size: var(--title); line-height: 1.2; text-wrap: balance; }
+
+p { text-wrap: pretty; }
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+a { color: inherit; }
+
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+.button {
+  display: inline-block;
+  padding: 14px 28px;
+  border: 3px solid var(--ink);
+  background: var(--ink);
+  color: var(--page);
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.button:hover { background: var(--red); border-color: var(--red); color: var(--ink); }
+
+.button.plain { background: transparent; color: var(--ink); }
+
+.button.plain:hover { background: var(--ink); border-color: var(--ink); color: var(--page); }
+
+/* ---------- 店名與街景 ---------- */
+.hero { display: flex; flex-direction: column; min-height: max(680px, 100vh); }
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  padding: 16px var(--side);
+}
+
+.nav a { padding: 8px 0; font-weight: 700; text-decoration: none; }
+
+.nav a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+
+.hero-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 24px calc(var(--side) * 1.2);
+  align-items: end;
+  padding: clamp(8px, 3vh, 40px) var(--side) 40px;
+}
+
+h1 { font-size: clamp(48px, 7.4vw, 120px); line-height: 1.05; text-wrap: balance; }
+
+.hero-info { display: grid; justify-items: start; gap: 16px; }
+
+.lead { font-size: var(--large); font-weight: 700; line-height: 1.5; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 16px; }
+
+.street { flex: 1; width: 100%; min-height: 220px; }
+
+/* ---------- 路線：每一站 ---------- */
+/* 一站一個 <li>。線和圓點都畫在這一站自己身上：
+   奇數站走左邊、偶數站走右邊，站與站之間靠底部的橫線轉彎。
+   所以內容變長或變短，路線都接得起來。 */
+.stop {
+  position: relative;
+  display: grid;
+  grid-template-columns: 6fr 5fr;
+  gap: 32px clamp(24px, 4vw, 64px);
+  align-items: start;
+  padding: 40px var(--pad) 80px;
+}
+
+.stop:nth-child(even) { grid-template-columns: 5fr 6fr; }
+
+.stop:nth-child(even) .side { order: -1; }
+
+/* 一站的直線 */
+.stop::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--line);
+  background: var(--red);
+}
+
+/* 轉彎的橫線：從這一站的線連到下一站的線 */
+.stop::after {
+  content: "";
+  position: absolute;
+  right: var(--edge);
+  bottom: 0;
+  left: var(--edge);
+  height: var(--line);
+  background: var(--red);
+}
+
+.stop:nth-child(odd)::before { left: var(--edge); }
+.stop:nth-child(even)::before { right: var(--edge); }
+
+/* 圓點 */
+.stop h2::before {
+  content: "";
+  position: absolute;
+  top: 40px;
+  width: var(--dot);
+  height: var(--dot);
+  border: calc(var(--dot) / 6) solid var(--red);
+  border-radius: 50%;
+  background: var(--sun);
+}
+
+.stop:nth-child(odd) h2::before { left: calc(var(--edge) + var(--line) / 2 - var(--dot) / 2); }
+.stop:nth-child(even) h2::before { right: calc(var(--edge) + var(--line) / 2 - var(--dot) / 2); }
+
+/* 最後一站：線到圓點就停，圓點改成紅色實心 */
+.stop:last-child::after { display: none; }
+.stop:last-child::before { bottom: auto; height: calc(40px + var(--dot) / 2); }
+.stop:last-child h2::before { border-color: var(--sun); background: var(--red); }
+
+.text { display: grid; gap: 16px; }
+
+.stay { font-size: var(--large); font-weight: 700; }
+
+.stay b { padding: 0 10px; background: var(--sun); white-space: nowrap; }
+
+.rain { padding-left: 16px; border-left: 6px solid var(--red); }
+
+.address { font-size: var(--large); font-weight: 700; }
+
+.text .button { justify-self: start; }
+
+/* ---------- 每一站右邊（或左邊）的東西 ---------- */
+.side { align-self: start; }
+
+img.side {
+  aspect-ratio: 4 / 3;
+  height: auto;
+}
+
+.big {
+  padding: clamp(20px, 3vw, 40px);
+  background: var(--sun);
+  font-size: clamp(24px, 2.6vw, 38px);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.big b { font-size: 1.4em; white-space: nowrap; }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 12px; }
+
+.facts div {
+  display: grid;
+  gap: 4px;
+  padding: 16px;
+  background: var(--sun);
+}
+
+.facts dt { font-weight: 700; }
+
+.facts dd {
+  font-size: clamp(26px, 2.6vw, 36px);
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.call {
+  display: grid;
+  gap: 8px;
+  padding: clamp(20px, 3vw, 40px);
+  background: var(--ink);
+  color: var(--page);
+}
+
+.phone {
+  color: var(--sun);
+  font-size: clamp(32px, 3.6vw, 52px);
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* ---------- 頁尾 ---------- */
+.footer {
+  padding: 32px var(--side);
+  background: var(--ink);
+  color: var(--sun);
+  font-size: var(--title);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* ---------- 平板 ---------- */
+@media (max-width: 1000px) {
+  .hero-head { grid-template-columns: 1fr; }
+
+  .stop,
+  .stop:nth-child(even) { grid-template-columns: 1fr; }
+
+  .stop:nth-child(even) .side { order: 0; }
+}
+
+/* ---------- 手機 ---------- */
+@media (max-width: 700px) {
+  :root {
+    --line: 8px;
+    --dot: 36px;
+    --edge: 20px;
+    --pad: 56px;
+  }
+
+  .stop { padding-top: 32px; padding-bottom: 64px; }
+
+  .stop h2::before,
+  .stop:nth-child(odd) h2::before,
+  .stop:nth-child(even) h2::before { top: 32px; }
+
+  .stop:last-child::before {
+    height: calc(32px + var(--dot) / 2);
+  }
+
+  .actions { display: grid; width: 100%; }
+
+  .street { min-height: 180px; }
+
+  .text .button { justify-self: stretch; }
+
+  h2 { font-size: 30px; }
+
+  .facts { grid-template-columns: 1fr 1fr; }
+
+  .facts div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}

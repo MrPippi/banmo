@@ -1,0 +1,17 @@
+{
+  "name": "通通水電行",
+  "summary": "給水電行和維修師傅的一頁式網站，一條水管連到每項服務，費用與自救步驟寫清楚。",
+  "category": "居家服務",
+  "industry": "水電維修",
+  "sections": ["店名與電話", "服務項目", "費用說明", "先自己檢查", "施工方式", "聯絡方式"],
+  "publishedAt": "2026-12-25",
+  "assets": [
+    {
+      "files": ["images/work.jpg", "images/van.jpg"],
+      "type": "image",
+      "author": "版模",
+      "source": "self",
+      "license": "CC0-1.0"
+    }
+  ]
+}

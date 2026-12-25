@@ -1,0 +1,20 @@
+{
+  "name": "浪點衝浪",
+  "summary": "給衝浪店和水上活動店的一頁式網站，服務像一排立在牆邊的衝浪板，海況和價格一看就懂。",
+  "category": "住宿與旅遊",
+  "industry": "衝浪店",
+  "sections": ["店名與衝浪板", "服務與價格", "海況小知識", "安全與取消規則", "地址與電話"],
+  "publishedAt": "2026-12-25",
+  "assets": [
+    {
+      "files": [
+        "images/wave.jpg",
+        "images/lesson.jpg"
+      ],
+      "type": "image",
+      "author": "版模",
+      "source": "self",
+      "license": "CC0-1.0"
+    }
+  ]
+}

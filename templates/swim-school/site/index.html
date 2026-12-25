@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<!--
+  怎麼改這個網頁
+  1. 用文字編輯器打開這個檔案，搜尋「【修改】」，逐一換成你的內容。
+  2. 照片放在 images 資料夾，用相同檔名覆蓋就會換掉。
+  3. 顏色在 css/style.css 最上面。
+  4. 不需要的區塊，從 <section> 刪到對應的 </section>。
+  整頁就是從上方往下看的游泳池：每個班別是一條水道，紅白相間的圓點是分隔水道的浮球繩。
+-->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- 【修改】店名（共 4 處，這是第 1 處）：顯示在瀏覽器分頁和搜尋結果 -->
+  <title>水花游泳教室</title>
+
+  <!-- 【修改】店名（共 4 處，這是第 2 處）和一句話介紹：顯示在搜尋結果 -->
+  <meta name="description" content="水花游泳教室開設幼兒親子、兒童初階、兒童進階和成人游泳班，小班制，教練全程在水中帶。">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- 浮球繩的圖案：下面每一條繩子都會用到，請不要刪除 -->
+  <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <pattern id="buoys" width="56" height="20" patternUnits="userSpaceOnUse">
+        <circle cx="14" cy="10" r="9" fill="#ff4d3d"/>
+        <circle cx="42" cy="10" r="9" fill="#ffffff"/>
+      </pattern>
+    </defs>
+  </svg>
+
+  <!-- ========== 店名與主圖 ========== -->
+  <header class="hero">
+    <div class="hero-water">
+      <nav class="nav" aria-label="主選單">
+        <a href="#classes">班別</a>
+        <a href="#coach">水溫與教練</a>
+        <a href="#bring">帶什麼來</a>
+        <a href="#contact">交通</a>
+      </nav>
+
+      <!-- 【修改】店名（共 4 處，這是第 3 處）：6 個字以內最好看，可以在中間分成兩段 -->
+      <h1><span>水花</span><span>游泳教室</span></h1>
+
+      <!-- 【修改】賣什麼：一句話，25 個字以內 -->
+      <p class="lead">從會憋氣到游完一個來回，每個程度都有自己的水道。</p>
+
+      <!-- 【修改】地址（共 2 處，這是第 1 處） -->
+      <p class="where">台中市水岸路 88 號 B1</p>
+
+      <!-- 【修改】電話（共 3 處，這是第 1 處）：改 tel: 後面的號碼 -->
+      <a class="button" href="tel:0400000000">打電話預約試上</a>
+    </div>
+
+    <!-- 【修改】主圖：用同檔名覆蓋 images/pool.jpg，建議 1600×900；alt 寫照片內容 -->
+    <img class="hero-photo" src="images/pool.jpg" alt="水道分明的室內游泳池" width="1600" height="900">
+
+    <svg class="rope rope-bottom" aria-hidden="true"><rect width="100%" height="20" fill="url(#buoys)"/></svg>
+  </header>
+
+  <main>
+
+    <!-- ========== 班別與費用 ========== -->
+    <section class="classes" id="classes">
+      <h2>四條水道，四個程度</h2>
+
+      <!-- 【修改】班別：一個 <li> 是一條水道，複製就能增加。
+           教練與學生比例用 <i> 表示：紅色是教練、白色是學生，複製或刪除 <i> 就能增減 -->
+      <ol class="lanes">
+        <li>
+          <h3>幼兒親子班</h3>
+          <dl>
+            <div><dt>年齡</dt><dd>6 個月到 3 歲</dd></div>
+            <div><dt>教練與學生</dt><dd><span class="dots" role="img" aria-label="一位教練帶四組親子"><i class="coach"></i><i></i><i></i><i></i><i></i></span>一位教練帶四組親子</dd></div>
+            <div><dt>上課時間</dt><dd>週六、週日 09:00–09:40</dd></div>
+            <div><dt>每期 8 堂</dt><dd class="price">4,800 元</dd></div>
+          </dl>
+          <svg class="rope" aria-hidden="true"><rect width="100%" height="20" fill="url(#buoys)"/></svg>
+        </li>
+        <li>
+          <h3>兒童初階班</h3>
+          <dl>
+            <div><dt>年齡</dt><dd>4 到 7 歲</dd></div>
+            <div><dt>教練與學生</dt><dd><span class="dots" role="img" aria-label="一位教練帶五位學生"><i class="coach"></i><i></i><i></i><i></i><i></i><i></i></span>一位教練帶五位學生</dd></div>
+            <div><dt>上課時間</dt><dd>週三、週五 16:30–17:20</dd></div>
+            <div><dt>每期 8 堂</dt><dd class="price">4,200 元</dd></div>
+          </dl>
+          <svg class="rope" aria-hidden="true"><rect width="100%" height="20" fill="url(#buoys)"/></svg>
+        </li>
+        <li>
+          <h3>兒童進階班</h3>
+          <dl>
+            <div><dt>年齡</dt><dd>8 到 12 歲</dd></div>
+            <div><dt>教練與學生</dt><dd><span class="dots" role="img" aria-label="一位教練帶六位學生"><i class="coach"></i><i></i><i></i><i></i><i></i><i></i><i></i></span>一位教練帶六位學生</dd></div>
+            <div><dt>上課時間</dt><dd>週二、週四 17:30–18:30</dd></div>
+            <div><dt>每期 8 堂</dt><dd class="price">4,200 元</dd></div>
+          </dl>
+          <svg class="rope" aria-hidden="true"><rect width="100%" height="20" fill="url(#buoys)"/></svg>
+        </li>
+        <li>
+          <h3>成人班</h3>
+          <dl>
+            <div><dt>年齡</dt><dd>18 歲以上</dd></div>
+            <div><dt>教練與學生</dt><dd><span class="dots" role="img" aria-label="一位教練帶四位學生"><i class="coach"></i><i></i><i></i><i></i><i></i></span>一位教練帶四位學生</dd></div>
+            <div><dt>上課時間</dt><dd>週一、週四 19:30–20:30</dd></div>
+            <div><dt>每期 8 堂</dt><dd class="price">4,800 元</dd></div>
+          </dl>
+          <svg class="rope" aria-hidden="true"><rect width="100%" height="20" fill="url(#buoys)"/></svg>
+        </li>
+      </ol>
+
+      <!-- 【修改】請假與補課規則：沒有就刪掉這一段 -->
+      <p class="note">請假請在上課前一天中午以前告訴我們，每期可以補課兩堂，補課要在該期結束後 30 天內上完。颱風或池水檢修停課時，我們會用 LINE 通知並另外安排補課。</p>
+    </section>
+
+    <!-- ========== 水溫與教練 ========== -->
+    <section class="coach-area" id="coach">
+      <!-- 【修改】教練介紹照片：用同檔名覆蓋 images/kid.jpg，建議 800×800 -->
+      <img src="images/kid.jpg" alt="教練在水中扶著孩子練習打水" width="800" height="800" loading="lazy">
+
+      <div class="coach-text">
+        <h2>水不冷，人不多</h2>
+        <!-- 【修改】水溫、水深、每班人數：照你們的場地改 -->
+        <ul class="facts">
+          <li><b>30°C</b> <span>全年恆溫水溫，上完課不會發抖。</span></li>
+          <li><b>1.2 公尺</b> <span>教學池最深處，幼兒班使用只有 60 公分的淺水區。</span></li>
+          <li><b>6 人</b> <span>每班人數上限，教練記得住每個人的習慣動作。</span></li>
+        </ul>
+        <!-- 【修改】教練說明：不要寫真實機構或證照字號 -->
+        <p>教練都是下水帶課，不是站在岸邊喊話。孩子怕水不會被催，我們會從洗臉、吹泡泡開始，等孩子自己想往前走。</p>
+      </div>
+    </section>
+
+    <!-- ========== 帶什麼來 ========== -->
+    <section class="bring" id="bring">
+      <h2>第一次上課，帶這些就好</h2>
+      <svg class="rope" aria-hidden="true"><rect width="100%" height="20" fill="url(#buoys)"/></svg>
+
+      <!-- 【修改】要帶的東西：一行 <li> 一項，複製就能增加 -->
+      <ul class="floats">
+        <li>泳衣或泳褲</li>
+        <li>泳帽（長髮必戴）</li>
+        <li>泳鏡</li>
+        <li>大毛巾</li>
+        <li>拖鞋</li>
+        <li>洗髮沐浴用品</li>
+        <li>水壺</li>
+        <li>塑膠袋裝濕衣物</li>
+      </ul>
+      <svg class="rope" aria-hidden="true"><rect width="100%" height="20" fill="url(#buoys)"/></svg>
+
+      <!-- 【修改】注意事項 -->
+      <p>課前一小時請不要吃太飽。身上有傷口、感冒發燒或腸胃不舒服，請在家休息，我們會幫您補課。更衣室有投幣置物櫃，請自備 10 元硬幣。</p>
+    </section>
+
+    <!-- ========== 地址與電話 ========== -->
+    <section class="contact" id="contact">
+      <h2>池邊見</h2>
+      <div class="wall">
+        <!-- 【修改】電話（共 3 處，這是第 2、3 處）：tel: 後面和顯示的號碼都要改 -->
+        <a class="phone" href="tel:0400000000">04-0000-0000</a>
+
+        <!-- 【修改】地址（共 2 處，這是第 2 處）和櫃檯時間 -->
+        <p>台中市水岸路 88 號 B1<br>櫃檯 週一到週六 13:00–21:00</p>
+
+        <!-- 【修改】交通方式 -->
+        <p>捷運水岸站 2 號出口步行 5 分鐘，大樓地下一樓看到藍色大門就是。地下停車場可停汽機車，第一次來請提早 15 分鐘到。</p>
+
+        <!-- 【修改】Google 地圖連結：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
+        <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== 頁尾 ========== -->
+  <footer class="footer">
+    <!-- 【修改】店名（共 4 處，這是第 4 處） -->
+    <p>水花游泳教室</p>
+  </footer>
+
+</body>
+</html>

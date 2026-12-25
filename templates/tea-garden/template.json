@@ -1,0 +1,17 @@
+{
+  "name": "山霧茶行",
+  "summary": "給茶行與茶葉專賣店的一頁式網站，用海拔刻度排出各產區的茶，附焙火、價格和沖泡方式。",
+  "category": "烘焙與農產",
+  "industry": "茶行",
+  "sections": ["店名與主圖", "各產區的茶", "沖泡方法", "包裝與價格", "店面與電話"],
+  "publishedAt": "2026-12-25",
+  "assets": [
+    {
+      "files": ["images/field.jpg", "images/brew.jpg"],
+      "type": "image",
+      "author": "版模",
+      "source": "self",
+      "license": "CC0-1.0"
+    }
+  ]
+}

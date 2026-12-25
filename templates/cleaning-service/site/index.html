@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<!--
+  怎麼改這個網頁
+  1. 用文字編輯器打開這個檔案，搜尋「【修改】」，逐一換成你的內容。
+  2. 照片放在 images 資料夾，用相同檔名覆蓋就會換掉。
+  3. 顏色在 css/style.css 最上面。
+  4. 不需要的區塊，從 <section> 刪到對應的 </section>。
+-->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- 【修改】店名（共 4 處，這是第 1 處）：顯示在瀏覽器分頁和搜尋結果 -->
+  <title>亮晶晶居家清潔</title>
+
+  <!-- 【修改】店名（共 4 處，這是第 2 處）和一句話介紹：顯示在搜尋結果 -->
+  <meta name="description" content="亮晶晶居家清潔提供住家定期清潔、單次清潔與大掃除，依坪數計價，價格公開。">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========== 店名與首屏 ========== -->
+  <header class="hero">
+    <!-- 下面三層是裝飾：髒磁磚、擦過的亮邊、乾淨的磁磚，不用改 -->
+    <div class="dirt" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="wipe" aria-hidden="true"></div>
+    <div class="clean" aria-hidden="true"></div>
+    <svg class="star s1" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0C22 12 28 18 40 20 28 22 22 28 20 40 18 28 12 22 0 20 12 18 18 12 20 0Z"/></svg>
+    <svg class="star s2" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0C22 12 28 18 40 20 28 22 22 28 20 40 18 28 12 22 0 20 12 18 18 12 20 0Z"/></svg>
+
+    <div class="hero-in">
+      <nav class="nav" aria-label="主選單">
+        <a href="#prices">價格</a>
+        <a href="#plans">方案</a>
+        <a href="#scope">清潔內容</a>
+        <a href="#contact">聯絡</a>
+      </nav>
+
+      <div class="hero-text">
+        <!-- 【修改】店名（共 4 處，這是第 3 處）和賣什麼 -->
+        <h1>亮晶晶居家清潔</h1>
+        <p class="lead">住家定期清潔、單次清潔、年前大掃除，依坪數計價。</p>
+        <div class="buttons">
+          <!-- 【修改】電話（共 2 處，這是第 1 處）：改 tel: 後面的號碼，也改畫面上的號碼 -->
+          <a class="button" href="tel:0400000000">電話預約 04-0000-0000</a>
+          <!-- 【修改】LINE 連結：貼上你的 LINE 官方帳號網址 -->
+          <a class="button line" href="https://line.me/ti/p/~example">LINE 詢價</a>
+        </div>
+      </div>
+
+      <!-- 【修改】首屏照片：用同檔名覆蓋 images/room.jpg，建議 1600×900；alt 寫照片內容 -->
+      <img class="hero-photo" src="images/room.jpg" alt="清潔完成後明亮的客廳" width="1600" height="900">
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ========== 坪數與價格 ========== -->
+    <section class="prices" id="prices">
+      <h2>依坪數計價，先講清楚</h2>
+
+      <!-- 【修改】價目：一個 <li> 是一個坪數級距，複製就能增加（最多 7 列，階梯會自己排好）。
+           括號內依序是：坪數、人數與時數、價格 -->
+      <ul class="stairs">
+        <li><b>10 坪以下</b><span>2 人 3 小時</span><strong>2,800 元</strong></li>
+        <li><b>11 到 20 坪</b><span>2 人 4 小時</span><strong>3,800 元</strong></li>
+        <li><b>21 到 30 坪</b><span>2 人 5 小時</span><strong>4,800 元</strong></li>
+        <li><b>31 到 40 坪</b><span>3 人 5 小時</span><strong>6,900 元</strong></li>
+        <li><b>41 到 50 坪</b><span>3 人 6 小時</span><strong>8,400 元</strong></li>
+        <li><b>51 坪以上</b><span>到府看過再報價</span><strong>現場估價</strong></li>
+      </ul>
+      <!-- 【修改】價格說明 -->
+      <p class="note">坪數以室內權狀為準，樓中樓與有大陽台的住家會依現場調整時數。</p>
+    </section>
+
+    <!-- ========== 單次、定期與大掃除 ========== -->
+    <section class="plans" id="plans">
+      <h2>單次、定期、大掃除</h2>
+
+      <!-- 【修改】三種方案：一個 <li> 是一種，可以刪掉或複製 -->
+      <ul class="plan-list">
+        <li>
+          <h3>單次清潔</h3>
+          <p>照上面的價目計價，預約一個時段，當天清完。適合搬家前後、換季或客人來訪前。</p>
+        </li>
+        <li>
+          <h3>定期清潔</h3>
+          <p>每月兩次起，單次價打九折；每週一次打八五折。固定同一組人員，熟悉您家的格局。</p>
+        </li>
+        <li>
+          <h3>年前大掃除</h3>
+          <p>價目的 1.5 倍，時間拉長，加做窗框、紗窗、櫥櫃內部與抽油煙機表面。十二月請提早預約。</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ========== 包含與不包含 ========== -->
+    <section class="scope" id="scope">
+      <h2>做哪些，不做哪些</h2>
+
+      <div class="compare">
+        <figure class="kit">
+          <!-- 【修改】照片：用同檔名覆蓋 images/kit.jpg，建議 800×800 -->
+          <img src="images/kit.jpg" alt="清潔劑、刮刀與抹布整齊放在桶子裡" width="800" height="800" loading="lazy">
+          <figcaption>清潔劑與工具由我們自備，用的產品可以事先問。</figcaption>
+        </figure>
+
+        <!-- 【修改】包含的項目：一行 <li> 一項 -->
+        <div class="yes">
+          <h3>包含</h3>
+          <ul>
+            <li>全室地板吸塵與拖洗</li>
+            <li>廚房檯面、水槽與爐具除油</li>
+            <li>浴室磁磚、洗手台與馬桶刷洗</li>
+            <li>門窗內側玻璃擦拭</li>
+            <li>桌面、櫃面與踢腳板擦拭</li>
+            <li>垃圾集中與裝袋</li>
+          </ul>
+        </div>
+
+        <!-- 【修改】不包含的項目：一行 <li> 一項 -->
+        <div class="no">
+          <h3>不包含</h3>
+          <ul>
+            <li>冷氣與抽油煙機拆洗（可另外加購）</li>
+            <li>外窗外側與高樓層玻璃</li>
+            <li>裝潢後的粗清與油漆清除</li>
+            <li>大型家具搬移</li>
+            <li>蟲害處理與消毒</li>
+            <li>大型垃圾清運</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 聯絡與預約須知 ========== -->
+    <section class="contact" id="contact">
+      <div class="wipe" aria-hidden="true"></div>
+      <div class="clean" aria-hidden="true"></div>
+
+      <div class="contact-in">
+        <div class="contact-main">
+          <h2>預約請先聯絡</h2>
+          <!-- 【修改】地址與服務範圍 -->
+          <p>台中市亮晶路 66 號 1 樓<br>服務範圍：台中市區與周邊，外縣市請來電詢問。</p>
+          <!-- 【修改】電話（共 2 處，這是第 2 處）：tel: 後面和顯示的號碼都要改 -->
+          <a class="phone" href="tel:0400000000">04-0000-0000</a>
+          <!-- 【修改】Google 地圖連結：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
+          <a class="button line" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
+        </div>
+
+        <!-- 【修改】營業時間與預約須知 -->
+        <div class="contact-side">
+          <h3>營業與預約</h3>
+          <ul>
+            <li>週一到週六 08:30–17:30，週日休息</li>
+            <li>請至少提前三天預約</li>
+            <li>當天請讓我們使用水和電</li>
+            <li>家中有寵物請先告知</li>
+          </ul>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <!-- 【修改】店名（共 4 處，這是第 4 處） -->
+        <p>亮晶晶居家清潔</p>
+      </footer>
+    </section>
+  </main>
+
+</body>
+</html>

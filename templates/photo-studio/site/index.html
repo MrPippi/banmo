@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<!--
+  怎麼改這個網頁
+  1. 用文字編輯器打開這個檔案，搜尋「【修改】」，逐一換成你的內容。
+  2. 照片放在 images 資料夾，用相同檔名覆蓋就會換掉。
+  3. 顏色在 css/style.css 最上面。
+  4. 不需要的區塊，從 <section> 刪到對應的 </section>。
+-->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- 【修改】店名（共 4 處，這是第 1 處）：顯示在瀏覽器分頁和搜尋結果 -->
+  <title>快門攝影工作室</title>
+
+  <!-- 【修改】店名（共 4 處，這是第 2 處）和一句話介紹：顯示在搜尋結果 -->
+  <meta name="description" content="快門攝影工作室拍人像、商品和活動紀錄，方案價格、張數和交件天數都寫在網頁上。">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========== 底片印樣首屏 ========== -->
+  <header class="hero">
+    <nav class="nav" aria-label="主選單">
+      <a href="#works">作品</a>
+      <a href="#plans">方案價格</a>
+      <a href="#flow">拍攝流程</a>
+      <a href="#address">地址</a>
+    </nav>
+
+    <!-- 【修改】印樣：三條底片，每個 <li> 是一格。首屏用 images/shot-1.jpg（1200×800，被紅筆圈起的那張）、
+         shot-2.jpg、shot-3.jpg（800×600），用同檔名覆蓋就會換掉 -->
+    <div class="sheet">
+      <ul class="strip">
+        <li class="frame name">
+          <!-- 【修改】店名（共 4 處，這是第 3 處）：2 到 8 個字都可以，字數請改 css/style.css 最上面 -->
+          <h1>快門攝影工作室</h1>
+        </li>
+        <li class="frame"><img src="images/shot-2.jpg" alt="窗邊的人像照" width="800" height="600"></li>
+        <li class="frame"><img src="images/shot-3.jpg" alt="手拿咖啡杯的人像照" width="800" height="600"></li>
+      </ul>
+
+      <ul class="strip">
+        <li class="frame pick"><img src="images/shot-1.jpg" alt="攝影棚裡正在拍攝的畫面" width="1200" height="800"></li>
+        <li class="frame note">
+          <!-- 【修改】賣什麼：一句話，30 個字以內 -->
+          <p>人像、商品與活動紀錄。價格寫清楚，照片準時交。</p>
+        </li>
+      </ul>
+
+      <ul class="strip">
+        <!-- 【修改】LINE 連結：換成你的 LINE 官方帳號網址 -->
+        <li class="frame"><a class="button" href="https://line.me" target="_blank" rel="noopener">LINE 預約</a></li>
+        <!-- 【修改】Google 地圖連結：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
+        <li class="frame"><a class="button alt" href="https://www.google.com/maps" target="_blank" rel="noopener">Google 地圖</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ========== 作品 ========== -->
+    <section class="works" id="works">
+      <h2>作品</h2>
+
+      <!-- 【修改】三種作品：一欄是一種類別，每欄兩格（建議 800×600），文字格也算一格。
+           想增加類別就複製整個 <li>；沒有的類別就刪掉 -->
+      <ul class="roll-list">
+        <li>
+          <div class="roll">
+            <img src="images/shot-4.jpg" alt="人像作品：自然光側臉" width="800" height="600" loading="lazy">
+            <img src="images/shot-5.jpg" alt="人像作品：棚內黑底肖像" width="800" height="600" loading="lazy">
+          </div>
+          <h3>人像</h3>
+          <p>履歷照、個人形象照和情侶家庭合照。拍攝前會先聊用途，再決定背景和服裝。</p>
+        </li>
+        <li>
+          <div class="roll">
+            <img src="images/shot-6.jpg" alt="商品作品：白底產品照" width="800" height="600" loading="lazy">
+            <img src="images/shot-7.jpg" alt="商品作品：情境擺拍" width="800" height="600" loading="lazy">
+          </div>
+          <h3>商品</h3>
+          <p>電商白底圖和情境照。請把商品和要求的尺寸一起帶來，我們會依平台規格裁切。</p>
+        </li>
+        <li>
+          <div class="roll">
+            <img src="images/shot-8.jpg" alt="活動作品：講座現場" width="800" height="600" loading="lazy">
+            <p class="frame-text">全程跟拍<br>或只拍重點時段</p>
+          </div>
+          <h3>活動</h3>
+          <p>講座、開幕、小型派對和公司活動。可以只拍重點時段，也可以全程跟拍。</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ========== 方案與價格 ========== -->
+    <section class="plans" id="plans">
+      <h2>方案與價格</h2>
+
+      <!-- 【修改】方案：一個 <li> 是一個方案，價格、張數、時間、修圖張數和交件天數都要寫清楚 -->
+      <ul class="reel plan-list">
+        <li>
+          <h3>人像小拍</h3>
+          <p class="price">2,800 元</p>
+          <dl>
+            <div><dt>拍攝時間</dt><dd>60 分鐘</dd></div>
+            <div><dt>拍攝張數</dt><dd>約 80 張</dd></div>
+            <div><dt>精修張數</dt><dd>5 張</dd></div>
+            <div><dt>交件天數</dt><dd>7 個工作天</dd></div>
+          </dl>
+          <p>含一個場景和一次換裝，加精修一張 300 元。</p>
+        </li>
+        <li class="main">
+          <h3>商品拍攝</h3>
+          <p class="price">4,500 元</p>
+          <dl>
+            <div><dt>拍攝時間</dt><dd>120 分鐘</dd></div>
+            <div><dt>拍攝張數</dt><dd>約 150 張</dd></div>
+            <div><dt>精修張數</dt><dd>20 張</dd></div>
+            <div><dt>交件天數</dt><dd>5 個工作天</dd></div>
+          </dl>
+          <p>最多 10 件商品，白底和情境照各一組。</p>
+        </li>
+        <li>
+          <h3>活動紀錄</h3>
+          <p class="price">6,800 元</p>
+          <dl>
+            <div><dt>拍攝時間</dt><dd>3 小時</dd></div>
+            <div><dt>拍攝張數</dt><dd>約 300 張</dd></div>
+            <div><dt>精修張數</dt><dd>30 張</dd></div>
+            <div><dt>交件天數</dt><dd>10 個工作天</dd></div>
+          </dl>
+          <p>一位攝影師，超過三小時每小時加收 1,500 元。</p>
+        </li>
+      </ul>
+
+      <!-- 【修改】價格備註：沒有就刪掉這一行 -->
+      <p class="plan-note">以上價格含稅。拍攝前需付 30% 訂金，檔案以線上相簿交付，保留 30 天。</p>
+    </section>
+
+    <!-- ========== 拍攝流程 ========== -->
+    <section class="flow" id="flow">
+      <h2>拍攝流程</h2>
+      <!-- 【修改】流程：一個 <li> 是一個步驟 -->
+      <ol class="reel steps">
+        <li><h3>先聊需求</h3><p>用 LINE 告訴我們用途、人數和想要的感覺，我們回覆適合的方案和可預約的時段。</p></li>
+        <li><h3>確認檔期</h3><p>付訂金後檔期就保留給你，拍攝前三天會再提醒服裝和攜帶物品。</p></li>
+        <li><h3>拍攝當天</h3><p>請提早 10 分鐘到。我們會邊拍邊讓你看螢幕，不喜歡的畫面可以馬上重拍。</p></li>
+        <li><h3>選片與交件</h3><p>拍完把照片放上線上相簿，你勾選要精修的照片，我們在約定天數內交件。</p></li>
+      </ol>
+    </section>
+
+    <!-- ========== 地址與預約 ========== -->
+    <section class="address" id="address">
+      <h2>工作室在這裡</h2>
+      <div class="contact">
+        <!-- 【修改】地址與營業時間 -->
+        <p class="where">高雄市光圈路 56 號 3 樓<br>週二到週六 11:00–19:00，週日週一休息</p>
+        <!-- 【修改】電話（共 2 處，這是第 1、2 處）：tel: 後面和顯示的號碼都要改 -->
+        <a class="phone" href="tel:070000000">07-000-0000</a>
+        <!-- 【修改】交通方式 -->
+        <p>捷運站 2 號出口走路約五分鐘，大樓有電梯。拍攝需要停車請先告訴我們。</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== 頁尾 ========== -->
+  <footer class="footer">
+    <!-- 【修改】店名（共 4 處，這是第 4 處） -->
+    <p>快門攝影工作室</p>
+  </footer>
+
+</body>
+</html>

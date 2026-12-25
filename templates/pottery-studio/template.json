@@ -1,0 +1,17 @@
+{
+  "name": "手感陶作",
+  "summary": "給陶藝教室的一頁式網站，用窯燒溫度串起製作過程，附體驗課、常態課、代燒價格與取件時間。",
+  "category": "選物與手作",
+  "industry": "陶藝教室",
+  "sections": ["店名與層板上的陶器", "從 25°C 到 1230°C", "體驗課與常態課", "代燒價格", "送件與取件", "聯絡"],
+  "publishedAt": "2026-12-25",
+  "assets": [
+    {
+      "files": ["images/wheel.jpg", "images/shelf.jpg", "images/cup.jpg"],
+      "type": "image",
+      "author": "版模",
+      "source": "self",
+      "license": "CC0-1.0"
+    }
+  ]
+}

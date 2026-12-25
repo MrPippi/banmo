@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<!--
+  怎麼改這個網頁
+  1. 用文字編輯器打開這個檔案，搜尋「【修改】」，逐一換成你的內容。
+  2. 照片放在 images 資料夾，用相同檔名覆蓋就會換掉。
+  3. 顏色在 css/style.css 最上面。
+  4. 不需要的區塊，從 <section> 刪到對應的 </section>。
+-->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- 【修改】店名（共 4 處，這是第 1 處）：顯示在瀏覽器分頁和搜尋結果 -->
+  <title>聽海民宿</title>
+
+  <!-- 【修改】店名（共 4 處，這是第 2 處）和一句話介紹：顯示在搜尋結果 -->
+  <meta name="description" content="聽海民宿位在東海岸，三種房型從正面海景到庭園，附早餐，步行三分鐘到海邊。">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========== 店名與海平線 ========== -->
+  <header class="hero">
+    <nav class="nav" aria-label="主選單">
+      <a href="#rooms">房型</a>
+      <a href="#breakfast">早餐</a>
+      <a href="#access">交通與入住</a>
+    </nav>
+
+    <!-- 上半是天空，下半是海，中間那條線就是海平線，店名坐在線上 -->
+    <div class="sky">
+      <span class="sun" aria-hidden="true"></span>
+      <!-- 【修改】店名（共 4 處，這是第 3 處）：2 到 8 個字都可以 -->
+      <h1>聽海民宿</h1>
+    </div>
+
+    <div class="sea">
+      <!-- 【修改】賣什麼：一句話，20 個字以內 -->
+      <p class="lead">三間客房，睡醒就聽見浪聲</p>
+
+      <!-- 【修改】地址（共 2 處，這是第 1 處） -->
+      <p>花蓮縣豐濱鄉聽海路 88 號</p>
+
+      <!-- 【修改】電話（共 3 處，這是第 1 處）：改 tel: 後面的號碼 -->
+      <a class="button" href="tel:030000000">打電話訂房</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ========== 海景照片 ========== -->
+    <!-- 【修改】海景照：用同檔名覆蓋 images/sea.jpg，建議 1600×900；alt 寫照片內容 -->
+    <img class="sea-photo" src="images/sea.jpg" alt="從民宿門口看出去的海岸" width="1600" height="900">
+
+    <!-- ========== 房型 ========== -->
+    <section class="rooms" id="rooms">
+      <h2>房型依看海的程度排列</h2>
+      <!-- 【修改】房型說明：一句話 -->
+      <p class="intro">從最靠近海的那一間開始。價格是一晚的房價，已含早餐。</p>
+
+      <!-- 【修改】房型：照片 images/room-1.jpg 到 room-3.jpg，建議 1200×800。
+           加房間就複製一整個 <li>，不要的刪掉一整個 <li>。
+           窗戶小圖示會依順序顯示海佔窗戶的比例：第一間約七成、第二間約四成、第三間不到一成，
+           旁邊的文字請照實際情況改 -->
+      <ul class="room-list">
+        <li>
+          <img src="images/room-1.jpg" alt="正面海景雙人房" width="1200" height="800" loading="lazy">
+          <div class="room-info">
+            <div class="view-row"><span class="level" aria-hidden="true"></span><p>窗外約七成是海</p></div>
+            <h3>正面海景雙人房</h3>
+            <p class="spec">雙人床 1 張｜約 8 坪｜2 大人 + 加床 1 位</p>
+            <p>落地窗正對海面，陽台放了兩張躺椅。</p>
+            <p class="price"><span>平日 3,200 元</span> <span>假日 4,200 元</span></p>
+          </div>
+        </li>
+        <li>
+          <img src="images/room-2.jpg" alt="側面海景四人房" width="1200" height="800" loading="lazy">
+          <div class="room-info">
+            <div class="view-row"><span class="level" aria-hidden="true"></span><p>窗外約四成是海，斜著看</p></div>
+            <h3>側面海景四人房</h3>
+            <p class="spec">雙人床 2 張｜約 11 坪｜最多 4 人</p>
+            <p>從窗邊斜著可以看到海，適合一家人同住。</p>
+            <p class="price"><span>平日 4,200 元</span> <span>假日 5,400 元</span></p>
+          </div>
+        </li>
+        <li>
+          <img src="images/room-3.jpg" alt="庭園雙人房" width="1200" height="800" loading="lazy">
+          <div class="room-info">
+            <div class="view-row"><span class="level" aria-hidden="true"></span><p>窗外是庭園，看不到海</p></div>
+            <h3>庭園雙人房</h3>
+            <p class="spec">雙人床 1 張｜約 6 坪｜2 人</p>
+            <p>窗外是種了月桃的小庭園，聽得到浪聲但看不到海，價格最實在。</p>
+            <p class="price"><span>平日 2,400 元</span> <span>假日 3,000 元</span></p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ========== 早餐 ========== -->
+    <section class="breakfast" id="breakfast">
+      <div class="breakfast-text">
+        <!-- 【修改】早餐：標題、說明和供應時間 -->
+        <h2><span>早餐在海邊的</span><span>長桌吃</span></h2>
+        <p>早餐有現烤吐司、蛋、當季水果和一壺熱茶，也可以事先說要吃素。</p>
+        <p>供應時間是早上 7:30 到 9:30，下雨天移到室內用餐。</p>
+      </div>
+
+      <!-- 【修改】早餐照片：用同檔名覆蓋 images/breakfast.jpg，建議 800×600 -->
+      <img src="images/breakfast.jpg" alt="早餐桌" width="800" height="600" loading="lazy">
+    </section>
+
+    <!-- ========== 交通與入住 ========== -->
+    <section class="access" id="access">
+      <h2>怎麼來，什麼時候進房</h2>
+
+      <div class="access-grid">
+        <!-- 【修改】入住時間：一行是一項，可以增減 -->
+        <div>
+          <h3>入住與退房</h3>
+          <ul class="times">
+            <li><b>入住</b> 下午 3:00 以後</li>
+            <li><b>退房</b> 早上 11:00 以前</li>
+            <li><b>櫃檯</b> 晚上 9:00 休息，<span>太晚到請先告訴我們</span></li>
+          </ul>
+        </div>
+
+        <!-- 【修改】交通方式：開車、火車或客運，寫得像告訴朋友怎麼走 -->
+        <div>
+          <h3>怎麼來</h3>
+          <ul class="ways">
+            <li>開車：從花蓮市走台 11 線往南約 50 分鐘，民宿前有四個停車位。</li>
+            <li>火車：搭到玉里站，打電話給我們，可以付費接送。</li>
+          </ul>
+        </div>
+
+        <!-- 【修改】附近步行時間：分鐘數請自己走一次再填 -->
+        <div>
+          <h3>走路可以到</h3>
+          <ul class="walk">
+            <li><b>3 分鐘</b> 礫石海灘</li>
+            <li><b>8 分鐘</b> 漁港與早市</li>
+            <li><b>12 分鐘</b> 便利商店</li>
+            <li><b>15 分鐘</b> 海岸步道入口</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="contact">
+        <!-- 【修改】地址（共 2 處，這是第 2 處） -->
+        <p>花蓮縣豐濱鄉聽海路 88 號</p>
+
+        <!-- 【修改】電話（共 3 處，這是第 2、3 處）：tel: 後面和顯示的號碼都要改 -->
+        <a class="phone" href="tel:030000000">03-000-0000</a>
+
+        <!-- 【修改】Google 地圖連結：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
+        <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== 頁尾 ========== -->
+  <footer class="footer">
+    <!-- 【修改】店名（共 4 處，這是第 4 處） -->
+    <p>聽海民宿</p>
+  </footer>
+
+</body>
+</html>

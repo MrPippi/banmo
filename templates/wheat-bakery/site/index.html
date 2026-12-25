@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<!--
+  怎麼改這個網頁
+  1. 用文字編輯器打開這個檔案，搜尋「【修改】」，逐一換成你的內容。
+  2. 照片放在 images 資料夾，用相同檔名覆蓋就會換掉。
+  3. 顏色在 css/style.css 最上面。
+  4. 不需要的區塊，從 <section> 刪到對應的 </section>。
+-->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- 【修改】店名（共 4 處，這是第 1 處）：顯示在瀏覽器分頁和搜尋結果 -->
+  <title>小麥田麵包</title>
+
+  <!-- 【修改】店名（共 4 處，這是第 2 處）和一句話介紹：顯示在搜尋結果 -->
+  <meta name="description" content="小麥田麵包每天分六個時段出爐，吐司、歐式麵包、台式麵包和甜點都可以預訂。">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========== 店名與出爐時刻表 ========== -->
+  <header class="hero">
+    <div class="board-side">
+      <!-- 【修改】店名（共 4 處，這是第 3 處） -->
+      <h1>小麥田麵包</h1>
+
+      <!-- 【修改】賣什麼：一句話，30 個字以內 -->
+      <p class="lead">天亮前開始揉麵，一天分七爐出爐，想吃熱的就照時間來。</p>
+
+      <div class="actions">
+        <!-- 【修改】電話（共 3 處，這是第 1 處）：改 tel: 後面的號碼 -->
+        <a class="button" href="tel:060000000">打電話預訂</a>
+        <a class="button alt" href="#prices">看價目表</a>
+      </div>
+
+      <!-- 【修改】出爐時刻表：一行 <li> 是一爐。左邊是時間（用 24 小時制，例如 07:30），
+           中間是麵包名，右邊是分類。加一爐就複製一行 -->
+      <ol class="board" aria-label="每日出爐時刻表">
+        <li><span class="time">07:00</span> <b>鮮奶吐司</b> <span class="tag">吐司</span></li>
+        <li><span class="time">07:30</span> <b>全麥核桃歐包</b> <span class="tag">歐式</span></li>
+        <li><span class="time">08:30</span> <b>奶油可頌</b> <span class="tag">歐式</span></li>
+        <li><span class="time">10:00</span> <b>菠蘿麵包</b> <span class="tag">台式</span></li>
+        <li><span class="time">11:30</span> <b>鹹蔥麵包</b> <span class="tag">台式</span></li>
+        <li><span class="time">14:00</span> <b>檸檬磅蛋糕</b> <span class="tag">甜點</span></li>
+        <li><span class="time">16:00</span> <b>第二爐吐司</b> <span class="tag">吐司</span></li>
+      </ol>
+    </div>
+
+    <!-- 【修改】烤箱照片：用同檔名覆蓋 images/oven.jpg，建議 800×1000；alt 寫照片內容 -->
+    <img class="oven" src="images/oven.jpg" alt="剛出爐的麵包放在烤盤上" width="800" height="1000">
+  </header>
+
+  <main>
+
+    <!-- ========== 分類價目 ========== -->
+    <section class="prices" id="prices">
+      <div class="prices-head">
+        <div>
+          <h2>價目表</h2>
+          <!-- 【修改】價目說明：沒有就刪掉這一段 -->
+          <p>每一類旁邊標了出爐時間。售完就沒有，想吃哪一爐，可以先打電話請我們保留。</p>
+        </div>
+        <!-- 【修改】麵包照片：用同檔名覆蓋 images/loaf.jpg，建議 1200×800 -->
+        <img src="images/loaf.jpg" alt="切開的全麥歐包" width="1200" height="800" loading="lazy">
+      </div>
+
+      <!-- 【修改】價目：一行 <li> 是一種麵包，左邊是出爐時間。
+           加品項就複製一行；整類不要就刪掉一整個 <div class="cat"> -->
+      <div class="cats">
+        <div class="cat">
+          <h3>吐司 <span>07:00、16:00</span></h3>
+          <ul>
+            <li><span class="time">07:00</span> <span>鮮奶吐司</span> <b>90 元</b></li>
+            <li><span class="time">07:00</span> <span>全麥吐司</span> <b>95 元</b></li>
+            <li><span class="time">07:00</span> <span>葡萄乳酪吐司</span> <b>110 元</b></li>
+            <li><span class="time">16:00</span> <span>奶油厚片吐司</span> <b>55 元</b></li>
+          </ul>
+        </div>
+
+        <div class="cat">
+          <h3>歐式 <span>07:30、08:30</span></h3>
+          <ul>
+            <li><span class="time">07:30</span> <span>全麥核桃歐包</span> <b>130 元</b></li>
+            <li><span class="time">07:30</span> <span>洛神無花果歐包</span> <b>150 元</b></li>
+            <li><span class="time">07:30</span> <span>法國長棍</span> <b>70 元</b></li>
+            <li><span class="time">08:30</span> <span>奶油可頌</span> <b>55 元</b></li>
+            <li><span class="time">08:30</span> <span>巧克力可頌</span> <b>65 元</b></li>
+          </ul>
+        </div>
+
+        <div class="cat">
+          <h3>台式 <span>10:00、11:30</span></h3>
+          <ul>
+            <li><span class="time">10:00</span> <span>菠蘿麵包</span> <b>35 元</b></li>
+            <li><span class="time">10:00</span> <span>奶酥麵包</span> <b>40 元</b></li>
+            <li><span class="time">10:00</span> <span>紅豆麵包</span> <b>40 元</b></li>
+            <li><span class="time">11:30</span> <span>鹹蔥麵包</span> <b>40 元</b></li>
+            <li><span class="time">11:30</span> <span>肉鬆麵包</span> <b>45 元</b></li>
+          </ul>
+        </div>
+
+        <div class="cat">
+          <h3>甜點 <span>14:00</span></h3>
+          <ul>
+            <li><span class="time">14:00</span> <span>檸檬磅蛋糕</span> <b>60 元</b></li>
+            <li><span class="time">14:00</span> <span>原味布丁</span> <b>55 元</b></li>
+            <li><span class="time">14:00</span> <span>蜂蜜蛋糕切片</span> <b>50 元</b></li>
+            <li><span class="time">14:00</span> <span>蔓越莓餅乾</span> <b>30 元</b></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 預訂方式 ========== -->
+    <section class="reserve" id="reserve">
+      <!-- 【修改】店內照片：用同檔名覆蓋 images/counter.jpg，建議 800×600 -->
+      <img src="images/counter.jpg" alt="店內櫃檯和麵包架" width="800" height="600" loading="lazy">
+
+      <div class="reserve-body">
+        <h2>預訂方式</h2>
+
+        <!-- 【修改】預訂時間：左邊是截止時間，右邊是說明 -->
+        <ul class="deadline">
+          <li><b>3 天前</b> <span>生日蛋糕、整盒禮盒和 20 個以上的團購。</span></li>
+          <li><b>前一天 18:00</b> <span>整條吐司和歐式麵包，指定出爐時間取貨。</span></li>
+          <li><b>當天 06:30</b> <span>電話保留當天任何一爐，晚到 30 分鐘就會釋出。</span></li>
+        </ul>
+        <p>付款在取貨時，現金、行動支付都可以。</p>
+      </div>
+    </section>
+
+    <!-- ========== 地址與電話 ========== -->
+    <section class="contact" id="contact">
+      <div>
+        <h2>來店取麵包</h2>
+        <!-- 【修改】營業時間和地址 -->
+        <p>每天 06:30–19:00，每月第一個週一公休<br>台南市中西區小麥路 36 號</p>
+      </div>
+
+      <div class="contact-call">
+        <!-- 【修改】電話（共 3 處，這是第 2、3 處）：tel: 後面和顯示的號碼都要改 -->
+        <a class="phone" href="tel:060000000">06-000-0000</a>
+
+        <!-- 【修改】Google 地圖連結：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
+        <a class="button dark" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== 頁尾 ========== -->
+  <footer class="footer">
+    <!-- 【修改】店名（共 4 處，這是第 4 處） -->
+    <p>小麥田麵包</p>
+  </footer>
+
+</body>
+</html>

@@ -20,7 +20,7 @@
 
 **第一版不做**：會員、後台、資料庫、線上編輯器、金流、投稿。架構中不為這些功能預留任何東西。
 
-第一版只有一款餐廳／小店家一頁式模板，代號 `corner-diner`。
+第一版有 50 款一頁式模板，涵蓋 9 個分類。第一款是餐廳模板「街角小館」，代號 `corner-diner`，本文件以它為例。
 
 ## 決策摘要
 
@@ -94,7 +94,7 @@ banmo/
 │  ├─ preview/                   # 腳本產生，不進 Git
 │  ├─ downloads/                 # 腳本產生，不進 Git
 │  └─ covers/                    # 腳本產生，不進 Git
-├─ templates/                    # 模板原始檔
+├─ templates/                    # 模板原始檔，每款一個資料夾
 │  └─ corner-diner/
 │     ├─ template.json           # 網站用的資料，不進 ZIP
 │     ├─ cover.webp              # 列表縮圖，不進 ZIP
@@ -106,9 +106,14 @@ banmo/
 │  └─ corner-diner/
 ├─ scripts/                      # 檢查與打包
 │  ├─ build-templates.mjs
+│  ├─ template-images.mjs        # 產生占位圖與縮圖
 │  ├─ lib/                       # 欄位規則、檔案檢查、壓縮
 │  └─ zip-extras/README.txt      # 每個 ZIP 共用的使用說明
 ├─ tests/
+│  ├─ unit/                      # 檢查與打包腳本
+│  ├─ e2e/                       # 網站外殼
+│  ├─ templates/                 # 每款模板的版面、無障礙與範例資料
+│  └─ routes.test.mjs
 ├─ docs/
 │  ├─ ARCHITECTURE.md
 │  └─ ADDING-A-TEMPLATE.md
@@ -165,7 +170,9 @@ banmo/
 
 ### 圖片位置與 Blender 素材
 
-餐廳模板先放占位圖，之後以 Blender 算圖替換。占位圖與正式素材使用相同檔名、格式和比例，替換時不必改 HTML 或 CSS。
+所有模板先放占位圖，之後以 Blender 算圖替換。占位圖與正式素材使用相同檔名、格式和比例，替換時不必改 HTML 或 CSS。
+
+圖片尺寸從 1600×900、1200×800、800×600、800×800、800×1000 選用。以餐廳模板為例：
 
 | 檔案 | 尺寸 | 比例 | 單檔上限 | 用途 |
 |---|---|---|---|---|
@@ -174,11 +181,11 @@ banmo/
 | `images/dish-1.jpg` 至 `dish-4.jpg` | 800×600 | 4:3 | 150 KB | 招牌料理 |
 
 - 使用 JPG，因為使用者手機照片多半也是 JPG，可以直接同名覆蓋。
-- 占位圖是自製的純色圖，標出用途與尺寸，例如「主圖 1600×900」。
+- 占位圖是自製的純色圖，標出用途與尺寸，由 `npm run images -- <slug>` 依 `<img>` 的 `alt`、`width`、`height` 產生。已經存在的圖片不會被覆蓋。
 - `<img>` 都要寫 `width` 與 `height`，CSS 使用 `object-fit: cover`，換上不同比例的照片也不會變形。
 - Blender 場景若用到第三方模型、貼圖或 HDRI，只使用 CC0 素材，算圖成品才能登記為自製。
 - 主圖在電腦上接近完整顯示；在手機上是直式裁切，只看得到中間約三成寬度，主體要放在正中央。
-- 換上正式素材後，要重新製作 `cover.webp`：以 1200×750 的視窗大小截取模板第一個畫面。
+- 換上正式素材後，再執行一次 `npm run images -- <slug>`，以 1200×750 的視窗大小重新截取 `cover.webp`。
 - 正式上線前，占位圖必須全部換掉。
 
 ## 4. 模板資料格式
@@ -189,6 +196,7 @@ banmo/
 |---|---|---|---|
 | `name` | string | 是 | 顯示名稱 |
 | `summary` | string，60 字內 | 是 | 列表說明與 meta description |
+| `category` | string | 是 | 首頁的分類。使用自由文字，款數多的分類排前面 |
 | `industry` | string | 是 | 適用行業。使用自由文字，新增行業不必改程式 |
 | `sections` | string[]，至少 1 項 | 是 | 模板包含的區塊 |
 | `publishedAt` | `YYYY-MM-DD` | 是 | 列表排序，新的在前 |
@@ -215,6 +223,7 @@ banmo/
 {
   "name": "街角小館",
   "summary": "給小餐館、麵店和咖啡店的一頁式網站，菜單與營業時間一眼就看到。",
+  "category": "餐飲小吃",
   "industry": "餐廳／小店家",
   "sections": ["店名與主圖", "關於我們", "招牌料理", "菜單與價格", "營業時間", "地址與電話"],
   "publishedAt": "2027-01-15",
@@ -262,6 +271,8 @@ wrangler deploy          ← ⑥ 推送到 main 後由 Workers Builds 執行
 | `npm run check` | 只執行 ① |
 | `npm run build` | 執行 ①～⑤ |
 | `npm test` | 執行單元測試，覆蓋率低於 80% 會失敗 |
+| `npm run test:templates` | 以 Edge、Firefox 離線打開每款模板，檢查版面、標題斷行、對比、範例電話和修改標示 |
+| `npm run images -- <slug>` | 產生缺少的占位圖，重新截取縮圖 |
 | `npm run test:routes` | 建置後測試路由；設定 `BASE_URL` 可直接測線上網址 |
 | `npm run e2e` | 建置後以 Edge、Firefox、WebKit 執行端對端測試；設定 `BASE_URL` 可直接測線上網址 |
 
@@ -314,7 +325,7 @@ templates/noodle-shop/site/images/dish-3.jpg
 
 | 網址 | 用途 | 主要區塊 |
 |---|---|---|
-| `/` | 找模板 | 品牌標語、模板列表、三步驟使用說明、頁尾 |
+| `/` | 找模板 | 品牌標語、分類連結、依分類排列的模板列表、三步驟使用說明、頁尾 |
 | `/templates/<slug>/` | 決定並下載 | 名稱與說明、預覽、下載 ZIP、GitHub 連結、包含區塊、授權表 |
 | 不存在的網址 | 404 | 提示文字、回首頁 |
 | `/preview/<slug>/` | 模板原貌 | 模板本身，沒有外殼 |
@@ -366,9 +377,9 @@ font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC",
 |---|---|---|
 | 1. 骨架與部署 | Git、Astro、`wrangler` 設定、404、Workers Builds | `workers.dev` 網址可開；錯誤網址回傳 404 狀態與自訂頁 |
 | 2. 檢查與打包 | 腳本與單元測試，使用測試用小模板 | 第 5 節每種錯誤都有測試；ZIP 與預覽逐檔相同；覆蓋率 80% 以上 |
-| 3. 餐廳模板 | 以占位圖完成 `corner-diner` | 通過檢查；斷網後在 Chrome、Edge、Firefox、Safari 直接打開都正常；手機與桌面不破版 |
+| 3. 模板 | 以占位圖完成 `corner-diner`，外殼頁面完成後再做另外 49 款 | 通過檢查；斷網後在 Chrome、Edge、Firefox、Safari 直接打開都正常；手機與桌面不破版 |
 | 4. 外殼頁面 | 首頁、詳情頁、預覽切換、工地風格 | 端對端測試通過：首頁 → 詳情 → 切換寬度 → 下載 → 解壓縮 → 離線打開 |
-| 5. 擴充驗證 | 臨時加入第二款測試模板 | `git diff` 只有 `templates/` 有變動，網站就出現第二款；故意弄壞資料再推送，線上仍是舊版；驗證後移除 |
+| 5. 擴充驗證 | 臨時加入一款測試模板 | `git diff` 只有 `templates/` 有變動，網站就出現這一款；故意弄壞資料再推送，線上仍是舊版；驗證後移除 |
 | 6. 素材與上線 | 換上 Blender 素材、重做縮圖、綁定網域、撰寫新增模板說明 | 沒有占位圖；替換素材時沒有改 HTML 或 CSS；正式網域可用；照著文件能獨立新增一款模板 |
 
 Blender 素材可以和階段 3～5 同時製作，不影響開發。

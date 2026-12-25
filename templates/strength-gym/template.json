@@ -1,0 +1,17 @@
+{
+  "name": "鐵磅健身房",
+  "summary": "給重訓健身房的一頁式網站，橫放的槓鈴與槓片當主視覺，會籍、器材和教練一目了然。",
+  "category": "教室與運動",
+  "industry": "健身房",
+  "sections": ["店名與槓鈴", "會籍價格", "器材", "教練", "營業時間與地址"],
+  "publishedAt": "2026-12-25",
+  "assets": [
+    {
+      "files": ["images/floor.jpg", "images/coach-1.jpg", "images/coach-2.jpg"],
+      "type": "image",
+      "author": "版模",
+      "source": "self",
+      "license": "CC0-1.0"
+    }
+  ]
+}

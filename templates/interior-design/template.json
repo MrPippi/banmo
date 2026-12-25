@@ -1,0 +1,22 @@
+{
+  "name": "留白室內設計",
+  "summary": "給室內設計工作室的一頁式網站，首屏就是一張住宅平面圖，作品、流程和收費都看得清楚。",
+  "category": "居家服務",
+  "industry": "室內設計",
+  "sections": ["平面圖首屏", "完工作品", "流程與收費", "聯絡與地址"],
+  "publishedAt": "2026-12-25",
+  "assets": [
+    {
+      "files": [
+        "images/living.jpg",
+        "images/work-1.jpg",
+        "images/work-2.jpg",
+        "images/work-3.jpg"
+      ],
+      "type": "image",
+      "author": "版模",
+      "source": "self",
+      "license": "CC0-1.0"
+    }
+  ]
+}

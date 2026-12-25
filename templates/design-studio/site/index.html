@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<!--
+  怎麼改這個網頁
+  1. 用文字編輯器打開這個檔案，搜尋「【修改】」，逐一換成你的內容。
+  2. 照片放在 images 資料夾，用相同檔名覆蓋就會換掉。
+  3. 顏色在 css/style.css 最上面。
+  4. 不需要的區塊，從 <section> 刪到對應的 </section>。
+-->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- 【修改】店名（共 4 處，這是第 1 處）：顯示在瀏覽器分頁和搜尋結果 -->
+  <title>方塊設計工作室</title>
+
+  <!-- 【修改】店名（共 4 處，這是第 2 處）和一句話介紹：顯示在搜尋結果 -->
+  <meta name="description" content="方塊設計工作室承接 Logo、名片、菜單和包裝設計，報價清楚，修改次數與交付檔案都先講好。">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========== 店名與色塊 ========== -->
+  <header class="hero">
+
+    <!-- 校色條與裁切記號：純裝飾，不用改 -->
+    <ul class="bar" aria-hidden="true">
+      <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+    </ul>
+    <svg class="reg" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true">
+      <circle cx="24" cy="24" r="14" fill="none" stroke="currentColor" stroke-width="3"/>
+      <path d="M24 2v44M2 24h44" stroke="currentColor" stroke-width="3"/>
+    </svg>
+    <div class="blocks" aria-hidden="true">
+      <i></i><i></i><i></i><i></i>
+    </div>
+
+    <!-- 【修改】店名（共 4 處，這是第 3 處）：可以分成兩段換行，每段各包一個 <span>，建議 2～8 個字 -->
+    <h1><span>方塊設計</span><span>工作室</span></h1>
+
+    <div class="intro">
+      <!-- 【修改】賣什麼：一句話，30 個字以內 -->
+      <p>Logo、名片、菜單、包裝，平面設計的事一次說清楚，價格和修改次數都先講好。</p>
+
+      <div class="actions">
+        <!-- 【修改】電話（共 3 處，這是第 1 處）：改 tel: 後面的號碼 -->
+        <a class="button" href="tel:0200000000">打電話聊案子</a>
+        <!-- 【修改】LINE 連結：到 LINE 官方帳號複製加好友連結貼上 -->
+        <a class="button alt" href="https://line.me" target="_blank" rel="noopener">LINE 傳檔案</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ========== 作品 ========== -->
+    <section class="works">
+      <h2>作品，照真實紙張大小排</h2>
+
+      <!-- 【修改】作品：三張圖的形狀固定是海報、A4 和名片，照片會自動裁成那個比例。
+           work-1.jpg 建議 800×1000，work-2.jpg 建議 1200×800，work-3.jpg 建議 800×800；
+           figcaption 寫作品名稱和紙張尺寸 -->
+      <div class="sheets">
+        <figure class="poster">
+          <img src="images/work-1.jpg" alt="音樂節活動海報" width="800" height="1000" loading="lazy">
+          <figcaption><b>音樂節海報</b> A2　42 × 59.4 公分</figcaption>
+        </figure>
+        <figure class="a4">
+          <img src="images/work-3.jpg" alt="茶行介紹單張" width="800" height="800" loading="lazy">
+          <figcaption><b>茶行介紹單張</b> A4　21 × 29.7 公分</figcaption>
+        </figure>
+        <figure class="card">
+          <img src="images/work-2.jpg" alt="咖啡店名片" width="1200" height="800" loading="lazy">
+          <figcaption><b>咖啡店名片</b> 9 × 5.4 公分</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ========== 合作流程 ========== -->
+    <section class="steps">
+      <h2>從聊天到交檔，四步完成</h2>
+
+      <!-- 【修改】流程：一個 <li> 是一步，複製或刪掉都可以，顏色會自動輪流 -->
+      <ul class="step-list">
+        <li>
+          <h3>聊需求</h3>
+          <p>先用電話或 LINE 說說店的故事、客人是誰、東西要印在哪裡。</p>
+        </li>
+        <li>
+          <h3>打樣稿</h3>
+          <p>三個工作天內給第一版，Logo 會提出兩款不同方向。</p>
+        </li>
+        <li>
+          <h3>校顏色</h3>
+          <p>螢幕和紙張的顏色不一樣，印刷前會用色票和試印確認。</p>
+        </li>
+        <li>
+          <h3>交檔案</h3>
+          <p>付清尾款後一次交付所有檔案，之後換印刷廠也能直接用。</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ========== 報價 ========== -->
+    <section class="price">
+      <h2>報價</h2>
+
+      <!-- 【修改】報價：一個 <li> 是一個項目。<h3> 項目、<b> 價格、<p> 修改次數與交付檔案；
+           顏色會自動輪流 -->
+      <ul class="quote">
+        <li>
+          <h3>Logo 設計</h3>
+          <b>15,000 元起</b>
+          <p>提案 2 款，修改 3 次。交付 AI、PDF、PNG、SVG，附簡單的使用說明。</p>
+        </li>
+        <li>
+          <h3>名片設計</h3>
+          <b>3,500 元起</b>
+          <p>單面或雙面，修改 2 次。交付含裁切線的印刷用 PDF 和 AI 原始檔。</p>
+        </li>
+        <li>
+          <h3>菜單設計</h3>
+          <b>6,000 元起</b>
+          <p>A4 以內，修改 3 次。交付 PDF、AI，另附手機用的 JPG。</p>
+        </li>
+        <li>
+          <h3>包裝設計</h3>
+          <b>25,000 元起</b>
+          <p>含盒型刀模，修改 3 次。交付 AI 和印刷廠用的 PDF，可協助聯絡印刷廠。</p>
+        </li>
+      </ul>
+
+      <!-- 【修改】報價備註：沒有就刪掉這一行 -->
+      <p class="note">價格不含印刷費用。超過修改次數，每次加收 800 元。</p>
+    </section>
+
+    <!-- ========== 聯絡方式 ========== -->
+    <section class="contact">
+      <h2>把你的想法寄給我們</h2>
+
+      <!-- 【修改】電話（共 3 處，這是第 2、3 處）：tel: 後面和顯示的號碼都要改 -->
+      <a class="phone" href="tel:0200000000">02-0000-0000</a>
+
+      <!-- 【修改】地址與時間 -->
+      <p>台北市中山區方塊街 5 號 3 樓<br>週一到週五 10:00–18:30，週末請先預約</p>
+
+      <!-- 【修改】Google 地圖連結：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
+      <a class="button alt" href="https://www.google.com/maps" target="_blank" rel="noopener">Google 地圖</a>
+    </section>
+  </main>
+
+  <!-- ========== 頁尾 ========== -->
+  <footer class="footer">
+    <ul class="bar" aria-hidden="true">
+      <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+    </ul>
+    <!-- 【修改】店名（共 4 處，這是第 4 處） -->
+    <p>方塊設計工作室</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,435 @@
+@charset "utf-8";
+
+/* ==================================================
+   【修改】顏色
+   改冒號後面的值就好，整個網頁會一起變。
+   ================================================== */
+:root {
+  --page: #f3f7e9;      /* 網頁底色、紅色上的字 */
+  --text: #20331d;      /* 文字 */
+  --red: #c8361f;       /* 色條、電話貼紙、深色按鈕 */
+  --sun: #f6a821;       /* 橢圓貼紙、橘色色條 */
+}
+
+/* ==================================================
+   以下是版面設定，不熟 CSS 可以不用改
+   ================================================== */
+
+/* ---------- 共用 ---------- */
+:root {
+  --side: clamp(20px, 3vw, 48px);       /* 左右留白 */
+  --gap: clamp(72px, 9vw, 136px);       /* 區塊間距 */
+  --title: clamp(34px, 4.4vw, 64px);
+  --large: clamp(22px, 2vw, 30px);
+  --serif: "Songti TC", "Noto Serif TC", "Noto Serif CJK TC", "PMingLiU", serif;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC",
+    "Noto Sans CJK TC", system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+h1, h2, p, ul, dl, dd { margin: 0; padding: 0; }
+
+ul { list-style: none; }
+
+h1, h2 {
+  font-family: var(--serif);
+  line-height: 1.15;
+  text-wrap: balance;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+h2 { font-size: var(--title); }
+
+p { text-wrap: pretty; }
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+a { color: inherit; }
+
+a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+
+.links { display: flex; flex-wrap: wrap; gap: 16px; }
+
+.button {
+  display: inline-block;
+  padding: 14px 28px;
+  border: 3px solid var(--red);
+  border-radius: 999px;
+  background: var(--red);
+  color: var(--page);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.button.ghost { background: transparent; color: var(--text); border-color: var(--text); }
+.button:hover { background: var(--text); border-color: var(--text); color: var(--page); }
+
+/* ---------- 貼紙：橢圓或圓形，外圈加一圈細框 ---------- */
+.sticker,
+.sizes li,
+.phone {
+  border-radius: 50%;
+  outline: 3px solid var(--text);
+  outline-offset: -14px;
+}
+
+/* ---------- 店名與貼紙 ---------- */
+.hero {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-height: max(680px, 100vh);
+  overflow: hidden;
+}
+
+.orchard { grid-area: 1 / 1; height: 100%; min-height: 0; aspect-ratio: auto; contain: size; }
+
+.sticker {
+  grid-area: 1 / 1;
+  align-self: center;
+  justify-self: start;
+  display: grid;
+  place-content: center;
+  gap: 12px;
+  width: min(760px, 56vw);
+  aspect-ratio: 1.45;
+  margin-left: var(--side);
+  padding: 0 7%;
+  background: var(--sun);
+  text-align: center;
+  transform: rotate(-4deg);
+}
+
+.sticker h1 { font-size: clamp(48px, 8vw, 120px); letter-spacing: 0.04em; }
+
+.lead {
+  font-family: var(--serif);
+  font-size: var(--large);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.round {
+  grid-area: 1 / 1;
+  align-self: end;
+  justify-self: end;
+  width: clamp(160px, 20vw, 300px);
+  aspect-ratio: 1;
+  margin: 0 var(--side) calc(var(--side) * 1.4) 0;
+  border: 8px solid var(--red);
+  border-radius: 50%;
+}
+
+.hero-info {
+  grid-row: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 40px;
+  padding: 24px var(--side);
+  font-size: var(--large);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* ---------- 產季月曆 ---------- */
+.calendar { padding: var(--gap) var(--side); }
+.note { max-width: 36em; margin-top: 16px; }
+
+/* 色條的位置：from-5 就是從 5 月開始，to-8 就是到 8 月結束 */
+.cal {
+  --name: clamp(150px, 15vw, 220px);   /* 左邊水果名稱欄的寬度 */
+  --shift: 1;                          /* 名稱欄佔一格，月份從第二格開始 */
+  margin-top: 48px;
+}
+
+.cal li {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: var(--name) repeat(12, minmax(0, 1fr));
+  align-items: center;
+  min-height: 76px;
+  border-top: 3px solid var(--text);
+}
+
+/* 月份的底紋：每兩個月換一次深淺，方便對齊 */
+.cal li::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: var(--name);
+  background: repeating-linear-gradient(to right,
+    rgba(32, 51, 29, 0.07) 0 calc(100% / 6),
+    transparent calc(100% / 6) calc(100% / 3));
+}
+
+.cal b {
+  grid-column: 1;
+  grid-row: 1;
+  font-family: var(--serif);
+  font-size: var(--large);
+  line-height: 1.2;
+}
+
+.cal small {
+  display: block;
+  font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.cal i {
+  grid-row: 1;
+  grid-column: calc(var(--from) + var(--shift)) / calc(var(--to) + var(--shift) + 1);
+  display: grid;
+  place-content: center;
+  height: 44px;
+  margin: 0 2px;
+  border-radius: 999px;
+  background: var(--red);
+  color: var(--page);
+  font-style: normal;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.cal li:nth-child(even) i { background: var(--sun); color: var(--text); }
+.cal .head { min-height: 48px; border-top: 0; }
+.cal .head span { text-align: center; font-weight: 700; white-space: nowrap; }
+.from-1 { --from: 1; }
+.to-1 { --to: 1; }
+.from-2 { --from: 2; }
+.to-2 { --to: 2; }
+.from-3 { --from: 3; }
+.to-3 { --to: 3; }
+.from-4 { --from: 4; }
+.to-4 { --to: 4; }
+.from-5 { --from: 5; }
+.to-5 { --to: 5; }
+.from-6 { --from: 6; }
+.to-6 { --to: 6; }
+.from-7 { --from: 7; }
+.to-7 { --to: 7; }
+.from-8 { --from: 8; }
+.to-8 { --to: 8; }
+.from-9 { --from: 9; }
+.to-9 { --to: 9; }
+.from-10 { --from: 10; }
+.to-10 { --to: 10; }
+.from-11 { --from: 11; }
+.to-11 { --to: 11; }
+.from-12 { --from: 12; }
+.to-12 { --to: 12; }
+
+/* ---------- 箱裝與寄送 ---------- */
+.ship {
+  display: grid;
+  grid-template-columns: 6fr 6fr;
+  gap: 48px var(--side);
+  padding: var(--gap) var(--side);
+  background: var(--sun);
+}
+
+.ship h2 { grid-column: 1 / -1; }
+
+.ship > img {
+  grid-row: 2 / 4;
+  height: 100%;
+  min-height: 320px;
+  border-radius: 24px;
+}
+
+.sizes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 2vw, 32px); }
+
+.sizes li {
+  flex: 1;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  aspect-ratio: 1;
+  padding: 0 10%;
+  background: var(--page);
+  text-align: center;
+}
+
+.sizes b {
+  font-family: var(--serif);
+  font-size: clamp(44px, 5.6vw, 84px);
+  line-height: 1;
+}
+
+.sizes span { font-size: 16px; font-weight: 700; white-space: nowrap; }
+
+.sizes em {
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.ship-text { display: grid; gap: 24px; }
+
+/* 一週七天：出貨的日子填上紅色 */
+.days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+
+.days li {
+  padding: 12px 0;
+  border: 3px solid var(--text);
+  text-align: center;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.days .on { background: var(--red); border-color: var(--red); color: var(--page); }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 20px; }
+
+dt { font-weight: 700; white-space: nowrap; }
+
+/* ---------- 訂購電話 ---------- */
+.order {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  align-items: center;
+  gap: 48px var(--side);
+  padding: var(--gap) var(--side);
+}
+
+.phone {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  aspect-ratio: 1.45;
+  background: var(--red);
+  color: var(--page);
+  text-decoration: none;
+  transform: rotate(3deg);
+  outline-color: var(--page);
+}
+
+.phone span { font-family: var(--serif); font-size: var(--large); font-weight: 700; }
+
+.phone b {
+  font-family: var(--serif);
+  font-size: clamp(32px, 5.4vw, 80px);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.phone:hover { background: var(--text); }
+.order-text { display: grid; gap: 24px; }
+
+/* ---------- 頁尾 ---------- */
+.footer {
+  padding: 32px var(--side);
+  background: var(--text);
+  color: var(--page);
+  font-family: var(--serif);
+  font-size: var(--title);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* ---------- 平板 ---------- */
+@media (max-width: 1000px) {
+  .ship,
+  .order { grid-template-columns: minmax(0, 1fr); }
+  .ship > img { grid-row: auto; height: auto; aspect-ratio: 3 / 2; }
+  .sticker { width: min(620px, 72vw); }
+}
+
+/* ---------- 手機 ---------- */
+@media (max-width: 700px) {
+  .hero { grid-template-rows: auto auto auto; min-height: 0; }
+  .orchard { grid-row: 1; height: 240px; }
+
+  .sticker {
+    grid-row: 2;
+    align-self: start;
+    justify-self: center;
+    width: calc(100% - 2 * var(--side));
+    aspect-ratio: 1.12;
+    margin: -72px 0 0;
+    padding: 0 12%;
+  }
+
+  .round {
+    grid-row: 1;
+    align-self: start;
+    width: 96px;
+    margin: 20px var(--side) 0 0;
+    border-width: 5px;
+  }
+
+  .hero-info {
+    grid-row: 3;
+    display: grid;
+    gap: 16px;
+    padding: 28px var(--side);
+  }
+
+  .links .button { flex: 1 1 100%; text-align: center; }
+
+  /* 手機上名稱放在色條上面，月份欄佔滿整行 */
+  .cal { --shift: 0; }
+
+  .cal li {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    row-gap: 4px;
+    padding: 10px 0 12px;
+  }
+
+  .cal li::before { display: none; }
+  .cal b { grid-column: 1 / -1; }
+  .cal small { display: inline; margin-left: 12px; }
+  .cal i { grid-row: 2; height: 36px; margin: 0 1px; }
+  .cal .head { padding: 0; }
+  .cal .head b { display: none; }
+  .cal .head span { grid-row: 1; font-size: 16px; }
+  .cal .head span:first-of-type { grid-column: auto; }
+  .sizes { grid-template-columns: 1fr; gap: 12px; }
+
+  .sizes li {
+    grid-template-columns: auto 1fr;
+    justify-items: start;
+    align-items: center;
+    aspect-ratio: auto;
+    gap: 0 16px;
+    padding: 20px 44px;
+    border-radius: 999px;
+    text-align: left;
+  }
+
+  .sizes b { grid-row: 1 / 3; }
+  .days { gap: 4px; }
+  .days li { padding: 10px 0; font-size: 16px; }
+  dl { grid-template-columns: 1fr; gap: 0; }
+
+  dd { margin-bottom: 12px; }
+
+  .phone b { font-size: clamp(28px, 9vw, 52px); }
+}

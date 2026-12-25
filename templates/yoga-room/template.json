@@ -1,0 +1,17 @@
+{
+  "name": "呼吸瑜伽",
+  "summary": "給瑜伽教室的一頁式網站，首屏有一顆會呼吸的大圓，一週課表與課卡價格清楚好找。",
+  "category": "教室與運動",
+  "industry": "瑜伽教室",
+  "sections": ["店名與呼吸的圓", "每週課表", "體驗課與課卡", "老師", "上課須知與地點"],
+  "publishedAt": "2026-12-25",
+  "assets": [
+    {
+      "files": ["images/class.jpg", "images/teacher.jpg"],
+      "type": "image",
+      "author": "版模",
+      "source": "self",
+      "license": "CC0-1.0"
+    }
+  ]
+}

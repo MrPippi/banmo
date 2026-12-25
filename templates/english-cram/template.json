@@ -1,0 +1,17 @@
+{
+  "name": "開口英文",
+  "summary": "給兒童與國中英文補習班的一頁式網站，整頁是家長與補習班的一問一答對話。",
+  "category": "教室與運動",
+  "industry": "英文補習班",
+  "sections": ["店名與主圖", "班級與程度", "費用", "上課時間", "老師與教室", "地址與電話"],
+  "publishedAt": "2026-12-25",
+  "assets": [
+    {
+      "files": ["images/class.jpg", "images/teacher.jpg"],
+      "type": "image",
+      "author": "版模",
+      "source": "self",
+      "license": "CC0-1.0"
+    }
+  ]
+}

@@ -20,6 +20,14 @@ export const sortByNewest = <T extends Entry>(entries: readonly T[]): T[] =>
     (a, b) => b.data.publishedAt.localeCompare(a.data.publishedAt) || a.id.localeCompare(b.id),
   );
 
+/** 分類由資料產生，新增分類不必改程式。款數多的分類在前。 */
+export function groupByCategory<T extends { data: { category: string } }>(entries: readonly T[]) {
+  const categories = [...new Set(entries.map(({ data }) => data.category))];
+  return categories
+    .map((category) => ({ category, entries: entries.filter(({ data }) => data.category === category) }))
+    .sort((a, b) => b.entries.length - a.entries.length);
+}
+
 export function formatDate(date: string) {
   const [year, month, day] = date.split('-').map(Number);
   return `${year} 年 ${month} 月 ${day} 日`;

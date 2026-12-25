@@ -1,0 +1,17 @@
+{
+  "name": "微笑牙醫診所",
+  "summary": "給牙醫診所的一頁式網站，首屏就是門診時間表，病人一眼看到哪天哪個時段有哪位醫師。",
+  "category": "診所與健康",
+  "industry": "牙醫診所",
+  "sections": ["門診時間表", "看診項目與自費參考", "醫師與診所環境", "初診須知", "交通與停車"],
+  "publishedAt": "2026-12-25",
+  "assets": [
+    {
+      "files": ["images/clinic.jpg", "images/doctor.jpg"],
+      "type": "image",
+      "author": "版模",
+      "source": "self",
+      "license": "CC0-1.0"
+    }
+  ]
+}

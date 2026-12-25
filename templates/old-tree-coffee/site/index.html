@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<!--
+  怎麼改這個網頁
+  1. 用文字編輯器打開這個檔案，搜尋「【修改】」，逐一換成你的內容。
+  2. 照片放在 images 資料夾，用相同檔名覆蓋就會換掉。
+  3. 顏色在 css/style.css 最上面。
+  4. 不需要的區塊，從 <section> 刪到對應的 </section>。
+-->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- 【修改】店名（共 4 處，這是第 1 處）：顯示在瀏覽器分頁和搜尋結果 -->
+  <title>老樹咖啡</title>
+
+  <!-- 【修改】店名（共 4 處，這是第 2 處）和一句話介紹：顯示在搜尋結果 -->
+  <meta name="description" content="老樹咖啡自家烘焙咖啡豆，提供手沖、義式咖啡和手作蛋糕。">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========== 店名與豆袋標籤 ========== -->
+  <header class="hero">
+
+    <!-- 豆袋：上方是折口，中間貼著標籤 -->
+    <div class="bag">
+      <nav class="fold" aria-label="主選單">
+        <a href="#beans">今日豆單</a>
+        <a href="#drinks">飲品</a>
+        <a href="#visit">營業時間</a>
+      </nav>
+
+      <div class="label">
+        <!-- 【修改】店名（共 4 處，這是第 3 處）：
+             不是 4 個字的話，也要改 css/style.css 最上面的「店名字數」 -->
+        <h1>老樹咖啡</h1>
+
+        <!-- 【修改】賣什麼：一句話，18 個字以內 -->
+        <p class="lead">自家烘焙咖啡豆、手沖與手作蛋糕</p>
+
+        <!-- 【修改】今日豆單的名稱：和下方「今日豆單」區塊保持一致，一行一支 -->
+        <ul class="today">
+          <li>衣索比亞 耶加雪夫</li>
+          <li>哥倫比亞 薇拉</li>
+          <li>瓜地馬拉 安提瓜</li>
+        </ul>
+
+        <!-- 【修改】營業時間（共 2 處，這是第 1 處）、地址（共 2 處，這是第 1 處） -->
+        <p class="where">平日 08:00–18:00，週末到 19:00<br>台北市老樹街 18 號</p>
+
+        <!-- 【修改】電話（共 3 處，這是第 1 處）：改 tel: 後面的號碼 -->
+        <a class="button" href="tel:0200000000">打電話預約座位</a>
+      </div>
+    </div>
+
+    <!-- 【修改】主圖：用同檔名覆蓋 images/hero.jpg，建議 800×1000；alt 寫照片內容 -->
+    <img class="hero-photo" src="images/hero.jpg" alt="吧台上正在手沖咖啡" width="800" height="1000">
+  </header>
+
+  <main>
+
+    <!-- ========== 今日豆單 ========== -->
+    <section class="beans" id="beans">
+      <h2>今日豆單</h2>
+
+      <!-- 【修改】今日豆單：一個 <li> 是一支豆子，複製就能增加，不需要就刪掉。
+           風味寫三個字詞，價格寫整包的重量和價錢 -->
+      <ul class="bean-list">
+        <li>
+          <h3>衣索比亞 耶加雪夫</h3>
+          <p class="process"><span>處理法</span>水洗</p>
+          <p class="flavor"><span>花香</span><span>檸檬</span><span>蜂蜜</span></p>
+          <p class="price">380 元／200 克</p>
+        </li>
+        <li>
+          <h3>哥倫比亞 薇拉</h3>
+          <p class="process"><span>處理法</span>厭氧日曬</p>
+          <p class="flavor"><span>莓果</span><span>紅酒</span><span>焦糖</span></p>
+          <p class="price">420 元／200 克</p>
+        </li>
+        <li>
+          <h3>瓜地馬拉 安提瓜</h3>
+          <p class="process"><span>處理法</span>水洗</p>
+          <p class="flavor"><span>可可</span><span>堅果</span><span>黑糖</span></p>
+          <p class="price">360 元／200 克</p>
+        </li>
+      </ul>
+
+      <!-- 【修改】豆單備註：沒有就刪掉這一行 -->
+      <p class="note">每週三更換一次豆單，豆子都是當週烘焙。可現場研磨，請告訴吧台你的沖煮方式。</p>
+    </section>
+
+    <!-- ========== 店內空間 ========== -->
+    <section class="space">
+      <!-- 【修改】店內照片：用同檔名覆蓋 images/space.jpg，建議 1600×900 -->
+      <img src="images/space.jpg" alt="店內的木桌與窗邊座位" width="1600" height="900" loading="lazy">
+
+      <div class="space-label">
+        <!-- 【修改】店內介紹：標題與一段文字 -->
+        <h2>靠窗的位子，<br>坐一個下午</h2>
+        <p>店裡有二十個座位，一半靠窗。可以帶書、帶電腦，也可以只是坐著發呆。插座在長桌下方，請自己取用。</p>
+      </div>
+    </section>
+
+    <!-- ========== 飲品與甜點價目 ========== -->
+    <section class="drinks" id="drinks">
+      <h2>飲品與甜點</h2>
+
+      <div class="tags">
+        <!-- 【修改】飲品價目：一個 <li> 是一項，複製就能增加；整張標籤不要就刪掉一整個 <article> -->
+        <article class="tag">
+          <h3>咖啡</h3>
+          <ul>
+            <li><span>單品手沖</span> <b>150 元</b></li>
+            <li><span>義式濃縮</span> <b>90 元</b></li>
+            <li><span>美式咖啡</span> <b>100 元</b></li>
+            <li><span>拿鐵</span> <b>130 元</b></li>
+            <li><span>卡布奇諾</span> <b>130 元</b></li>
+            <li><span>焦糖瑪奇朵</span> <b>150 元</b></li>
+            <li><span>冰滴咖啡</span> <b>160 元</b></li>
+            <li><span>加一份濃縮</span> <b>30 元</b></li>
+          </ul>
+        </article>
+
+        <article class="tag">
+          <h3>茶與甜點</h3>
+          <ul>
+            <li><span>伯爵紅茶</span> <b>110 元</b></li>
+            <li><span>鮮奶茶</span> <b>120 元</b></li>
+            <li><span>熱可可</span> <b>120 元</b></li>
+            <li><span>檸檬磅蛋糕</span> <b>90 元</b></li>
+            <li><span>巴斯克乳酪蛋糕</span> <b>140 元</b></li>
+            <li><span>可可布朗尼</span> <b>100 元</b></li>
+            <li><span>原味司康</span> <b>80 元</b></li>
+            <li><span>肉桂捲</span> <b>110 元</b></li>
+          </ul>
+        </article>
+
+        <!-- 【修改】蛋糕照片：用同檔名覆蓋 images/cake.jpg，建議 800×600 -->
+        <img src="images/cake.jpg" alt="一塊手作蛋糕" width="800" height="600" loading="lazy">
+      </div>
+
+      <!-- 【修改】價目備註：沒有就刪掉這一行 -->
+      <p class="note">外帶可自備杯子，每杯折 5 元。燕麥奶可替換鮮奶，每杯加 20 元。</p>
+    </section>
+
+    <!-- ========== 營業時間與地址 ========== -->
+    <section class="visit" id="visit">
+      <h2>來喝一杯</h2>
+
+      <!-- 【修改】營業時間（共 2 處，這是第 2 處）：每一列是一組時間，複製就能增加 -->
+      <ul class="times">
+        <li><span>週一至週五</span> <b>08:00–18:00</b></li>
+        <li><span>週六、週日</span> <b>08:30–19:00</b></li>
+        <li><span>公休日</span> <b>每月第一個週一</b></li>
+      </ul>
+
+      <div class="contact">
+        <!-- 【修改】地址（共 2 處，這是第 2 處） -->
+        <p class="address">台北市老樹街 18 號</p>
+
+        <!-- 【修改】電話（共 3 處，這是第 2、3 處）：tel: 後面和顯示的號碼都要改 -->
+        <a class="phone" href="tel:0200000000">02-0000-0000</a>
+
+        <!-- 【修改】交通方式：停車或附近明顯的地標 -->
+        <p>門口有一棵老榕樹，旁邊是綠色鐵門。店前可停機車，汽車請停巷口的停車場。</p>
+
+        <!-- 【修改】Google 地圖連結：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
+        <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== 頁尾 ========== -->
+  <footer class="footer">
+    <!-- 【修改】店名（共 4 處，這是第 4 處） -->
+    <p>老樹咖啡</p>
+  </footer>
+
+</body>
+</html>

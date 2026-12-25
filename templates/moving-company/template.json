@@ -1,0 +1,17 @@
+{
+  "name": "穩穩搬家",
+  "summary": "給搬家公司的一頁式網站，像堆疊的紙箱，車型、價格、流程和搬家前一週清單一目了然。",
+  "category": "居家服務",
+  "industry": "搬家公司",
+  "sections": ["店名與電話", "車型與價格", "搬家流程", "計價方式與打包", "搬家前一週清單", "聯絡方式"],
+  "publishedAt": "2026-12-25",
+  "assets": [
+    {
+      "files": ["images/truck.jpg", "images/pack.jpg"],
+      "type": "image",
+      "author": "版模",
+      "source": "self",
+      "license": "CC0-1.0"
+    }
+  ]
+}

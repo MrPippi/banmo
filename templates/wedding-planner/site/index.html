@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<!--
+  怎麼改這個網頁
+  1. 用文字編輯器打開這個檔案，搜尋「【修改】」，逐一換成你的內容。
+  2. 照片放在 images 資料夾，用相同檔名覆蓋就會換掉。
+  3. 顏色在 css/style.css 最上面。
+  4. 不需要的區塊，從 <section> 刪到對應的 </section>。
+-->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- 【修改】店名（共 4 處，這是第 1 處）：顯示在瀏覽器分頁和搜尋結果 -->
+  <title>花好月圓婚禮</title>
+
+  <!-- 【修改】店名（共 4 處，這是第 2 處）和一句話介紹：顯示在搜尋結果 -->
+  <meta name="description" content="花好月圓婚禮是台中的婚禮顧問，提供全程規劃、當日統籌和小型喜宴規劃。">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========== 喜帖首屏 ========== -->
+  <header class="hero">
+
+    <!-- 【修改】左邊照片：用同檔名覆蓋 images/couple.jpg，建議 800×1000；alt 寫照片內容 -->
+    <img class="photo" src="images/couple.jpg" alt="新人在花牆前合影" width="800" height="1000">
+
+    <div class="card">
+      <p class="seal" aria-hidden="true">囍</p>
+
+      <!-- 【修改】喜帖文字：每個 <p> 是一直行，從右邊讀到左邊，每行建議 10 個字以內 -->
+      <div class="letter">
+        <p>一生一次的喜事</p>
+        <p>慢慢說給我們聽</p>
+        <!-- 【修改】店名（共 4 處，這是第 3 處）：中間最大的一行，建議 2～8 個字 -->
+        <h1>花好月圓婚禮</h1>
+        <p>從喜餅到送客</p>
+        <p>一件一件辦妥</p>
+      </div>
+
+      <!-- 【修改】城市與服務：一行文字 -->
+      <p class="town">台中婚禮顧問　全程規劃・當日統籌</p>
+
+      <!-- 【修改】電話（共 3 處，這是第 1 處）：改 tel: 後面的號碼 -->
+      <a class="button" href="tel:0400000000">打電話預約諮詢</a>
+    </div>
+
+    <!-- 【修改】右邊照片：用同檔名覆蓋 images/table.jpg，建議 1200×800；alt 寫照片內容 -->
+    <img class="photo" src="images/table.jpg" alt="佈置好的婚宴主桌" width="1200" height="800">
+  </header>
+
+  <main>
+
+    <!-- ========== 婚禮當天流程 ========== -->
+    <section class="flow">
+      <h2>婚禮當天流程</h2>
+
+      <!-- 【修改】流程：一個 <li> 是一個時間點，<b> 寫時間，<span> 寫事情（5 個字以內）。
+           複製一行就能增加，不需要的刪掉一行 -->
+      <ul class="timeline">
+        <li><b>早上六點</b><span>新娘梳化</span></li>
+        <li><b>早上八點</b><span>迎娶出發</span></li>
+        <li><b>早上九點</b><span>拜別父母</span></li>
+        <li><b>早上十點</b><span>進門奉茶</span></li>
+        <li><b>中午十二點</b><span>午宴入席</span></li>
+        <li><b>下午三點</b><span>休息補妝</span></li>
+        <li><b>傍晚六點半</b><span>晚宴開席</span></li>
+        <li><b>晚上九點</b><span>送客謝客</span></li>
+      </ul>
+
+      <!-- 【修改】流程備註：沒有就刪掉這一行 -->
+      <p>實際時間會依雙方家裡的習俗和良辰吉時調整，簽約後我們會一起排出專屬的流程表。</p>
+    </section>
+
+    <!-- ========== 三種方案 ========== -->
+    <section class="plans">
+      <h2>三種方案</h2>
+
+      <!-- 【修改】方案：每個 <li> 一種方案，中間那個會放大。
+           <b> 寫價格，<ul> 裡一個 <li> 是一項內容 -->
+      <ul class="plan-list">
+        <li>
+          <h3>當日統籌</h3>
+          <b>38,000 元起</b>
+          <p>婚禮前一個月接手，適合已經找好廠商的新人。</p>
+          <ul>
+            <li>流程表與動線規劃</li>
+            <li>彩排一次</li>
+            <li>當天兩位統籌跟場</li>
+            <li>迎娶與宴會全程調度</li>
+          </ul>
+        </li>
+        <li>
+          <h3>全程規劃</h3>
+          <b>98,000 元起</b>
+          <p>從訂餐廳到送客，一年內的大小事都交給我們。</p>
+          <ul>
+            <li>每月一次面談</li>
+            <li>場地與廠商挑選陪同</li>
+            <li>預算表與進度管理</li>
+            <li>彩排兩次</li>
+            <li>當天三位統籌跟場</li>
+          </ul>
+        </li>
+        <li>
+          <h3>小型喜宴</h3>
+          <b>58,000 元起</b>
+          <p>三十人以內的家人宴客或證婚午宴。</p>
+          <ul>
+            <li>場地與菜色安排</li>
+            <li>佈置與桌卡</li>
+            <li>簡單的儀式設計</li>
+            <li>當天兩位統籌跟場</li>
+          </ul>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ========== 搭配服務 ========== -->
+    <section class="extras">
+      <h2>可以搭配的服務</h2>
+
+      <!-- 【修改】搭配服務：<span> 是名稱（4 個字以內最好看），<b> 是價格，<p> 是一句說明。
+           複製一個 <li> 就能增加 -->
+      <ul class="extra-list">
+        <li><span>新娘秘書</span><b>8,000 元起</b><p>含試妝一次，當天全程跟妝。</p></li>
+        <li><span>婚禮攝影</span><b>22,000 元起</b><p>迎娶到晚宴，交付精修照片。</p></li>
+        <li><span>會場佈置</span><b>18,000 元起</b><p>含迎賓區、主桌與舞台。</p></li>
+        <li><span>司儀主持</span><b>8,000 元起</b><p>會先和新人聊過再寫稿。</p></li>
+        <li><span>現場樂團</span><b>15,000 元起</b><p>三人編制，可點歌。</p></li>
+        <li><span>喜帖印製</span><b>3,000 元起</b><p>含設計，一百張起印。</p></li>
+      </ul>
+    </section>
+
+    <!-- ========== 檔期與預約 ========== -->
+    <section class="dates">
+      <div class="paper">
+        <h2>檔期與預約</h2>
+
+        <!-- 【修改】檔期說明：改成你自己的接案規則 -->
+        <p>我們每個月最多承接六場婚禮，每一場都由同一組人從頭跟到尾。</p>
+        <p>春節後和秋季是旺季，想訂好日子建議提早一年來聊聊。確定合作後付訂金三成，就會幫你保留日期。</p>
+        <p>如果日子還沒決定，也歡迎先來諮詢，我們可以依預算和賓客人數，一起比較幾個適合的日子。</p>
+      </div>
+    </section>
+
+    <!-- ========== 聯絡方式 ========== -->
+    <section class="contact">
+      <h2>來聊聊你們的婚禮</h2>
+
+      <!-- 【修改】電話（共 3 處，這是第 2、3 處）：tel: 後面和顯示的號碼都要改 -->
+      <a class="phone" href="tel:0400000000">04-0000-0000</a>
+
+      <!-- 【修改】地址：縣市、路名、樓層 -->
+      <p>台中市西區花好路 8 號 2 樓<br>週二到週六 10:00–19:00，週日週一休息</p>
+
+      <div class="actions">
+        <!-- 【修改】LINE 連結：到 LINE 官方帳號複製加好友連結貼上 -->
+        <a class="button" href="https://line.me" target="_blank" rel="noopener">LINE 傳訊息</a>
+
+        <!-- 【修改】Google 地圖連結：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
+        <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">Google 地圖</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== 頁尾 ========== -->
+  <footer class="footer">
+    <!-- 【修改】店名（共 4 處，這是第 4 處） -->
+    <p>花好月圓婚禮</p>
+  </footer>
+
+</body>
+</html>

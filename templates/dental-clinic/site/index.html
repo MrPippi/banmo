@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<!--
+  怎麼改這個網頁
+  1. 用文字編輯器打開這個檔案，搜尋「【修改】」，逐一換成你的內容。
+  2. 照片放在 images 資料夾，用相同檔名覆蓋就會換掉。
+  3. 顏色在 css/style.css 最上面。
+  4. 不需要的區塊，從 <section> 刪到對應的 </section>。
+-->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- 【修改】診所名稱（共 4 處，這是第 1 處）：顯示在瀏覽器分頁和搜尋結果 -->
+  <title>微笑牙醫診所</title>
+
+  <!-- 【修改】診所名稱（共 4 處，這是第 2 處）和一句話介紹：顯示在搜尋結果 -->
+  <meta name="description" content="微笑牙醫診所提供一般牙科、兒童牙科、矯正與植牙，週一到週六看診，可電話預約。">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========== 診所名稱與門診時間表 ========== -->
+  <header class="hero">
+    <div class="intro">
+      <!-- 【修改】診所名稱（共 4 處，這是第 3 處） -->
+      <h1>微笑牙醫診所</h1>
+
+      <!-- 【修改】一句話介紹：20 個字以內 -->
+      <p class="lead">一般牙科、兒童牙科、矯正與植牙</p>
+
+      <!-- 【修改】地址（共 2 處，這是第 1 處） -->
+      <p>台中市微笑路 88 號 1 樓</p>
+
+      <!-- 【修改】電話（共 4 處，這是第 1、2 處）：tel: 後面和顯示的號碼都要改 -->
+      <a class="button" href="tel:0400000000">電話掛號 04-0000-0000</a>
+
+      <!-- 【修改】醫師照片：用同檔名覆蓋 images/doctor.jpg，建議 800×1000 -->
+      <img class="portrait" src="images/doctor.jpg" alt="林醫師在診間" width="800" height="1000">
+
+      <nav class="nav" aria-label="主選單">
+        <a href="#services">看診項目</a>
+        <a href="#first-visit">初診須知</a>
+        <a href="#access">交通停車</a>
+      </nav>
+    </div>
+
+    <!-- 【修改】門診時間表：每一格寫醫師的姓，休診的格子留空（保留 休<span class="sr">診</span>，給螢幕閱讀器用）。
+         上午、下午、晚上的時間寫在左邊的 <th>。整列不需要就刪掉整個 <tr> -->
+    <table class="timetable">
+      <caption>門診時間表（格內是看診醫師的姓）</caption>
+      <thead>
+        <tr>
+          <td></td>
+          <th scope="col">週一</th>
+          <th scope="col">週二</th>
+          <th scope="col">週三</th>
+          <th scope="col">週四</th>
+          <th scope="col">週五</th>
+          <th scope="col">週六</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">上午<small>09:00–12:00</small></th>
+          <td>林</td>
+          <td>林</td>
+          <td>陳</td>
+          <td>林</td>
+          <td>陳</td>
+          <td>林</td>
+        </tr>
+        <tr>
+          <th scope="row">下午<small>14:00–17:30</small></th>
+          <td>陳</td>
+          <td>陳</td>
+          <td class="off">休<span class="sr">診</span></td>
+          <td>陳</td>
+          <td>林</td>
+          <td class="off">休<span class="sr">診</span></td>
+        </tr>
+        <tr>
+          <th scope="row">晚上<small>18:30–21:00</small></th>
+          <td>林</td>
+          <td class="off">休<span class="sr">診</span></td>
+          <td>陳</td>
+          <td class="off">休<span class="sr">診</span></td>
+          <td>林</td>
+          <td class="off">休<span class="sr">診</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="note">週日與國定假日休診。最後掛號時間為各時段結束前 20 分鐘。</p>
+  </header>
+
+  <main>
+
+    <!-- ========== 看診項目與自費參考 ========== -->
+    <section class="services" id="services">
+      <h2>看診項目與自費參考</h2>
+
+      <!-- 【修改】看診項目：一個 <li> 是一項。複製就能增加，不需要就刪掉 -->
+      <ul class="service-list">
+        <li>
+          <h3>一般牙科</h3>
+          <p>檢查、洗牙、補牙、根管治療和拔牙。符合健保給付的項目使用健保卡。</p>
+        </li>
+        <li>
+          <h3>兒童牙科</h3>
+          <p>乳牙檢查、塗氟和窩溝封填。第一次看診可以先來認識環境，不一定要治療。</p>
+        </li>
+        <li>
+          <h3>矯正</h3>
+          <p>傳統金屬與陶瓷矯正器。先拍片和取模，由醫師說明做法與預估時間再決定。</p>
+        </li>
+        <li>
+          <h3>植牙</h3>
+          <p>缺牙評估、植體和假牙。需要先拍 3D 斷層，評估骨量後再安排。</p>
+        </li>
+      </ul>
+
+      <!-- 【修改】自費參考價：實際費用依個人狀況，由醫師看診後說明 -->
+      <table class="price">
+        <caption>自費項目參考價（實際費用依檢查結果而定）</caption>
+        <thead>
+          <tr><th scope="col">項目</th><th scope="col">參考價</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">自費洗牙（超音波加噴砂）</th><td>1,200 元起</td></tr>
+          <tr><th scope="row">樹脂補牙（自費美觀材質）</th><td>2,500 元起</td></tr>
+          <tr><th scope="row">全瓷冠（單顆）</th><td>16,000 元起</td></tr>
+          <tr><th scope="row">傳統金屬矯正（全期）</th><td>90,000 元起</td></tr>
+          <tr><th scope="row">植牙（單顆含植體與假牙）</th><td>80,000 元起</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ========== 醫師與診所環境 ========== -->
+    <section class="doctors">
+      <div class="doctor-text">
+        <h2>門診醫師</h2>
+        <!-- 【修改】醫師：姓名、看診專長與看診時段。學經歷請填自己的，不要寫不屬實的內容。表格裡的姓要和這裡對得上 -->
+        <dl>
+          <dt>林醫師</dt>
+          <dd>一般牙科與兒童牙科。上午看週一、二、四、六，下午看週五，晚上看週一、五。</dd>
+          <dt>陳醫師</dt>
+          <dd>矯正與植牙。上午看週三、五，下午看週一、二、四，晚上看週三。矯正與植牙建議先預約。</dd>
+        </dl>
+      </div>
+
+      <!-- 【修改】診所環境照片：用同檔名覆蓋 images/clinic.jpg，建議 1200×800 -->
+      <img src="images/clinic.jpg" alt="診所候診區" width="1200" height="800" loading="lazy">
+    </section>
+
+    <!-- ========== 初診須知 ========== -->
+    <section class="first-visit" id="first-visit">
+      <h2>第一次來，請帶這些</h2>
+
+      <!-- 【修改】初診要帶的東西：一個 <li> 是一項 -->
+      <ul class="bring">
+        <li>健保卡。沒有健保卡的朋友請先告訴櫃檯。</li>
+        <li>身分證或其他附照片的證件，第一次建檔時需要。</li>
+        <li>正在吃的藥，或藥袋、藥名的照片。有心臟病、糖尿病、懷孕等狀況請先說明。</li>
+        <li>曾經拍過的牙齒 X 光片或矯正、植牙的紀錄，有的話請帶來。</li>
+        <li>小朋友請由家長陪同，並帶孩子平常用的健保卡和健兒手冊。</li>
+      </ul>
+      <p>初診建議提早 10 分鐘到，填寫基本資料與病史。</p>
+    </section>
+
+    <!-- ========== 交通與停車 ========== -->
+    <section class="access" id="access">
+      <div class="access-text">
+        <h2>交通與停車</h2>
+        <!-- 【修改】交通與停車：公車站、捷運站、停車場位置與優惠 -->
+        <p>搭公車請在「微笑路口」站下車，往前走約 2 分鐘。診所門口可停機車。</p>
+        <p>汽車請停對面的和平立體停車場，拿停車單到櫃檯，看診兩小時內可以折抵停車費。</p>
+      </div>
+
+      <div class="contact">
+        <!-- 【修改】地址（共 2 處，這是第 2 處） -->
+        <p class="address">台中市微笑路 88 號 1 樓</p>
+
+        <!-- 【修改】電話（共 4 處，這是第 3、4 處）：tel: 後面和顯示的號碼都要改 -->
+        <a class="phone" href="tel:0400000000">04-0000-0000</a>
+
+        <!-- 【修改】Google 地圖連結：在 Google 地圖找到你的診所，按「分享」複製連結貼上 -->
+        <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== 頁尾 ========== -->
+  <footer class="footer">
+    <!-- 【修改】診所名稱（共 4 處，這是第 4 處） -->
+    <p>微笑牙醫診所</p>
+  </footer>
+
+</body>
+</html>

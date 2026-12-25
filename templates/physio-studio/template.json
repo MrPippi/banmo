@@ -1,0 +1,17 @@
+{
+  "name": "動起來物理治療所",
+  "summary": "給物理治療所的一頁式網站，用身體部位索引帶訪客找到對應的說明與費用。",
+  "category": "診所與健康",
+  "industry": "物理治療所",
+  "sections": ["店名與身體部位索引", "五個身體部位", "運動課表", "治療師", "預約與交通"],
+  "publishedAt": "2026-12-25",
+  "assets": [
+    {
+      "files": ["images/hero.jpg", "images/therapist.jpg"],
+      "type": "image",
+      "author": "版模",
+      "source": "self",
+      "license": "CC0-1.0"
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<!--
+  怎麼改這個網頁
+  1. 用文字編輯器打開這個檔案，搜尋「【修改】」，逐一換成你的內容。
+  2. 照片放在 images 資料夾，用相同檔名覆蓋就會換掉。
+  3. 顏色在 css/style.css 最上面。
+  4. 不需要的對話，從 <li class="ask"> 刪到下一個 <li class="ask"> 的前面。
+  整頁是一段對話：橘色是家長問的，藍色是補習班回答的。一問一答成對，複製整對就能增加。
+-->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- 【修改】店名（共 4 處，這是第 1 處）：顯示在瀏覽器分頁和搜尋結果 -->
+  <title>開口英文</title>
+
+  <!-- 【修改】店名（共 4 處，這是第 2 處）和一句話介紹：顯示在搜尋結果 -->
+  <meta name="description" content="開口英文是國小到國中的英文補習班，小班制，每堂課每個孩子都有開口說的時間。">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main>
+    <ol class="chat">
+
+      <!-- ========== 店名與主圖：第一問 ========== -->
+      <li class="ask first"><h2>孩子敢<wbr>開口了嗎？</h2></li>
+      <li class="reply">
+        <!-- 【修改】店名（共 4 處，這是第 3 處） -->
+        <h1>開口英文</h1>
+        <!-- 【修改】賣什麼：一兩句話 -->
+        <p class="big">敢。每班最多 8 人，每堂課每個孩子都輪得到說。</p>
+        <!-- 【修改】地址（共 2 處，這是第 1 處） -->
+        <p>台北市開口街 21 號 3 樓｜國小一年級到國中三年級</p>
+        <!-- 【修改】電話（共 3 處，這是第 1 處）：改 tel: 後面的號碼 -->
+        <a class="button" href="tel:0200000000">打電話預約試聽</a>
+      </li>
+
+      <!-- ========== 班級與程度 ========== -->
+      <li class="ask"><h2>我家孩子<wbr>適合哪一班？</h2></li>
+      <li class="reply">
+        <p>照年級分班，入班前會先請孩子和老師聊幾句，再決定上哪一班。</p>
+        <!-- 【修改】班級：一行 <tr> 是一班，複製就能增加 -->
+        <table>
+          <tr><th scope="row">國小 1–2 年級</th><td>字母發音班</td><td>認字母、自然發音、說簡單的句子</td></tr>
+          <tr><th scope="row">國小 3–4 年級</th><td>句型對話班</td><td>日常對話、短篇故事、基礎文法</td></tr>
+          <tr><th scope="row">國小 5–6 年級</th><td>閱讀表達班</td><td>讀短文、說想法、寫短段落</td></tr>
+          <tr><th scope="row">國中 1–2 年級</th><td>文法寫作班</td><td>文法整理、閱讀理解、作文</td></tr>
+          <tr><th scope="row">國中 3 年級</th><td>會考準備班</td><td>題型練習、聽力、考前複習</td></tr>
+        </table>
+      </li>
+
+      <!-- ========== 費用 ========== -->
+      <li class="ask"><h2>一個月<wbr>要多少錢？</h2></li>
+      <li class="reply">
+        <!-- 【修改】費用：一行 <li> 一項 -->
+        <ul class="rows">
+          <li><span>每週一次，每次 90 分鐘</span> <b>每月 2,800 元</b></li>
+          <li><span>每週兩次，每次 90 分鐘</span> <b>每月 4,800 元</b></li>
+          <li><span>教材費，每學期一次</span> <b>900 元</b></li>
+          <li><span>第一次試聽</span> <b>免費</b></li>
+        </ul>
+        <p>每月以四週計算，遇國定假日會補課，不會多收費用。</p>
+      </li>
+
+      <!-- ========== 上課時間 ========== -->
+      <li class="ask"><h2>什麼時候<wbr>上課？</h2></li>
+      <li class="reply">
+        <!-- 【修改】上課時間：一行 <li> 一個時段 -->
+        <ul class="rows">
+          <li><span>週一到週五 第一節</span> <b>17:30–19:00</b></li>
+          <li><span>週一到週五 第二節</span> <b>19:10–20:40</b></li>
+          <li><span>週六上午</span> <b>09:30–11:00</b></li>
+        </ul>
+        <p>週日和國定假日休息。</p>
+      </li>
+
+      <!-- ========== 老師與教室 ========== -->
+      <li class="ask"><h2>老師是<wbr>什麼樣的人？</h2></li>
+      <li class="reply teacher">
+        <!-- 【修改】老師照片：用同檔名覆蓋 images/teacher.jpg，建議 800×800 -->
+        <img src="images/teacher.jpg" alt="林老師在白板前帶孩子唸句子" width="800" height="800" loading="lazy">
+        <!-- 【修改】老師介紹：不要寫真實學校或機構名稱 -->
+        <p>我是林老師，在這間教室帶了十年的國小和國中英文班。上課我會先讓孩子開口，說錯沒關係，我們一起改。</p>
+      </li>
+
+      <li class="ask"><h2>教室看起來<wbr>怎麼樣？</h2></li>
+      <li class="reply photo">
+        <!-- 【修改】教室照片：用同檔名覆蓋 images/class.jpg，建議 1200×800 -->
+        <img src="images/class.jpg" alt="擺著小圓桌與白板的英文教室" width="1200" height="800" loading="lazy">
+        <p>小圓桌一桌四個人，老師可以坐在孩子旁邊聽。</p>
+      </li>
+
+      <!-- ========== 地址與電話 ========== -->
+      <li class="ask"><h2>要怎麼過去？</h2></li>
+      <li class="reply">
+        <!-- 【修改】電話（共 3 處，這是第 2、3 處）：tel: 後面和顯示的號碼都要改 -->
+        <a class="phone" href="tel:0200000000">02-0000-0000</a>
+        <!-- 【修改】地址（共 2 處，這是第 2 處）和交通方式 -->
+        <p>台北市開口街 21 號 3 樓。捷運開口站 1 號出口走路 3 分鐘，一樓是文具店，搭電梯上來就是。</p>
+        <!-- 【修改】Google 地圖連結：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
+        <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
+      </li>
+    </ol>
+  </main>
+
+  <!-- ========== 頁尾 ========== -->
+  <footer class="footer">
+    <!-- 【修改】店名（共 4 處，這是第 4 處） -->
+    <p>開口英文</p>
+  </footer>
+
+</body>
+</html>

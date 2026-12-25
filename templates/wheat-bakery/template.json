@@ -1,0 +1,17 @@
+{
+  "name": "小麥田麵包",
+  "summary": "給麵包店的一頁式網站，首屏是像車站時刻表的出爐時間表，附分類價目和預訂方式。",
+  "category": "烘焙與農產",
+  "industry": "麵包店",
+  "sections": ["店名與出爐時刻表", "分類價目", "預訂方式", "地址與電話"],
+  "publishedAt": "2026-12-25",
+  "assets": [
+    {
+      "files": ["images/oven.jpg", "images/loaf.jpg", "images/counter.jpg"],
+      "type": "image",
+      "author": "版模",
+      "source": "self",
+      "license": "CC0-1.0"
+    }
+  ]
+}

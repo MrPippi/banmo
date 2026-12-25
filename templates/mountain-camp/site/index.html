@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<!--
+  怎麼改這個網頁
+  1. 用文字編輯器打開這個檔案，搜尋「【修改】」，逐一換成你的內容。
+  2. 照片放在 images 資料夾，用相同檔名覆蓋就會換掉。
+  3. 顏色在 css/style.css 最上面。
+  4. 不需要的區塊，從 <section> 刪到對應的 </section>。
+-->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- 【修改】店名（共 4 處，這是第 1 處）：顯示在瀏覽器分頁和搜尋結果 -->
+  <title>雲海營地</title>
+
+  <!-- 【修改】店名（共 4 處，這是第 2 處）和一句話介紹：顯示在搜尋結果 -->
+  <meta name="description" content="雲海營地是海拔一千多公尺的露營區，分 A、B、C、D 四區共二十四帳，可租借裝備。">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========== 店名與山形 ========== -->
+  <header class="hero">
+    <nav class="nav" aria-label="主選單">
+      <a href="#map">營位地圖</a>
+      <a href="#sites">各區價格</a>
+      <a href="#gear">裝備租借</a>
+      <a href="#rules">天氣與退費</a>
+    </nav>
+
+    <div class="sky">
+      <!-- 【修改】店名（共 4 處，這是第 3 處）：2 到 8 個字都可以 -->
+      <h1>雲海營地</h1>
+      <!-- 【修改】賣什麼：一句話，20 個字以內 -->
+      <p class="lead">海拔 1,200 公尺上下的草地營區，早上起來腳下是雲</p>
+    </div>
+
+    <!-- 層層疊疊的山，純裝飾，不用改 -->
+    <div class="ridge-wrap">
+    <span class="sun" aria-hidden="true"></span>
+    <svg class="ridge" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <polygon points="0,300 0,150 160,60 330,170 520,40 760,190 980,80 1200,200 1440,90 1440,300" fill="#b3c8b5"/>
+      <polygon points="0,300 0,210 200,110 400,220 650,100 900,230 1150,120 1440,230 1440,300" fill="#7fa088"/>
+      <polygon points="0,300 0,250 240,160 480,260 760,170 1040,270 1280,190 1440,260 1440,300" fill="#3f6b4f"/>
+    </svg>
+    </div>
+
+    <div class="hero-foot">
+      <!-- 【修改】地址（共 2 處，這是第 1 處） -->
+      <p>南投縣仁愛鄉雲嶺路 66 號</p>
+      <!-- 【修改】營業說明：一行 -->
+      <p>全年營業，下午 2:00 進場，隔天中午 12:00 離場</p>
+      <!-- 【修改】電話（共 3 處，這是第 1 處）：改 tel: 後面的號碼 -->
+      <a class="button" href="tel:0900000000">打電話訂營位</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ========== 營區照片 ========== -->
+    <!-- 【修改】風景照：用同檔名覆蓋 images/view.jpg，建議 1600×900；alt 寫照片內容 -->
+    <img class="view" src="images/view.jpg" alt="清晨營區前的雲海" width="1600" height="900">
+
+    <!-- ========== 營位地圖 ========== -->
+    <section class="map" id="map">
+      <h2>營位地圖</h2>
+      <!-- 【修改】地圖說明：一兩句話 -->
+      <p class="intro">越往上海拔越高，風也越大，D 區看雲海最清楚。</p>
+
+      <!-- 【修改】地圖：這是示意圖。想改帳篷位置，可以搬動 <use> 的 x、y 數字；
+           改區名就改圖裡的 A、B、C、D 文字 -->
+      <div class="map-body">
+      <svg class="plan" viewBox="0 0 640 600" role="img" aria-labelledby="plan-title">
+        <title id="plan-title">營區平面圖：A 區在溪邊，B 區在林下，C 區在山腰，D 區在最高處，停車場在最下方</title>
+        <defs><polygon id="tent" points="0,28 16,0 32,28"/></defs>
+        <rect width="640" height="600" fill="#eef3ec"/>
+        <!-- 等高線：越往中間越高 -->
+        <path d="M50 120 C130 40 360 20 520 70 C620 100 630 260 590 380 C560 470 300 500 150 460 C40 430 0 200 50 120Z" fill="#d3e0d0"/>
+        <path d="M110 170 C170 100 340 90 450 130 C540 160 540 280 500 350 C450 420 280 430 190 390 C110 350 70 230 110 170Z" fill="#bcd1bc"/>
+        <path d="M200 200 C250 150 350 150 410 190 C450 230 430 300 380 330 C320 360 240 340 210 290 C190 260 180 230 200 200Z" fill="#a2bfa6"/>
+        <text x="318" y="226" text-anchor="end" font-size="26" fill="#1c2b24">山頂</text><text x="318" y="256" text-anchor="end" font-size="26" fill="#1c2b24">1,320 m</text>
+        <!-- 溪流 -->
+        <path d="M50 0 C90 90 20 160 60 240 S30 400 70 470 S110 560 100 600" fill="none" stroke="#1c2b24" stroke-width="30" stroke-linecap="round"/>
+        <path d="M50 0 C90 90 20 160 60 240 S30 400 70 470 S110 560 100 600" fill="none" stroke="#ffffff" stroke-width="20" stroke-linecap="round"/>
+        <text x="16" y="330" font-size="26" fill="#1c2b24" transform="rotate(-90 28 330)">溪流</text>
+        <!-- 上山的路：一條主線，各區各接一小段，不穿過帳篷區 -->
+        <path d="M335 530 V148 M335 470 H400 M335 372 H280 M335 282 H430" fill="none" stroke="#1c2b24" stroke-width="6" stroke-dasharray="14 10"/>
+        <!-- D 區 -->
+        <rect x="230" y="60" width="220" height="86" rx="10" fill="#ffffff" fill-opacity=".7" stroke="#1c2b24" stroke-width="3" stroke-dasharray="9 6"/>
+        <use href="#tent" x="250" y="86" fill="#f2a541" stroke="#1c2b24" stroke-width="3"/>
+        <use href="#tent" x="298" y="86" fill="#f2a541" stroke="#1c2b24" stroke-width="3"/>
+        <use href="#tent" x="346" y="86" fill="#f2a541" stroke="#1c2b24" stroke-width="3"/>
+        <use href="#tent" x="394" y="86" fill="#f2a541" stroke="#1c2b24" stroke-width="3"/>
+        <circle cx="236" cy="66" r="26" fill="#1c2b24"/><text x="236" y="78" text-anchor="middle" font-size="34" font-weight="700" fill="#fff">D</text>
+        <!-- C 區 -->
+        <rect x="430" y="200" width="170" height="140" rx="10" fill="#ffffff" fill-opacity=".7" stroke="#1c2b24" stroke-width="3" stroke-dasharray="9 6"/>
+        <use href="#tent" x="460" y="250" fill="#f2a541" stroke="#1c2b24" stroke-width="3"/>
+        <use href="#tent" x="510" y="250" fill="#f2a541" stroke="#1c2b24" stroke-width="3"/>
+        <use href="#tent" x="558" y="250" fill="#f2a541" stroke="#1c2b24" stroke-width="3"/>
+        <use href="#tent" x="460" y="296" fill="#f2a541" stroke="#1c2b24" stroke-width="3"/>
+        <use href="#tent" x="510" y="296" fill="#f2a541" stroke="#1c2b24" stroke-width="3"/>
+        <use href="#tent" x="558" y="296" fill="#f2a541" stroke="#1c2b24" stroke-width="3"/>
+        <circle cx="436" cy="206" r="26" fill="#1c2b24"/><text x="436" y="218" text-anchor="middle" font-size="34" font-weight="700" fill="#fff">C</text>
+        <!-- A 區 -->
+        <rect x="120" y="300" width="160" height="130" rx="10" fill="#ffffff" fill-opacity=".7" stroke="#1c2b24" stroke-width="3" stroke-dasharray="9 6"/>
+        <use href="#tent" x="150" y="344" fill="#f2a541" stroke="#1c2b24" stroke-width="3"/>
+        <use href="#tent" x="196" y="344" fill="#f2a541" stroke="#1c2b24" stroke-width="3"/>
+        <use href="#tent" x="238" y="344" fill="#f2a541" stroke="#1c2b24" stroke-width="3"/>
+        <use href="#tent" x="150" y="388" fill="#f2a541" stroke="#1c2b24" stroke-width="3"/>
+        <use href="#tent" x="196" y="388" fill="#f2a541" stroke="#1c2b24" stroke-width="3"/>
+        <use href="#tent" x="238" y="388" fill="#f2a541" stroke="#1c2b24" stroke-width="3"/>
+        <circle cx="126" cy="306" r="26" fill="#1c2b24"/><text x="126" y="318" text-anchor="middle" font-size="34" font-weight="700" fill="#fff">A</text>
+        <!-- B 區 -->
+        <rect x="400" y="400" width="200" height="130" rx="10" fill="#ffffff" fill-opacity=".7" stroke="#1c2b24" stroke-width="3" stroke-dasharray="9 6"/>
+        <use href="#tent" x="426" y="440" fill="#f2a541" stroke="#1c2b24" stroke-width="3"/>
+        <use href="#tent" x="470" y="440" fill="#f2a541" stroke="#1c2b24" stroke-width="3"/>
+        <use href="#tent" x="514" y="440" fill="#f2a541" stroke="#1c2b24" stroke-width="3"/>
+        <use href="#tent" x="558" y="440" fill="#f2a541" stroke="#1c2b24" stroke-width="3"/>
+        <use href="#tent" x="426" y="484" fill="#f2a541" stroke="#1c2b24" stroke-width="3"/>
+        <use href="#tent" x="470" y="484" fill="#f2a541" stroke="#1c2b24" stroke-width="3"/>
+        <use href="#tent" x="514" y="484" fill="#f2a541" stroke="#1c2b24" stroke-width="3"/>
+        <use href="#tent" x="558" y="484" fill="#f2a541" stroke="#1c2b24" stroke-width="3"/>
+        <circle cx="406" cy="406" r="26" fill="#1c2b24"/><text x="406" y="418" text-anchor="middle" font-size="34" font-weight="700" fill="#fff">B</text>
+        <!-- 浴廁與停車場 -->
+        <rect x="190" y="454" width="84" height="52" rx="6" fill="#3f6b4f"/><text x="232" y="490" text-anchor="middle" font-size="26" font-weight="700" fill="#fff">浴廁</text>
+        <rect x="270" y="530" width="130" height="58" rx="6" fill="#1c2b24"/><text x="335" y="568" text-anchor="middle" font-size="26" font-weight="700" fill="#fff">停車場</text>
+      </svg>
+
+      <div class="side">
+      <!-- 地圖圖例 -->
+      <ul class="legend">
+        <li><span class="key tent-key" aria-hidden="true"></span>一個三角形是一頂帳篷</li>
+        <li><span class="key road-key" aria-hidden="true"></span>步行上山的路</li>
+        <li><span class="key stream-key" aria-hidden="true"></span>溪流，請不要下水玩耍</li>
+        <li><span class="key hill-key" aria-hidden="true"></span>顏色越深，海拔越高</li>
+      </ul>
+
+      <!-- 【修改】怎麼走：一行 <li> 是一條 -->
+      <ul class="walk">
+        <li><b>停車場到營位</b> 沿著虛線走，A、B 區約 2 分鐘，C、D 區約 3 到 5 分鐘。</li>
+        <li><b>浴廁</b> 在 A 區下方，每區走過去不超過 3 分鐘，熱水 24 小時供應。</li>
+        <li><b>推車</b> 營區提供兩台手推車，在停車場旁自己取用。</li>
+      </ul>
+      </div>
+      </div>
+    </section>
+
+    <!-- ========== 各區價格 ========== -->
+    <section class="sites" id="sites">
+      <div class="sites-head">
+        <div>
+          <h2>四個區，各有各的風景</h2>
+          <!-- 【修改】價格說明：一句話 -->
+          <p class="intro">價格是一帳一晚，一帳最多睡四人。可以自己搭帳，也可以租我們的帳篷。</p>
+        </div>
+        <!-- 【修改】營位照片：用同檔名覆蓋 images/site.jpg，建議 1200×800 -->
+        <img src="images/site.jpg" alt="架好帳篷的草地營位" width="1200" height="800" loading="lazy">
+      </div>
+
+      <!-- 【修改】各區資料：一個 <li> 是一區。區名要和地圖上的字母對上 -->
+      <ul class="zones">
+        <li>
+          <b class="letter">A</b>
+          <h3>溪邊草地區</h3>
+          <p><span>帳數</span>6 帳</p>
+          <p><span>地面</span>草地</p>
+          <p><span>海拔</span>1,180 公尺</p>
+          <p class="price"><span>平日／假日</span>1,000 元／1,400 元</p>
+        </li>
+        <li>
+          <b class="letter">B</b>
+          <h3>林下碎石區</h3>
+          <p><span>帳數</span>8 帳</p>
+          <p><span>地面</span>碎石</p>
+          <p><span>海拔</span>1,200 公尺</p>
+          <p class="price"><span>平日／假日</span>1,200 元／1,600 元</p>
+        </li>
+        <li>
+          <b class="letter">C</b>
+          <h3>山腰木平台區</h3>
+          <p><span>帳數</span>6 帳</p>
+          <p><span>地面</span>木頭平台</p>
+          <p><span>海拔</span>1,240 公尺</p>
+          <p class="price"><span>平日／假日</span>1,600 元／2,200 元</p>
+        </li>
+        <li>
+          <b class="letter">D</b>
+          <h3>山頂觀景區</h3>
+          <p><span>帳數</span>4 帳</p>
+          <p><span>地面</span>草地與碎石</p>
+          <p><span>海拔</span>1,290 公尺</p>
+          <p class="price"><span>平日／假日</span>1,800 元／2,500 元</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ========== 裝備租借 ========== -->
+    <section class="gear" id="gear">
+      <h2>空手來也可以露營</h2>
+      <!-- 【修改】租借清單：一行 <li> 是一項，價格是一晚 -->
+      <ul class="gear-list">
+        <li><span>四人帳篷（含地布）</span> <b>800 元</b></li>
+        <li><span>睡袋（一個）</span> <b>150 元</b></li>
+        <li><span>充氣睡墊</span> <b>100 元</b></li>
+        <li><span>營燈</span> <b>100 元</b></li>
+        <li><span>卡式爐組</span> <b>200 元</b></li>
+        <li><span>烤肉爐組（含木炭）</span> <b>400 元</b></li>
+      </ul>
+    </section>
+
+    <!-- ========== 天氣與退費 ========== -->
+    <section class="rules" id="rules">
+      <div>
+        <h2>天氣不好怎麼辦</h2>
+        <!-- 【修改】天氣規則：一行 <li> 是一條 -->
+        <ul class="weather">
+          <li>山上天氣變得快，出發前一天傍晚，我們會用電話或訊息告訴你天氣預報。</li>
+          <li>颱風警報或大雨特報時，營區會關閉，這種情況全額退費，也可以免費改期。</li>
+          <li>下小雨可以照常露營，營區有一處有屋頂的炊事棚可以使用。</li>
+        </ul>
+      </div>
+
+      <div>
+        <h2>自己取消的退費</h2>
+        <!-- 【修改】退費比例：依營位日期往前算 -->
+        <ul class="refund">
+          <li><b>7 天前</b> 全額退費</li>
+          <li><b>3 到 6 天前</b> 退 70%</li>
+          <li><b>1 到 2 天前</b> 退 50%</li>
+          <li><b>當天</b> 不退費</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== 地址與電話 ========== -->
+    <section class="contact">
+      <!-- 【修改】地址（共 2 處，這是第 2 處） -->
+      <p>南投縣仁愛鄉雲嶺路 66 號</p>
+      <!-- 【修改】電話（共 3 處，這是第 2、3 處）：tel: 後面和顯示的號碼都要改 -->
+      <a class="phone" href="tel:0900000000">0900-000-000</a>
+      <!-- 【修改】Google 地圖連結：在 Google 地圖找到你的營區，按「分享」複製連結貼上 -->
+      <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
+    </section>
+  </main>
+
+  <!-- ========== 頁尾 ========== -->
+  <footer class="footer">
+    <!-- 【修改】店名（共 4 處，這是第 4 處） -->
+    <p>雲海營地</p>
+  </footer>
+
+</body>
+</html>

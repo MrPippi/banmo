@@ -1,0 +1,330 @@
+@charset "utf-8";
+
+/* ==================================================
+   【修改】顏色
+   改冒號後面的值就好，整個網頁會一起變。
+   ================================================== */
+:root {
+  --page: #eef3ee;    /* 網頁底色、冰塊 */
+  --dark: #20302a;    /* 文字、杯子外框、外送區底色 */
+  --orange: #ff7a3d;  /* 按鈕、吸管、甜度色塊 */
+  --green: #7bb394;   /* 茶的顏色、冰量色塊、門市區底色 */
+  --milk: #ffd2b8;    /* 杯中的奶（橘色調淺） */
+  --pearl: #5d9a78;   /* 杯底珍珠層的底色（綠色調深） */
+}
+
+/* ==================================================
+   以下是版面設定，不熟 CSS 可以不用改
+   ================================================== */
+
+/* ---------- 共用 ---------- */
+:root {
+  --side: clamp(20px, 4vw, 64px);    /* 左右留白 */
+  --gap: clamp(72px, 9vw, 130px);    /* 區塊間距 */
+  --title: clamp(36px, 4.6vw, 68px);
+  --large: clamp(22px, 2.2vw, 30px);
+}
+
+* { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--dark);
+  font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC",
+    "Noto Sans CJK TC", system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+
+h2 {
+  font-size: var(--title);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+h3 { font-size: var(--large); line-height: 1.3; }
+p { text-wrap: pretty; }
+a { color: inherit; }
+b, .button, .phone { white-space: nowrap; }
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--dark);
+  outline-offset: 3px;
+}
+
+.button {
+  display: inline-block;
+  padding: 14px 28px;
+  border: 3px solid var(--dark);
+  background: var(--orange);
+  color: var(--dark);
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+
+.button:hover { background: var(--dark); color: var(--page); }
+.button.alt { background: var(--page); }
+.button.alt:hover { background: var(--dark); }
+
+/* ---------- 店名與杯子剖面 ---------- */
+.hero {
+  --row: clamp(96px, 15.5vh, 150px);   /* 杯子每一層的高度 */
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  align-items: center;
+  gap: 24px var(--side);
+  min-height: max(700px, 100svh);
+  padding: 32px var(--side);
+}
+
+.intro { display: grid; gap: 28px; justify-items: start; }
+
+.intro h1 {
+  font-size: clamp(56px, 7.4vw, 120px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.lead { font-size: var(--large); font-weight: 700; line-height: 1.5; max-width: 15em; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.deliver { font-weight: 700; }
+
+.cutaway { display: flex; align-items: flex-start; }
+
+.cup {
+  flex: none;
+  width: calc(var(--row) * 2.586);
+  height: calc(var(--row) * 4.6);
+}
+
+.straw { fill: var(--orange); stroke: var(--dark); stroke-width: 5; }
+.lid { fill: var(--dark); }
+.outline { fill: none; stroke: var(--dark); stroke-width: 7; stroke-linejoin: round; }
+.l-ice { fill: var(--page); }
+.l-milk { fill: var(--milk); }
+.l-tea { fill: var(--green); }
+.l-pearl { fill: var(--pearl); }
+.pearl { fill: var(--dark); }
+.cube { fill: #ffffff; stroke: var(--green); stroke-width: 4; }
+
+.notes {
+  flex: 1;
+  margin-top: calc(var(--row) * 0.6);
+}
+
+.notes li {
+  --c: var(--page);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: var(--row);
+}
+
+.notes li::before {
+  content: "";
+  flex: none;
+  width: clamp(32px, 4vw, 64px);
+  height: 4px;
+  background: var(--dark);
+}
+
+.notes b { display: block; margin-bottom: 4px; font-size: var(--large); line-height: 1.3; }
+.notes p { font-size: 17px; line-height: 1.5; max-width: 20em; }
+.notes .n-ice { --c: #ffffff; }
+.notes .n-milk { --c: var(--milk); }
+.notes .n-tea { --c: var(--green); }
+.notes .n-pearl { --c: var(--pearl); }
+
+/* ---------- 甜度與冰量 ---------- */
+.levels {
+  display: grid;
+  gap: 48px;
+  padding: var(--gap) var(--side);
+  background: var(--dark);
+  color: var(--page);
+}
+
+.level-row {
+  --fill: var(--orange);
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  align-items: center;
+  gap: 24px;
+}
+
+.level-row + .level-row { --fill: var(--green); }
+.level-row h3 { font-size: clamp(32px, 3.4vw, 48px); }
+
+.level-row ul {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(12px, 2vw, 32px);
+}
+
+.level-row li { display: grid; align-content: start; gap: 2px; }
+.level-row b { margin-top: 10px; font-size: 24px; line-height: 1.3; }
+
+.level-row i {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  border: 4px solid var(--page);
+}
+
+.level-row i::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--f);
+  background: var(--fill);
+}
+
+.lv5 { --f: 100%; }
+.lv4 { --f: 75%; }
+.lv3 { --f: 50%; }
+.lv2 { --f: 25%; }
+.lv0 { --f: 0%; }
+.level-row .hot { --f: 100%; --fill: var(--orange); }
+.level-row .hot i { border-style: dashed; }
+
+/* ---------- 飲料單 ---------- */
+.menu { padding: var(--gap) var(--side); }
+
+.menu-wall {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px clamp(24px, 4vw, 64px);
+  margin: 48px 0 32px;
+}
+
+.menu-group h3,
+.menu-group li {
+  display: grid;
+  grid-template-columns: 1fr 3.2em 3.2em;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.menu-group h3 {
+  padding: 8px 12px;
+  background: var(--dark);
+  color: var(--page);
+}
+
+.menu-group h3 span { font-size: 16px; text-align: right; }
+.menu-group li { padding: 12px; border-bottom: 3px solid var(--green); font-size: 20px; line-height: 1.35; }
+.menu-group li b { text-align: right; font-size: 22px; }
+.note { font-weight: 700; }
+
+/* ---------- 外送 ---------- */
+.delivery {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  background: var(--dark);
+  color: var(--page);
+}
+
+.delivery img { height: 100%; min-height: 480px; max-height: 720px; }
+
+.delivery-body {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 28px;
+  padding: var(--gap) var(--side);
+}
+
+.delivery .button { border-color: var(--page); }
+
+.phone {
+  color: var(--orange);
+  font-size: clamp(40px, 5.6vw, 88px);
+  font-weight: 700;
+  line-height: 1.1;
+  text-decoration: none;
+}
+
+/* ---------- 門市 ---------- */
+.shop {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  background: var(--green);
+}
+
+.shop img { height: 100%; min-height: 420px; }
+
+.shop-body {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 20px;
+  padding: var(--gap) var(--side);
+}
+
+.hours { font-size: var(--large); font-weight: 700; }
+
+/* ---------- 頁尾 ---------- */
+.footer {
+  padding: 32px var(--side);
+  background: var(--dark);
+  color: var(--page);
+  font-size: var(--title);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* ---------- 平板 ---------- */
+@media (max-width: 1000px) {
+  .hero { grid-template-columns: 1fr; --row: 108px; min-height: 0; }
+  .cutaway { justify-content: center; }
+  .menu-wall { grid-template-columns: 1fr 1fr; }
+  .delivery, .shop { grid-template-columns: 1fr; }
+  .delivery img { min-height: 0; aspect-ratio: 16 / 10; }
+  .shop { display: flex; flex-direction: column-reverse; }
+  .shop img { min-height: 0; aspect-ratio: 3 / 2; }
+}
+
+/* ---------- 手機 ---------- */
+@media (max-width: 700px) {
+  body { font-size: 17px; }
+  .hero { --row: 76px; padding-top: 24px; }
+  .intro h1 { font-size: min(76px, 17vw); }
+  .actions .button { flex: 1 1 100%; }
+
+  .cutaway { flex-direction: column; align-items: center; gap: 28px; }
+  .notes { width: 100%; margin: 0; display: grid; gap: 14px; }
+  .notes li { height: auto; padding-left: 16px; border-left: 16px solid var(--c); outline: 0; }
+  .notes li::before { display: none; }
+  .notes p { max-width: none; font-size: 17px; }
+
+  .level-row { grid-template-columns: 1fr; gap: 16px; }
+  .level-row ul { gap: 8px; }
+  .level-row b { font-size: 17px; margin-top: 6px; white-space: normal; }
+  .level-row span { font-size: 16px; line-height: 1.3; }
+
+  .menu-wall { grid-template-columns: 1fr; }
+  .shop-body .button, .delivery-body .button { justify-self: stretch; }
+}

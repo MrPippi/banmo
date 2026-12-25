@@ -1,0 +1,20 @@
+{
+  "name": "涼快冷氣行",
+  "summary": "給冷氣安裝與維修行的一頁式網站，首屏是 26°C 的冷氣面板和一支遙控器，價目與噸數對照一看就懂。",
+  "category": "居家服務",
+  "industry": "冷氣安裝維修",
+  "sections": ["26°C 面板與遙控器", "冷氣安裝", "冷氣清洗", "冷氣維修", "坪數噸數與旺季提醒", "地址與電話"],
+  "publishedAt": "2026-12-25",
+  "assets": [
+    {
+      "files": [
+        "images/install.jpg",
+        "images/clean.jpg"
+      ],
+      "type": "image",
+      "author": "版模",
+      "source": "self",
+      "license": "CC0-1.0"
+    }
+  ]
+}

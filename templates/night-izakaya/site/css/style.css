@@ -1,0 +1,465 @@
+@charset "utf-8";
+
+/* ==================================================
+   【修改】顏色與店名字數
+   改冒號後面的值就好，整個網頁會一起變。
+   ================================================== */
+:root {
+  --page: #17181c;      /* 網頁底色（夜色） */
+  --text: #f4efe6;      /* 文字、燈籠上的字 */
+  --red: #e8452c;       /* 燈籠、菜單分類標籤、按鈕 */
+  --amber: #f0b64a;     /* 價格、營業中燈籠、最後點餐區塊 */
+  --slat: #25272d;      /* 木札的底色 */
+  --cap: #0b0b0d;       /* 燈籠上下的黑蓋 */
+}
+
+/* ==================================================
+   以下是版面設定，不熟 CSS 可以不用改
+   ================================================== */
+
+/* ---------- 共用 ---------- */
+:root {
+  --side: clamp(20px, 4vw, 64px);     /* 左右留白 */
+  --gap: clamp(72px, 9vw, 130px);     /* 區塊間距 */
+  --title: clamp(34px, 4.6vw, 64px);
+  --large: clamp(22px, 2.2vw, 30px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC",
+    "Noto Sans CJK TC", system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+h1, h2, h3, p, ul {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+h2 {
+  font-size: var(--title);
+  line-height: 1.2;
+  text-wrap: balance;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 3px;
+}
+
+.button {
+  display: inline-block;
+  padding: 14px 32px;
+  background: var(--red);
+  color: var(--cap);
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.button:hover {
+  background: var(--amber);
+}
+
+/* ---------- 店名與燈籠 ---------- */
+.hero {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: max(700px, 100vh);
+  padding: 0 var(--side) 40px;
+}
+
+/* 一排燈籠掛在橫木上；每盞的長短和繩子不同 */
+.lanterns {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-evenly;
+  gap: clamp(6px, 1.2vw, 20px);
+  margin: 0 calc(var(--side) * -1) 36px;
+  padding: 0 var(--side);
+  border-top: 12px solid var(--slat);
+  font-size: 1px;
+}
+
+.lanterns span {
+  --drop: 28px;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 172px;
+}
+
+.lanterns span:nth-child(even) { --drop: 64px; }
+.lanterns span:nth-child(3n) { --drop: 44px; }
+
+.lanterns span::before {
+  content: "";
+  width: 3px;
+  height: var(--drop);
+  background: var(--text);
+}
+
+/* 燈籠身體，上下各一個黑蓋 */
+.lanterns b {
+  position: relative;
+  display: grid;
+  place-content: center;
+  width: 100%;
+  aspect-ratio: 1 / 1.3;
+  background: var(--red);
+  border-radius: 40% / 26%;
+  color: var(--text);
+  font-size: 54cqw;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.lanterns b::before,
+.lanterns b::after {
+  content: "";
+  position: absolute;
+  left: 24%;
+  width: 52%;
+  height: 12%;
+  background: var(--cap);
+}
+
+.lanterns b::before { top: -2%; border-radius: 4px 4px 0 0; }
+.lanterns b::after { bottom: -2%; border-radius: 0 0 4px 4px; }
+
+/* 燈籠下面的流蘇 */
+.lanterns span::after {
+  content: "";
+  width: 6px;
+  height: 30px;
+  margin-top: 4px;
+  background: var(--amber);
+}
+
+.lanterns .open b {
+  aspect-ratio: 1 / 1.9;
+  background: var(--amber);
+  color: var(--cap);
+  font-size: 40cqw;
+  writing-mode: vertical-rl;
+  letter-spacing: 0.1em;
+}
+
+.hero-body {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: calc(var(--side) * 1.2);
+  align-items: stretch;
+}
+
+.hero-info {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 20px;
+}
+
+.lead {
+  font-size: var(--large);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.hero-body img {
+  height: 100%;
+  min-height: 280px;
+}
+
+/* ---------- 菜單木札 ---------- */
+.menu {
+  padding: var(--gap) var(--side);
+}
+
+.group {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0 24px;
+  margin-top: 40px;
+}
+
+/* 分類標籤：一盞直立的小燈籠 */
+.group h3 {
+  grid-row: 1 / span 2;
+  align-self: stretch;
+  display: grid;
+  place-content: center;
+  padding: 24px 20px;
+  background: var(--red);
+  border-block: 14px solid var(--cap);
+  border-radius: 28px / 18px;
+  color: var(--cap);
+  font-size: 38px;
+  letter-spacing: 0.2em;
+  line-height: 1.2;
+  writing-mode: vertical-rl;
+}
+
+/* 木札：橫長條，名稱靠左、價格靠右 */
+.group ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 12px;
+}
+
+.group li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 20px;
+  background: var(--slat);
+  border-left: 10px solid var(--amber);
+  font-size: 21px;
+  line-height: 1.4;
+}
+
+.group b {
+  color: var(--amber);
+  white-space: nowrap;
+}
+
+.group img {
+  grid-row: 1 / span 2;
+  grid-column: 3;
+  width: clamp(220px, 22vw, 320px);
+}
+
+.group:not(:has(img)) {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+
+.warn {
+  grid-column: 2;
+  margin-top: 12px;
+  padding: 14px 20px;
+  background: var(--amber);
+  color: var(--cap);
+  font-weight: 700;
+}
+
+.note {
+  margin-top: 40px;
+}
+
+/* ---------- 最後點餐時間 ---------- */
+.last {
+  padding: var(--gap) var(--side);
+  background: var(--amber);
+  color: var(--cap);
+}
+
+.time {
+  margin: 8px 0 16px;
+  font-size: clamp(96px, 24vw, 360px);
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.last p:last-child {
+  max-width: 28em;
+  font-size: var(--large);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* ---------- 營業時間與地址 ---------- */
+.visit {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px calc(var(--side) * 2);
+  padding: var(--gap) var(--side);
+}
+
+.hours {
+  display: grid;
+  align-content: start;
+  gap: 32px;
+}
+
+.hours li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  padding: 12px 20px;
+  background: var(--slat);
+  border-left: 10px solid var(--red);
+}
+
+.hours b {
+  color: var(--amber);
+  font-size: clamp(28px, 3vw, 44px);
+  white-space: nowrap;
+}
+
+.hours ul {
+  display: grid;
+  gap: 12px;
+  font-size: 22px;
+}
+
+.contact {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 20px;
+}
+
+.address {
+  font-size: var(--large);
+  font-weight: 700;
+}
+
+.phone {
+  color: var(--amber);
+  font-size: var(--title);
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.phone:hover {
+  text-decoration: underline;
+  text-underline-offset: 8px;
+}
+
+/* ---------- 頁尾 ---------- */
+.footer {
+  padding: 36px var(--side);
+  background: var(--red);
+  color: var(--cap);
+  font-size: var(--title);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* ---------- 平板 ---------- */
+@media (max-width: 1000px) {
+  .hero {
+    min-height: 0;
+  }
+
+  .hero-body,
+  .visit {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-body img {
+    aspect-ratio: 16 / 9;
+    height: auto;
+  }
+
+  .group,
+  .group:not(:has(img)) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .group h3 {
+    grid-row: auto;
+    padding: 8px 28px;
+    border-block-width: 10px;
+    font-size: 30px;
+    writing-mode: horizontal-tb;
+  }
+
+  .group img,
+  .warn {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .group img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+  }
+}
+
+/* ---------- 手機 ---------- */
+@media (max-width: 700px) {
+  .lanterns {
+    gap: 5px;
+    margin-bottom: 28px;
+  }
+
+  .lanterns span:nth-child(even) { --drop: 40px; }
+  .lanterns span:nth-child(3n) { --drop: 28px; }
+  .lanterns span:nth-child(odd) { --drop: 14px; }
+
+  .lanterns span::after {
+    height: 18px;
+  }
+
+  .hero {
+    padding-bottom: 28px;
+  }
+
+  .hero-info .button {
+    justify-self: stretch;
+  }
+
+  .group ul {
+    grid-template-columns: 1fr;
+  }
+
+  .group li {
+    padding: 12px 16px;
+    font-size: 19px;
+  }
+
+  .hours ul {
+    font-size: 19px;
+  }
+
+  .contact .button {
+    justify-self: stretch;
+  }
+}

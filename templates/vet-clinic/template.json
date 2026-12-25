@@ -1,0 +1,21 @@
+{
+  "name": "毛孩動物醫院",
+  "summary": "給動物醫院的一頁式網站，做成掛號病歷夾，依物種分區並附預防針時程。",
+  "category": "診所與健康",
+  "industry": "動物醫院",
+  "sections": ["掛號病歷夾", "看診物種", "預防針時程", "看診時間與初診準備"],
+  "publishedAt": "2026-12-25",
+  "assets": [
+    {
+      "files": [
+        "images/exam.jpg",
+        "images/dog.jpg",
+        "images/cat.jpg"
+      ],
+      "type": "image",
+      "author": "版模",
+      "source": "self",
+      "license": "CC0-1.0"
+    }
+  ]
+}

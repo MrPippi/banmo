@@ -1,0 +1,17 @@
+{
+  "name": "解題數學",
+  "summary": "給數理家教班和補習班的一頁式網站，做成一張入班考卷，年級、人數、費用和上課時間都寫在題目裡。",
+  "category": "教室與運動",
+  "industry": "數理家教班／補習班",
+  "sections": ["考卷抬頭與入班問答", "解題示範", "班別與費用", "上課時間", "聯絡"],
+  "publishedAt": "2026-12-25",
+  "assets": [
+    {
+      "files": ["images/desk.jpg"],
+      "type": "image",
+      "author": "版模",
+      "source": "self",
+      "license": "CC0-1.0"
+    }
+  ]
+}

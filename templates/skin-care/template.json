@@ -1,0 +1,17 @@
+{
+  "name": "淨膚美容室",
+  "summary": "給美容護膚工作室的一頁式網站，把一次課程依時間長短拆開，價格與注意事項清楚。",
+  "category": "美容保養",
+  "industry": "美容護膚",
+  "sections": ["店名與首圖", "90 分鐘做什麼", "課程價格", "環境照片", "注意事項", "地址與預約"],
+  "publishedAt": "2026-12-25",
+  "assets": [
+    {
+      "files": ["images/room.jpg", "images/towel.jpg"],
+      "type": "image",
+      "author": "版模",
+      "source": "self",
+      "license": "CC0-1.0"
+    }
+  ]
+}

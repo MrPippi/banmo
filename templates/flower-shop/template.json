@@ -1,0 +1,17 @@
+{
+  "name": "花時間花店",
+  "summary": "給花店的一頁式網站，十二個月的花曆色塊牆，加上花束價格、婚喪喜慶預訂和外送範圍。",
+  "category": "選物與手作",
+  "industry": "花店",
+  "sections": ["店名與主圖", "十二個月花曆", "花束大小與價格", "婚喪喜慶與預訂", "外送範圍與店面"],
+  "publishedAt": "2026-12-25",
+  "assets": [
+    {
+      "files": ["images/bouquet.jpg", "images/shop.jpg", "images/wrap.jpg"],
+      "type": "image",
+      "author": "版模",
+      "source": "self",
+      "license": "CC0-1.0"
+    }
+  ]
+}
