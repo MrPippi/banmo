@@ -4,7 +4,7 @@
 
 免費繁體中文網頁模板，給台灣的小店家、工作室和網頁新手使用。模板是純 HTML + CSS，下載、解壓縮、改文字就能用。
 
-目前開發中，第一款模板「街角小館」還在使用占位圖。
+目前開發中，共有 50 款模板，圖片都還是占位圖。想新增模板，請看 [docs/ADDING-A-TEMPLATE.md](docs/ADDING-A-TEMPLATE.md)。
 
 ## 開發
 
@@ -16,6 +16,8 @@
 | `npm run dev` | 啟動開發伺服器 |
 | `npm run check` | 檢查所有模板，不產生檔案 |
 | `npm test` | 執行單元測試 |
+| `npm run test:templates` | 以 Edge、Firefox 測試每款模板；加上 `-- -g "<代號> "` 只測一款 |
+| `npm run images -- <代號>` | 產生缺少的占位圖，重新截取縮圖 |
 | `npm run test:routes` | 建置並測試路由 |
 | `npm run e2e` | 建置並以 Edge、Firefox、WebKit 執行端對端測試 |
 | `npm run preview` | 以 Cloudflare 的路由規則在本機預覽 |

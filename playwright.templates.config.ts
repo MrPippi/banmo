@@ -5,8 +5,10 @@ export default defineConfig({
   testDir: 'tests/templates',
   outputDir: 'test-results/templates',
   fullyParallel: true,
-  workers: 6,
-  timeout: 20_000,
+  workers: 3,
+  // 電腦忙碌時開瀏覽器會變慢，逾時放寬才不會誤判
+  timeout: 60_000,
+  expect: { timeout: 20_000 },
   reporter: 'list',
   use: { offline: true },
   projects: [

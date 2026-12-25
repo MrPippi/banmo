@@ -41,6 +41,58 @@ for (const slug of readdirSync(ROOT)) {
     expect(failures).toEqual([]);
   });
 
+  test(`${slug} 標題斷行與第一個畫面`, async ({ page, browserName }) => {
+    test.skip(browserName !== 'chromium', '內容相同，只需檢查一次');
+    await page.goto(url);
+    const problems: string[] = [];
+    for (const [width, height] of SIZES) {
+      await page.setViewportSize({ width, height });
+      const found = await page.evaluate(() => {
+        /** 逐字取得位置，組回畫面上的每一行；直排文字不檢查 */
+        const linesOf = (element: Element) => {
+          const lines: { top: number; text: string }[] = [];
+          const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+          while (walker.nextNode()) {
+            const node = walker.currentNode as Text;
+            [...node.data].forEach((char, index) => {
+              if (!char.trim()) return;
+              const range = document.createRange();
+              range.setStart(node, index);
+              range.setEnd(node, index + 1);
+              const { bottom, height: size } = range.getBoundingClientRect();
+              if (size === 0) return;
+              const last = lines.at(-1);
+              if (last && Math.abs(last.top - bottom) < size / 2) last.text += char;
+              else lines.push({ top: bottom, text: char });
+            });
+          }
+          return lines.map(({ text }) => text);
+        };
+        return [...document.querySelectorAll('h1, h2, h3')]
+          .filter((heading) => getComputedStyle(heading).writingMode === 'horizontal-tb')
+          .flatMap((heading) => {
+            const lines = linesOf(heading);
+            const badStart = lines.some((line) => /^[，。、；：？！）」』]/.test(line));
+            const tooLong = heading.tagName !== 'H1' && lines.length > 2;
+            return badStart || tooLong ? [lines.join('／')] : [];
+          });
+      });
+      problems.push(...found.map((text) => `${width}px 標題斷行不好：${text}`));
+    }
+    for (const [width, height] of [[390, 844], [1440, 900]]) {
+      await page.setViewportSize({ width, height });
+      const contact = await page.locator('a[href^="tel:"], a[href*="line.me"], a[href*="google.com/maps"]').evaluateAll(
+        (links, limit) => links.some((link) => {
+          const { top, bottom, width: size } = link.getBoundingClientRect();
+          return size > 0 && top >= 0 && bottom <= limit;
+        }),
+        height,
+      );
+      if (!contact) problems.push(`${width}×${height} 第一個畫面沒有完整的電話、LINE 或地圖按鈕`);
+    }
+    expect(problems).toEqual([]);
+  });
+
   test(`${slug} 無障礙與範例資料`, async ({ page, browserName }) => {
     test.skip(browserName !== 'chromium', '內容相同，只需檢查一次');
     await page.goto(url);
@@ -55,6 +107,10 @@ for (const slug of readdirSync(ROOT)) {
       return false;
     });
     expect(suspicious, '範例連結不能指向真實的電話、信箱或不相關的網站').toEqual([]);
+    const linked = hrefs.filter((href) => href.startsWith('tel:')).map((href) => href.replace(/\D/g, ''));
+    const shown = (await page.locator('body').innerText()).match(/0\d{1,3}-\d{3,4}-\d{3,4}/g) ?? [];
+    expect(shown.filter((phone) => !linked.includes(phone.replace(/\D/g, ''))), '畫面上的電話和 tel: 連結不一致').toEqual([]);
+
     const missing = await page.evaluate(
       (ids) => ids.filter((id) => !document.getElementById(id)),
       hrefs.filter((href) => /^#./.test(href)).map((href) => decodeURIComponent(href.slice(1))),
