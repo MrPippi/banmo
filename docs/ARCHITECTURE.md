@@ -90,7 +90,7 @@ banmo/
 │     ├─ index.astro
 │     ├─ templates/[slug].astro
 │     └─ 404.astro
-├─ public/                       # 外殼靜態檔：_headers、favicon、robots.txt
+├─ public/                       # 外殼靜態檔：_headers、favicon、分享圖、robots.txt
 │  ├─ preview/                   # 腳本產生，不進 Git
 │  ├─ downloads/                 # 腳本產生，不進 Git
 │  └─ covers/                    # 腳本產生，不進 Git
@@ -325,12 +325,16 @@ templates/noodle-shop/site/images/dish-3.jpg
 
 | 網址 | 用途 | 主要區塊 |
 |---|---|---|
-| `/` | 找模板 | 品牌標語、分類連結、依分類排列的模板列表、三步驟使用說明、頁尾 |
-| `/templates/<slug>/` | 決定並下載 | 名稱與說明、預覽、下載 ZIP、GitHub 連結、包含區塊、授權表 |
-| 不存在的網址 | 404 | 提示文字、回首頁 |
+| `/` | 找模板 | 品牌標語、跟著捲動的分類列、依分類排列的模板牆、三步驟使用說明、修改標示範例、頁尾 |
+| `/templates/<slug>/` | 決定並下載 | 回到分類、名稱與說明、預覽、下載 ZIP、GitHub 連結、包含區塊、授權表、同類模板 |
+| 不存在的網址 | 404 | 提示文字、回到模板列表 |
 | `/preview/<slug>/` | 模板原貌 | 模板本身，沒有外殼 |
 | `/downloads/banmo-<slug>.zip` | 下載檔 | 無 |
 
+- 模板牆每個分類有一塊黃色看板，寬度依款數計算，讓 2、3、4 欄時每一列都剛好排滿。新增模板不必調整版面。
+- 手機每列兩款，只顯示縮圖、名稱和行業；說明文字在詳情頁。
+- 動態只有標語升起、混凝土灌漿和按鈕回饋，都用 CSS；系統設定減少動態效果時全部關閉。
+- 分享到 LINE、Facebook 時，所有頁面共用 `public/og.png`，網址由 `src/site.config.ts` 的 `url` 決定。
 - GitHub 連結格式：`https://github.com/MrPippi/banmo/tree/main/templates/<slug>`。
 - 下載鈕旁提醒「先解壓縮再打開」。在 Windows 的 ZIP 視窗裡直接點 `index.html`，樣式和圖片會載不到。
 - `/preview/*` 與 `workers.dev` 網址以 `X-Robots-Tag: noindex` 避免被搜尋引擎收錄。
@@ -354,7 +358,7 @@ templates/noodle-shop/site/images/dish-3.jpg
 
 | | 做法 | 字型下載量 |
 |---|---|---|
-| 網站外殼 | 內文與標題用系統字型；Logo 和主標語做成 SVG | 0 KB |
+| 網站外殼 | 內文與標題用系統字型，大標題以描邊加粗；Logo 和主標語做成 SVG | 0 KB |
 | 模板 | 只用系統字型 | 0 KB |
 
 ```css
@@ -380,7 +384,7 @@ font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC",
 | 3. 模板 | 以占位圖完成 `corner-diner`，外殼頁面完成後再做另外 49 款 | 通過檢查；斷網後在 Chrome、Edge、Firefox、Safari 直接打開都正常；手機與桌面不破版 |
 | 4. 外殼頁面 | 首頁、詳情頁、預覽切換、工地風格 | 端對端測試通過：首頁 → 詳情 → 切換寬度 → 下載 → 解壓縮 → 離線打開 |
 | 5. 擴充驗證 | 臨時加入一款測試模板 | `git diff` 只有 `templates/` 有變動，網站就出現這一款；故意弄壞資料再推送，線上仍是舊版；驗證後移除 |
-| 6. 素材與上線 | 換上 Blender 素材、重做縮圖、綁定網域、撰寫新增模板說明 | 沒有占位圖；替換素材時沒有改 HTML 或 CSS；正式網域可用；照著文件能獨立新增一款模板 |
+| 6. 素材與上線 | 換上 Blender 素材、重做縮圖、綁定網域並更新 `src/site.config.ts` 的 `url`、撰寫新增模板說明 | 沒有占位圖；替換素材時沒有改 HTML 或 CSS；正式網域可用；照著文件能獨立新增一款模板 |
 
 Blender 素材可以和階段 3～5 同時製作，不影響開發。
 

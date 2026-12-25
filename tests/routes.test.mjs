@@ -74,6 +74,16 @@ test('首頁回傳 200 與繁體中文頁面', async () => {
   assert.match(html, /href="https:\/\/github\.com\/MrPippi\/banmo"/);
 });
 
+test('分享用的標題和圖片都有填，圖片打得開', async () => {
+  const html = await (await fetch(`${baseUrl}/`)).text();
+  const read = (name) => html.match(new RegExp(`<meta property="og:${name}" content="([^"]+)"`))?.[1];
+  assert.match(read('title') ?? '', /版模/);
+  assert.match(read('image') ?? '', /^https:\/\//);
+  const image = await fetch(`${baseUrl}${new URL(read('image')).pathname}`);
+  assert.equal(image.status, 200);
+  assert.equal(image.headers.get('content-type'), 'image/png');
+});
+
 for (const slug of slugs) {
   const { name } = JSON.parse(readFileSync(`templates/${slug}/template.json`, 'utf8'));
 
