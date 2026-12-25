@@ -1,6 +1,6 @@
 // 產生模板的占位圖與縮圖：npm run images -- <slug> [--color #8fa59c] [--redraw]
 // 已經存在的圖片不會被覆蓋；縮圖每次重新截取。需要電腦上有 Edge。
-// --redraw：版面改了以後，沿用原本的顏色重畫占位圖，讓字回到看得到的地方。
+// --redraw：版面改了以後重畫占位圖，讓字回到看得到的地方。沒有指定 --color 就沿用原本的顏色。
 // 占位圖存檔時帶有記號，換上的照片沒有，所以照片不會被重畫。
 import { access, mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -18,10 +18,11 @@ const DEFAULT_COLOR = '#9aa7a0';
 /** 占位圖的文字要在這些畫面都看得到。 */
 const VIEWPORTS = [{ width: 1440, height: 900 }, COVER_SIZE, { width: 390, height: 844 }];
 const GRID_CELLS = 24;
-/** 文字大小占圖片短邊的比例，由大到小試到放得下為止。 */
-const LABEL_SCALE = [0.06, 0.052, 0.045, 0.038, 0.032];
-/** 同一款模板的占位圖用深淺不同的同色系，方便分辨。 */
-const TINTS = ['', 'white 18%', 'black 12%', 'white 32%', 'black 22%'];
+/** 占位圖的字在電腦畫面上約 15px，放不下就縮小；字放在角落，才不會和店名、標題搶注意力。 */
+const LABEL_SIZE = 15;
+const LABEL_SHRINK = [1, 0.85, 0.7];
+/** 同一款模板的占位圖只有很小的深淺差別，整頁看起來才安靜。 */
+const TINTS = ['', 'white 10%', 'black 5%'];
 
 const flatten = (node) => [node, ...(node.childNodes ?? []).flatMap(flatten)];
 const exists = (file) => access(file).then(() => true, () => false);
@@ -52,15 +53,16 @@ const measureVisible = (page, src) => page.locator(`img[src="${src}"]`).first().
     : { width, height };
   const pageTop = top + window.scrollY + (height - drawn.height) * shiftY;
   const pageLeft = left + (width - drawn.width) * shiftX;
-  return Array.from({ length: cells }, (_, row) => {
+  const visible = Array.from({ length: cells }, (_, row) => {
     const y = pageTop + (drawn.height * (row + 0.5)) / cells;
     window.scrollTo({ top: y - window.innerHeight / 2, behavior: 'instant' });
     return Array.from({ length: cells }, (__, column) =>
       document.elementFromPoint(pageLeft + (drawn.width * (column + 0.5)) / cells, y - window.scrollY) === image);
   });
+  return { visible, scale: drawn.width / fullWidth };
 }, GRID_CELLS);
 
-/** 每張圖在電腦和手機上都看得到的範圍，單位是圖片的比例（0 到 1）。 */
+/** 每張圖在電腦和手機上都看得到的範圍，單位是圖片的比例（0 到 1），以及字要畫多大。 */
 async function findLabelAreas(page, indexFile, images) {
   const measured = [];
   for (const viewport of VIEWPORTS) {
@@ -69,22 +71,27 @@ async function findLabelAreas(page, indexFile, images) {
     measured.push(await Promise.all(images.map(({ src }) => measureVisible(page, src))));
   }
   return images.map((_, index) => {
-    const area = largestRectangle(overlap(measured.map((grids) => grids[index])));
-    return area && Object.fromEntries(Object.entries(area).map(([side, cells]) => [side, cells / GRID_CELLS]));
+    const area = largestRectangle(overlap(measured.map((results) => results[index].visible)));
+    if (!area) return null;
+    const box = Object.fromEntries(Object.entries(area).map(([side, cells]) => [side, cells / GRID_CELLS]));
+    return { ...box, fontSize: LABEL_SIZE / measured[0][index].scale };
   });
 }
 
-/** 畫一張純色占位圖；有 area 時把用途和尺寸寫在 area 裡，放不下就縮小或改成直排。 */
+/** 畫一張純色占位圖；有 area 時把用途和尺寸寫在 area 的左下角，放不下就縮小或改成直排。淺色底用黑字，深色底用白字。 */
 async function drawPlaceholder(page, { alt, width, height }, background, area) {
   await page.setViewportSize({ width, height });
-  await page.setContent(`<body style="margin:0;background:${background};color:#1b1b19;font:600 16px/1.4 'Microsoft JhengHei','PingFang TC',sans-serif">
-    <div style="position:absolute;display:grid;place-content:center;text-align:center;text-wrap:balance"><p style="margin:0"><span></span><br>${width}×${height}</p></div>`);
+  await page.setContent(`<body style="margin:0;background:${background};color:oklch(from ${background} calc((0.55 - l) * 1000) 0 0);font:400 16px/1.4 'Microsoft JhengHei','PingFang TC',sans-serif">
+    <div style="position:absolute;display:grid;place-content:end start"><p style="margin:0;opacity:0.75"><span></span><br>${width}×${height}</p></div>`);
   if (area) {
     await page.locator('div').evaluate((box, { text, place, sizes }) => {
       Object.assign(box.style, place);
       box.querySelector('span').textContent = text;
       const label = box.firstElementChild;
-      const room = { width: box.clientWidth * 0.8, height: box.clientHeight * 0.8 };
+      const margin = sizes[0];
+      box.style.padding = `${margin}px`;
+      box.style.boxSizing = 'border-box';
+      const room = { width: box.clientWidth - margin * 2, height: box.clientHeight - margin * 2 };
       const fits = (size, mode) => {
         Object.assign(label.style, { fontSize: `${size}px`, writingMode: mode, maxWidth: `${room.width}px`, maxHeight: `${room.height}px` });
         return label.scrollWidth <= room.width && label.scrollHeight <= room.height && size * 5 <= (mode === 'vertical-rl' ? room.height : room.width);
@@ -94,7 +101,7 @@ async function drawPlaceholder(page, { alt, width, height }, background, area) {
     }, {
       text: alt,
       place: { left: `${area.left * 100}%`, top: `${area.top * 100}%`, width: `${area.width * 100}%`, height: `${area.height * 100}%` },
-      sizes: LABEL_SCALE.map((ratio) => Math.round(Math.min(width, height) * ratio)),
+      sizes: LABEL_SHRINK.map((ratio) => Math.round(area.fontSize * ratio)),
     });
   }
   return markPlaceholder(await page.screenshot());
@@ -102,8 +109,10 @@ async function drawPlaceholder(page, { alt, width, height }, background, area) {
 
 /** 決定這張圖要不要畫、用什麼顏色；null 代表保留原本的圖。 */
 async function backgroundFor(file, { color, redraw }, index) {
-  if (!(await exists(file))) return backgroundOf(color, index);
-  return redraw ? placeholderColor(await readFile(file)) : null;
+  if (!(await exists(file))) return backgroundOf(color ?? DEFAULT_COLOR, index);
+  if (!redraw) return null;
+  const current = await placeholderColor(await readFile(file));
+  return current && color ? backgroundOf(color, index) : current;
 }
 
 /** 先放純色圖讓版面成形，量出每張圖露出來的範圍，再把文字畫進去。 */
@@ -139,7 +148,7 @@ async function captureCover(page, indexFile) {
 }
 
 const { values, positionals } = parseArgs({
-  options: { color: { type: 'string', default: DEFAULT_COLOR }, redraw: { type: 'boolean', default: false } },
+  options: { color: { type: 'string' }, redraw: { type: 'boolean', default: false } },
   allowPositionals: true,
 });
 if (positionals.length === 0) throw new Error('請指定模板代號，例如：npm run images -- corner-diner');
