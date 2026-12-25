@@ -5,30 +5,36 @@ import { site } from '../site.config';
 
 interface Props {
   template: CollectionEntry<'templates'>;
+  heading?: 'h3' | 'h4';
 }
 
-const { template } = Astro.props;
+const { template, heading: Heading = 'h4' } = Astro.props;
 const { name, summary, industry } = template.data;
 const links = templateLinks(template.id, site.repoUrl);
 ---
 
-<li>
+<article>
   <img src={links.cover} alt="" width="1200" height="750" loading="lazy" />
   <div>
-    <h4><a href={links.detail}>{name}</a></h4>
+    <Heading class="name"><a href={links.detail}>{name}</a></Heading>
     <p class="industry">{industry}</p>
-    <p>{summary}</p>
+    <p class="summary">{summary}</p>
   </div>
-</li>
+</article>
 
 <style>
-  li {
+  article {
     position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    container-type: inline-size;
+    isolation: isolate;
     background: var(--color-white);
+    transition: transform var(--move);
   }
 
-  li:hover {
-    background: var(--color-safety);
+  article:active {
+    transform: translateY(3px);
   }
 
   img {
@@ -37,36 +43,82 @@ const links = templateLinks(template.id, site.repoUrl);
   }
 
   div {
-    padding: 1.25rem 1.5rem 1.75rem;
+    grid-area: 2 / 1;
+    padding: 1rem 1.125rem 1.375rem;
   }
 
-  h4 {
-    font-size: var(--text-large);
+  /* 滑過或用鍵盤選到時，黃色由下往上灌滿 */
+  article::before {
+    content: "";
+    grid-area: 2 / 1;
+    z-index: -1;
+    background: var(--color-safety);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform var(--move);
+  }
+
+  article:focus-within::before {
+    transform: none;
+  }
+
+  @media (hover: hover) {
+    article:hover::before {
+      transform: none;
+    }
+  }
+
+  .name {
+    font-size: 1.375rem;
     line-height: 1.3;
   }
 
-  h4 a {
+  a {
     text-decoration: none;
   }
 
   /* 整張卡片都能點 */
-  h4 a::after {
+  a::after {
     content: "";
     position: absolute;
     inset: 0;
   }
 
-  h4 a:focus-visible {
+  a:focus-visible {
     outline: none;
   }
 
-  h4 a:focus-visible::after {
+  article:has(a:focus-visible) {
     outline: 3px solid var(--color-ink);
     outline-offset: 3px;
   }
 
   .industry {
-    margin-bottom: 0.5rem;
-    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .summary {
+    margin-top: 0.5rem;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  @container (max-width: 15rem) {
+    div {
+      padding: 0.625rem 0.75rem 0.875rem;
+    }
+
+    .name {
+      font-size: 1.0625rem;
+    }
+
+    .industry {
+      font-size: 0.9375rem;
+    }
+
+    .summary {
+      display: none;
+    }
   }
 </style>

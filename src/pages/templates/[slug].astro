@@ -1,23 +1,29 @@
 ---
 import { getCollection } from 'astro:content';
 import LicenseTable from '../../components/LicenseTable.astro';
+import TemplateCard from '../../components/TemplateCard.astro';
 import TemplatePreview from '../../components/TemplatePreview.astro';
+import TemplateWall from '../../components/TemplateWall.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { formatDate, templateLinks } from '../../lib/template-info';
+import { formatDate, sameCategory, sortByNewest, templateLinks } from '../../lib/template-info';
 import { site } from '../../site.config';
 
 export async function getStaticPaths() {
-  const templates = await getCollection('templates');
-  return templates.map((template) => ({ params: { slug: template.id }, props: { template } }));
+  const templates = sortByNewest(await getCollection('templates'));
+  return templates.map((template) => ({
+    params: { slug: template.id },
+    props: { template, related: sameCategory(templates, template, 3), total: templates.length },
+  }));
 }
 
-const { template } = Astro.props;
-const { name, summary, industry, sections, publishedAt, updatedAt, assets } = template.data;
+const { template, related, total } = Astro.props;
+const { name, summary, category, industry, sections, publishedAt, updatedAt, assets } = template.data;
 const links = templateLinks(template.id, site.repoUrl);
 ---
 
 <BaseLayout title={`${name}：${industry}網頁模板`} description={summary}>
   <div class="intro">
+    <a class="back" href={`/#${category}`}>回到{category}</a>
     <div>
       <h1>{name}</h1>
       <p class="summary">{summary}</p>
@@ -32,41 +38,54 @@ const links = templateLinks(template.id, site.repoUrl);
 
   <section class="facts">
     <div>
-      <h2>裡面有什麼</h2>
-      <ul>
+      <h2>由上到下有這些區塊</h2>
+      <ol>
         {sections.map((section) => <li>{section}</li>)}
-      </ul>
+      </ol>
     </div>
-    <dl>
-      <div>
-        <dt>適合</dt>
-        <dd>{industry}</dd>
-      </div>
-      <div>
-        <dt>上架日期</dt>
-        <dd><time datetime={publishedAt}>{formatDate(publishedAt)}</time></dd>
-      </div>
-      {
-        updatedAt && (
-          <div>
-            <dt>更新日期</dt>
-            <dd>
-              <time datetime={updatedAt}>{formatDate(updatedAt)}</time>
-            </dd>
-          </div>
-        )
-      }
-      <div>
-        <dt>原始碼</dt>
-        <dd><a href={links.source}>在 GitHub 上看</a></dd>
-      </div>
-    </dl>
+    <div class="side">
+      <dl>
+        <div>
+          <dt>適合</dt>
+          <dd>{industry}</dd>
+        </div>
+        <div>
+          <dt>上架日期</dt>
+          <dd><time datetime={publishedAt}>{formatDate(publishedAt)}</time></dd>
+        </div>
+        {
+          updatedAt && (
+            <div>
+              <dt>更新日期</dt>
+              <dd>
+                <time datetime={updatedAt}>{formatDate(updatedAt)}</time>
+              </dd>
+            </div>
+          )
+        }
+        <div>
+          <dt>原始碼</dt>
+          <dd><a href={links.source}>在 GitHub 上看</a></dd>
+        </div>
+      </dl>
+      <a class="button" href={links.zip} download>下載 ZIP</a>
+    </div>
   </section>
 
   <section class="license">
     <h2>來源與授權</h2>
     <p>商業使用和修改都免費。分享或轉給別人時，請保留 ZIP 裡的 LICENSE.txt 和 CREDITS.txt。</p>
     <LicenseTable assets={assets} />
+  </section>
+
+  <section class="related" aria-labelledby="related">
+    <h2 id="related">同類模板</h2>
+    <TemplateWall count={related.length}>
+      {related.map((entry) => <TemplateCard template={entry} heading="h3" />)}
+      <a class="panel" href="/#templates">
+        <span class="panel-text">看全部 <span class="panel-count">{total} 款</span></span>
+      </a>
+    </TemplateWall>
   </section>
 </BaseLayout>
 
@@ -76,8 +95,15 @@ const links = templateLinks(template.id, site.repoUrl);
     grid-template-columns: 7fr 5fr;
     align-items: end;
     gap: 2rem var(--side);
-    padding: clamp(2rem, 5vw, 4.5rem) var(--side) clamp(2rem, 4vw, 3.5rem);
+    padding: clamp(1rem, 2.5vw, 2rem) var(--side) clamp(2rem, 4vw, 3.5rem);
     background: var(--color-safety);
+  }
+
+  .back {
+    grid-column: 1 / -1;
+    justify-self: start;
+    padding-block: 0.5rem;
+    font-weight: 700;
   }
 
   h1 {
@@ -110,25 +136,27 @@ const links = templateLinks(template.id, site.repoUrl);
     padding: var(--gap) var(--side) 0;
   }
 
-  .facts ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
+  /* 一層一層疊起來，順序和網頁上看到的一樣 */
+  .facts ol {
+    display: grid;
+    gap: 4px;
     margin-top: 2rem;
   }
 
   .facts li {
-    padding: 0.75rem 1.25rem;
-    background: var(--color-ink);
-    color: var(--color-safety);
-    font-size: var(--text-large);
+    padding: 0.625rem 1.25rem;
+    background: var(--color-concrete-dark);
     font-weight: 700;
-    line-height: 1.4;
+  }
+
+  .side {
+    display: grid;
+    align-content: end;
+    gap: 2rem;
   }
 
   dl {
     display: grid;
-    align-content: end;
     gap: 0.75rem;
   }
 
@@ -144,7 +172,24 @@ const links = templateLinks(template.id, site.repoUrl);
   .license {
     display: grid;
     gap: 1.5rem;
+    padding: var(--gap) var(--side) 0;
+  }
+
+  .related {
+    display: grid;
+    gap: 2rem;
     padding: var(--gap) var(--side);
+  }
+
+  .related .panel {
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color var(--move), color var(--move);
+  }
+
+  .related .panel:hover {
+    background: var(--color-ink);
+    color: var(--color-safety);
   }
 
   @media (max-width: 900px) {

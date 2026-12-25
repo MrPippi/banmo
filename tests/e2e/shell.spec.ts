@@ -1,6 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { unzipSync } from 'fflate';
 
@@ -97,6 +98,58 @@ test('詳情頁列出素材來源與授權', async ({ page }) => {
   );
   await expect(table.getByRole('link', { name: 'MIT' })).toBeVisible();
 });
+
+test('首頁的分類列跟著捲動，並標出目前的分類', async ({ page }) => {
+  await page.goto('/');
+  const nav = page.getByRole('navigation', { name: '模板分類' });
+  await nav.getByRole('link', { name: /住宿與旅遊/ }).click();
+  await expect(page.getByRole('heading', { level: 3, name: /住宿與旅遊/ })).toBeInViewport();
+  await expect(nav).toBeInViewport();
+  await expect(nav.locator('[aria-current]')).toHaveText(/住宿與旅遊/);
+});
+
+test('首頁每個分類在各種寬度都排滿，不留空格', async ({ page }) => {
+  await page.goto('/');
+  for (const width of WIDTHS) {
+    await page.setViewportSize({ width, height: 800 });
+    const gaps = await page.locator('[data-wall]').evaluateAll((walls) =>
+      walls.map((wall) => {
+        const last = wall.lastElementChild!.getBoundingClientRect();
+        return Math.abs(wall.getBoundingClientRect().right - last.right);
+      }),
+    );
+    expect(gaps.length).toBeGreaterThan(0);
+    expect(Math.max(...gaps), `${width}px`).toBeLessThan(2);
+  }
+});
+
+test('詳情頁可以回到分類，也能看同類模板', async ({ page }) => {
+  await page.goto(DETAIL);
+  const related = page.getByRole('region', { name: '同類模板' });
+  await expect(related.getByRole('link', { name: NAME })).toHaveCount(0);
+  await related.getByRole('heading', { level: 3 }).first().getByRole('link').click();
+  await expect(page).not.toHaveURL(DETAIL);
+
+  await page.goto(DETAIL);
+  await page.getByRole('link', { name: /回到餐飲小吃/ }).first().click();
+  await expect(page.getByRole('heading', { level: 3, name: /餐飲小吃/ })).toBeInViewport();
+});
+
+test('減少動態效果時，標語和卡片不做動畫', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const running = await page.evaluate(() => document.getAnimations().length);
+  expect(running).toBe(0);
+});
+
+for (const url of ['/', DETAIL, '/no-such-page']) {
+  test(`${url} 沒有無障礙問題`, async ({ page }) => {
+    await page.goto(url);
+    await page.waitForFunction(() => document.getAnimations().every(({ playState, timeline }) => playState === 'finished' || !(timeline instanceof DocumentTimeline)));
+    const { violations } = await new AxeBuilder({ page }).exclude('iframe').analyze();
+    expect(violations.map(({ id, nodes }) => `${id}: ${nodes[0].html}`)).toEqual([]);
+  });
+}
 
 for (const url of ['/', DETAIL, '/no-such-page']) {
   test(`${url} 在各種寬度都不會左右捲動`, async ({ page }) => {

@@ -1,0 +1,66 @@
+---
+// 模板牆：卡片與黃色看板拼成一面圍籬。看板寬度依款數計算，每一列都剛好排滿。
+import { titleSpans } from '../lib/template-info';
+
+interface Props {
+  /** 卡片數量，不含看板 */
+  count: number;
+}
+
+const { two, three, four } = titleSpans(Astro.props.count);
+---
+
+<div class="wall" data-wall style={`--two:${two};--three:${three};--four:${four}`}>
+  <slot />
+</div>
+
+<style>
+  .wall {
+    --span: var(--four);
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(0.5rem, 1vw, 1rem);
+  }
+
+  .wall > :global(.panel) {
+    grid-column: span var(--span);
+    container-type: inline-size;
+    background: var(--color-safety);
+  }
+
+  .wall :global(.panel-text) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    align-content: end;
+    justify-content: space-between;
+    gap: 0.25rem 1.5rem;
+    height: 100%;
+    padding: clamp(0.75rem, 6cqi, 1.75rem);
+    font-size: clamp(1.375rem, 14.5cqi, 5rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  .wall :global(.panel-count) {
+    font-size: clamp(1rem, 0.4em, 2rem);
+    font-weight: 700;
+    letter-spacing: 0;
+    -webkit-text-stroke: 0;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 1100px) {
+    .wall {
+      --span: var(--three);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 700px) {
+    .wall {
+      --span: var(--two);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

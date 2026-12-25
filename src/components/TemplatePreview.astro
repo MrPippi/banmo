@@ -89,6 +89,12 @@ const { name, url } = Astro.props;
     font: inherit;
     font-weight: 700;
     cursor: pointer;
+    transition: background-color var(--move), color var(--move);
+  }
+
+  button:active {
+    background: var(--color-safety);
+    color: var(--color-ink);
   }
 
   button:hover {

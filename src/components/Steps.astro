@@ -1,51 +1,33 @@
 ---
-// 三張圖是同一個板模：空的、灌到一半、拆掉後的成品。
+import Mould from './Mould.astro';
+
 const steps = [
   {
     title: '組模：下載解壓縮',
     text: '下載 ZIP，先解壓縮，再打開裡面的 index.html，就能看到整個網頁。不用安裝任何東西。',
-    fill: 0,
-    form: true,
+    mould: { fill: 0 },
   },
   {
     title: '灌漿：換成你的內容',
     text: '用記事本打開 index.html，搜尋「【修改】」，逐一換掉店名、菜單和電話。照片用相同檔名覆蓋。',
-    fill: 80,
-    form: true,
+    mould: { fill: 100 },
   },
   {
     title: '拆模：放到網路上',
     text: '把整個資料夾上傳到任何支援靜態網頁的空間，網站就開張了。',
-    fill: 160,
-    form: false,
+    mould: { fill: 160, form: false, label: '你的店' },
   },
 ];
 ---
 
 <ol>
   {
-    steps.map(({ title, text, fill, form }) => (
+    steps.map(({ title, text, mould }) => (
       <li>
-        <svg viewBox="0 0 320 220" aria-hidden="true">
-          <rect class="concrete" x="60" y={200 - fill} width="200" height={fill} />
-          {form && (
-            <g class="form">
-              <rect x="36" y="24" width="24" height="176" />
-              <rect x="260" y="24" width="24" height="176" />
-              <rect x="16" y="56" width="20" height="20" />
-              <rect x="16" y="140" width="20" height="20" />
-              <rect x="284" y="56" width="20" height="20" />
-              <rect x="284" y="140" width="20" height="20" />
-            </g>
-          )}
-          {!form && (
-            <text x="160" y="136" text-anchor="middle">
-              你的店
-            </text>
-          )}
-          <rect class="ground" x="0" y="200" width="320" height="20" />
-        </svg>
-        <div>
+        <div class="scene">
+          <Mould {...mould} />
+        </div>
+        <div class="ground">
           <h3>{title}</h3>
           <p>{text}</p>
         </div>
@@ -55,60 +37,67 @@ const steps = [
 </ol>
 
 <style>
+  /* 三個步驟站在同一塊地基上，文字寫在地基裡 */
   ol {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 3rem var(--side);
+    padding-inline: calc(var(--side) / 2);
   }
 
-  svg {
-    width: 100%;
-    margin-bottom: 1.5rem;
+  li {
+    display: grid;
+    grid-template-rows: auto 1fr;
   }
 
-  .concrete {
-    fill: var(--color-concrete);
+  .scene {
+    padding-inline: calc(var(--side) / 2);
   }
 
-  .form,
   .ground {
-    fill: var(--color-ink);
-  }
-
-  text {
-    fill: var(--color-ink);
-    font-size: 46px;
-    font-weight: 700;
+    padding: 2rem calc(var(--side) / 2) 4rem;
+    background: var(--color-ink);
+    color: var(--color-white);
   }
 
   h3 {
     margin-bottom: 0.75rem;
+    color: var(--color-safety);
   }
 
   p {
     max-width: 26em;
   }
 
-  @media (max-width: 900px) {
-    ol {
-      grid-template-columns: 1fr;
+  @media (min-width: 701px) {
+    /* 地基往左右延伸到畫面邊緣 */
+    li:first-child .ground {
+      margin-left: calc(var(--side) / -2);
+      padding-left: var(--side);
     }
 
-    li {
-      display: grid;
-      grid-template-columns: 2fr 3fr;
-      align-items: end;
-      gap: var(--side);
-    }
-
-    svg {
-      margin: 0;
+    li:last-child .ground {
+      margin-right: calc(var(--side) / -2);
+      padding-right: var(--side);
     }
   }
 
-  @media (max-width: 560px) {
-    li {
+  @media (max-width: 700px) {
+    ol {
       grid-template-columns: 1fr;
+      gap: 3rem;
+      padding-inline: 0;
+    }
+
+    li > * {
+      padding-inline: var(--side);
+    }
+
+    .scene :global(svg) {
+      max-width: 24rem;
+    }
+
+    .ground {
+      padding-block: 1.5rem 2rem;
     }
   }
 </style>
