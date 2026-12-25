@@ -27,20 +27,15 @@
   <!-- ========== 店名與主圖 ========== -->
   <header class="hero">
     <div class="hero-text">
-      <!-- 【修改】店名（共 4 處，這是第 3 處）：2 到 8 個字都可以 -->
-      <h1>花時間花店</h1>
+      <div class="hero-main">
+        <!-- 【修改】店名（共 4 處，這是第 3 處）：2 到 8 個字都可以 -->
+        <h1>花時間花店</h1>
 
-      <!-- 【修改】賣什麼：一句話，20 個字以內 -->
-      <p class="lead">依著季節挑花，一年十二個月都不一樣。</p>
+        <!-- 【修改】賣什麼：一句話，20 個字以內 -->
+        <p class="lead">依著季節挑花，一年十二個月都不一樣。</p>
 
-      <!-- 【修改】營業時間（共 2 處，這是第 1 處）、地址（共 2 處，這是第 1 處） -->
-      <p>台中市西區花園路 28 號<br>週二到週日 9:00–19:00，週一公休</p>
-
-      <div class="actions">
         <!-- 【修改】電話（共 4 處，這是第 1 處）：改 tel: 後面的號碼 -->
         <a class="button" href="tel:0400000000">打電話訂花</a>
-        <!-- 【修改】LINE 連結：貼上你的 LINE 官方帳號網址 -->
-        <a class="button light" href="https://line.me/R/ti/p/@example" target="_blank" rel="noopener">LINE 預訂</a>
       </div>
 
       <nav class="nav" aria-label="主選單">
@@ -59,54 +54,47 @@
 
     <!-- ========== 十二個月的花曆 ========== -->
     <section class="calendar" id="calendar">
-      <div class="head">
-        <h2>一整年的花曆</h2>
-        <!-- 【修改】花曆說明 -->
-        <p>每個月都有最盛產的花，當季的花比較新鮮、價格也比較平穩。想送哪一種，可以先看看那個月有什麼。玫瑰、非洲菊和尤加利葉一年四季都有。</p>
-      </div>
+      <h2>一整年的花曆</h2>
+      <!-- 【修改】花曆說明 -->
+      <p>每個月都有最盛產的花，當季的花比較新鮮、價格也比較平穩。想送哪一種，可以先看看那個月有什麼。玫瑰、非洲菊和尤加利葉一年四季都有。</p>
 
-      <!-- 【修改】十二個月的花：每個月寫三種花，用「、」隔開；每月的顏色在 css/style.css -->
-      <ol class="wall">
-        <li><b>1<i>月</i></b><span>陸蓮、香豌豆、水仙</span></li>
-        <li><b>2<i>月</i></b><span>鬱金香、風信子、小蒼蘭</span></li>
-        <li><b>3<i>月</i></b><span>海芋、金魚草、洋甘菊</span></li>
-        <li><b>4<i>月</i></b><span>芍藥、飛燕草、黑種草</span></li>
-        <li><b>5<i>月</i></b><span>康乃馨、繡球花、玫瑰</span></li>
-        <li><b>6<i>月</i></b><span>向日葵、洋桔梗、梔子花</span></li>
-        <li><b>7<i>月</i></b><span>向日葵、香水百合、荷花</span></li>
-        <li><b>8<i>月</i></b><span>荷花、桔梗、百日菊</span></li>
-        <li><b>9<i>月</i></b><span>雞冠花、孔雀草、桔梗</span></li>
-        <li><b>10<i>月</i></b><span>大理花、菊花、千日紅</span></li>
-        <li><b>11<i>月</i></b><span>波斯菊、杭菊、聖誕紅</span></li>
-        <li><b>12<i>月</i></b><span>聖誕紅、玫瑰、尤加利葉</span></li>
+      <!-- 【修改】十二個月的花：每個月寫三種花，用「、」隔開 -->
+      <ol class="months">
+        <li><b>1 月</b><span>陸蓮、香豌豆、水仙</span></li>
+        <li><b>2 月</b><span>鬱金香、風信子、小蒼蘭</span></li>
+        <li><b>3 月</b><span>海芋、金魚草、洋甘菊</span></li>
+        <li><b>4 月</b><span>芍藥、飛燕草、黑種草</span></li>
+        <li><b>5 月</b><span>康乃馨、繡球花、玫瑰</span></li>
+        <li><b>6 月</b><span>向日葵、洋桔梗、梔子花</span></li>
+        <li><b>7 月</b><span>向日葵、香水百合、荷花</span></li>
+        <li><b>8 月</b><span>荷花、桔梗、百日菊</span></li>
+        <li><b>9 月</b><span>雞冠花、孔雀草、桔梗</span></li>
+        <li><b>10 月</b><span>大理花、菊花、千日紅</span></li>
+        <li><b>11 月</b><span>波斯菊、杭菊、聖誕紅</span></li>
+        <li><b>12 月</b><span>聖誕紅、玫瑰、尤加利葉</span></li>
       </ol>
     </section>
 
     <!-- ========== 花束大小與價格 ========== -->
     <section class="size" id="size">
-      <div class="head">
-        <h2>花束大小與價格</h2>
-        <!-- 【修改】花束說明 -->
-        <p>三種大小都是現場依當季的花搭配，不指定的話，由店裡決定花材與顏色。</p>
-      </div>
+      <h2>花束大小與價格</h2>
+      <!-- 【修改】花束說明 -->
+      <p>三種大小都是現場依當季的花搭配，不指定的話，由店裡決定花材與顏色。</p>
 
       <div class="size-body">
-        <!-- 【修改】三種花束：名稱、價格、約幾枝花、尺寸；色塊越高、花束圖越大，代表花束越大；花束圖是裝飾，不用改 -->
-        <ul class="steps">
+        <!-- 【修改】三種花束：名稱、價格、約幾枝花、尺寸 -->
+        <ul class="size-list">
           <li>
-            <svg class="bunch" viewBox="0 0 100 120" aria-hidden="true"><circle cx="50" cy="28" r="12"/><circle cx="32" cy="42" r="12"/><circle cx="68" cy="42" r="12"/><path d="M30 60 50 116M50 60V116M70 60 50 116"/><path d="M26 68h48L50 116Z"/></svg>
             <h3>小束</h3>
             <p class="price">450 元</p>
             <p>約 7 枝花<br>高 30 公分</p>
           </li>
           <li>
-            <svg class="bunch" viewBox="0 0 100 120" aria-hidden="true"><circle cx="50" cy="20" r="10"/><circle cx="30" cy="32" r="10"/><circle cx="70" cy="32" r="10"/><circle cx="40" cy="50" r="10"/><circle cx="60" cy="50" r="10"/><path d="M30 60 50 116M50 60V116M70 60 50 116"/><path d="M26 68h48L50 116Z"/></svg>
             <h3>中束</h3>
             <p class="price">850 元</p>
             <p>約 15 枝花<br>高 40 公分</p>
           </li>
           <li>
-            <svg class="bunch" viewBox="0 0 100 120" aria-hidden="true"><circle cx="50" cy="14" r="9"/><circle cx="30" cy="22" r="9"/><circle cx="70" cy="22" r="9"/><circle cx="16" cy="40" r="9"/><circle cx="84" cy="40" r="9"/><circle cx="38" cy="38" r="9"/><circle cx="62" cy="38" r="9"/><circle cx="50" cy="56" r="9"/><path d="M30 60 50 116M50 60V116M70 60 50 116"/><path d="M26 68h48L50 116Z"/></svg>
             <h3>大束</h3>
             <p class="price">1,500 元</p>
             <p>約 30 枝花<br>高 55 公分</p>
@@ -124,14 +112,12 @@
 
     <!-- ========== 婚喪喜慶與預訂 ========== -->
     <section class="occasion" id="occasion">
-      <div class="head">
-        <h2>婚喪喜慶，要提早多久訂</h2>
-        <!-- 【修改】預訂說明 -->
-        <p>用途不同，準備的時間也不同。日期比較滿的時候，請再提早一些來電。</p>
-      </div>
+      <h2>婚喪喜慶，要提早多久訂</h2>
+      <!-- 【修改】預訂說明 -->
+      <p>用途不同，準備的時間也不同。日期比較滿的時候，請再提早一些來電。</p>
 
-      <!-- 【修改】場合：每格寫場合、可以訂的品項，以及要提早幾天預訂；每格的顏色在 css/style.css -->
-      <ul class="wall">
+      <!-- 【修改】場合：一行寫場合、可以訂的品項，以及要提早幾天預訂 -->
+      <ul class="occasion-list">
         <li><h3>日常送禮</h3><span>花束、盆花、花盒</span><b>前 1 天</b></li>
         <li><h3>生日與紀念日</h3><span>指定顏色與花材的花束</span><b>前 2 天</b></li>
         <li><h3>畢業典禮</h3><span>花束、小花束、氣球花束</span><b>前 3 天</b></li>
@@ -152,31 +138,37 @@
 
     <!-- ========== 外送範圍與店面 ========== -->
     <section class="delivery" id="delivery">
-      <!-- 【修改】店面照片：用同檔名覆蓋 images/shop.jpg，建議 1200×800 -->
-      <img src="images/shop.jpg" alt="擺滿花桶的店門口" width="1200" height="800" loading="lazy">
+      <h2>外送與取花</h2>
 
-      <div class="delivery-text">
-        <h2>外送與取花</h2>
+      <div class="delivery-cols">
+        <!-- 【修改】店面照片：用同檔名覆蓋 images/shop.jpg，建議 1200×800 -->
+        <img src="images/shop.jpg" alt="擺滿花桶的店門口" width="1200" height="800" loading="lazy">
 
-        <!-- 【修改】外送範圍與運費：一行 <li> 是一個區域，複製就能增加 -->
-        <ul class="zones">
-          <li><b>西區、南區、中區</b> <span>運費 80 元</span></li>
-          <li><b>北區、東區、西屯區</b> <span>運費 120 元</span></li>
-          <li><b>南屯區、北屯區</b> <span>運費 150 元</span></li>
-          <li><b>其他區域</b> <span>請來電詢問</span></li>
-        </ul>
+        <div class="delivery-text">
+          <!-- 【修改】外送範圍與運費：一行 <li> 是一個區域，複製就能增加 -->
+          <ul class="zones">
+            <li><b>西區、南區、中區</b> <span>運費 80 元</span></li>
+            <li><b>北區、東區、西屯區</b> <span>運費 120 元</span></li>
+            <li><b>南屯區、北屯區</b> <span>運費 150 元</span></li>
+            <li><b>其他區域</b> <span>請來電詢問</span></li>
+          </ul>
 
-        <!-- 【修改】外送備註 -->
-        <p>單筆滿 2,000 元免運費。外送時間可以指定上午或下午，收花人不在的話會先打電話聯絡。家裡有養貓的話，請告訴我們，百合科的花對貓有毒，我們會幫你換成別的花。</p>
+          <!-- 【修改】外送備註 -->
+          <p>單筆滿 2,000 元免運費。外送時間可以指定上午或下午，收花人不在的話會先打電話聯絡。家裡有養貓的話，請告訴我們，百合科的花對貓有毒，我們會幫你換成別的花。</p>
 
-        <address>
-          <!-- 【修改】營業時間（共 2 處，這是第 2 處）、地址（共 2 處，這是第 2 處） -->
-          <p>台中市西區花園路 28 號<br>週二到週日 9:00–19:00，週一公休</p>
-          <!-- 【修改】電話（共 4 處，這是第 3、4 處）：tel: 後面和顯示的號碼都要改 -->
-          <a class="phone" href="tel:0400000000">04-0000-0000</a>
-          <!-- 【修改】地圖連結（共 2 處，這是第 2 處） -->
-          <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
-        </address>
+          <address>
+            <!-- 【修改】營業時間和地址 -->
+            <p>台中市西區花園路 28 號<br>週二到週日 9:00–19:00，週一公休</p>
+            <!-- 【修改】電話（共 4 處，這是第 3、4 處）：tel: 後面和顯示的號碼都要改 -->
+            <a class="phone" href="tel:0400000000">04-0000-0000</a>
+            <p class="links">
+              <!-- 【修改】LINE 連結：貼上你的 LINE 官方帳號網址 -->
+              <a class="button" href="https://line.me/R/ti/p/@example" target="_blank" rel="noopener">LINE 預訂</a>
+              <!-- 【修改】地圖連結（共 2 處，這是第 2 處） -->
+              <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
+            </p>
+          </address>
+        </div>
       </div>
     </section>
   </main>

@@ -5,11 +5,10 @@
    改冒號後面的值就好，整個網頁會一起變。
    ================================================== */
 :root {
-  --page: #f1f6f8;     /* 網頁底色、遙控器按鈕、白色面板 */
-  --navy: #0f2a3d;     /* 文字、冷氣顯示螢幕、遙控器機身 */
-  --blue: #0a76b5;     /* 清洗區塊的底色、LINE 按鈕 */
-  --orange: #ff7043;   /* 電話按鈕、價格數字、旺季提醒 */
-  --white: #ffffff;    /* 價目列 */
+  --page: #f6f9fb;     /* 網頁底色 */
+  --soft: #e5eff5;     /* 清洗和報價區的淡底色 */
+  --navy: #0f2a3d;     /* 主色：文字、按鈕、冷氣螢幕、頁尾 */
+  --orange: #ff7043;   /* 強調色：螢幕上的 °C */
 }
 
 /* ==================================================
@@ -18,21 +17,21 @@
 
 /* ---------- 共用 ---------- */
 :root {
-  --side: clamp(16px, 3.4vw, 48px);     /* 左右留白 */
-  --pad: clamp(64px, 8vw, 112px);       /* 區塊上下間距 */
-  --title: clamp(32px, 4vw, 56px);
-  --digits: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Noto Sans CJK TC", system-ui, sans-serif;   /* 數字用的字型（對齊靠 tabular-nums） */
-  --move: 180ms ease-out;               /* 滑過、按下的變化速度 */
+  /* 整頁只有五種字級：店名、段落標題、小標、內文、註記 */
+  --name: clamp(48px, 6vw, 88px);
+  --title: clamp(30px, 3vw, 42px);
+  --large: 24px;
+  --body: 18px;
+  --small: 16px;
+
+  --side: max(24px, 5vw, (100vw - 1200px) / 2);  /* 左右留白，內容最寬 1200px */
+  --gap: clamp(72px, 9vw, 136px);                /* 區塊間距 */
+  --move: 180ms ease-out;                        /* 滑過、按下的變化速度 */
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
-html {
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-}
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
 body {
   margin: 0;
@@ -40,554 +39,268 @@ body {
   color: var(--navy);
   font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC",
     "Noto Sans CJK TC", system-ui, sans-serif;
-  font-size: 18px;
-  line-height: 1.7;
+  font-size: var(--body);
+  line-height: 1.8;
 }
 
-h1, h2, h3, p, ul, table {
-  margin: 0;
-  padding: 0;
-}
+h1, h2, h3, p, ul, table { margin: 0; padding: 0; }
 
-ul {
-  list-style: none;
-}
+/* 最後一行不要只剩一個字 */
+h1, h2, h3, .lead { text-wrap: balance; }
 
-h1, h2, h3 {
-  word-break: keep-all;
-  overflow-wrap: anywhere;
-  text-wrap: balance;
-}
+ul { list-style: none; }
 
-p {
-  text-wrap: pretty;
-}
+h1, h2, h3 { word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; }
 
-h2 {
-  margin-bottom: 28px;
-  font-size: var(--title);
-  line-height: 1.2;
-}
+h1 { font-size: var(--name); line-height: 1.1; }
+
+h2 { font-size: var(--title); line-height: 1.3; }
+
+h3 { font-size: var(--large); line-height: 1.4; }
+
+p { text-wrap: pretty; }
 
 img {
   display: block;
   width: 100%;
   height: auto;
   object-fit: cover;
-  border: 4px solid var(--navy);
-  border-radius: 28px;
+  aspect-ratio: 3 / 2;
 }
 
-a {
-  color: inherit;
+a { color: inherit; }
+
+a:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+
+/* 數字：等寬數字，價格上下對得齊 */
+.temp, .rates b, td, .phone { font-variant-numeric: tabular-nums; }
+
+/* 首屏以下每一段：左邊標題，右邊內容 */
+section {
+  display: grid;
+  grid-template-columns: 4fr 8fr;
+  align-items: start;
+  gap: 32px 64px;
+  padding: var(--gap) var(--side);
 }
 
-a:focus-visible {
-  outline: 3px solid var(--orange);
-  outline-offset: 3px;
+.tint { background: var(--soft); }
+
+.body-col { display: grid; justify-items: start; gap: 24px; }
+
+.body-col > img,
+.rates,
+table { width: 100%; }
+
+.strong { font-weight: 700; }
+
+.button {
+  display: inline-block;
+  padding: 12px 28px;
+  border: 3px solid var(--navy);
+  background: var(--navy);
+  color: var(--page);
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background var(--move), color var(--move), transform var(--move);
 }
 
-/* 所有數字：等寬數字，價格上下對得齊 */
-.temp, .lcd, .power, .rates b, td, .tel {
-  font-variant-numeric: tabular-nums;
-}
+.button:hover { background: var(--orange); border-color: var(--orange); color: var(--navy); }
 
-/* ---------- 首屏：冷氣面板與遙控器 ---------- */
+.button:active,
+.quick a:active { transform: translateY(2px); }
+
+.button.plain { background: transparent; color: var(--navy); }
+
+.button.plain:hover { border-color: var(--navy); background: var(--navy); color: var(--page); }
+
+.actions { display: flex; flex-wrap: wrap; gap: 16px; }
+
+/* ---------- 首屏：冷氣面板 ---------- */
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 300px;
-  gap: 40px var(--side);
+  grid-template-columns: 1fr 1fr;
   align-items: center;
+  gap: 40px 64px;
   min-height: max(620px, 100svh);
-  padding: 32px var(--side);
+  padding: 16px var(--side) 48px;
 }
 
-.hero h1 {
-  font-size: clamp(52px, min(7.4vw, 12svh), 112px);
-  line-height: 1.1;
+.intro { display: grid; align-content: center; gap: 32px; }
+
+.nav { display: flex; flex-wrap: wrap; gap: 4px 32px; }
+
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+  transition: text-decoration-color var(--move);
 }
 
-.lead {
-  max-width: 26em;
-  margin: 12px 0 28px;
-  font-size: clamp(18px, 1.6vw, 22px);
-}
+.nav a:hover { text-decoration-color: currentColor; }
 
+.intro-body { display: grid; justify-items: start; gap: 20px; }
+
+.lead { max-width: 20em; font-size: var(--large); font-weight: 700; line-height: 1.5; }
+
+.intro-body .button { margin-top: 8px; }
+
+/* 冷氣室內機：白色機身、一個螢幕、三道出風葉片 */
 .unit {
-  padding: 24px;
-  background: var(--white);
-  border: 4px solid var(--navy);
+  padding: 28px;
+  background: var(--page);
+  border: 6px solid var(--navy);
   border-radius: 32px;
 }
 
 .screen {
   display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 0 32px;
-  align-items: center;
-  padding: 20px 32px 8px;
+  place-items: center;
+  padding: 32px 24px;
   background: var(--navy);
   border-radius: 20px;
   color: var(--page);
 }
 
-.mode {
-  grid-column: 1 / -1;
-  font-size: clamp(18px, 1.5vw, 22px);
-  font-weight: 700;
-}
-
-.info {
-  justify-self: end;
-  padding-right: 8px;
-  font-size: clamp(22px, 2.4vw, 36px);
-  font-weight: 700;
-  line-height: 1.9;
-}
-
-.info li:first-child {
-  color: var(--orange);
-}
-
 .temp {
-  font-family: var(--digits);
-  font-size: clamp(96px, min(17vw, 30svh), 280px);
+  font-size: var(--name);
   font-weight: 800;
-  letter-spacing: -0.04em;
-  line-height: 1.05;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
   white-space: nowrap;
 }
 
-.temp span {
-  margin-left: 0.06em;
-  color: var(--orange);
-  font-size: 0.42em;
-  letter-spacing: 0;
-  vertical-align: top;
-}
+.temp span { margin-left: 0.06em; color: var(--orange); letter-spacing: 0; }
 
-.vents {
-  display: grid;
-  gap: 8px;
-  margin-top: 20px;
-}
+.vents { display: grid; gap: 8px; margin-top: 24px; }
 
-.vents i {
-  height: 8px;
-  background: var(--navy);
-  border-radius: 4px;
-}
+.vents i { height: 8px; background: var(--navy); border-radius: 4px; }
 
-.remote {
-  display: grid;
-  gap: 14px;
-  padding: 22px;
-  background: var(--navy);
-  border-radius: 44px;
-}
+/* ---------- 價目列 ---------- */
+.rates { display: grid; gap: 8px; }
 
-.lcd {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  padding: 10px 20px;
-  background: var(--page);
-  border-radius: 16px;
-  font-family: var(--digits);
-  font-size: 40px;
-  font-weight: 800;
-  line-height: 1.3;
-}
+.rates li { display: flex; justify-content: space-between; gap: 24px; }
 
-.lcd span {
-  font-family: inherit;
-  font-size: 18px;
-}
-
-.power,
-.keys a,
-.line {
-  display: grid;
-  place-items: center;
-  border-radius: 999px;
-  font-weight: 700;
-  line-height: 1.3;
-  text-align: center;
-  text-decoration: none;
-  transition: background var(--move), color var(--move), transform var(--move);
-}
-
-.power:active,
-.keys a:active,
-.line:active,
-.map:active,
-.quick a:active {
-  transform: translateY(2px);
-}
-
-.power {
-  padding: 12px 16px;
-  background: var(--orange);
-  color: var(--navy);
-  font-family: var(--digits);
-  font-size: 26px;
-  white-space: nowrap;
-}
-
-.power {
-  min-height: 56px;
-}
-
-.power small {
-  font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
-  font-size: 17px;
-}
-
-.keys {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.keys a {
-  min-height: 64px;
-  background: var(--page);
-  color: var(--navy);
-  font-size: 22px;
-}
-
-.line {
-  padding: 14px 16px;
-  background: var(--blue);
-  color: var(--white);
-}
-
-.power:hover,
-.keys a:hover,
-.line:hover {
-  background: var(--white);
-  color: var(--navy);
-}
-
-/* ---------- 價目列：每個價格像顯示螢幕上的數字 ---------- */
-.rates {
-  display: grid;
-  gap: 10px;
-  margin-bottom: 20px;
-}
-
-.rates li {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 12px 14px 12px 20px;
-  background: var(--white);
-  border-radius: 16px;
-  color: var(--navy);
-}
-
-.rates b {
-  flex: none;
-  padding: 2px 16px;
-  background: var(--navy);
-  border-radius: 10px;
-  color: var(--orange);
-  font-family: var(--digits);
-  font-size: 22px;
-  white-space: nowrap;
-}
-
-.install,
-.clean {
-  display: grid;
-  gap: 48px;
-  align-items: center;
-  padding: var(--pad) var(--side);
-}
-
-.install {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-}
-
-.clean {
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.8fr);
-  background: var(--blue);
-  color: var(--white);
-}
-
-.clean img {
-  border-color: var(--white);
-  aspect-ratio: 1;
-}
+.rates b { flex: none; white-space: nowrap; }
 
 /* ---------- 冷氣維修 ---------- */
-.repair,
-.quote {
-  padding: var(--pad) var(--side);
-}
+.symptoms { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 48px; }
 
-.symptoms {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.symptoms li {
-  grid-column: span 2;
-  padding: 24px;
-  background: var(--white);
-  border-radius: 24px;
-}
-
-.symptoms li:nth-child(n + 4) {
-  grid-column: span 3;
-}
-
-.symptoms h3 {
-  display: inline-block;
-  margin-bottom: 12px;
-  padding: 4px 20px;
-  background: var(--navy);
-  border-radius: 999px;
-  color: var(--page);
-  font-size: 22px;
-  line-height: 1.5;
-}
-
-.fee {
-  margin-top: 24px;
-  padding: 20px 28px;
-  background: var(--orange);
-  border-radius: 24px;
-  font-size: 20px;
-  font-weight: 700;
-}
-
-.fee b {
-  white-space: nowrap;
-}
+.symptoms h3 { margin-bottom: 4px; }
 
 /* ---------- 坪數噸數與旺季提醒 ---------- */
-.quote {
-  background: var(--navy);
-  color: var(--page);
-}
+table { border-collapse: collapse; text-align: left; }
 
-table {
-  width: 100%;
-  border-collapse: separate;
-  border-spacing: 0 8px;
-}
+caption { margin-bottom: 8px; text-align: left; font-weight: 700; }
 
-caption {
-  margin-bottom: 4px;
-  text-align: left;
-}
+th, td { padding: 8px 24px 8px 0; vertical-align: top; }
 
-th {
-  padding: 4px 20px;
-  text-align: left;
-}
+th { font-size: var(--small); }
 
-td {
-  padding: 14px 20px;
-  background: var(--page);
-  color: var(--navy);
-  font-size: 20px;
-  font-weight: 700;
-}
+td:nth-child(3) { white-space: nowrap; }
 
-td:first-child { border-radius: 16px 0 0 16px; }
-td:last-child { border-radius: 0 16px 16px 0; }
-td:nth-child(3) { font-family: var(--digits); white-space: nowrap; }
-td[colspan] { font-family: inherit; white-space: normal; }
+td[colspan] { white-space: normal; }
 
-.note {
-  margin-top: 16px;
-}
-
-.season {
-  margin-top: 56px;
-  padding: 32px;
-  background: var(--orange);
-  border-radius: 32px;
-  color: var(--navy);
-}
-
-.season h3 {
-  margin-bottom: 8px;
-  font-size: 30px;
-  line-height: 1.3;
-}
+.season { display: grid; gap: 8px; margin-top: 24px; }
 
 .months {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 8px;
-  margin-top: 24px;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px 16px;
+  margin-top: 8px;
 }
 
-.months li {
-  padding: 8px 0;
-  background: var(--page);
-  border-radius: 10px;
-  font-weight: 700;
-  text-align: center;
-  white-space: nowrap;
-}
+.months li { white-space: nowrap; }
 
-.months .peak {
-  background: var(--navy);
-  color: var(--page);
-}
+.months .peak { font-weight: 700; }
+
+.months .peak::after { content: " 旺季"; color: var(--orange); font-size: var(--small); }
 
 /* ---------- 地址與電話 ---------- */
-.footer {
-  display: grid;
-  grid-template-columns: auto 1fr auto auto;
-  gap: 20px 40px;
-  align-items: center;
-  padding: 48px var(--side);
-}
-
-.shop {
-  font-size: 36px;
-  font-weight: 800;
-}
-
-.tel {
-  font-family: var(--digits);
-  font-size: 36px;
-  font-weight: 800;
-  text-decoration: none;
-  white-space: nowrap;
-  padding: 4px 0;
-  transition: color var(--move), text-decoration-thickness var(--move);
-}
-
-.tel:hover {
-  color: var(--blue);
-  text-decoration: underline;
-  text-decoration-thickness: 4px;
-  text-underline-offset: 6px;
-}
-
-.map {
-  padding: 14px 24px;
-  background: var(--navy);
-  border-radius: 999px;
-  color: var(--page);
+.phone {
+  padding: 6px 0;
+  font-size: var(--large);
   font-weight: 700;
+  line-height: 1.4;
   text-decoration: none;
   white-space: nowrap;
-  transition: background var(--move), color var(--move), transform var(--move);
+  transition: color var(--move);
 }
 
-.map:hover {
-  background: var(--orange);
-  color: var(--navy);
-}
+.phone:hover { text-decoration: underline; text-underline-offset: 6px; }
 
 /* ---------- 手機底部的聯絡列（電腦不顯示） ---------- */
-.quick {
-  display: none;
+.quick { display: none; }
+
+/* ---------- 頁尾 ---------- */
+.footer {
+  padding: 32px var(--side);
+  background: var(--navy);
+  color: var(--page);
+  font-weight: 700;
 }
 
 /* ---------- 平板 ---------- */
 @media (max-width: 960px) {
-  .hero {
-    grid-template-columns: minmax(0, 1fr);
-    min-height: 0;
-  }
+  .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
 
-  .remote {
-    grid-template-columns: 1fr 1fr;
-    max-width: none;
-  }
-
-  .keys, .line { grid-column: 1 / -1; }
-  .keys { grid-template-columns: repeat(4, 1fr); }
-
-  .install, .clean { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-  .clean img { aspect-ratio: 16 / 9; }
-
-  .symptoms li, .symptoms li:nth-child(n + 4) { grid-column: span 3; }
-  .symptoms li:last-child:nth-child(odd) { grid-column: 1 / -1; }
-
-  .months { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .footer { grid-template-columns: 1fr 1fr; }
+  section { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* ---------- 手機 ---------- */
-@media (max-width: 640px) {
-  body { font-size: 17px; }
-  .hero { padding-top: 24px; gap: 28px; }
-  .lead { margin-bottom: 24px; }
-  .unit { padding: 14px; border-radius: 24px; }
-  .screen { padding: 14px 18px 4px; }
-  .temp { font-size: 29vw; }
-  .info { display: none; }
-  .remote { grid-template-columns: 1fr; padding: 18px; border-radius: 32px; }
-  .keys { grid-template-columns: 1fr 1fr; }
+@media (max-width: 700px) {
+  :root { --name: 56px; }
 
-  .rates li { flex-direction: column; align-items: flex-start; gap: 6px; padding: 14px 16px; }
+  .hero { min-height: 100svh; align-content: center; gap: 32px; padding-top: 8px; }
+
+  .unit { padding: 16px; border-width: 4px; border-radius: 24px; }
+
+  .screen { padding: 20px 16px; }
+
   .symptoms { grid-template-columns: 1fr; }
-  .symptoms li, .symptoms li:nth-child(n + 4) { grid-column: auto; }
-  td { padding: 12px 10px; font-size: 17px; }
-  th { padding: 4px 10px; }
-  .season { padding: 24px 20px; }
-  .months { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .footer { grid-template-columns: 1fr; }
-  .map { text-align: center; }
 
-  /* 底部聯絡列：像遙控器，深藍機身上兩顆圓角按鍵 */
+  .months { grid-template-columns: repeat(3, 1fr); }
+
+  th, td { padding-right: 12px; }
+
+  .actions { display: grid; width: 100%; }
+
   .quick {
     position: sticky;
     bottom: 0;
     z-index: 1;
     display: grid;
     grid-template-columns: 3fr 2fr;
-    gap: 10px;
-    padding: 8px 12px;
-    background: var(--navy);
   }
 
   .quick a {
     display: grid;
     place-items: center;
     min-height: 56px;
-    border-radius: 999px;
-    background: var(--orange);
-    color: var(--navy);
+    background: var(--navy);
+    color: var(--page);
     font-weight: 700;
     text-decoration: none;
-    transition: background var(--move), color var(--move), transform var(--move);
+    transition: background var(--move), transform var(--move);
   }
 
-  .quick .chat {
-    background: var(--blue);
-    color: var(--white);
-  }
-
-  .quick a:hover {
-    background: var(--white);
-    color: var(--navy);
-  }
-
-  /* 價目：名稱靠左、價格靠右，同一列 */
-  .rates li { flex-direction: row; align-items: center; gap: 12px; padding: 10px 10px 10px 16px; }
-  .rates b { padding: 2px 12px; font-size: 20px; }
+  .quick .chat { background: var(--soft); color: var(--navy); }
 }
 
 /* ---------- 動畫：不要的話整段刪掉 ---------- */
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 
-  /* 開機：面板上的字從暗到亮，像螢幕剛通電 */
-  .screen > * {
-    animation: power-on 800ms steps(8, end) 100ms backwards;
-  }
+  /* 開機：螢幕上的字從暗到亮，像剛通電 */
+  .screen > * { animation: power-on 800ms steps(8, end) 100ms backwards; }
 
   @keyframes power-on {
     from { opacity: 0.08; }
@@ -597,11 +310,7 @@ td[colspan] { font-family: inherit; white-space: normal; }
   }
 
   /* 出風口的葉片一片一片打開 */
-  .vents i {
-    transform-origin: left;
-    transition: transform var(--move);
-    animation: louver 600ms ease-out backwards;
-  }
+  .vents i { transform-origin: left; animation: louver 600ms ease-out backwards; }
 
   .vents i:nth-child(1) { animation-delay: 500ms; }
   .vents i:nth-child(2) { animation-delay: 620ms; }
@@ -609,35 +318,5 @@ td[colspan] { font-family: inherit; white-space: normal; }
 
   @keyframes louver {
     from { transform: rotate(3deg); }
-  }
-
-  /* 滑鼠移到冷氣上，葉片微微擺動 */
-  .unit:hover .vents i { transform: rotate(1.5deg); }
-
-  /* 風從出風口往下吹三次就停 */
-  .vents { position: relative; }
-
-  .vents::before,
-  .vents::after,
-  .vents i:last-child::after {
-    content: "";
-    position: absolute;
-    top: 100%;
-    width: 6px;
-    height: 28px;
-    border-radius: 3px;
-    background: var(--blue);
-    opacity: 0;
-    animation: blow 700ms ease-in 1000ms 3;
-  }
-
-  .vents::before { left: 22%; animation-delay: 1100ms; }
-  .vents::after { left: 50%; }
-  .vents i:last-child::after { left: 78%; animation-delay: 1250ms; }
-
-  @keyframes blow {
-    from { transform: translateY(-12px); opacity: 0; }
-    25%  { opacity: 1; }
-    to   { transform: translateY(30px); opacity: 0; }
   }
 }

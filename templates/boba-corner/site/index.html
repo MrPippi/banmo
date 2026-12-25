@@ -26,6 +26,12 @@
 
   <!-- ========== 店名與杯子剖面 ========== -->
   <header class="hero">
+    <nav class="nav" aria-label="主選單">
+      <a href="#menu">飲料單</a>
+      <a href="#delivery">外送</a>
+      <a href="#shop">門市</a>
+    </nav>
+
     <div class="intro">
       <!-- 【修改】店名（共 4 處，這是第 3 處） -->
       <h1>好搖手搖飲</h1>
@@ -33,13 +39,8 @@
       <!-- 【修改】賣什麼：一句話，30 個字以內 -->
       <p class="lead">茶現泡，珍珠現煮，從杯底到杯口，每一層都看得見。</p>
 
-      <div class="actions">
-        <!-- 【修改】電話（共 4 處，這是第 1 處）：改 tel: 後面的號碼 -->
-        <a class="button" href="tel:070000000">打電話訂飲料</a>
-        <a class="button alt" href="#sweet">甜度冰量怎麼選</a>
-      </div>
-      <!-- 【修改】外送條件（共 2 處，這是第 1 處） -->
-      <p class="deliver">外送滿 300 元免運費，3 公里內都送</p>
+      <!-- 【修改】電話（共 4 處，這是第 1 處）：改 tel: 後面的號碼 -->
+      <a class="button" href="tel:070000000">打電話訂飲料</a>
     </div>
 
     <div class="cutaway">
@@ -62,50 +63,63 @@
           <rect class="cube" x="30" y="16" width="62" height="62" rx="10" transform="rotate(-10 61 47)"/>
           <rect class="cube" x="120" y="30" width="58" height="58" rx="10" transform="rotate(12 149 59)"/>
           <rect class="cube" x="206" y="12" width="60" height="60" rx="10" transform="rotate(-6 236 42)"/>
-          <rect class="cube" x="70" y="62" width="40" height="40" rx="8" transform="rotate(20 90 82)"/>
         </g>
         <path class="outline" d="M0 0H300L260 464H40Z"/>
         <rect class="lid" x="-10" y="-22" width="320" height="24" rx="8"/>
       </svg>
 
-      <!-- 【修改】四層說明：由上到下是冰、奶、茶、珍珠；加料也可以換成配料（仙草、芋圓） -->
-      <ul class="notes">
-        <li class="n-ice"><div><b>冰塊</b><p>現打方塊冰，融得慢，喝到最後一口還是涼的。</p></div></li>
-        <li class="n-milk"><div><b>鮮奶</b><p>用鮮奶調和，濃但不膩，加 10 元可以換燕麥奶。</p></div></li>
-        <li class="n-tea"><div><b>茶</b><p>每天現泡，泡好兩小時內賣完，沒賣完就倒掉。</p></div></li>
-        <li class="n-pearl"><div><b>珍珠</b><p>每兩小時現煮一鍋，Q 彈帶黑糖香氣。</p></div></li>
+      <!-- 杯子四層的名稱，由上到下是冰、奶、茶、珍珠；說明在下面「杯子裡有什麼」 -->
+      <ul class="layers">
+        <li><b>冰塊</b></li>
+        <li><b>鮮奶</b></li>
+        <li><b>茶</b></li>
+        <li><b>珍珠</b></li>
       </ul>
     </div>
   </header>
 
   <main>
 
+    <!-- ========== 杯子裡有什麼 ========== -->
+    <section class="inside" id="inside">
+      <h2>杯子裡有什麼</h2>
+
+      <!-- 【修改】四層說明：由上到下是冰、奶、茶、珍珠；加料也可以換成配料（仙草、芋圓） -->
+      <ul class="rows">
+        <li><b>冰塊</b> <p>現打方塊冰，融得慢，喝到最後一口還是涼的。</p></li>
+        <li><b>鮮奶</b> <p>用鮮奶調和，濃但不膩，加 10 元可以換燕麥奶。</p></li>
+        <li><b>茶</b> <p>每天現泡，泡好兩小時內賣完，沒賣完就倒掉。</p></li>
+        <li><b>珍珠</b> <p>每兩小時現煮一鍋，Q 彈帶黑糖香氣。</p></li>
+      </ul>
+    </section>
+
     <!-- ========== 甜度與冰量 ========== -->
     <section class="levels" id="sweet">
       <h2>甜度冰量，自己決定</h2>
 
-      <!-- 【修改】甜度：class 的 lv5 到 lv0 是格子裡的色塊高度，lv5 全滿、lv0 全空 -->
-      <div class="level-row">
-        <h3>甜度</h3>
-        <ul>
-          <li class="lv5"><i></i><b>全糖</b><span>10 分</span></li>
-          <li class="lv4"><i></i><b>少糖</b><span>8 分</span></li>
-          <li class="lv3"><i></i><b>半糖</b><span>5 分</span></li>
-          <li class="lv2"><i></i><b>微糖</b><span>3 分</span></li>
-          <li class="lv0"><i></i><b>無糖</b><span>0 分</span></li>
-        </ul>
-      </div>
+      <!-- 【修改】甜度和冰量：一行 <li> 是一個選項 -->
+      <div class="level-groups">
+        <div>
+          <h3>甜度</h3>
+          <ul>
+            <li><b>全糖</b> <span>10 分</span></li>
+            <li><b>少糖</b> <span>8 分</span></li>
+            <li><b>半糖</b> <span>5 分</span></li>
+            <li><b>微糖</b> <span>3 分</span></li>
+            <li><b>無糖</b> <span>0 分</span></li>
+          </ul>
+        </div>
 
-      <!-- 【修改】冰量：最後一格「熱飲」用 class="hot" 顯示成橘色滿格 -->
-      <div class="level-row">
-        <h3>冰量</h3>
-        <ul>
-          <li class="lv5"><i></i><b>正常冰</b><span>滿杯冰</span></li>
-          <li class="lv4"><i></i><b>少冰</b><span>冰塊減半</span></li>
-          <li class="lv3"><i></i><b>微冰</b><span>只放幾顆</span></li>
-          <li class="lv0"><i></i><b>去冰</b><span>常溫飲用</span></li>
-          <li class="hot"><i></i><b>熱飲</b><span>可加 5 元</span></li>
-        </ul>
+        <div>
+          <h3>冰量</h3>
+          <ul>
+            <li><b>正常冰</b> <span>滿杯冰</span></li>
+            <li><b>少冰</b> <span>冰塊減半</span></li>
+            <li><b>微冰</b> <span>只放幾顆</span></li>
+            <li><b>去冰</b> <span>常溫飲用</span></li>
+            <li><b>熱飲</b> <span>可加 5 元</span></li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -168,35 +182,41 @@
 
     <!-- ========== 外送 ========== -->
     <section class="delivery" id="delivery">
-      <!-- 【修改】飲料照片：用同檔名覆蓋 images/drink.jpg，建議 800×1000 -->
-      <img src="images/drink.jpg" alt="一杯剛做好的珍珠奶茶" width="800" height="1000" loading="lazy">
+      <h2>滿 300 元，外送到家</h2>
 
-      <div class="delivery-body">
-        <h2>滿 300 元，外送到家</h2>
-        <!-- 【修改】外送條件（共 2 處，這是第 2 處） -->
-        <p>外送範圍是店面 3 公里內，滿 300 元免運費，未滿收 40 元。辦公室團購請在 11:00 前訂，下午 2 點前送到。</p>
+      <div class="photo-block">
+        <!-- 【修改】飲料照片：用同檔名覆蓋 images/drink.jpg，建議 800×1000 -->
+        <img src="images/drink.jpg" alt="一杯剛做好的珍珠奶茶" width="800" height="1000" loading="lazy">
 
-        <!-- 【修改】電話（共 4 處，這是第 3、4 處）：tel: 後面和顯示的號碼都要改 -->
-        <a class="phone" href="tel:070000000">07-000-0000</a>
+        <div class="block-text">
+          <!-- 【修改】外送條件 -->
+          <p>外送範圍是店面 3 公里內，滿 300 元免運費，未滿收 40 元。辦公室團購請在 11:00 前訂，下午 2 點前送到。</p>
 
-        <!-- 【修改】LINE 連結：貼上你的官方帳號網址 -->
-        <a class="button" href="https://line.me" target="_blank" rel="noopener">用 LINE 訂飲料</a>
+          <!-- 【修改】電話（共 4 處，這是第 3、4 處）：tel: 後面和顯示的號碼都要改 -->
+          <a class="phone" href="tel:070000000">07-000-0000</a>
+
+          <!-- 【修改】LINE 連結：貼上你的官方帳號網址 -->
+          <a class="button" href="https://line.me" target="_blank" rel="noopener">用 LINE 訂飲料</a>
+        </div>
       </div>
     </section>
 
     <!-- ========== 門市 ========== -->
     <section class="shop" id="shop">
-      <!-- 【修改】店面照片：用同檔名覆蓋 images/shop.jpg，建議 1200×800 -->
-      <img src="images/shop.jpg" alt="店門口和點餐櫃台" width="1200" height="800" loading="lazy">
+      <h2>來店裡喝</h2>
 
-      <div class="shop-body">
-        <h2>來店裡喝</h2>
-        <!-- 【修改】營業時間和地址 -->
-        <p class="hours">每天 10:30–21:30</p>
-        <p>高雄市好搖路 88 號</p>
-        <p>捷運站走路五分鐘，門口有三張小桌可以坐。</p>
-        <!-- 【修改】地圖連結（共 2 處，這是第 2 處） -->
-        <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
+      <div class="photo-block">
+        <!-- 【修改】店面照片：用同檔名覆蓋 images/shop.jpg，建議 1200×800 -->
+        <img src="images/shop.jpg" alt="店門口和點餐櫃台" width="1200" height="800" loading="lazy">
+
+        <div class="block-text">
+          <!-- 【修改】營業時間和地址 -->
+          <p class="hours">每天 10:30–21:30</p>
+          <p>高雄市好搖路 88 號</p>
+          <p>捷運站走路五分鐘，門口有三張小桌可以坐。</p>
+          <!-- 【修改】地圖連結（共 2 處，這是第 2 處） -->
+          <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
+        </div>
       </div>
     </section>
   </main>

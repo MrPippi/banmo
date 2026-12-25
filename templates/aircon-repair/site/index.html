@@ -6,7 +6,7 @@
   2. 照片放在 images 資料夾，用相同檔名覆蓋就會換掉。
   3. 顏色在 css/style.css 最上面。
   4. 不需要的區塊，從 <section> 刪到對應的 </section>。
-     刪掉區塊後，首屏遙控器上對應的按鈕也要刪掉。
+     刪掉區塊後，首屏選單上對應的連結也要刪掉。
 -->
 <head>
   <meta charset="utf-8">
@@ -25,48 +25,44 @@
 </head>
 <body>
 
-  <!-- ========== 26°C 面板與遙控器 ========== -->
+  <!-- ========== 26°C 面板 ========== -->
   <header class="hero">
     <div class="intro">
-      <!-- 【修改】店名（共 4 處，這是第 3 處）和賣什麼 -->
-      <h1>涼快冷氣行</h1>
-      <p class="lead">冷氣安裝、清洗、維修，到府前先報價，現場不亂加價。</p>
-
-      <!-- 冷氣面板：裝飾用，數字 26°C 不用改 -->
-      <div class="unit" aria-hidden="true">
-        <div class="screen">
-          <p class="mode">冷房　自動風量</p>
-          <p class="temp">26<span>°C</span></p>
-          <ul class="info"><li>冷房</li><li>風量　自動</li><li>擺風　上下</li><li>定時　關</li></ul>
-        </div>
-        <div class="vents"><i></i><i></i><i></i></div>
-      </div>
-    </div>
-
-    <!-- 遙控器：按鈕是連到下面各區塊的連結 -->
-    <nav class="remote" aria-label="服務選單">
-      <p class="lcd" aria-hidden="true">26°C<span>冷房</span></p>
-      <!-- 【修改】電話（共 3 處，這是第 1 處）：改 tel: 後面的號碼，也改畫面上的號碼 -->
-      <a class="power" href="tel:070000000"><small>電話預約</small>07-000-0000</a>
-      <div class="keys">
+      <nav class="nav" aria-label="主選單">
         <a href="#install">安裝</a>
         <a href="#clean">清洗</a>
         <a href="#repair">維修</a>
         <a href="#quote">報價</a>
+      </nav>
+
+      <div class="intro-body">
+        <!-- 【修改】店名（共 4 處，這是第 3 處）和賣什麼 -->
+        <h1>涼快冷氣行</h1>
+        <p class="lead">冷氣安裝、清洗、維修，到府前先報價，現場不亂加價。</p>
+
+        <!-- 【修改】電話（共 3 處，這是第 1 處）：改 tel: 後面的號碼 -->
+        <a class="button" href="tel:070000000">打電話預約</a>
       </div>
-      <!-- 【修改】LINE 連結（共 2 處，這是第 1 處）：貼上你的 LINE 官方帳號網址 -->
-      <a class="line" href="https://line.me/ti/p/~example">LINE 詢價</a>
-    </nav>
+    </div>
+
+    <!-- 冷氣室內機：裝飾用，螢幕上的 26°C 不用改 -->
+    <div class="unit" aria-hidden="true">
+      <div class="screen">
+        <p class="temp">26<span>°C</span></p>
+      </div>
+      <div class="vents"><i></i><i></i><i></i></div>
+    </div>
   </header>
 
   <main>
 
     <!-- ========== 冷氣安裝 ========== -->
     <section class="install" id="install">
-      <!-- 【修改】安裝照片：用同檔名覆蓋 images/install.jpg，建議 1200×800；alt 寫照片內容 -->
-      <img src="images/install.jpg" alt="師傅在客廳牆面安裝分離式冷氣" width="1200" height="800" loading="lazy">
-      <div class="body">
-        <h2>安裝費用一次列清</h2>
+      <h2>安裝費用一次列清</h2>
+
+      <div class="body-col">
+        <!-- 【修改】安裝照片：用同檔名覆蓋 images/install.jpg，建議 1200×800；alt 寫照片內容 -->
+        <img src="images/install.jpg" alt="師傅在客廳牆面安裝分離式冷氣" width="1200" height="800" loading="lazy">
         <!-- 【修改】安裝價目：一行 <li> 一項，價格寫在 <b> 裡 -->
         <ul class="rates">
           <li><span>分離式冷氣標準安裝（含 4 米銅管）</span><b>3,500 元</b></li>
@@ -80,9 +76,12 @@
     </section>
 
     <!-- ========== 冷氣清洗 ========== -->
-    <section class="clean" id="clean">
-      <div class="body">
-        <h2>冷氣清洗價目</h2>
+    <section class="clean tint" id="clean">
+      <h2>冷氣清洗價目</h2>
+
+      <div class="body-col">
+        <!-- 【修改】清洗照片：用同檔名覆蓋 images/clean.jpg，建議 800×800 -->
+        <img src="images/clean.jpg" alt="拆下濾網清洗的冷氣室內機" width="800" height="800" loading="lazy">
         <!-- 【修改】清洗價目：一行 <li> 一項 -->
         <ul class="rates">
           <li><span>分離式室內機清洗</span><b>1,800 元</b></li>
@@ -93,76 +92,95 @@
         </ul>
         <p>每台約一個半小時，會先鋪防水布，洗完試機後再收工。</p>
       </div>
-      <!-- 【修改】清洗照片：用同檔名覆蓋 images/clean.jpg，建議 800×800 -->
-      <img src="images/clean.jpg" alt="拆下濾網清洗的冷氣室內機" width="800" height="800" loading="lazy">
     </section>
 
     <!-- ========== 冷氣維修 ========== -->
     <section class="repair" id="repair">
       <h2>不冷、滴水、有怪聲</h2>
-      <!-- 【修改】常見症狀：一個 <li> 一種，可以增減 -->
-      <ul class="symptoms">
-        <li><h3>吹出來不冷</h3><p>檢查濾網、冷媒壓力與壓縮機，多半是缺冷媒或室外機散熱不良。</p></li>
-        <li><h3>室內機滴水</h3><p>排水管阻塞或傾斜最常見，現場疏通即可，通常不用換零件。</p></li>
-        <li><h3>運轉有怪聲</h3><p>風扇積塵或固定螺絲鬆動，先拆開檢查，再告訴您怎麼處理。</p></li>
-        <li><h3>遙控器沒反應</h3><p>先換電池，再檢查接收器與主機板，換遙控器比換主機板便宜。</p></li>
-        <li><h3>開機就跳電</h3><p>請先關閉電源，不要反覆重開。我們會檢查線路與壓縮機。</p></li>
-      </ul>
-      <!-- 【修改】檢測費與補冷媒價格 -->
-      <p class="fee">到府檢測費 <b>500 元</b>，同意維修就折抵維修費。補充冷媒 <b>1,500 元起</b>，依機型與用量計算。</p>
-    </section>
 
-    <!-- ========== 坪數噸數與旺季提醒 ========== -->
-    <section class="quote" id="quote">
-      <h2>幾坪用幾噸，先對照</h2>
-
-      <!-- 【修改】噸數對照：一行 <tr> 一個級距。噸數大約是坪數乘以 0.15，再往上取常見規格 -->
-      <table>
-        <caption>分離式變頻冷氣，含機器與標準安裝的參考價</caption>
-        <thead><tr><th scope="col">房間坪數</th><th scope="col">建議噸數</th><th scope="col">參考價</th></tr></thead>
-        <tbody>
-          <tr><td>4 到 6 坪</td><td>1 噸</td><td>22,000 元起</td></tr>
-          <tr><td>7 到 9 坪</td><td>1.5 噸</td><td>27,000 元起</td></tr>
-          <tr><td>10 到 12 坪</td><td>2 噸</td><td>34,000 元起</td></tr>
-          <tr><td>13 到 16 坪</td><td>2.5 噸</td><td>42,000 元起</td></tr>
-          <tr><td>17 到 20 坪</td><td>3 噸</td><td>52,000 元起</td></tr>
-          <tr><td>21 坪以上</td><td colspan="2">多台或大型機組，到現場評估</td></tr>
-        </tbody>
-      </table>
-      <p class="note">頂樓、西曬或挑高的房間，噸數要再加一級，實際以現場評估為準。</p>
-
-      <!-- 【修改】旺季提醒：深色的月份是旺季。要換月份就改 <li> 的 class="peak"（有 peak 就是旺季） -->
-      <div class="season">
-        <h3>五月到九月是旺季</h3>
-        <p>天氣一熱，安裝與維修都會排隊，最快也要等一個星期。想在夏天前裝好，請在四月底前預約。</p>
-        <ul class="months" aria-label="旺季月份">
-          <li>1 月</li><li>2 月</li><li>3 月</li><li>4 月</li>
-          <li class="peak">5 月</li><li class="peak">6 月</li><li class="peak">7 月</li>
-          <li class="peak">8 月</li><li class="peak">9 月</li>
-          <li>10 月</li><li>11 月</li><li>12 月</li>
+      <div class="body-col">
+        <!-- 【修改】常見症狀：一個 <li> 一種，可以增減 -->
+        <ul class="symptoms">
+          <li><h3>吹出來不冷</h3><p>檢查濾網、冷媒壓力與壓縮機，多半是缺冷媒或室外機散熱不良。</p></li>
+          <li><h3>室內機滴水</h3><p>排水管阻塞或傾斜最常見，現場疏通即可，通常不用換零件。</p></li>
+          <li><h3>運轉有怪聲</h3><p>風扇積塵或固定螺絲鬆動，先拆開檢查，再告訴您怎麼處理。</p></li>
+          <li><h3>遙控器沒反應</h3><p>先換電池，再檢查接收器與主機板，換遙控器比換主機板便宜。</p></li>
+          <li><h3>開機就跳電</h3><p>請先關閉電源，不要反覆重開。我們會檢查線路與壓縮機。</p></li>
         </ul>
+        <!-- 【修改】檢測費與補冷媒價格 -->
+        <p class="strong">到府檢測費 500 元，同意維修就折抵維修費。補充冷媒 1,500 元起，依機型與用量計算。</p>
       </div>
     </section>
 
-    <!-- ========== 手機底部的聯絡列 ==========
-         只在手機出現：往下捲時貼在畫面底部，捲到頁尾的地址就讓開。不需要就刪掉整段 <nav> -->
+    <!-- ========== 坪數噸數與旺季提醒 ========== -->
+    <section class="quote tint" id="quote">
+      <h2>幾坪用幾噸，先對照</h2>
+
+      <div class="body-col">
+        <!-- 【修改】噸數對照：一行 <tr> 一個級距。噸數大約是坪數乘以 0.15，再往上取常見規格 -->
+        <table>
+          <caption>分離式變頻冷氣，含機器與標準安裝的參考價</caption>
+          <thead><tr><th scope="col">房間坪數</th><th scope="col">建議噸數</th><th scope="col">參考價</th></tr></thead>
+          <tbody>
+            <tr><td>4 到 6 坪</td><td>1 噸</td><td>22,000 元起</td></tr>
+            <tr><td>7 到 9 坪</td><td>1.5 噸</td><td>27,000 元起</td></tr>
+            <tr><td>10 到 12 坪</td><td>2 噸</td><td>34,000 元起</td></tr>
+            <tr><td>13 到 16 坪</td><td>2.5 噸</td><td>42,000 元起</td></tr>
+            <tr><td>17 到 20 坪</td><td>3 噸</td><td>52,000 元起</td></tr>
+            <tr><td>21 坪以上</td><td colspan="2">多台或大型機組，到現場評估</td></tr>
+          </tbody>
+        </table>
+        <p>頂樓、西曬或挑高的房間，噸數要再加一級，實際以現場評估為準。</p>
+
+        <!-- 【修改】旺季提醒：標「旺季」的月份。要換月份就改 <li> 的 class="peak"（有 peak 就是旺季） -->
+        <div class="season">
+          <h3>五月到九月是旺季</h3>
+          <p>天氣一熱，安裝與維修都會排隊，最快也要等一個星期。想在夏天前裝好，請在四月底前預約。</p>
+          <ul class="months" aria-label="旺季月份">
+            <li>1 月</li><li>2 月</li><li>3 月</li><li>4 月</li>
+            <li class="peak">5 月</li><li class="peak">6 月</li><li class="peak">7 月</li>
+            <li class="peak">8 月</li><li class="peak">9 月</li>
+            <li>10 月</li><li>11 月</li><li>12 月</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  <!-- ========== 手機底部的聯絡列 ==========
+         只在手機出現：往下捲時貼在畫面底部，捲到聯絡區塊就讓開。不需要就刪掉整段 <nav> -->
     <nav class="quick" aria-label="快速聯絡">
       <!-- 【修改】電話（共 3 處，這是第 2 處） -->
       <a class="call" href="tel:070000000">電話預約</a>
-      <!-- 【修改】LINE 連結（共 2 處，這是第 2 處） -->
+      <!-- 【修改】LINE 連結（共 2 處，這是第 1 處） -->
       <a class="chat" href="https://line.me/ti/p/~example">LINE 詢價</a>
     </nav>
+
+    <!-- ========== 地址與電話 ========== -->
+    <section class="contact" id="contact">
+      <h2>到店或電話聯絡</h2>
+
+      <div class="body-col">
+        <!-- 【修改】地址與營業時間 -->
+        <p class="strong">高雄市涼快路 120 號</p>
+        <p>週一到週六 08:30–18:00，週日休息</p>
+
+        <!-- 【修改】電話（共 3 處，這是第 3 處）：tel: 後面和顯示的號碼都要改 -->
+        <a class="phone" href="tel:070000000">07-000-0000</a>
+
+        <div class="actions">
+          <!-- 【修改】Google 地圖連結：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
+          <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
+          <!-- 【修改】LINE 連結（共 2 處，這是第 2 處）：貼上你的 LINE 官方帳號網址 -->
+          <a class="button plain" href="https://line.me/ti/p/~example">LINE 詢價</a>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- ========== 地址與電話 ========== -->
+  <!-- ========== 頁尾 ========== -->
   <footer class="footer">
-    <!-- 【修改】店名（共 4 處，這是第 4 處）、地址與營業時間 -->
-    <p class="shop">涼快冷氣行</p>
-    <p>高雄市涼快路 120 號<br>週一到週六 08:30–18:00，週日休息</p>
-    <!-- 【修改】電話（共 3 處，這是第 3 處）：tel: 後面和顯示的號碼都要改 -->
-    <a class="tel" href="tel:070000000">07-000-0000</a>
-    <!-- 【修改】Google 地圖連結：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
-    <a class="map" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
+    <!-- 【修改】店名（共 4 處，這是第 4 處） -->
+    <p>涼快冷氣行</p>
   </footer>
 
 </body>

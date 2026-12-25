@@ -5,11 +5,11 @@
    改冒號後面的值就好，整個網頁會一起變。
    ================================================== */
 :root {
-  --white: #f7f7f5;     /* 網頁底色、白鍵 */
-  --black: #0d0d0d;     /* 文字、黑鍵、黑色區塊 */
-  --red: #d8342b;       /* 琴鍵按下去的顏色、重點 */
-  --red-text: #b82a22;  /* 白底上的紅色文字（加深以便閱讀） */
-  --key-edge: #c9c9c4;  /* 白鍵之間的分隔線 */
+  --black: #1a1a1a;    /* 主色：文字、按鈕、黑鍵、頁尾 */
+  --red: #b82a22;      /* 強調色：琴鍵按下去的顏色 */
+  --page: #f6f5f1;     /* 網頁底色 */
+  --soft: #eae8e0;     /* 學費的淡底色 */
+  --key: #ffffff;      /* 白鍵 */
 }
 
 /* ==================================================
@@ -18,178 +18,104 @@
 
 /* ---------- 共用 ---------- */
 :root {
-  --side: clamp(20px, 3vw, 48px);
-  --gap: clamp(72px, 10vw, 144px);
-  --title: clamp(34px, 4.6vw, 64px);
-  --keys-height: clamp(260px, 44vh, 420px);
-  --move: 180ms ease-out;             /* 滑過、按下的變化速度 */
+  /* 整頁只有五種字級：店名、段落標題、小標、內文、註記 */
+  --name: clamp(44px, 6.4vw, 96px);
+  --title: clamp(30px, 3.2vw, 44px);
+  --large: 24px;
+  --body: 18px;
+  --small: 16px;
+
+  --side: max(24px, 5vw, (100vw - 1200px) / 2);  /* 左右留白，內容最寬 1200px */
+  --gap: clamp(72px, 9vw, 136px);                /* 區塊間距 */
+  --move: 180ms ease-out;                        /* 滑過、按下的變化速度 */
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
-html {
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-}
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
 body {
   margin: 0;
-  background: var(--white);
+  background: var(--page);
   color: var(--black);
   font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC",
     "Noto Sans CJK TC", system-ui, sans-serif;
-  font-size: 18px;
-  line-height: 1.7;
+  font-size: var(--body);
+  line-height: 1.8;
 }
 
-h1, h2, h3, p, ul {
-  margin: 0;
-  padding: 0;
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+
+/* 最後一行不要只剩一個字 */
+p { text-wrap: pretty; }
+
+h1, h2, h3, .lead { text-wrap: balance; }
+
+ul { list-style: none; }
+
+h1 { font-size: var(--name); line-height: 1.15; word-break: keep-all; }
+
+h2 { font-size: var(--title); line-height: 1.3; }
+
+h3 { font-size: var(--large); line-height: 1.4; }
+
+img { display: block; width: 100%; height: auto; object-fit: cover; }
+
+a { color: inherit; }
+
+a:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+
+/* 首屏以下每一段都用同樣的留白和同一條左邊線 */
+section {
+  display: grid;
+  gap: 40px;
+  padding: var(--gap) var(--side);
 }
 
-ul {
-  list-style: none;
-}
-
-h1, h2, h3 {
-  word-break: keep-all;
-  overflow-wrap: anywhere;
-}
-
-h2 {
-  font-size: var(--title);
-  line-height: 1.2;
-  text-wrap: balance;
-}
-
-h3 {
-  font-size: clamp(28px, 3vw, 40px);
-  line-height: 1.2;
-}
-
-img {
-  display: block;
-  width: 100%;
-  height: auto;
-  object-fit: cover;
-}
-
-a {
-  color: inherit;
-}
-
-a:focus-visible {
-  outline: 3px solid var(--red);
-  outline-offset: -6px;
-}
-
-.buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
+.note { font-size: var(--small); }
 
 .button {
   display: inline-block;
-  padding: 14px 28px;
+  padding: 12px 28px;
   background: var(--black);
-  color: var(--white);
+  color: var(--page);
   font-weight: 700;
+  text-align: center;
   text-decoration: none;
+  transition: background var(--move), transform var(--move);
 }
 
-.button.line {
-  background: var(--white);
-  color: var(--black);
-  outline: 3px solid var(--black);
-  outline-offset: -3px;
-}
-
-.button {
-  transition: background var(--move), color var(--move), outline-color var(--move), transform var(--move);
-}
-
-.button:hover {
-  background: var(--red);
-  color: var(--white);
-  outline-color: var(--red);
-}
+.button:hover { background: var(--red); }
 
 .button:active,
-.quick a:active {
-  transform: translateY(2px);
-}
-
-.button:focus-visible,
-.button.line:focus-visible {
-  outline: 3px solid var(--red);
-  outline-offset: 3px;
-}
-
-.contact .button:focus-visible,
-.contact .button.line:focus-visible {
-  outline-color: var(--white);
-}
-
-/* ---------- 手機底部的聯絡列（電腦不顯示） ---------- */
-.quick {
-  display: none;
-}
+.quick a:active { transform: translateY(2px); }
 
 /* ---------- 店名與琴鍵 ---------- */
 .hero {
   display: grid;
-  /* 寬度跟著畫面，不被直排的課程名撐開（Safari 轉向時需要） */
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto 1fr;
-  min-height: max(620px, 100vh);
+  align-content: space-between;
+  gap: 48px;
+  min-height: max(640px, 100vh);
+  padding: 72px var(--side) 56px;
 }
 
-.hero-top {
-  display: grid;
-  align-content: center;
-  gap: 24px;
-  padding: 32px var(--side) 40px;
-}
+.intro { display: grid; justify-items: start; gap: 16px; }
 
-.hero h1 {
-  font-size: clamp(48px, 9.5vw, 150px);
-  line-height: 1.1;
-}
+.lead { max-width: 28em; font-size: var(--large); line-height: 1.5; }
 
-.hero-info {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px 48px;
-}
-
-.lead {
-  max-width: 24em;
-  font-size: clamp(20px, 2vw, 28px);
-  font-weight: 700;
-  line-height: 1.5;
-  text-wrap: pretty;
-}
+.intro .button { margin-top: 12px; }
 
 /* 琴鍵：每個 <li> 是一個白鍵，黑鍵是白鍵右邊的 ::after，
-   照鋼琴的排法（1、2、4、5、6 後面有黑鍵，每 7 個一組），最後一個白鍵後面沒有 */
+   照鋼琴的排法（1、2、4、5 後面有黑鍵），最後一個白鍵後面沒有 */
 .keys {
   display: flex;
-  height: 100%;
-  min-height: 280px;
+  height: clamp(280px, 44vh, 420px);
   padding-top: 12px;
   background: var(--black);
 }
 
-.keys li {
-  position: relative;
-  flex: 1 1 0;
-  min-width: 0;
-}
+.keys li { position: relative; flex: 1 1 0; min-width: 0; }
 
 .key {
   display: flex;
@@ -198,32 +124,26 @@ a:focus-visible {
   width: 100%;
   height: 100%;
   padding: 0 4px 24px;
-  background: var(--white);
+  background: var(--key);
   border-right: 2px solid var(--black);
-  border-bottom: 10px solid var(--key-edge);
-  font-size: clamp(22px, 2.4vw, 36px);
+  font-size: var(--large);
   font-weight: 700;
   text-decoration: none;
   word-break: keep-all;
-  transition: background var(--move), color var(--move), border-bottom-width var(--move), transform var(--move);
+  transition: background var(--move), color var(--move), transform var(--move);
 }
 
-.key:active {
-  transform: translateY(10px);
-}
+.keys li:last-child .key { border-right: 0; }
 
-.keys li:last-child .key {
-  border-right: 0;
-}
-
-/* 滑過或按下：白鍵往下壓 */
+/* 滑過或按下：白鍵往下壓，變成強調色 */
 .key:hover,
 .key:focus-visible {
   background: var(--red);
-  border-bottom-width: 2px;
-  color: var(--white);
+  color: var(--key);
   transform: translateY(8px);
 }
+
+.key:active { transform: translateY(12px); }
 
 .keys li::after {
   content: "";
@@ -234,407 +154,142 @@ a:focus-visible {
   width: 50%;
   height: 58%;
   background: var(--black);
-  border: 2px solid var(--white);
+  border: 2px solid var(--key);
   border-top: 0;
   pointer-events: none;
 }
 
 .keys li:last-child::after,
 .keys li:nth-child(7n + 3)::after,
-.keys li:nth-child(7n)::after {
-  display: none;
-}
+.keys li:nth-child(7n)::after { display: none; }
 
 /* ---------- 課程介紹 ---------- */
-.courses {
-  padding: var(--gap) var(--side);
-}
-
-/* 課程：每種課程是一個鍵，黑白交錯 */
 .course-list {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  margin-top: 56px;
+  gap: 48px 56px;
 }
 
-.course-list li {
-  display: grid;
-  align-content: start;
-  gap: 12px;
-  min-height: 320px;
-  padding: 32px 28px 36px;
-  border: 3px solid var(--black);
-  border-radius: 0 0 20px 20px;
-  margin: 0 -1.5px;
-  scroll-margin-top: 24px;
-}
+.course-list h3 { margin-bottom: 8px; }
 
-.course-list li:nth-child(even) {
-  background: var(--black);
-  color: var(--white);
-}
-
-.course-list li:target {
-  background: var(--red);
-  border-color: var(--red);
-  color: var(--white);
-}
-
-.course-list p {
-  text-wrap: pretty;
-}
-
-.note {
-  font-weight: 700;
-  color: var(--red-text);
-}
-
-.course-list li:nth-child(even) .note {
-  color: var(--white);
-}
-
-.course-list li:target .note {
-  color: var(--white);
-}
+.course-list .note { margin-top: 8px; }
 
 /* ---------- 學費 ---------- */
-.fees {
-  padding: var(--gap) var(--side);
-  background: var(--black);
-  color: var(--white);
-}
+.fees { background: var(--soft); }
 
-/* 學費：黑白交錯的橫列，像一排橫放的琴鍵 */
-.fee-keys {
-  margin-top: 48px;
-  border: 4px solid var(--white);
-}
+.fee-body { display: grid; gap: 24px; max-width: 760px; }
 
-.fee-keys li {
+.fee-list li {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
   justify-content: space-between;
-  gap: 4px 24px;
-  padding: 20px 28px;
-  background: var(--black);
-  color: var(--white);
+  gap: 16px;
+  padding: 6px 0;
 }
 
-.fee-keys li:nth-child(odd) {
-  background: var(--white);
-  color: var(--black);
-}
-
-.fee-keys span {
-  font-size: clamp(24px, 3vw, 42px);
-  font-weight: 700;
-  line-height: 1.3;
-}
-
-.fee-keys b {
-  white-space: nowrap;
-  font-size: clamp(22px, 2.6vw, 36px);
-}
-
-.fee-note {
-  max-width: 36em;
-  margin-top: 32px;
-}
+.fee-list b { white-space: nowrap; }
 
 /* ---------- 老師與教室 ---------- */
-.teacher {
+.photos {
   display: grid;
-  grid-template-columns: 7fr 5fr;
-  grid-template-rows: auto 1fr;
-  gap: 32px var(--side);
-  padding: var(--gap) var(--side);
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
 }
 
-/* 左邊文字在上、教室照片在下並填滿，兩張照片的底部就會對齊 */
-.teacher-text {
-  grid-column: 1;
-  grid-row: 1;
-}
+.photos img { aspect-ratio: 3 / 2; }
 
-.room {
-  grid-column: 1;
-  grid-row: 2;
-  height: 100%;
-  min-height: 0;
-}
-
-.portrait {
-  grid-column: 2;
-  grid-row: 1 / 3;
-  height: 100%;
-  min-height: 0;
-}
-
-.teacher-text {
-  display: grid;
-  align-content: start;
-  gap: 20px;
-  max-width: 32em;
-}
-
-.teacher-text p {
-  text-wrap: pretty;
-}
+.teacher-text { display: grid; gap: 16px; max-width: 40em; }
 
 /* ---------- 地址與聯絡 ---------- */
-.contact {
+.contact-body {
   display: grid;
-  gap: 28px;
-  justify-items: start;
-  padding: var(--gap) var(--side);
-  background: var(--red-text);
-  color: var(--white);
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 32px 80px;
 }
 
-.contact h2 {
-  max-width: 14em;
-}
+.contact-body p { max-width: 32em; }
 
-.contact p {
-  max-width: 34em;
-  font-weight: 700;
-}
+.buttons { display: flex; flex-wrap: wrap; gap: 12px; }
 
-.contact .button:hover {
-  background: var(--white);
-  color: var(--black);
-  outline-color: var(--white);
-}
+/* ---------- 手機底部的聯絡列（電腦不顯示） ---------- */
+.quick { display: none; }
 
 /* ---------- 頁尾 ---------- */
 .footer {
   padding: 32px var(--side);
   background: var(--black);
-  color: var(--white);
-  font-size: var(--title);
+  color: var(--page);
   font-weight: 700;
-  line-height: 1.2;
 }
 
 /* ---------- 平板 ---------- */
 @media (max-width: 1000px) {
-  .course-list {
-    grid-template-columns: repeat(2, 1fr);
-  }
+  .course-list { grid-template-columns: 1fr 1fr; }
 
-  /* 兩欄時黑白要重排成棋盤狀 */
-  .course-list li:nth-child(even) {
-    background: transparent;
-    color: var(--black);
-  }
-
-  .course-list li:nth-child(4n + 2),
-  .course-list li:nth-child(4n + 3) {
-    background: var(--black);
-    color: var(--white);
-  }
-
-  .course-list li:nth-child(4n + 2) .note,
-  .course-list li:nth-child(4n + 3) .note {
-    color: var(--white);
-  }
-
-  .course-list li:nth-child(even) .note {
-    color: var(--red-text);
-  }
-
-  .course-list li:nth-child(4n + 2) .note {
-    color: var(--white);
-  }
+  .contact-body { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* ---------- 手機 ---------- */
 @media (max-width: 700px) {
-  .hero {
-    min-height: 0;
-  }
+  .hero { padding: 48px 24px 40px; }
 
-  .hero-top {
-    padding-top: 24px;
-    gap: 20px;
-  }
+  /* 手機：白鍵變窄，課程名改成直排（整個區塊寫明寬度，避免 iPhone 轉向後變形） */
+  .keys { height: 300px; }
 
-  .buttons .button {
-    flex: 1 1 100%;
-    text-align: center;
-  }
-
-  /* 手機：白鍵變窄，課程名改成直排 */
-  .keys {
-    height: 360px;
-  }
-
-  .keys li::after {
-    height: 42%;
-  }
+  .keys li::after { height: 42%; }
 
   .key {
     padding: 0 0 20px;
-    font-size: 24px;
-    writing-mode: vertical-rl;
     align-items: center;
     justify-content: flex-end;
     letter-spacing: 0.1em;
+    writing-mode: vertical-rl;
   }
 
-  .course-list {
-    grid-template-columns: 1fr;
-  }
+  .course-list,
+  .photos { grid-template-columns: minmax(0, 1fr); }
 
-  .course-list li:nth-child(n) {
-    min-height: 0;
-    background: transparent;
-    color: var(--black);
-  }
+  .buttons .button { flex: 1 1 100%; }
 
-  .course-list li:nth-child(even) {
-    background: var(--black);
-    color: var(--white);
-  }
-
-  .course-list li:nth-child(n) .note {
-    color: var(--red-text);
-  }
-
-  .course-list li:nth-child(even) .note {
-    color: var(--white);
-  }
-
-  .teacher {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto;
-  }
-
-  .portrait {
-    grid-column: 1;
-    grid-row: auto;
-    aspect-ratio: 4 / 3;
-    order: 2;
-  }
-
-  .teacher-text {
-    order: 3;
-  }
-
-  .room,
-  .teacher-text {
-    grid-column: 1;
-    grid-row: auto;
-  }
-
-  .room {
-    height: auto;
-    aspect-ratio: 4 / 3;
-  }
-
-  .fee-keys li {
-    padding: 16px 16px;
-  }
-
-  /* 課程卡片內距縮小，六張不會太高 */
-  .course-list li {
-    gap: 6px;
-    padding: 18px 20px 20px;
-  }
-
-  .course-list h3 {
-    font-size: 26px;
-  }
-
-  /* 聯絡列：像兩個琴鍵，白鍵打電話，紅鍵（按下去的樣子）開 LINE */
   .quick {
     position: sticky;
     bottom: 0;
-    z-index: 2;
+    z-index: 1;
     display: grid;
     grid-template-columns: 3fr 2fr;
-    gap: 4px;
-    padding: 8px 8px 0;
-    background: var(--black);
   }
 
   .quick a {
     display: grid;
     place-items: center;
     min-height: 60px;
-    border-bottom: 8px solid var(--key-edge);
-    border-radius: 0 0 12px 12px;
-    background: var(--white);
-    color: var(--black);
+    background: var(--black);
+    color: var(--page);
     font-weight: 700;
     text-decoration: none;
     transition: background var(--move), transform var(--move);
   }
 
-  .quick a + a {
-    border-bottom-width: 2px;
-    background: var(--red-text);
-    color: var(--white);
-  }
-
-  .quick a:focus-visible {
-    outline: 3px solid var(--red);
-    outline-offset: -6px;
-  }
+  .quick a + a { background: var(--red); }
 }
 
 /* ---------- 動畫：不要的話整段刪掉 ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
-
-  .key {
-    position: relative;
-    isolation: isolate;
-  }
-
-  /* 按下去時蓋上一層紅色，在文字後面 */
-  .key::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: var(--red);
-    opacity: 0;
-  }
+  html { scroll-behavior: smooth; }
 
   /* 打開網頁時，琴鍵從左到右依序按下再彈起，像彈一個音階 */
-  .key {
-    animation: press 500ms ease-out both;
-  }
+  .key { animation: press 500ms ease-out both; }
 
-  .key::before {
-    animation: tint 500ms ease-out both;
-  }
-
-  .keys li:nth-child(2) .key, .keys li:nth-child(2) .key::before { animation-delay: 250ms; }
-  .keys li:nth-child(3) .key, .keys li:nth-child(3) .key::before { animation-delay: 450ms; }
-  .keys li:nth-child(4) .key, .keys li:nth-child(4) .key::before { animation-delay: 650ms; }
-  .keys li:nth-child(5) .key, .keys li:nth-child(5) .key::before { animation-delay: 850ms; }
-  .keys li:nth-child(6) .key, .keys li:nth-child(6) .key::before { animation-delay: 1050ms; }
-  .keys li:nth-child(n+7) .key, .keys li:nth-child(n+7) .key::before { animation-delay: 1250ms; }
-
-  .key:hover::before,
-  .key:focus-visible::before {
-    opacity: 0;
-  }
+  .keys li:nth-child(2) .key { animation-delay: 250ms; }
+  .keys li:nth-child(3) .key { animation-delay: 450ms; }
+  .keys li:nth-child(4) .key { animation-delay: 650ms; }
+  .keys li:nth-child(5) .key { animation-delay: 850ms; }
+  .keys li:nth-child(6) .key { animation-delay: 1050ms; }
+  .keys li:nth-child(n+7) .key { animation-delay: 1250ms; }
 
   @keyframes press {
     0%   { transform: translateY(0); }
     30%  { transform: translateY(8px); }
     100% { transform: translateY(0); }
-  }
-
-  @keyframes tint {
-    0%   { opacity: 0; }
-    30%  { opacity: 1; }
-    100% { opacity: 0; }
   }
 }

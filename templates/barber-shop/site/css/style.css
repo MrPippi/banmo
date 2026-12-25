@@ -1,17 +1,16 @@
 @charset "utf-8";
 
 /* ==================================================
-   【修改】顏色與燈柱寬度
+   【修改】顏色
    改冒號後面的值就好，整個網頁會一起變。
    ================================================== */
 :root {
-  --pole-width: 72px;   /* 左邊燈柱的寬度（手機版會自動變窄） */
-
-  --page: #f4f4f1;      /* 網頁底色、燈柱的白色 */
-  --ink: #14213d;       /* 文字、深色區塊 */
-  --red: #c1272d;       /* 燈柱的紅色、強調色 */
-  --blue: #1f4fa3;      /* 燈柱的藍色、地址區塊 */
-  --on-color: #ffffff;  /* 紅色、藍色、深色區塊上的字 */
+  --page: #f6f6f3;      /* 網頁底色、燈柱的白色 */
+  --paper: #ebece8;     /* 師傅輪值、地址的淡底色 */
+  --ink: #14213d;       /* 主色：文字、按鈕、頁尾 */
+  --red: #c1272d;       /* 強調色：燈柱的紅色 */
+  --blue: #1f4fa3;      /* 燈柱的藍色 */
+  --on-color: #ffffff;  /* 深色按鈕、頁尾上的字 */
 }
 
 /* ==================================================
@@ -20,11 +19,16 @@
 
 /* ---------- 共用 ---------- */
 :root {
-  --side: clamp(20px, 4vw, 72px);       /* 內容左右留白 */
-  --gap: clamp(72px, 9vw, 140px);       /* 區塊間距 */
-  --title: clamp(36px, 5.4vw, 84px);
-  --huge: clamp(52px, 10vw, 170px);
-  --move: 180ms ease-out;               /* 滑過、按下的變化速度 */
+  /* 整頁只有五種字級：店名、段落標題、小標、內文、註記 */
+  --name: clamp(48px, 6.4vw, 92px);
+  --title: clamp(30px, 3vw, 42px);
+  --large: 24px;
+  --body: 18px;
+  --small: 16px;
+
+  --side: max(24px, 5vw, (100vw - 1200px) / 2);  /* 左右留白，內容最寬 1200px */
+  --gap: clamp(72px, 9vw, 136px);                /* 區塊間距 */
+  --move: 180ms ease-out;                        /* 滑過、按下的變化速度 */
 }
 
 * { box-sizing: border-box; }
@@ -32,84 +36,86 @@
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
 body {
-  position: relative;
   margin: 0;
   background: var(--page);
   color: var(--ink);
   font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC",
     "Noto Sans CJK TC", system-ui, sans-serif;
-  font-size: 18px;
-  line-height: 1.7;
+  font-size: var(--body);
+  line-height: 1.8;
 }
 
 h1, h2, h3, p, ul { margin: 0; padding: 0; }
 
+/* 最後一行不要只剩一個字 */
+p { text-wrap: pretty; }
+
+h1, h2, h3, .lead { text-wrap: balance; }
+
 ul { list-style: none; }
 
-h1, h2, h3 { word-break: keep-all; overflow-wrap: anywhere; }
+h1 { font-size: var(--name); line-height: 1.1; word-break: keep-all; overflow-wrap: anywhere; }
 
-h2 { font-size: var(--title); line-height: 1.15; text-wrap: balance; }
+h2 { font-size: var(--title); line-height: 1.3; }
+
+h3 { font-size: var(--large); line-height: 1.4; }
 
 img { display: block; width: 100%; height: auto; object-fit: cover; }
 
 a { color: inherit; }
 
-a:focus-visible { outline: 4px solid var(--red); outline-offset: 3px; }
+a:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
 
-.button {
-  display: inline-grid;
-  place-items: center;
-  min-height: 56px;
-  padding: 10px 32px;
-  border: 4px solid var(--ink);
-  background: var(--ink);
-  color: var(--on-color);
-  font-size: 20px;
-  font-weight: 700;
-  text-align: center;
-  text-decoration: none;
-  transition: background var(--move), border-color var(--move), color var(--move), transform var(--move);
+/* 首屏以下每一段：左邊標題，右邊內容 */
+section {
+  display: grid;
+  grid-template-columns: 4fr 8fr;
+  align-items: start;
+  gap: 32px 64px;
+  padding: var(--gap) var(--side);
 }
 
-.button:active { transform: translateY(2px); }
+.tinted { background: var(--paper); }
 
-.button.alt { background: transparent; color: var(--ink); }
+.button {
+  display: inline-block;
+  padding: 12px 28px;
+  background: var(--ink);
+  color: var(--on-color);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background var(--move), transform var(--move);
+}
 
-.button:hover { background: var(--red); border-color: var(--red); color: var(--on-color); }
+.button:hover { background: var(--blue); }
 
-/* ---------- 旋轉燈柱 ---------- */
-/* 紅白藍硬邊斜紋，貼著頁面左側、和整個網頁一樣高 */
+.button:active,
+.quick a:active { transform: translateY(2px); }
+
+/* ---------- 店名與服務 ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: 56px 1fr 1fr;
+  min-height: max(600px, 100vh);
+}
+
+/* 紅白藍斜紋燈柱，只放在第一個畫面的左邊 */
 .pole {
-  position: absolute;
-  inset: 0 auto 0 0;
-  z-index: 2;
-  width: var(--pole-width);
-  border-right: 6px solid var(--ink);
+  position: relative;
+  overflow: hidden;
   background-image: repeating-linear-gradient(-45deg,
     var(--red) 0 20px, var(--page) 20px 40px,
     var(--blue) 40px 60px, var(--page) 60px 80px);
   background-size: 100% 113.14px;
 }
 
-.page { margin-left: calc(var(--pole-width) + 6px); }
-
-/* ---------- 店名與服務 ---------- */
-.hero {
-  display: grid;
-  align-content: center;
-  justify-items: start;
-  gap: 28px;
-  padding: 0 var(--side) clamp(40px, 5vw, 72px);
-}
-
-.nav {
+.intro {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0 28px;
-  padding: 16px 0;
-  font-size: 20px;
-  font-weight: 700;
+  flex-direction: column;
+  padding: 24px 48px 48px;
 }
+
+.nav { display: flex; flex-wrap: wrap; gap: 0 28px; }
 
 .nav a {
   display: inline-flex;
@@ -117,293 +123,144 @@ a:focus-visible { outline: 4px solid var(--red); outline-offset: 3px; }
   min-width: 44px;
   min-height: 44px;
   text-decoration: none;
-  text-underline-offset: 6px;
   transition: text-decoration-thickness var(--move), transform var(--move);
+}
+
+.nav a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
 }
 
 .nav a:active { transform: translateY(2px); }
 
-.nav a:hover {
-  text-decoration: underline;
-  text-decoration-thickness: 4px;
-  text-underline-offset: 6px;
+.headline {
+  display: grid;
+  justify-items: start;
+  gap: 20px;
+  margin-block: auto;
 }
 
-.hero h1 { font-size: var(--huge); line-height: 1.05; letter-spacing: 0.02em; }
+.lead { max-width: 18em; font-size: var(--large); font-weight: 700; line-height: 1.5; }
 
-.lead span { display: inline-block; }
-.lead {
-  max-width: 20em;
-  font-size: clamp(24px, 2.8vw, 40px);
-  font-weight: 700;
-  line-height: 1.4;
-}
+.headline .button { margin-top: 12px; }
 
-.actions { display: flex; flex-wrap: wrap; gap: 16px; }
-
-/* ---------- 店內照片 ---------- */
-.shop { position: relative; background: var(--ink); }
-
-.shop img { aspect-ratio: 16 / 7; }
-
-.hours-tag {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  padding: 20px var(--side) 20px 28px;
-  background: var(--red);
-  color: var(--on-color);
-  font-size: clamp(22px, 2.4vw, 34px);
-  font-weight: 700;
-  line-height: 1.4;
-}
+.hero-photo { height: 100%; min-height: 0; padding: 48px var(--side) 48px 0; }
 
 /* ---------- 服務與價格 ---------- */
-.price { padding: var(--gap) var(--side) 0; }
-
-.service { margin-top: 40px; border-top: 8px solid var(--ink); }
-
 .service li {
   display: grid;
-  grid-template-columns: 1fr 2fr auto;
-  align-items: center;
-  gap: 8px 32px;
-  padding: 28px 0;
-  border-bottom: 8px solid var(--ink);
+  grid-template-columns: 5em 1fr auto;
+  align-items: baseline;
+  gap: 4px 24px;
+  padding: 14px 0;
 }
 
-.service h3 { font-size: var(--title); line-height: 1.1; }
+.service b { white-space: nowrap; }
 
-.service b {
-  font-size: var(--title);
-  line-height: 1.1;
-  color: var(--red);
-  white-space: nowrap;
-}
-
-.service p { font-size: 20px; }
-
-.note { max-width: 36em; margin-top: 28px; }
+.note { max-width: 32em; margin-top: 24px; font-size: var(--small); }
 
 /* ---------- 師傅輪值 ---------- */
-.masters { padding: var(--gap) var(--side) 0; }
-
-.week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; margin-top: 40px; }
-
 .week li {
-  display: grid;
-  align-content: start;
-  gap: 4px;
-  background: var(--ink);
-  color: var(--on-color);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  padding: 6px 0;
 }
 
-.week b {
-  display: block;
-  margin-bottom: 8px;
-  padding: 10px 14px;
-  background: var(--blue);
-  font-size: 28px;
-  line-height: 1.3;
-}
-
-.week span { padding: 0 14px; font-size: 20px; font-weight: 700; white-space: nowrap; }
-
-.week li:not(.closed) { padding-bottom: 16px; }
-
-.week .closed { background: var(--red); }
-
-.week .closed span { padding-bottom: 16px; }
+.week b { width: 3em; }
 
 /* ---------- 排隊規則 ---------- */
-.queue {
+.queue-body { display: grid; gap: 40px; }
+
+.rules { display: grid; gap: 12px; max-width: 32em; }
+
+.queue-body img { aspect-ratio: 2 / 1; }
+
+/* ---------- 地址、時間與電話 ---------- */
+.visit-body {
   display: grid;
-  grid-template-columns: 7fr 4fr;
-  gap: var(--side);
-  align-items: end;
-  margin-top: var(--gap);
-  padding: var(--gap) var(--side);
-  background: var(--red);
-  color: var(--on-color);
+  grid-template-columns: 1fr 1fr;
+  gap: 32px 48px;
 }
 
-.queue h2 { max-width: 10em; }
+.way { grid-column: 1 / -1; max-width: 32em; }
 
-.rules { display: grid; gap: 16px; margin-top: 40px; max-width: 30em; }
-
-.rules li {
-  padding-left: 20px;
-  border-left: 10px solid var(--on-color);
-  font-size: clamp(20px, 1.8vw, 26px);
-  font-weight: 700;
-  line-height: 1.5;
-}
-
-.queue img { aspect-ratio: 4 / 3; border: 8px solid var(--page); }
-
-/* ---------- 地址與電話 ---------- */
-.address {
-  display: grid;
-  grid-template-columns: 7fr 5fr;
-  background: var(--blue);
-  color: var(--on-color);
-}
-
-.address h2 { padding: 56px var(--side); align-self: center; }
-
-.address h2 span,
-.address h2 b { display: block; }
-
-.address h2 b { font-size: var(--huge); line-height: 1.1; }
-
-/* 右邊是一塊白色的店面招牌：電話放大，交通說明跟著放大 */
-.contact {
-  display: grid;
-  align-content: center;
-  gap: 20px;
-  padding: 56px var(--side);
-  background: var(--page);
-  color: var(--ink);
-  border-left: 8px solid var(--ink);
-}
-
-.contact p { font-size: clamp(20px, 1.7vw, 26px); line-height: 1.6; }
+.visit-body .button { justify-self: start; grid-column: 1 / -1; }
 
 .phone {
-  display: inline-grid;
-  align-items: center;
-  min-height: 44px;
-  color: var(--blue);
-  font-size: clamp(34px, 4.6vw, 72px);
-  white-space: nowrap;
+  display: inline-block;
+  padding: 6px 0;
+  font-size: var(--large);
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.4;
   text-decoration: none;
-  text-underline-offset: 8px;
-  transition: color var(--move), transform var(--move);
+  transition: color var(--move);
 }
 
-.phone:hover { color: var(--red); text-decoration: underline; text-decoration-thickness: 4px; }
-
-.phone:active { transform: translateY(2px); }
+.phone:hover { color: var(--blue); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 
 /* ---------- 手機底部的聯絡列（電腦不顯示） ---------- */
 .quick { display: none; }
-
-
 
 /* ---------- 頁尾 ---------- */
 .footer {
   padding: 32px var(--side);
   background: var(--ink);
   color: var(--on-color);
-  font-size: var(--title);
   font-weight: 700;
-  line-height: 1.2;
 }
 
 /* ---------- 平板 ---------- */
 @media (max-width: 1000px) {
-  .service li { grid-template-columns: 1fr auto; }
-
-  .service p { grid-column: 1 / -1; grid-row: 2; }
-
-  .week { grid-template-columns: 1fr 1fr; }
-
-  .queue,
-  .address { grid-template-columns: 1fr; }
-
-  .address h2 { padding-bottom: 0; }
-
-  .contact { padding-top: 32px; border-left: 0; border-top: 8px solid var(--ink); }
-
-  .address h2 { padding-bottom: 40px; }
+  section { grid-template-columns: 1fr; }
 }
 
 /* ---------- 手機 ---------- */
 @media (max-width: 700px) {
-  :root { --pole-width: 28px; }
+  .hero { grid-template-columns: 24px 1fr; grid-template-rows: auto auto; }
 
-  .pole { border-right-width: 4px; background-size: 100% 113.14px; }
+  .pole { grid-row: 1 / 3; }
 
-  .page { margin-left: calc(var(--pole-width) + 4px); }
+  .intro { padding: 16px 20px 40px; }
 
-  .hero { min-height: 0; gap: 22px; padding-bottom: 48px; }
+  .headline { margin-block: 56px 0; }
 
-  .nav { gap: 4px 20px; padding: 16px 0 24px; font-size: 18px; }
+  .hero-photo { padding: 0 20px 40px; aspect-ratio: 4 / 3; height: auto; }
 
-  .actions { display: grid; width: 100%; }
+  .service li { grid-template-columns: 1fr auto; }
 
-  .shop img { aspect-ratio: 4 / 3; }
+  .service li p { grid-column: 1 / -1; grid-row: 2; }
 
-  .hours-tag { position: static; padding: 16px var(--side); }
+  .visit-body { grid-template-columns: 1fr; }
 
-  .service li { padding: 20px 0; }
-
-  .week { grid-template-columns: 1fr; gap: 8px; }
-
-  .week li {
-    display: grid;
-    grid-template-columns: 96px repeat(3, max-content);
-    align-items: stretch;
-    gap: 0;
-    padding-bottom: 0 !important;
-  }
-
-  .week b { margin: 0 8px 0 0; }
-
-  .week span { align-self: center; padding: 0 10px 0 0; font-size: 18px; }
-
-  /* 聯絡列：深藍底、紅白藍三色的上緣，像燈柱的斜紋 */
   .quick {
     position: sticky;
     bottom: 0;
-    z-index: 3;
+    z-index: 1;
     display: grid;
     grid-template-columns: 3fr 2fr;
-    border-top: 8px solid var(--red);
-    background: var(--ink);
   }
 
   .quick a {
     display: grid;
     place-items: center;
-    min-height: 56px;
+    min-height: 60px;
     background: var(--ink);
     color: var(--on-color);
     font-weight: 700;
     text-decoration: none;
-    transition: background var(--move), transform var(--move);
   }
 
-  .quick a + a {
-    background: var(--page);
-    color: var(--ink);
-    border-top: 0;
-  }
-
-  .quick a:hover { background: var(--red); color: var(--on-color); }
-  .quick a:active { transform: translateY(2px); }
-}
-
-/* ---------- 窄手機 ---------- */
-@media (max-width: 420px) {
-  .week li { display: flex; flex-wrap: wrap; gap: 0 12px; padding-bottom: 12px !important; }
-
-  .week b { width: 100%; margin: 0 0 8px; }
-
-  .week span { padding: 0 0 0 14px; }
+  .quick a + a { background: var(--blue); }
 }
 
 /* ---------- 動畫：不要的話整段刪掉 ---------- */
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 
-  /* 燈柱：載入後轉 4 秒就停下；滑鼠移到燈柱上再轉兩圈 */
-  .pole { overflow: hidden; }
-
-  .pole::before,
-  .pole::after {
+  /* 燈柱：打開網頁後轉 4 秒就停下 */
+  .pole::before {
     content: "";
     position: absolute;
     inset: -113.14px 0 0 0;
@@ -412,16 +269,6 @@ a:focus-visible { outline: 4px solid var(--red); outline-offset: 3px; }
       var(--blue) 40px 60px, var(--page) 60px 80px);
     background-size: 100% 113.14px;
     animation: pole-spin 1s linear 4;
-  }
-
-  .pole::after {
-    opacity: 0;
-    animation: none;
-  }
-
-  .pole:hover::after {
-    opacity: 1;
-    animation: pole-spin 800ms linear 2;
   }
 
   @keyframes pole-spin {

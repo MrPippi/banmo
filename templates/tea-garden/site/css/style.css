@@ -3,13 +3,13 @@
 /* ==================================================
    【修改】顏色
    改冒號後面的值就好，整個網頁會一起變。
-   茶園越高越淺、越低越深，所以一共四個底色。
    ================================================== */
 :root {
-  --mist: #e8ece6;      /* 1,500 公尺以上的底色；深色區塊上的字 */
-  --fog: #a7bfa9;       /* 1,000–1,499 公尺的底色 */
-  --leaf: #2f5d46;      /* 500–999 公尺的底色；按鈕 */
-  --ink: #1b2a22;       /* 500 公尺以下的底色；淺色區塊上的字 */
+  --page: #f8faf6;      /* 網頁底色、深色上的字 */
+  --ink: #1b2a22;       /* 文字 */
+  --leaf: #2f5d46;      /* 主色：按鈕、海拔刻度、頁尾 */
+  --fog: #a7bfa9;       /* 強調色：手機聯絡列 */
+  --mist: #e8ece6;      /* 淡底色：各產區的茶 */
 }
 
 /* ==================================================
@@ -18,12 +18,16 @@
 
 /* ---------- 共用 ---------- */
 :root {
-  --side: clamp(20px, 3vw, 48px);       /* 右邊留白 */
-  --rail: clamp(88px, 10vw, 152px);     /* 左邊刻度欄的寬度 */
-  --gap: clamp(72px, 9vw, 136px);       /* 區塊間距 */
-  --title: clamp(34px, 4.4vw, 64px);
-  --large: clamp(22px, 2vw, 30px);
-  --move: 180ms ease-out;               /* 滑過、按下的變化速度 */
+  /* 整頁只有五種字級：店名、段落標題、小標、內文、註記 */
+  --name: clamp(56px, 7.6vw, 120px);
+  --title: clamp(30px, 3vw, 42px);
+  --large: 24px;
+  --body: 18px;
+  --small: 16px;
+
+  --side: max(24px, 5vw, (100vw - 1200px) / 2);  /* 左右留白，內容最寬 1200px */
+  --gap: clamp(72px, 9vw, 136px);                /* 區塊間距 */
+  --move: 180ms ease-out;                        /* 滑過、按下的變化速度 */
   --serif: "Songti TC", "Noto Serif TC", "Noto Serif CJK TC", "PMingLiU", serif;
 }
 
@@ -33,29 +37,28 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
 body {
   margin: 0;
-  background: var(--ink);
+  background: var(--page);
   color: var(--ink);
   font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC",
     "Noto Sans CJK TC", system-ui, sans-serif;
-  font-size: 18px;
-  line-height: 1.7;
+  font-size: var(--body);
+  line-height: 1.8;
 }
 
 h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
 
+/* 最後一行不要只剩一個字 */
+h1, h2, h3, .lead { text-wrap: balance; }
+
 ul { list-style: none; }
 
-h1, h2 {
-  font-family: var(--serif);
-  line-height: 1.15;
-  text-wrap: balance;
-  word-break: keep-all;
-  overflow-wrap: anywhere;
-}
+h1, h2 { font-family: var(--serif); text-wrap: balance; }
 
-h2 { font-size: var(--title); }
+h1 { font-size: var(--name); line-height: 1.15; letter-spacing: 0.04em; }
 
-h3 { font-size: var(--large); line-height: 1.3; text-wrap: balance; }
+h2 { font-size: var(--title); line-height: 1.3; }
+
+h3 { font-size: var(--large); line-height: 1.4; }
 
 p { text-wrap: pretty; }
 
@@ -68,419 +71,244 @@ img {
 
 a { color: inherit; }
 
-a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+a:focus-visible { outline: 3px solid var(--leaf); outline-offset: 3px; }
 
-a:active { transform: translateY(2px); }
-
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
+/* 首屏以下每一段：左邊標題，右邊內容 */
+section {
+  display: grid;
+  grid-template-columns: 4fr 8fr;
+  align-items: start;
+  gap: 32px 64px;
+  padding: var(--gap) var(--side);
 }
 
-/* ---------- 四段海拔的底色 ---------- */
-.band-a { background: var(--mist); color: var(--ink); }
-.band-b { background: var(--fog);  color: var(--ink); }
-.band-c { background: var(--leaf); color: var(--mist); }
-.band-d { background: var(--ink);  color: var(--mist); }
-
-/* ---------- 按鈕 ---------- */
 .links { display: flex; flex-wrap: wrap; gap: 16px; }
 
 .button {
-  display: inline-grid;
-  place-items: center;
-  min-height: 48px;
-  padding: 10px 28px;
-  border: 3px solid var(--leaf);
+  display: inline-block;
+  padding: 12px 28px;
   background: var(--leaf);
-  color: var(--mist);
+  color: var(--page);
   font-weight: 700;
+  text-align: center;
   text-decoration: none;
   white-space: nowrap;
-  transition: background var(--move), border-color var(--move), color var(--move), transform var(--move);
+  transition: background var(--move), transform var(--move);
 }
 
-.button.ghost { background: transparent; color: inherit; border-color: currentColor; }
-.button:hover { background: var(--ink); border-color: var(--ink); color: var(--mist); }
-.band-d .button { border-color: var(--fog); background: var(--fog); color: var(--ink); }
-.band-d .button.ghost { background: transparent; color: var(--mist); }
-.band-d .button:hover { background: var(--mist); border-color: var(--mist); color: var(--ink); }
+.button:hover { background: var(--ink); }
 
-/* ---------- 左邊的海拔刻度 ---------- */
-.alt {
-  position: relative;
-  grid-row: 1 / -1;
-  padding: 24px 40px 24px 12px;
-  /* 小刻度每 20px 一格，長刻度每 100px 一格 */
-  background:
-    repeating-linear-gradient(to bottom, currentColor 0 3px, transparent 3px 100px) right / 30px 100% no-repeat,
-    repeating-linear-gradient(to bottom, currentColor 0 2px, transparent 2px 20px) right / 16px 100% no-repeat;
-}
-
-.alt b {
-  position: sticky;
-  top: 20px;
-  display: block;
-  font-family: var(--serif);
-  font-size: clamp(22px, 2.8vw, 40px);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-}
-
-.alt small {
-  display: block;
-  font-family: inherit;
-  font-size: 16px;
-  font-weight: 400;
-  letter-spacing: 0;
-}
-
-.alt .here { margin-top: 8px; font-weight: 700; }
+.button:active,
+.quick a:active { transform: translateY(2px); }
 
 /* ---------- 店名與主圖 ---------- */
 .hero {
   display: grid;
-  grid-template-columns: var(--rail) 1fr 1.15fr;
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.15fr);
   min-height: max(640px, 100vh);
 }
 
-.hero .alt.top {
-  padding: 24px 40px 24px 12px;
-  font-family: var(--serif);
-  font-size: 20px;
-  font-weight: 700;
-  writing-mode: vertical-rl;
-  letter-spacing: 0.15em;
-  white-space: nowrap;
+/* 左緣的海拔刻度：九條橫線，長短交替 */
+.ruler {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 32px 0 32px var(--side);
 }
+
+.ruler i {
+  display: block;
+  width: 28px;
+  height: 3px;
+  background: var(--leaf);
+}
+
+.ruler i:nth-child(even) { width: 14px; }
 
 .hero-text {
   display: grid;
   align-content: center;
   justify-items: start;
   gap: 24px;
-  padding: 48px var(--side);
+  padding: 32px clamp(24px, 4vw, 64px);
 }
 
-.hero h1 { font-size: clamp(60px, 8.4vw, 132px); letter-spacing: 0.04em; }
+.nav { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-bottom: 32px; }
+
+.nav a {
+  padding: 4px 0;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nav a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
 
 .lead {
+  max-width: 16em;
   font-family: var(--serif);
   font-size: var(--large);
   font-weight: 700;
-  line-height: 1.4;
+  line-height: 1.5;
 }
 
-.hero-photo { grid-column: 3; grid-row: 1 / -1; height: 100%; min-height: 0; }
+.hero-photo { grid-column: 3; height: 100%; min-height: 0; }
 
 /* ---------- 各產區的茶 ---------- */
-.tea-list { display: block; }
+.teas { background: var(--mist); }
 
-.tea {
+.head { display: grid; gap: 16px; }
+
+.tea-list { display: grid; gap: 40px; }
+
+.tea-list li {
   display: grid;
-  grid-template-columns: var(--rail) auto 1fr;
-  gap: 0 clamp(20px, 4vw, 72px);
-  min-height: 420px;
-  padding-right: var(--side);
-  border-top: 6px solid currentColor;
+  grid-template-columns: 1fr auto;
+  gap: 4px 24px;
 }
 
-.tea h3 {
-  padding: 28px 0;
-  font-family: var(--serif);
-  font-size: clamp(40px, 5.4vw, 80px);
-  line-height: 1.1;
-  letter-spacing: 0.1em;
-  writing-mode: vertical-rl;
-}
+.altitude { font-size: var(--small); text-align: right; align-self: center; }
 
-.tea dl {
+.tea-list dl {
+  grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: auto 1fr;
-  align-content: center;
-  gap: 18px 24px;
-  padding: 28px 0;
-  font-size: clamp(18px, 1.7vw, 26px);
-}
-
-/* 寬螢幕：四兩的價格放大，獨立放在右邊 */
-@media (min-width: 1001px) {
-  .tea dl {
-    grid-template-columns: auto auto auto;
-    justify-content: start;
-    column-gap: clamp(24px, 3vw, 48px);
-  }
-  .tea dt { grid-column: 1; }
-  .tea dd { grid-column: 2; }
-  /* 價格緊貼在資訊右邊，用一條粗線把兩邊連起來 */
-  .tea dt:nth-of-type(4) { grid-area: 1 / 3; justify-self: start; padding-left: clamp(24px, 3vw, 48px); border-left: 6px solid currentColor; }
-  .tea dl .price {
-    grid-area: 2 / 3 / span 3;
-    justify-self: start;
-    align-self: start;
-    padding-left: clamp(24px, 3vw, 48px);
-    border-left: 6px solid currentColor;
-    font-size: clamp(56px, 6.4vw, 104px);
-    line-height: 1;
-  }
+  grid-template-columns: 3em 1fr 3em 1fr;
+  gap: 4px 16px;
+  margin-top: 8px;
 }
 
 dt { font-weight: 700; }
 
-.tea .price {
-  font-family: var(--serif);
-  font-size: clamp(26px, 2.6vw, 38px);
-  font-weight: 700;
-  line-height: 1.2;
-  white-space: nowrap;
-}
+.price { font-weight: 700; }
 
-/* 焙火程度：五格，填滿幾格就是第幾級 */
-.roast { display: inline-block; margin-right: 12px; white-space: nowrap; }
+/* ---------- 沖泡方法 ---------- */
+.brew-body { display: grid; gap: 32px; }
 
-.roast i {
-  display: inline-block;
-  width: 20px;
-  height: 20px;
-  margin-right: 4px;
-  border: 2px solid currentColor;
-  vertical-align: -3px;
-}
+.brew-body img { aspect-ratio: 16 / 9; }
 
-.roast-1 i:nth-child(-n + 1),
-.roast-2 i:nth-child(-n + 2),
-.roast-3 i:nth-child(-n + 3),
-.roast-4 i:nth-child(-n + 4),
-.roast-5 i:nth-child(-n + 5) { background: currentColor; }
+.steps { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 40px; }
 
-/* ---------- 山下的三個區塊（沖泡、包裝、店面） ---------- */
-.brew,
-.pack,
-.visit {
-  display: grid;
-  grid-template-columns: var(--rail) minmax(0, 1fr);
-  gap: 40px 0;
-  padding-right: var(--side);
-  padding-bottom: var(--gap);
-  border-top: 6px solid var(--mist);
-}
+.steps p { margin-top: 4px; }
 
-.brew h2,
-.pack h2,
-.visit h2 { grid-column: 2; padding: var(--gap) 0 0 clamp(20px, 4vw, 72px); }
+/* ---------- 包裝與價格 ---------- */
+.pack-body { display: grid; gap: 32px; }
 
-.brew > :not(.alt, h2),
-.pack > :not(.alt, h2),
-.visit-info { min-width: 0; grid-column: 2; margin-left: clamp(20px, 4vw, 72px); }
+table { width: 100%; border-collapse: collapse; text-align: left; }
 
-.brew {
-  grid-template-columns: var(--rail) 5fr 7fr;
-  gap: 40px clamp(20px, 4vw, 72px);
-}
+th, td { padding: 9px 16px 9px 0; vertical-align: top; }
 
-.brew h2 { grid-column: 2 / -1; }
+td:not(:last-child) { white-space: nowrap; }
 
-.brew > img {
-  grid-column: 2;
-  grid-row: 2;
-  aspect-ratio: 1;
-  width: calc(100% - clamp(20px, 4vw, 72px));   /* 扣掉左邊縮排，才不會碰到右邊的步驟 */
-}
+thead th { padding-bottom: 12px; font-size: var(--small); line-height: 1.5; }
 
-.brew > .steps { grid-column: 3; grid-row: 2; margin: 0; }
-.steps { display: grid; align-content: start; gap: 28px; }
-.steps li { padding-left: 24px; border-left: 6px solid var(--fog); }
-.steps h3 { margin-bottom: 4px; }
+/* ---------- 店面與電話 ---------- */
+.visit-info { display: grid; justify-items: start; gap: 16px; }
 
-/* 包裝規格：長條的長度就是重量 */
-.ladder { display: grid; gap: 20px; }
-
-.ladder li {
-  display: grid;
-  grid-template-columns: 5em 6em 1fr auto;
-  align-items: center;
-  gap: 0 20px;
-}
-
-.ladder b { font-family: var(--serif); font-size: var(--large); }
-.ladder i { display: block; height: 28px; background: var(--fog); }
-.size-1 i { width: 4%; }
-.size-2 i { width: 25%; }
-.size-3 i { width: 50%; }
-.size-4 i { width: 100%; }
-.ladder em { font-style: normal; font-weight: 700; }
-.note { max-width: 36em; }
-
-.visit-info {
-  min-width: 0;
-  display: grid;
-  justify-items: start;
-  gap: 24px;
-  max-width: 40em;
-}
+.visit-info p { max-width: 32em; }
 
 .phone {
-  display: inline-grid;
-  align-items: center;
-  min-height: 44px;
-  transition: color var(--move), transform var(--move);
-  font-family: var(--serif);
-  font-size: clamp(26px, 6vw, 92px);
+  padding: 6px 0;
+  font-size: var(--large);
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1.4;
   text-decoration: none;
-  white-space: nowrap;
+  transition: color var(--move);
 }
 
-.phone:hover { color: var(--fog); }
+.phone:hover { color: var(--leaf); }
 
 /* ---------- 手機底部的聯絡列（電腦不顯示） ---------- */
 .quick { display: none; }
 
 /* ---------- 頁尾 ---------- */
 .footer {
-  padding: 32px var(--side) 32px calc(var(--rail) + clamp(20px, 4vw, 72px));
-  border-top: 6px solid var(--mist);
-  font-family: var(--serif);
-  font-size: var(--title);
+  padding: 32px var(--side);
+  background: var(--leaf);
+  color: var(--page);
   font-weight: 700;
-  line-height: 1.2;
 }
 
 /* ---------- 平板 ---------- */
 @media (max-width: 1000px) {
-  .hero { grid-template-columns: var(--rail) 1fr; min-height: 0; }
-  .hero .alt.top { grid-row: 1 / 3; }
-  .hero-text { padding-top: 40px; }
+  section { grid-template-columns: 1fr; }
+
+  .hero { grid-template-columns: auto minmax(0, 1fr); min-height: 0; }
+
+  .ruler { grid-row: 1 / 3; }
 
   .hero-photo {
     grid-column: 2;
     grid-row: 2;
     aspect-ratio: 16 / 9;
-    margin: 0 var(--side) var(--side) 0;
+    height: auto;
     width: calc(100% - var(--side));
+    margin-bottom: 32px;
   }
-
-  .brew { grid-template-columns: var(--rail) 1fr; }
-  .brew > img { grid-row: 2; max-width: 480px; }
-  .brew > .steps { grid-column: 2; grid-row: 3; margin-left: clamp(20px, 4vw, 72px); }
-  .ladder li { grid-template-columns: 4.5em 6em 1fr; }
-  .ladder em { grid-column: 3; }
 }
 
 /* ---------- 手機 ---------- */
 @media (max-width: 700px) {
-  :root { --rail: 84px; }
+  /* 首屏撐滿一個畫面，聯絡列才不會一開始就出現 */
+  .hero { min-height: 100svh; grid-template-rows: auto 1fr; align-content: start; }
 
-  .alt { padding: 16px 22px 16px 8px; background-size: 22px 100%, 12px 100%; }
-  .alt b { font-size: 20px; }
+  .hero-photo { aspect-ratio: auto; min-height: 220px; align-self: stretch; }
 
-  .tea {
-    grid-template-columns: var(--rail) auto 1fr;
-    gap: 0 16px;
-    min-height: 0;
+  .hero-text { padding: 20px 24px 24px 20px; align-content: start; }
+
+  .nav { gap: 0 20px; margin-bottom: 16px; }
+
+  .nav a,
+  .phone {
+    display: inline-flex;
+    align-items: center;
+    min-width: 44px;
+    min-height: 44px;
   }
 
-  .tea h3 { padding: 20px 0; font-size: 32px; }
+  .hero-text .button,
+  .links .button { justify-self: stretch; flex: 1 1 100%; }
 
-  /* 每款茶壓縮：名稱和內容併成同一列 */
-  .tea dl {
-    grid-template-columns: auto 1fr;
-    align-content: center;
-    gap: 6px 12px;
-    padding: 20px 0;
-    font-size: 16px;
-  }
+  .tea-list dl { grid-template-columns: 3em 1fr; }
 
-  .tea .price { font-size: 26px; }
-  .roast i { width: 10px; height: 10px; margin-right: 2px; vertical-align: 0; }
-  .roast { margin-right: 8px; }
-  .brew > img { max-width: none; }
-  .steps li { padding-left: 16px; }
-  .ladder li { grid-template-columns: 1fr auto; gap: 4px 12px; }
-  .ladder i { grid-column: 1 / -1; grid-row: 2; }
-  .ladder em { grid-column: 1 / -1; }
-  .links .button { flex: 1 1 100%; white-space: normal; text-align: center; }
-  .footer { padding-left: calc(var(--rail) + 20px); }
+  .steps { grid-template-columns: 1fr; }
 
-  /* 聯絡列：方正、深色，頂端一條粗線，跟海拔刻度同一個味道 */
   .quick {
     position: sticky;
     bottom: 0;
     z-index: 2;
     display: grid;
     grid-template-columns: 3fr 2fr;
-    border-top: 6px solid var(--fog);
-    background: var(--ink);
+    gap: 8px;
+    padding: 8px 12px;
+    background: var(--fog);
   }
 
   .quick a {
     display: grid;
     place-items: center;
     min-height: 56px;
-    background: var(--fog);
-    color: var(--ink);
+    background: var(--leaf);
+    color: var(--page);
     font-weight: 700;
     text-decoration: none;
-    transition: background var(--move), transform var(--move);
+    transition: transform var(--move);
   }
 
-  .quick a + a {
-    background: var(--ink);
-    color: var(--mist);
-    border-left: 3px solid var(--fog);
-  }
-
-  .quick a:hover { background: var(--mist); }
-  .quick a + a:hover { background: var(--leaf); }
+  .quick a + a { background: var(--ink); }
 }
 
 /* ---------- 動畫：不要的話整段刪掉 ---------- */
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 
-  .hero { position: relative; overflow: clip; }
+  /* 打開網頁時，茶園像山霧慢慢散開，從模糊變清楚 */
+  .hero-photo { animation: mist-clear 2400ms ease-out both; }
 
-  /* 打開網頁時，兩道山霧橫在茶園照片上，慢慢往右飄出去 */
-  .hero::before,
-  .hero::after {
-    content: "";
-    position: relative;
-    z-index: 1;
-    grid-column: 3;
-    grid-row: 1 / -1;
-    background: var(--mist);
-    pointer-events: none;
-    animation: mist-drift 2600ms ease-in both;
-  }
-
-  .hero::before {
-    clip-path: inset(26% 34% 60% 6% round 999px);
-  }
-
-  .hero::after {
-    clip-path: inset(37% 4% 47% 22% round 999px);
-    animation-duration: 3200ms;
-  }
-
-  @keyframes mist-drift {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(100%); }
-  }
-
-  /* 平板和手機：照片在第二列，山霧跟著對齊照片 */
-  @media (max-width: 1000px) {
-    .hero::before,
-    .hero::after {
-      grid-column: 2;
-      grid-row: 2;
-      margin: 0 var(--side) var(--side) 0;
-      width: calc(100% - var(--side));
-      aspect-ratio: 16 / 9;
-    }
+  @keyframes mist-clear {
+    from { filter: blur(16px); opacity: 0.3; }
+    to { filter: none; opacity: 1; }
   }
 }

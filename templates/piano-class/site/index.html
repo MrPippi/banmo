@@ -28,22 +28,15 @@
 
   <!-- ========== 店名與琴鍵 ========== -->
   <header class="hero">
-    <div class="hero-top">
+    <div class="intro">
       <!-- 【修改】店名（共 4 處，這是第 3 處）：2 到 8 個字都可以 -->
       <h1>琴鍵音樂教室</h1>
 
-      <div class="hero-info">
-        <!-- 【修改】教什麼：一句話，30 個字以內 -->
-        <p class="lead">從鋼琴到爵士鼓，六種課程，小班制個別教學，四歲就能開始。</p>
+      <!-- 【修改】教什麼：一句話，30 個字以內 -->
+      <p class="lead">從鋼琴到爵士鼓，六種課程，小班制個別教學，四歲就能開始。</p>
 
-        <div class="buttons">
-          <!-- 【修改】電話（共 4 處，這是第 1 處）：改 tel: 後面的號碼 -->
-          <a class="button" href="tel:0200000000">打電話預約試聽</a>
-
-          <!-- 【修改】LINE 連結（共 2 處，這是第 1 處）：到 LINE 官方帳號複製你的連結貼上 -->
-          <a class="button line" href="https://line.me/" target="_blank" rel="noopener">LINE 詢問課程</a>
-        </div>
-      </div>
+      <!-- 【修改】電話（共 4 處，這是第 1 處）：改 tel: 後面的號碼 -->
+      <a class="button" href="tel:0200000000">打電話預約試聽</a>
     </div>
 
     <!-- 【修改】琴鍵：一個 <li> 是一個白鍵，文字和 href 要對應下方「課程介紹」的 id。
@@ -66,8 +59,7 @@
     <section class="courses">
       <h2>六種課程，找一個你想學的</h2>
 
-      <!-- 【修改】課程介紹：一個 <li> 是一種課程，id 要和上方琴鍵的 href 一樣；
-           黑白底色會自動交錯，加減幾種課程都可以 -->
+      <!-- 【修改】課程介紹：一個 <li> 是一種課程，id 要和上方琴鍵的 href 一樣，加減幾種課程都可以 -->
       <ul class="course-list">
         <li id="piano">
           <h3>鋼琴</h3>
@@ -106,32 +98,36 @@
     <section class="fees">
       <h2>學費</h2>
 
-      <!-- 【修改】學費：一個 <li> 是一種課程，一個月四堂。
-           黑白底色會自動交錯，加減幾行都可以 -->
-      <ul class="fee-keys">
-        <li><span>鋼琴</span> <b>每月 3,200 元</b></li>
-        <li><span>小提琴</span> <b>每月 3,200 元</b></li>
-        <li><span>烏克麗麗（小班）</span> <b>每月 1,800 元</b></li>
-        <li><span>爵士鼓</span> <b>每月 3,600 元</b></li>
-        <li><span>樂理</span> <b>每月 1,600 元</b></li>
-        <li><span>幼兒律動（小班）</span> <b>每月 1,500 元</b></li>
-      </ul>
+      <div class="fee-body">
+        <!-- 【修改】學費：一個 <li> 是一種課程，一個月四堂，加減幾行都可以 -->
+        <ul class="fee-list">
+          <li><span>鋼琴</span> <b>每月 3,200 元</b></li>
+          <li><span>小提琴</span> <b>每月 3,200 元</b></li>
+          <li><span>烏克麗麗（小班）</span> <b>每月 1,800 元</b></li>
+          <li><span>爵士鼓</span> <b>每月 3,600 元</b></li>
+          <li><span>樂理</span> <b>每月 1,600 元</b></li>
+          <li><span>幼兒律動（小班）</span> <b>每月 1,500 元</b></li>
+        </ul>
 
-      <!-- 【修改】學費備註：沒有就刪掉這一行 -->
-      <p class="fee-note">以上為一個月四堂的費用，每月繳費。第一次來可以預約一堂試聽，費用 300 元，報名後折抵學費。</p>
+        <!-- 【修改】學費備註：沒有就刪掉這一行 -->
+        <p class="note">以上為一個月四堂的費用，每月繳費。第一次來可以預約一堂試聽，費用 300 元，報名後折抵學費。</p>
+      </div>
     </section>
 
     <!-- ========== 老師與教室 ========== -->
     <section class="teacher">
-      <!-- 【修改】教室照片：用同檔名覆蓋 images/room.jpg，建議 1600×900 -->
-      <img class="room" src="images/room.jpg" alt="教室內的鋼琴" width="1600" height="900" loading="lazy">
+      <!-- 【修改】老師介紹：標題和兩段文字，不要寫「最好」「第一」這類無法證實的說法 -->
+      <h2>陪你慢慢彈</h2>
 
-      <!-- 【修改】老師照片：用同檔名覆蓋 images/teacher.jpg，建議 800×1000 -->
-      <img class="portrait" src="images/teacher.jpg" alt="鋼琴老師林老師" width="800" height="1000" loading="lazy">
+      <div class="photos">
+        <!-- 【修改】教室照片：用同檔名覆蓋 images/room.jpg，建議 1600×900 -->
+        <img src="images/room.jpg" alt="教室內的鋼琴" width="1600" height="900" loading="lazy">
+
+        <!-- 【修改】老師照片：用同檔名覆蓋 images/teacher.jpg，建議 800×1000；兩張會裁成同樣大小 -->
+        <img src="images/teacher.jpg" alt="鋼琴老師林老師" width="800" height="1000" loading="lazy">
+      </div>
 
       <div class="teacher-text">
-        <!-- 【修改】老師介紹：標題和兩段文字，不要寫「最好」「第一」這類無法證實的說法 -->
-        <h2>陪你慢慢彈</h2>
         <p>林老師教琴超過十年，學生從四歲到六十歲都有。上課前會先聽你想彈什麼，再一起排出練習的順序。</p>
         <p>每個學生一堂課都有固定的時段，不用和別人輪流等候。想換時間請在前一天告訴我們。</p>
       </div>
@@ -142,7 +138,7 @@
     <nav class="quick" aria-label="快速聯絡">
       <!-- 【修改】電話（共 4 處，這是第 2 處）：改 tel: 後面的號碼 -->
       <a href="tel:0200000000">打電話預約試聽</a>
-      <!-- 【修改】LINE 連結（共 2 處，這是第 2 處）：貼上你的官方帳號連結 -->
+      <!-- 【修改】LINE 連結（共 2 處，這是第 1 處）：貼上你的官方帳號連結 -->
       <a href="https://line.me/" target="_blank" rel="noopener">LINE</a>
     </nav>
 
@@ -151,15 +147,20 @@
       <!-- 【修改】地址：縣市、路名、門牌號碼 -->
       <h2>台北市和聲路 28 號 2 樓</h2>
 
-      <!-- 【修改】上課時間與交通方式 -->
-      <p>週一到週五 14:00–21:00，週六 09:00–18:00，週日公休。捷運站走路五分鐘，騎樓下可以停腳踏車。</p>
+      <div class="contact-body">
+        <!-- 【修改】上課時間與交通方式 -->
+        <p>週一到週五 14:00–21:00，週六 09:00–18:00，週日公休。捷運站走路五分鐘，騎樓下可以停腳踏車。</p>
 
-      <div class="buttons">
-        <!-- 【修改】電話（共 4 處，這是第 3、4 處）：tel: 後面和顯示的號碼都要改 -->
-        <a class="button" href="tel:0200000000">02-0000-0000</a>
+        <div class="buttons">
+          <!-- 【修改】電話（共 4 處，這是第 3、4 處）：tel: 後面和顯示的號碼都要改 -->
+          <a class="button" href="tel:0200000000">02-0000-0000</a>
 
-        <!-- 【修改】Google 地圖連結：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
-        <a class="button line" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
+          <!-- 【修改】LINE 連結（共 2 處，這是第 2 處）：貼上你的官方帳號連結 -->
+          <a class="button" href="https://line.me/" target="_blank" rel="noopener">LINE 詢問課程</a>
+
+          <!-- 【修改】Google 地圖連結：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
+          <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
+        </div>
       </div>
     </section>
   </main>

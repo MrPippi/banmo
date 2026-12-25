@@ -26,37 +26,27 @@
 
   <!-- ========== 叫號燈 ========== -->
   <header class="hero">
-    <div class="lamp">
-      <div class="lamp-main">
-        <!-- 【修改】店名（共 4 處，這是第 3 處） -->
-        <h1>安心家醫科</h1>
-        <!-- 【修改】賣什麼：一句話，20 個字以內 -->
-        <p class="lead">大人小孩的一般門診、預防注射與健康檢查</p>
-
-        <div class="actions">
-          <!-- 【修改】電話（共 3 處，這是第 1 處）：改 tel: 後面的號碼和顯示的號碼 -->
-          <a class="button" href="tel:060000000">電話掛號 06-000-0000</a>
-          <!-- 【修改】地圖連結（共 2 處，這是第 1 處）：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
-          <a class="button ghost" href="https://www.google.com/maps" target="_blank" rel="noopener">開啟地圖</a>
-        </div>
-
-        <!-- 【修改】門診外觀照片：用同檔名覆蓋 images/front.jpg，建議 1600×900 -->
-        <img class="front" src="images/front.jpg" alt="診所外觀與入口" width="1600" height="900">
-      </div>
-
-      <!-- 【修改】看診時間（共 2 處，這是第 1 處）：一個 <li> 是一個時段，可增減 -->
-      <ul class="slots">
-        <li><span class="when">上午診</span><b class="time">08:30–12:00</b><span class="days">週一到週六</span></li>
-        <li><span class="when">下午診</span><b class="time">14:30–17:30</b><span class="days">週一到週五</span></li>
-        <li><span class="when">晚上診</span><b class="time">18:30–21:00</b><span class="days">週一到週五，週日公休</span></li>
-      </ul>
+    <div class="hero-text">
+      <!-- 【修改】店名（共 4 處，這是第 3 處） -->
+      <h1>安心家醫科</h1>
+      <!-- 【修改】賣什麼：一句話，20 個字以內 -->
+      <p class="lead">大人小孩的一般門診、預防注射與健康檢查</p>
+      <!-- 【修改】電話（共 3 處，這是第 1 處）：改 tel: 後面的號碼和顯示的號碼 -->
+      <a class="button" href="tel:060000000">電話掛號 06-000-0000</a>
     </div>
+
+    <!-- 【修改】看診時間（共 2 處，這是第 1 處）：一個 <li> 是一個時段，可增減 -->
+    <ul class="slots">
+      <li><span class="when">上午診，週一到週六</span><b class="time">08:30–12:00</b></li>
+      <li><span class="when">下午診，週一到週五</span><b class="time">14:30–17:30</b></li>
+      <li><span class="when">晚上診，週一到週五，週日公休</span><b class="time">18:30–21:00</b></li>
+    </ul>
   </header>
 
   <main>
 
     <!-- ========== 常見就診問題 ========== -->
-    <section class="faq">
+    <section>
       <h2>看診前，常被問到的事</h2>
 
       <!-- 【修改】問答：一個 <li> 是一題，可增減。說明請保持保守，不寫療效 -->
@@ -89,22 +79,17 @@
     </section>
 
     <!-- ========== 緊急狀況 ========== -->
-    <section class="urgent">
+    <section class="tinted">
+      <h2>緊急狀況，請直接撥 119</h2>
       <!-- 119 只是文字，不要做成連結 -->
-      <p class="urgent-no">119</p>
-      <div>
-        <h2>緊急狀況，請直接撥 119</h2>
-        <p>呼吸困難、意識不清、胸痛、大量出血、抽搐等情況，不要等門診，請直接撥打 119 或前往急診。</p>
-      </div>
+      <p>呼吸困難、意識不清、胸痛、大量出血、抽搐等情況，不要等門診，請直接撥打 119 或前往急診。</p>
     </section>
 
     <!-- ========== 看診流程與環境 ========== -->
-    <section class="flow">
-      <!-- 【修改】候診室照片：用同檔名覆蓋 images/room.jpg，建議 800×600 -->
-      <img src="images/room.jpg" alt="明亮的候診區" width="800" height="600" loading="lazy">
+    <section>
+      <h2>來看診的流程</h2>
 
-      <div>
-        <h2>來看診的流程</h2>
+      <div class="body">
         <!-- 【修改】流程：一個 <li> 是一步，可增減 -->
         <ol class="steps">
           <li><b>掛號</b><span>現場或電話掛號，出示健保卡。</span></li>
@@ -112,6 +97,13 @@
           <li><b>看診</b><span>向醫師說明症狀，需要時安排檢查。</span></li>
           <li><b>批價領藥</b><span>在櫃台繳費，藥師說明用法。</span></li>
         </ol>
+
+        <div class="photos">
+          <!-- 【修改】門診外觀照片：用同檔名覆蓋 images/front.jpg，建議 1600×900 -->
+          <img src="images/front.jpg" alt="診所外觀與入口" width="1600" height="900" loading="lazy">
+          <!-- 【修改】候診室照片：用同檔名覆蓋 images/room.jpg，建議 800×600 -->
+          <img src="images/room.jpg" alt="明亮的候診區" width="800" height="600" loading="lazy">
+        </div>
       </div>
     </section>
 
@@ -120,29 +112,32 @@
     <nav class="quick" aria-label="快速聯絡">
       <!-- 【修改】電話（共 3 處，這是第 2 處） -->
       <a href="tel:060000000">電話掛號</a>
-      <!-- 【修改】地圖連結（共 2 處，這是第 2 處） -->
+      <!-- 【修改】地圖連結（共 2 處，這是第 1 處）：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
       <a href="https://www.google.com/maps" target="_blank" rel="noopener">看地圖</a>
     </nav>
 
     <!-- ========== 門診時間與地址 ========== -->
-    <section class="visit" id="visit">
-      <div class="board">
-        <h2>門診時間</h2>
-        <!-- 【修改】看診時間（共 2 處，這是第 2 處）：休診日在 <li> 加上 class="closed" -->
+    <section class="tinted" id="visit">
+      <h2>門診時間與地址</h2>
+
+      <div class="body">
+        <!-- 【修改】看診時間（共 2 處，這是第 2 處） -->
         <ul class="week">
           <li><b>週一到週五</b><span>08:30–12:00</span><span>14:30–17:30</span><span>18:30–21:00</span></li>
           <li><b>週六</b><span>08:30–12:00</span></li>
-          <li class="closed"><b>週日</b><span>休診</span></li>
+          <li><b>週日</b><span>休診</span></li>
         </ul>
-      </div>
 
-      <div class="where">
-        <!-- 【修改】地址 -->
-        <p class="addr">台南市東區安心路 25 號</p>
-        <!-- 【修改】電話（共 3 處，這是第 3 處）：tel: 後面和顯示的號碼都要改 -->
-        <a class="phone" href="tel:060000000">06-000-0000</a>
-        <!-- 【修改】交通方式：停車或附近明顯的地標 -->
-        <p>診所在安心路的轉角，騎樓可停機車。附近有公有停車場，走路約 3 分鐘。</p>
+        <div class="where">
+          <!-- 【修改】地址 -->
+          <h3>台南市東區安心路 25 號</h3>
+          <!-- 【修改】電話（共 3 處，這是第 3 處）：tel: 後面和顯示的號碼都要改 -->
+          <a class="phone" href="tel:060000000">06-000-0000</a>
+          <!-- 【修改】交通方式：停車或附近明顯的地標 -->
+          <p>診所在安心路的轉角，騎樓可停機車。附近有公有停車場，走路約 3 分鐘。</p>
+          <!-- 【修改】地圖連結（共 2 處，這是第 2 處） -->
+          <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
+        </div>
       </div>
     </section>
   </main>

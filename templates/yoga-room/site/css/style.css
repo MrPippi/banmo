@@ -5,10 +5,10 @@
    改冒號後面的值就好，整個網頁會一起變。
    ================================================== */
 :root {
-  --page: #ece7e1;    /* 網頁底色、圓環 */
-  --ink: #2d2a32;     /* 文字、深色圓 */
-  --sun: #e58c5a;     /* 呼吸的大圓、按鈕、星期的小圓（上面放深色字） */
-  --sage: #a9b7a0;    /* 首屏背景、課表卡片、說明區塊 */
+  --page: #f7f5f1;    /* 網頁底色、圓環 */
+  --ink: #2d2a32;     /* 文字、頁尾 */
+  --sun: #e58c5a;     /* 呼吸的大圓、按鈕（上面放深色字） */
+  --sage: #d3dccb;    /* 首屏背景、體驗課與課卡那一段的底色 */
 }
 
 /* ==================================================
@@ -17,11 +17,16 @@
 
 /* ---------- 共用 ---------- */
 :root {
-  --side: clamp(20px, 3.4vw, 56px);   /* 左右留白 */
-  --gap: clamp(72px, 9vw, 128px);     /* 區塊間距 */
-  --title: clamp(32px, 4.4vw, 64px);
+  /* 整頁只有五種字級：店名、段落標題、小標、內文、註記 */
+  --title: clamp(30px, 3.2vw, 44px);
+  --large: 24px;
+  --body: 18px;
+  --small: 16px;
+
+  --side: max(24px, (100vw - 760px) / 2);   /* 左右留白，內容最寬 760px 置中 */
+  --gap: clamp(72px, 9vw, 120px);           /* 區塊間距 */
   --hero-h: max(640px, 100vh);
-  --move: 180ms ease-out;             /* 滑過、按下的變化速度 */
+  --move: 180ms ease-out;                   /* 滑過、按下的變化速度 */
 }
 
 * { box-sizing: border-box; }
@@ -34,21 +39,26 @@ body {
   color: var(--ink);
   font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC",
     "Noto Sans CJK TC", system-ui, sans-serif;
-  font-size: 18px;
-  line-height: 1.7;
+  font-size: var(--body);
+  line-height: 1.8;
 }
 
 h1, h2, h3, p, ul { margin: 0; padding: 0; }
 
-ul { list-style: none; }
-
-h1, h2, h3 { word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; }
-
-h2 { font-size: var(--title); line-height: 1.2; }
+/* 最後一行不要只剩一個字 */
+h1, h2, h3, .lead { text-wrap: balance; }
 
 p { text-wrap: pretty; }
 
-b, time { white-space: nowrap; }
+ul { list-style: none; }
+
+h1, h2, h3 { word-break: keep-all; overflow-wrap: anywhere; }
+
+h2 { font-size: var(--title); line-height: 1.3; }
+
+h3 { font-size: var(--large); line-height: 1.4; }
+
+b, strong { font-weight: 700; }
 
 img {
   display: block;
@@ -61,12 +71,21 @@ a { color: inherit; }
 
 a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
+/* 首屏以下每一段都用同樣的留白和同一條左邊線 */
+section {
+  display: grid;
+  gap: 32px;
+  padding: var(--gap) var(--side);
+}
+
 .button {
   display: inline-block;
-  padding: 14px 28px;
+  padding: 12px 28px;
+  border-radius: 999px;
   background: var(--ink);
   color: var(--page);
   font-weight: 700;
+  text-align: center;
   text-decoration: none;
   transition: background var(--move), color var(--move), transform var(--move);
 }
@@ -76,62 +95,42 @@ a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .button:active,
 .quick a:active { transform: translateY(2px); }
 
-.phone {
-  display: inline-block;
-  min-height: 44px;
-  font-size: clamp(28px, 2.6vw, 40px);
-  font-weight: 700;
-  line-height: 1.2;
-  text-decoration: none;
-  white-space: nowrap;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 6px;
-  transition: text-decoration-thickness var(--move);
-}
-
-.phone:hover { text-decoration: underline; text-decoration-thickness: 3px; }
-
 /* ---------- 店名與呼吸的圓 ---------- */
 .hero {
-  --size: min(calc(var(--hero-h) - 150px), 42vw, 780px);   /* 大圓的直徑 */
+  --size: min(calc(var(--hero-h) - 160px), 88vw, 720px);   /* 大圓的直徑 */
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: var(--side);
+  grid-template-rows: auto 1fr;
+  justify-items: center;
   min-height: var(--hero-h);
-  padding: 40px var(--side);
+  padding: 8px var(--side) 40px;
   overflow: clip;
   background: var(--sage);
 }
 
-.hero-info { display: grid; gap: 20px; justify-items: start; }
+.hero nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 32px; }
 
-.hero-info nav {
-  display: grid;
-  gap: 4px;
-  font-size: 22px;
-  font-weight: 700;
-}
-
-.hero-info nav a {
+.hero nav a {
+  display: inline-flex;
+  align-items: center;
   min-width: 44px;
+  min-height: 44px;
+  font-weight: 700;
   text-decoration: none;
-  text-underline-offset: 6px;
-  transition: text-decoration-thickness var(--move);
 }
 
-.hero-info nav a:hover {
+.hero nav a:hover {
   text-decoration: underline;
-  text-decoration-thickness: 3px;
+  text-decoration-thickness: 2px;
   text-underline-offset: 6px;
 }
 
 .sun {
   position: relative;
+  align-self: center;
   display: grid;
   align-content: center;
   justify-items: center;
-  gap: calc(var(--size) * 0.025);
+  gap: 16px;
   width: var(--size);
   aspect-ratio: 1;
   padding: 0 14%;
@@ -140,7 +139,7 @@ a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
 .sun h1 { font-size: calc(var(--size) * 0.15); line-height: 1.15; letter-spacing: 0.04em; }
 
-.sun p { font-size: max(17px, calc(var(--size) * 0.034)); font-weight: 700; line-height: 1.5; }
+.sun p { font-weight: 700; line-height: 1.5; }
 
 .sun > * { position: relative; z-index: 1; }
 
@@ -158,240 +157,127 @@ a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 /* 外面的圓環，和實心的圓一個變大、一個變小 */
 .sun::after { border: 6px solid var(--page); transform: scale(1.06); }
 
-.hero-photo {
-  justify-self: end;
-  width: min(100%, 340px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-}
+/* 圓裡的按鈕用深色，才看得出來 */
+.sun .button:hover { background: var(--page); }
 
 /* ---------- 每週課表 ---------- */
-.classes { display: grid; gap: 20px; padding: var(--gap) var(--side) 0; }
+.intro { max-width: 40em; }
 
-.week {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 12px;
-  margin-top: 20px;
-}
+.classes > img { aspect-ratio: 16 / 9; }
 
-.week > li { display: grid; align-content: start; gap: 12px; }
+.week { display: grid; gap: 28px; }
 
-.week h3 {
-  display: grid;
-  place-items: center;
-  width: 72px;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--sun);
-  font-size: 24px;
-  line-height: 1;
-}
+.week > li { display: grid; grid-template-columns: 4em 1fr; gap: 4px 24px; }
 
-.week ul { display: grid; gap: 12px; }
+.week h3 { line-height: 1.5; }
 
 .week ul li {
   display: grid;
-  gap: 2px;
-  padding: 16px;
-  background: var(--sage);
-  line-height: 1.5;
+  grid-template-columns: 4.5em 1fr 5.5em 5.5em;
+  gap: 0 16px;
+  padding: 3px 0;
 }
 
-.week time { font-size: 20px; font-weight: 700; }
+.week time { font-variant-numeric: tabular-nums; }
 
-.week b { font-size: 22px; line-height: 1.3; }
-
-.level { margin-top: 6px; font-weight: 700; white-space: nowrap; }
+.empty { color: var(--ink); }
 
 /* ---------- 體驗課與課卡 ---------- */
-.prices { display: grid; gap: 48px; padding: var(--gap) var(--side) 0; }
+.prices { background: var(--sage); }
 
-.coins { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px var(--side); }
+.plans { display: grid; gap: 16px; }
 
-.coins li { display: grid; align-content: start; gap: 16px; }
-
-.coins div {
+.plans li {
   display: grid;
-  place-content: center;
-  gap: 4px;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--sun);
-  text-align: center;
+  grid-template-columns: 6em 6.5em 1fr;
+  gap: 0 20px;
 }
-
-.coins li:nth-child(2) div { background: var(--sage); }
-.coins li:nth-child(3) div { background: var(--ink); color: var(--page); }
-.coins li:nth-child(4) div { border: 8px solid var(--ink); background: transparent; }
-
-.coins b { font-size: clamp(18px, 1.8vw, 26px); }
-
-.coins strong { font-size: clamp(28px, 3.6vw, 56px); line-height: 1.1; white-space: nowrap; }
 
 /* ---------- 老師 ---------- */
-.teacher {
+.teacher-row {
   display: grid;
-  grid-template-columns: 5fr 7fr;
-  align-items: center;
-  gap: var(--side);
-  padding: var(--gap) var(--side) 0;
+  grid-template-columns: 220px 1fr;
+  gap: 24px 40px;
+  align-items: start;
 }
 
-.teacher img { aspect-ratio: 1; border-radius: 50%; object-position: center 20%; }
+.teacher-row img { aspect-ratio: 4 / 5; }
 
-.teacher-text { display: grid; gap: 20px; max-width: 32em; }
+.teacher-text { display: grid; gap: 16px; }
 
 /* ---------- 上課須知與地點 ---------- */
-.visit {
-  display: grid;
-  grid-template-columns: 7fr 5fr;
-  gap: var(--side);
-  margin-top: var(--gap);
-  padding: var(--gap) var(--side);
-  background: var(--sage);
+.visit { grid-template-columns: 1fr 1fr; gap: 40px 48px; }
+
+.notes,
+.contact { display: grid; align-content: start; justify-items: start; gap: 16px; }
+
+.notes ul { display: grid; gap: 8px; }
+
+.phone {
+  padding: 8px 0;
+  font-size: var(--large);
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: color var(--move);
 }
 
-.notes { display: grid; align-content: start; gap: 28px; }
-
-.notes ul { display: grid; gap: 14px; }
-
-.notes li { position: relative; padding-left: 40px; }
-
-.notes li::before {
-  content: "";
-  position: absolute;
-  top: 0.4em;
-  left: 0;
-  width: 22px;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--ink);
-}
-
-.contact {
-  display: grid;
-  align-content: start;
-  justify-items: start;
-  gap: 24px;
-}
-
-.contact .phone { font-size: clamp(36px, 4.4vw, 68px); }
+.phone:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 
 /* ---------- 手機底部的聯絡列（電腦不顯示） ---------- */
 .quick { display: none; }
 
 /* ---------- 頁尾 ---------- */
 .footer {
-  padding: 32px var(--side);
+  padding: 18px var(--side);
   background: var(--ink);
   color: var(--page);
-  font-size: var(--title);
   font-weight: 700;
-  line-height: 1.2;
-}
-
-/* ---------- 小桌面：七天排不下就改成一天一列 ---------- */
-@media (max-width: 1200px) {
-  .week { grid-template-columns: 1fr; gap: 24px; }
-
-  .week > li { grid-template-columns: 88px 1fr; gap: 16px; }
-
-  .week ul { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
-}
-
-/* ---------- 平板 ---------- */
-@media (max-width: 1000px) {
-  .hero {
-    --size: min(86vw, 640px);
-    grid-template-columns: 1fr 1fr;
-    gap: 32px var(--side);
-    min-height: 0;
-    padding: 48px var(--side);
-  }
-
-  .sun { grid-column: 1 / -1; justify-self: center; }
-
-  .hero-photo { justify-self: end; width: min(100%, 300px); }
-
-  .coins { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-
-  .teacher,
-  .visit { grid-template-columns: 1fr; }
-
-  .teacher img { width: min(100%, 420px); }
 }
 
 /* ---------- 手機 ---------- */
 @media (max-width: 700px) {
-  .hero {
-    --size: min(88vw, 400px);
-    grid-template-columns: 1fr;
-    gap: 28px;
-    padding: 32px 0 40px;
-  }
+  /* 首屏至少一個畫面高，手機底部的聯絡列才不會一開始就和首屏按鈕重複 */
+  .hero { min-height: 100vh; --size: min(88vw, calc(100vh - 160px)); }
 
-  .hero > * { justify-self: center; }
+  section { gap: 24px; }
 
-  .sun { order: 1; padding: 0 12%; }
+  .week { gap: 24px; }
 
-  .hero-info { order: 2; justify-self: stretch; padding: 0 var(--side); }
+  .week > li { grid-template-columns: 1fr; gap: 4px; }
 
-  .hero-photo { order: 3; width: min(70vw, 280px); }
+  .week ul li { grid-template-columns: 4em 1fr auto; padding: 2px 0; }
 
-  .sun h1 { font-size: calc(var(--size) * 0.16); }
+  .week .level { grid-column: 3; }
 
-  .sun .button { padding: 10px 20px; }
+  .week ul li > span:nth-of-type(1) { grid-column: 2; grid-row: 2; font-size: var(--small); }
 
-  /* 選單：三個圓角的按鈕，各自有間隔，好按 */
-  .hero-info nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    font-size: 18px;
-  }
+  .week ul li > span:nth-of-type(2) { grid-column: 3; grid-row: 2; font-size: var(--small); }
 
-  .hero-info nav a {
-    display: grid;
-    place-items: center;
-    min-height: 44px;
-    padding: 6px 18px;
-    border: 3px solid var(--ink);
-    border-radius: 999px;
-  }
+  .week ul li > b { grid-column: 2 / -1; }
 
-  /* 課表：每天一欄，兩天並排 */
-  .week { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
+  .plans li { grid-template-columns: 1fr auto; gap: 0 16px; }
 
-  .week > li { grid-template-columns: 1fr; gap: 10px; }
+  .plans p { grid-column: 1 / -1; }
 
-  .week h3 { width: 56px; font-size: 20px; }
+  .teacher-row { grid-template-columns: 1fr; }
 
-  .week ul { grid-template-columns: 1fr; gap: 8px; }
+  .teacher-row img { max-width: 220px; }
 
-  .week ul li { padding: 12px; }
+  .visit { grid-template-columns: 1fr; }
 
-  .week time { font-size: 18px; }
-
-  .week b { font-size: 20px; }
-
-  /* 底部聯絡列：深色底，兩顆圓角按鈕 */
   .quick {
     position: sticky;
     bottom: 0;
     z-index: 1;
     display: grid;
     grid-template-columns: 3fr 2fr;
-    gap: 8px;
-    padding: 8px 12px;
-    background: var(--ink);
   }
 
   .quick a {
     display: grid;
     place-items: center;
     min-height: 56px;
-    border-radius: 999px;
     background: var(--sun);
     color: var(--ink);
     font-weight: 700;
@@ -399,35 +285,17 @@ a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
     transition: background var(--move), color var(--move), transform var(--move);
   }
 
-  .quick a + a { background: var(--page); }
-
-  .coins { gap: 28px 16px; }
-
-  .coins div { padding: 8px; }
-
-  .coins li:nth-child(4) div { border-width: 6px; }
-
-  .coins b { font-size: 17px; }
-
-  .coins strong { font-size: 26px; }
-
-  .coins p { font-size: 16px; }
+  .quick a + a { background: var(--ink); color: var(--page); }
 }
 
 /* ---------- 動畫：不要的話整段刪掉 ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
+  html { scroll-behavior: smooth; }
 
   /* 打開網頁時，大圓吸一口氣、吐一口氣，然後停在原本的大小 */
-  .sun::before {
-    animation: breathe 4500ms ease-in-out;
-  }
+  .sun::before { animation: breathe 4500ms ease-in-out; }
 
-  .sun::after {
-    animation: breathe-ring 4500ms ease-in-out;
-  }
+  .sun::after { animation: breathe-ring 4500ms ease-in-out; }
 
   @keyframes breathe {
     0% { transform: scale(0.88); }
@@ -441,14 +309,5 @@ a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
     40% { transform: scale(1.02); }
     80% { transform: scale(1.1); }
     100% { transform: scale(1.06); }
-  }
-
-  /* 滑鼠經過課卡的圓，輕輕脹起來，像吸一口氣 */
-  .coins div {
-    transition: transform var(--move);
-  }
-
-  .coins li:hover div {
-    transform: scale(1.05);
   }
 }

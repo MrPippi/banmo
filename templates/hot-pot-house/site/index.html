@@ -34,16 +34,14 @@
     </nav>
 
     <div class="halves">
-      <!-- 【修改】左半邊（紅色）：寫你的主打湯底和一句介紹 -->
+      <!-- 【修改】左半邊（紅色）：主打湯底的名字，兩個字最好看 -->
       <div class="half half-red">
         <p class="half-name">麻辣</p>
-        <p>牛油紅湯，香氣厚，辣得有層次。</p>
       </div>
 
-      <!-- 【修改】右半邊（白色）：寫你的第二種湯底和一句介紹 -->
+      <!-- 【修改】右半邊（白色）：第二種湯底的名字 -->
       <div class="half half-white">
         <p class="half-name">白湯</p>
-        <p>豬骨熬四小時，清甜不油膩。</p>
       </div>
 
       <!-- 鍋子圖案：裝飾用，不必修改 -->
@@ -58,24 +56,21 @@
           <g class="bubbles" clip-path="url(#inner)">
             <circle class="b-white" cx="22" cy="30" r="3"/>
             <circle class="b-white" cx="30" cy="68" r="4.5"/>
-            <circle class="b-white" cx="16" cy="52" r="2"/>
             <circle class="b-red" cx="78" cy="34" r="3.5"/>
             <circle class="b-red" cx="70" cy="72" r="2.5"/>
-            <circle class="b-red" cx="84" cy="56" r="4.5"/>
           </g>
         </svg>
 
-        <!-- 【修改】店名（共 4 處，這是第 3 處）和一句話介紹：賣什麼 -->
+        <!-- 【修改】店名（共 4 處，這是第 3 處） -->
         <div class="sign">
           <h1>山城火鍋</h1>
-          <p>鴛鴦鍋・麻辣與白湯</p>
         </div>
       </div>
     </div>
 
     <div class="call">
-      <!-- 【修改】營業時間和地址 -->
-      <p>17:00–24:00，週二公休<br>台中市山城路 28 號</p>
+      <!-- 【修改】賣什麼：一句話 -->
+      <p class="lead">鴛鴦鍋・麻辣與白湯</p>
 
       <!-- 【修改】電話（共 4 處，這是第 1 處）：改 tel: 後面的號碼 -->
       <a class="button" href="tel:0400000000">打電話訂位</a>
@@ -89,28 +84,24 @@
       <!-- 【修改】湯底照片：用同檔名覆蓋 images/pot.jpg，建議 1600×900 -->
       <img class="band" src="images/pot.jpg" alt="桌上正在滾的鴛鴦鍋" width="1600" height="900">
 
-      <div class="split">
-        <svg class="split-bg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0 0H50C75 25 25 75 50 100H0Z"/>
-        </svg>
-
-        <!-- 【修改】麻辣湯底：標題、介紹和辣度。辣度一行是一級，class 的 heat-1 到 heat-5 決定長條長度 -->
-        <div class="split-l">
+      <div class="soups">
+        <!-- 【修改】麻辣湯底：標題、介紹和辣度，一行 <li> 是一級 -->
+        <div class="soup-item">
           <h2>麻辣鍋</h2>
-          <p>用牛油、乾辣椒、花椒和豆瓣醬炒香，再加牛骨高湯熬製。湯頭有麻有香，不是只有辣。</p>
+          <p>牛油紅湯，香氣厚，辣得有層次。用牛油、乾辣椒、花椒和豆瓣醬炒香，再加牛骨高湯熬製。湯頭有麻有香，不是只有辣。</p>
           <ul class="heat-list">
-            <li class="heat-1"><span>微辣</span> <i></i> <b>只有香氣</b></li>
-            <li class="heat-2"><span>小辣</span> <i></i> <b>剛好暖身</b></li>
-            <li class="heat-3"><span>中辣</span> <i></i> <b>大多數人的選擇</b></li>
-            <li class="heat-4"><span>大辣</span> <i></i> <b>要配飲料</b></li>
-            <li class="heat-5"><span>特辣</span> <i></i> <b>請先試一小碗</b></li>
+            <li><span>微辣</span> <b>只有香氣</b></li>
+            <li><span>小辣</span> <b>剛好暖身</b></li>
+            <li><span>中辣</span> <b>大多數人的選擇</b></li>
+            <li><span>大辣</span> <b>要配飲料</b></li>
+            <li><span>特辣</span> <b>請先試一小碗</b></li>
           </ul>
         </div>
 
         <!-- 【修改】白湯湯底：標題、介紹和湯底選項 -->
-        <div class="split-r">
+        <div class="soup-item">
           <h2>白湯鍋</h2>
-          <p>豬大骨和雞架慢火熬四小時，加玉米與白蘿蔔提甜，不加牛奶也有濃白的湯色。</p>
+          <p>豬骨熬四小時，清甜不油膩。豬大骨和雞架慢火熬製，加玉米與白蘿蔔提甜，不加牛奶也有濃白的湯色。</p>
           <ul class="broth-list">
             <li><span>豬骨白湯</span> <b>鍋底 160 元</b></li>
             <li><span>昆布蔬菜湯</span> <b>鍋底 140 元</b></li>
@@ -125,65 +116,59 @@
     <section class="menu" id="menu">
       <h2>肉盤、海鮮盤和菜盤</h2>
 
-      <!-- 【修改】價目：一行 <li> 是一道。
-           一組是一種盤子：大盤、中盤、小盤。照片換 images/meat.jpg 和 images/veg.jpg，建議 800×600；
-           沒有照片的盤子會顯示盤子大小的字 -->
+      <!-- 【修改】價目：一行 <li> 是一道。一組是一種盤子：大盤、中盤、小盤。
+           整組不要就刪掉一整個 <div class="group"> -->
       <div class="plates">
-        <section class="group">
-          <div class="plate plate-l"><img src="images/meat.jpg" alt="擺盤的牛肉與豬肉" width="800" height="600" loading="lazy"></div>
-          <div class="group-body">
-            <h3>肉品 <span>大盤</span></h3>
-            <ul>
-              <li><span>牛五花</span> <b>380 元</b></li>
-              <li><span>霜降豬</span> <b>320 元</b></li>
-              <li><span>羊肉片</span> <b>360 元</b></li>
-              <li><span>嫩雞腿肉</span> <b>260 元</b></li>
-            </ul>
-          </div>
-        </section>
+        <div class="group">
+          <h3>肉品 <span>大盤</span></h3>
+          <ul>
+            <li><span>牛五花</span> <b>380 元</b></li>
+            <li><span>霜降豬</span> <b>320 元</b></li>
+            <li><span>羊肉片</span> <b>360 元</b></li>
+            <li><span>嫩雞腿肉</span> <b>260 元</b></li>
+          </ul>
+        </div>
 
-        <section class="group">
-          <div class="plate plate-m"><b>中盤</b></div>
-          <div class="group-body">
-            <h3>海鮮 <span>中盤</span></h3>
-            <ul>
-              <li><span>白蝦</span> <b>280 元</b></li>
-              <li><span>花枝片</span> <b>260 元</b></li>
-              <li><span>鮮魚片</span> <b>300 元</b></li>
-              <li><span>蛤蜊</span> <b>220 元</b></li>
-            </ul>
-          </div>
-        </section>
+        <div class="group">
+          <h3>海鮮 <span>中盤</span></h3>
+          <ul>
+            <li><span>白蝦</span> <b>280 元</b></li>
+            <li><span>花枝片</span> <b>260 元</b></li>
+            <li><span>鮮魚片</span> <b>300 元</b></li>
+            <li><span>蛤蜊</span> <b>220 元</b></li>
+          </ul>
+        </div>
 
-        <section class="group">
-          <div class="plate plate-m"><img src="images/veg.jpg" alt="新鮮蔬菜拼盤" width="800" height="600" loading="lazy"></div>
-          <div class="group-body">
-            <h3>菜盤 <span>中盤</span></h3>
-            <ul>
-              <li><span>綜合蔬菜</span> <b>180 元</b></li>
-              <li><span>高麗菜</span> <b>120 元</b></li>
-              <li><span>玉米與南瓜</span> <b>120 元</b></li>
-              <li><span>菇菇拼盤</span> <b>160 元</b></li>
-            </ul>
-          </div>
-        </section>
+        <div class="group">
+          <h3>菜盤 <span>中盤</span></h3>
+          <ul>
+            <li><span>綜合蔬菜</span> <b>180 元</b></li>
+            <li><span>高麗菜</span> <b>120 元</b></li>
+            <li><span>玉米與南瓜</span> <b>120 元</b></li>
+            <li><span>菇菇拼盤</span> <b>160 元</b></li>
+          </ul>
+        </div>
 
-        <section class="group">
-          <div class="plate plate-s"><b>小盤</b></div>
-          <div class="group-body">
-            <h3>鍋物料 <span>小盤</span></h3>
-            <ul>
-              <li><span>凍豆腐</span> <b>60 元</b></li>
-              <li><span>手工貢丸</span> <b>70 元</b></li>
-              <li><span>王子麵</span> <b>40 元</b></li>
-              <li><span>手打烏龍麵</span> <b>50 元</b></li>
-            </ul>
-          </div>
-        </section>
+        <div class="group">
+          <h3>鍋物料 <span>小盤</span></h3>
+          <ul>
+            <li><span>凍豆腐</span> <b>60 元</b></li>
+            <li><span>手工貢丸</span> <b>70 元</b></li>
+            <li><span>王子麵</span> <b>40 元</b></li>
+            <li><span>手打烏龍麵</span> <b>50 元</b></li>
+          </ul>
+        </div>
       </div>
 
       <!-- 【修改】價目備註：沒有就刪掉這一行 -->
       <p class="note">每份分量以兩人份鍋底搭配。對海鮮或花生過敏，請先告訴我們。</p>
+
+      <div class="photos">
+        <!-- 【修改】肉盤照片：用同檔名覆蓋 images/meat.jpg，建議 800×600 -->
+        <img src="images/meat.jpg" alt="擺盤的牛肉與豬肉" width="800" height="600" loading="lazy">
+        <!-- 【修改】菜盤照片：用同檔名覆蓋 images/veg.jpg，建議 800×600 -->
+        <img src="images/veg.jpg" alt="新鮮蔬菜拼盤" width="800" height="600" loading="lazy">
+      </div>
     </section>
 
     <!-- ========== 手機底部的聯絡列 ==========
@@ -197,13 +182,9 @@
 
     <!-- ========== 用餐須知與訂位 ========== -->
     <section class="rules" id="rules">
-      <div class="split">
-        <svg class="split-bg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0 0H50C75 25 25 75 50 100H0Z"/>
-        </svg>
-
-        <!-- 【修改】用餐須知：用餐時間和低消，大數字換成你的規定 -->
-        <div class="split-l">
+      <div class="soups">
+        <!-- 【修改】用餐須知：用餐時間和低消，數字換成你的規定 -->
+        <div class="soup-item">
           <h2>用餐須知</h2>
           <dl class="rule-list">
             <div><dt>用餐時間</dt> <dd><b>120</b> 分鐘</dd></div>
@@ -213,10 +194,13 @@
           <p>每桌至少點一份鍋底，六人以上請預先訂位。若超過用餐時間，有人在候位時，我們會親切地請您換桌。</p>
         </div>
 
-        <!-- 【修改】訂位方式、地址和電話 -->
-        <div class="split-r" id="book">
+        <!-- 【修改】訂位方式、營業時間、地址和電話 -->
+        <div class="soup-item" id="book">
           <h2>訂位</h2>
           <p>週五到週日晚上很滿，建議提前三天。晚上 6 點前入座可以訂到包廂。</p>
+
+          <!-- 【修改】營業時間 -->
+          <p class="hours">每天 17:00–24:00，週二公休</p>
 
           <!-- 【修改】電話（共 4 處，這是第 3、4 處）：tel: 後面和顯示的號碼都要改 -->
           <a class="phone" href="tel:0400000000">04-0000-0000</a>

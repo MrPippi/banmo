@@ -5,12 +5,10 @@
    改冒號後面的值就好，整個網頁會一起變。
    ================================================== */
 :root {
-  --page: #f2f5f7;      /* 網頁底色、深色面板上的白字 */
-  --ink: #13212e;       /* 文字、叫號燈面板、問題欄 */
-  --red: #d62f2f;       /* 緊急區塊、指示燈、強調線（上面的字用白色） */
-  --amber: #ffd9a0;     /* 叫號燈上的數字、按鈕 */
-  --paper: #ffffff;     /* 說明文字的底色 */
-  --screen: #0b1620;    /* 叫號燈每一格的底色（比面板再深一點） */
+  --page: #f6f8fa;      /* 網頁底色 */
+  --wash: #e8eef3;      /* 緊急狀況、門診時間的淡底色 */
+  --ink: #13212e;       /* 主色：文字、叫號燈面板、按鈕、頁尾 */
+  --amber: #ffd9a0;     /* 強調色：叫號燈上的時間 */
 }
 
 /* ==================================================
@@ -19,18 +17,21 @@
 
 /* ---------- 共用 ---------- */
 :root {
-  --side: clamp(20px, 4vw, 64px);       /* 左右留白 */
-  --gap: clamp(72px, 9vw, 130px);       /* 區塊間距 */
-  --title: clamp(30px, 4vw, 56px);
-  --move: 180ms ease-out;               /* 滑過、按下的變化速度 */
+  /* 整頁只有五種字級：店名、段落標題、小標、內文、註記 */
+  --name: clamp(48px, 6vw, 88px);
+  --title: clamp(30px, 3vw, 42px);
+  --large: 24px;
+  --body: 18px;
+  --small: 16px;
+
+  --side: max(24px, 5vw, (100vw - 1200px) / 2);  /* 左右留白，內容最寬 1200px */
+  --gap: clamp(72px, 9vw, 136px);                /* 區塊間距 */
+  --move: 180ms ease-out;                        /* 滑過、按下的變化速度 */
 }
 
 * { box-sizing: border-box; }
 
-html {
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-}
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
 body {
   margin: 0;
@@ -38,464 +39,221 @@ body {
   color: var(--ink);
   font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC",
     "Noto Sans CJK TC", system-ui, sans-serif;
-  font-size: 18px;
-  line-height: 1.75;
+  font-size: var(--body);
+  line-height: 1.8;
 }
 
 h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
 
-ul, ol { list-style: none; }
-
-h1, h2 {
-  line-height: 1.2;
-  text-wrap: balance;
-  word-break: keep-all;
-  overflow-wrap: anywhere;
-}
-
-h2 { font-size: var(--title); }
-
-h3 {
-  font-size: clamp(20px, 1.8vw, 25px);
-  line-height: 1.4;
-}
-
+/* 最後一行不要只剩一個字 */
 p { text-wrap: pretty; }
 
-img {
-  display: block;
-  width: 100%;
-  height: auto;
-  object-fit: cover;
-}
+h1, h2, h3, .lead { text-wrap: balance; }
+
+ul, ol { list-style: none; }
+
+h1 { font-size: var(--name); line-height: 1.15; word-break: keep-all; overflow-wrap: anywhere; }
+
+h2 { font-size: var(--title); line-height: 1.3; word-break: keep-all; overflow-wrap: anywhere; }
+
+h3 { font-size: var(--large); line-height: 1.4; }
+
+img { display: block; width: 100%; height: auto; object-fit: cover; }
 
 a { color: inherit; }
 
-a:focus-visible {
-  outline: 3px solid var(--red);
-  outline-offset: 3px;
+a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* 首屏以下每一段：左邊標題，右邊內容 */
+section {
+  display: grid;
+  grid-template-columns: 4fr 8fr;
+  align-items: start;
+  gap: 32px 64px;
+  padding: var(--gap) var(--side);
 }
+
+.tinted { background: var(--wash); }
+
+.body { display: grid; gap: 40px; }
 
 .button {
   display: inline-block;
-  padding: 14px 28px;
+  padding: 12px 28px;
   border-radius: 12px;
-  background: var(--amber);
-  color: var(--ink);
+  background: var(--ink);
+  color: var(--page);
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
-  transition: background var(--move), color var(--move), transform var(--move);
+  transition: opacity var(--move), transform var(--move);
 }
 
-.button:hover {
-  background: var(--page);
-}
+.button:hover { opacity: 0.8; }
 
 .button:active,
-.quick a:active {
-  transform: translateY(2px);
-}
-
-.button.ghost {
-  border: 3px solid var(--amber);
-  padding: 11px 25px;
-  background: none;
-  color: var(--amber);
-}
-
-.button.ghost:hover {
-  background: var(--amber);
-  color: var(--ink);
-}
+.quick a:active { transform: translateY(2px); }
 
 /* ---------- 叫號燈 ---------- */
 .hero {
   display: grid;
-  min-height: min(900px, 100svh);
-  padding: clamp(24px, 3vw, 48px) var(--side);
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: stretch;
+  min-height: max(600px, 100vh);
+  padding: 48px var(--side);
+}
+
+.hero-text {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 20px;
+}
+
+.lead { max-width: 18em; font-size: var(--large); font-weight: 700; line-height: 1.5; }
+
+.hero-text .button { margin-top: 12px; }
+
+/* 深色叫號燈面板：三個時段，一個 <li> 一格 */
+.slots {
+  display: grid;
+  align-content: center;
+  gap: 40px;
+  padding: clamp(32px, 4vw, 64px);
+  border-radius: 20px;
   background: var(--ink);
   color: var(--page);
 }
 
-.lamp {
-  display: grid;
-  grid-template-columns: 1fr 1.1fr;
-  gap: clamp(24px, 4vw, 64px);
-}
-
-.lamp-main {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.lamp h1 {
-  font-size: clamp(44px, 6.4vw, 96px);
-  letter-spacing: -0.02em;
-}
-
-.lead {
-  margin-top: 12px;
-  font-size: clamp(20px, 1.9vw, 28px);
-  font-weight: 700;
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 28px;
-}
-
-.front {
-  flex: 1;
-  min-height: 180px;
-  margin-top: clamp(24px, 3vw, 48px);
-  border-radius: 14px;
-}
-
-.slots {
-  display: grid;
-  gap: clamp(12px, 1.6vw, 20px);
-}
-
 .slots li {
-  position: relative;
   display: grid;
-  align-content: center;
-  gap: 4px;
-  padding: clamp(16px, 2vw, 32px) clamp(20px, 2.6vw, 40px);
-  border: 3px solid var(--amber);
-  border-radius: 18px;
-  background: var(--screen);
+  gap: 2px;
 }
 
-.slots li::after {
-  content: "";
-  position: absolute;
-  right: clamp(16px, 2vw, 28px);
-  top: clamp(16px, 2vw, 28px);
-  width: 20px;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--red);
-}
-
-.when {
-  font-size: clamp(20px, 1.9vw, 26px);
-  font-weight: 700;
-}
+.when { font-weight: 700; }
 
 .time {
   color: var(--amber);
+  font-size: var(--title);
+  line-height: 1.3;
   font-variant-numeric: tabular-nums;
-  font-size: clamp(38px, 5.2vw, 80px);
-  line-height: 1.15;
-  letter-spacing: -0.02em;
   white-space: nowrap;
 }
 
 /* ---------- 常見就診問題 ---------- */
-.faq { padding: var(--gap) var(--side); }
+.qa { display: grid; gap: 32px; }
 
-.qa {
-  display: grid;
-  gap: 10px;
-  margin-top: clamp(28px, 4vw, 56px);
-}
-
-.qa li {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  gap: 6px;
-}
-
-.qa h3 {
-  display: flex;
-  align-items: center;
-  padding: 20px clamp(20px, 2.4vw, 36px);
-  border-radius: 14px 4px 4px 14px;
-  background: var(--ink);
-  color: var(--amber);
-}
-
-.qa p {
-  padding: 20px clamp(20px, 2.4vw, 36px);
-  border-radius: 4px 14px 14px 4px;
-  background: var(--paper);
-}
-
-/* ---------- 緊急狀況 ---------- */
-.urgent {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: center;
-  gap: clamp(24px, 6vw, 96px);
-  padding: clamp(40px, 5vw, 72px) var(--side);
-  background: var(--red);
-  color: var(--paper);
-}
-
-.urgent-no {
-  font-variant-numeric: tabular-nums;
-  font-size: clamp(88px, 15vw, 220px);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.03em;
-}
-
-.urgent h2 { margin-bottom: 12px; }
+.qa p { margin-top: 8px; max-width: 36em; }
 
 /* ---------- 看診流程與環境 ---------- */
-.flow {
-  display: grid;
-  grid-template-columns: 5fr 6fr;
-  gap: clamp(28px, 5vw, 80px);
-  align-items: center;
-  padding: var(--gap) var(--side);
-}
-
-.flow img {
-  aspect-ratio: 4 / 3;
-  border-radius: 18px;
-}
-
-.steps {
-  display: grid;
-  gap: 10px;
-  margin-top: clamp(24px, 3vw, 40px);
-}
+.steps { display: grid; gap: 12px; }
 
 .steps li {
   display: grid;
-  grid-template-columns: 6.5em 1fr;
-  gap: 6px;
+  grid-template-columns: 6em 1fr;
+  gap: 24px;
 }
 
-.steps b {
-  display: grid;
-  place-items: center;
-  padding: 16px 8px;
-  border-radius: 14px 4px 4px 14px;
-  background: var(--ink);
-  color: var(--amber);
-  font-size: 1.1em;
-  white-space: nowrap;
-}
+.photos { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 
-.steps span {
-  display: flex;
-  align-items: center;
-  padding: 14px 20px;
-  border-radius: 4px 14px 14px 4px;
-  background: var(--paper);
-}
+.photos img { aspect-ratio: 4 / 3; border-radius: 12px; }
 
 /* ---------- 門診時間與地址 ---------- */
-.visit {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: clamp(28px, 5vw, 80px);
-  align-items: center;
-  padding: 0 var(--side) var(--gap);
-}
-
-.board {
-  padding: clamp(24px, 3.4vw, 52px);
-  border-radius: 24px;
-  background: var(--ink);
-  color: var(--page);
-}
-
-.board h2 { margin-bottom: 24px; }
-
 .week li {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 20px;
-  padding: 16px 20px;
-  margin-bottom: 10px;
-  border-radius: 12px;
-  background: var(--screen);
+  display: grid;
+  grid-template-columns: 8em repeat(3, auto);
+  justify-content: start;
+  gap: 0 24px;
+  padding: 6px 0;
 }
 
-.week b { flex-basis: 100%; }
-
-.week span {
-  color: var(--amber);
-  font-variant-numeric: tabular-nums;
-  font-size: 1.25em;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.week .closed span {
-  color: var(--page);
-  font-size: 1em;
-}
+.week span { white-space: nowrap; font-variant-numeric: tabular-nums; }
 
 .where {
   display: grid;
-  align-content: center;
   justify-items: start;
-  gap: 16px;
-  align-self: stretch;
-  padding: clamp(24px, 3.4vw, 52px);
-  border-radius: 24px;
-  background: var(--paper);
+  gap: 12px;
 }
 
-.addr {
-  font-size: clamp(26px, 2.8vw, 38px);
-  font-weight: 700;
-  line-height: 1.4;
-}
+.where p { max-width: 32em; }
+
+.where .button { margin-top: 8px; }
 
 .phone {
-  font-variant-numeric: tabular-nums;
-  font-size: clamp(34px, 3.8vw, 54px);
+  display: inline-block;
+  padding: 6px 0;
+  font-size: var(--large);
   font-weight: 700;
-  white-space: nowrap;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
   text-decoration: none;
-  border-bottom: 8px solid var(--red);
-  transition: border-color var(--move), color var(--move);
+  white-space: nowrap;
 }
 
-.phone:hover {
-  border-color: var(--ink);
-}
+.phone:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 
 /* ---------- 手機底部的聯絡列（電腦不顯示） ---------- */
-.quick {
-  display: none;
-}
+.quick { display: none; }
 
+/* ---------- 頁尾 ---------- */
 .footer {
-  padding: 40px var(--side);
+  padding: 32px var(--side);
   background: var(--ink);
   color: var(--page);
-  text-align: center;
-  font-size: 24px;
   font-weight: 700;
 }
 
 /* ---------- 平板 ---------- */
 @media (max-width: 1000px) {
-  .hero { min-height: 0; }
+  .hero { grid-template-columns: 1fr; gap: 48px; min-height: 0; }
 
-  .lamp,
-  .flow,
-  .visit { grid-template-columns: 1fr; }
-
-  .front { order: 2; flex: none; aspect-ratio: 16 / 9; }
-
-  .urgent { grid-template-columns: 1fr; gap: 8px; }
+  section { grid-template-columns: 1fr; }
 }
 
 /* ---------- 手機 ---------- */
-@media (max-width: 600px) {
-  body { font-size: 17px; }
+@media (max-width: 700px) {
+  .hero { min-height: 100vh; padding: 48px 24px; }
 
-  .hero { padding-top: 28px; }
+  .steps li { grid-template-columns: 5em 1fr; gap: 12px; }
 
-  .actions .button {
-    flex: 1 1 auto;
-    text-align: center;
-  }
+  .photos { grid-template-columns: 1fr; }
 
-  .qa li,
-  .steps li { grid-template-columns: 1fr; }
+  .week li { grid-template-columns: 1fr; padding: 8px 0; }
 
-  .qa h3,
-  .steps b {
-    justify-content: flex-start;
-    justify-items: start;
-    padding: 14px 20px;
-    border-radius: 14px 14px 4px 4px;
-  }
-
-  .qa p,
-  .steps span { border-radius: 4px 4px 14px 14px; }
-
-  .slots li { padding: 16px 18px; }
-
-  /* 手機底部的聯絡列：像叫號燈的操作面板 */
   .quick {
     position: sticky;
     bottom: 0;
     z-index: 1;
     display: grid;
     grid-template-columns: 3fr 2fr;
-    gap: 8px;
-    padding: 8px;
-    background: var(--ink);
   }
 
   .quick a {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    min-height: 56px;
-    border: 3px solid var(--amber);
-    border-radius: 12px;
-    background: var(--amber);
-    color: var(--ink);
+    display: grid;
+    place-items: center;
+    min-height: 60px;
+    background: var(--ink);
+    color: var(--page);
     font-weight: 700;
     text-decoration: none;
-    transition: background var(--move), color var(--move), transform var(--move);
   }
 
-  .quick a:first-child::before {
-    content: "";
-    width: 14px;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: var(--red);
-  }
-
-  .quick a + a {
-    background: none;
-    color: var(--amber);
-  }
-
-  .week span { font-size: 1.1em; }
+  .quick a + a { background: var(--amber); color: var(--ink); }
 }
 
 /* ---------- 動畫：不要的話整段刪掉 ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
+  html { scroll-behavior: smooth; }
 
-  /* 打開網頁時，叫號燈三個時段依序亮起，紅燈閃兩下後恆亮 */
-  .slots li {
-    animation: light 400ms ease-out both;
-  }
-
-  .slots li::after {
-    animation: blink 800ms steps(1, end) both;
-  }
+  /* 打開網頁時，叫號燈三個時段依序亮起 */
+  .slots li { animation: light 500ms ease-out both; }
 
   .slots li:nth-child(2) { animation-delay: 450ms; }
   .slots li:nth-child(3) { animation-delay: 900ms; }
 
-  .slots li::after { animation-delay: 150ms; }
-  .slots li:nth-child(2)::after { animation-delay: 600ms; }
-  .slots li:nth-child(3)::after { animation-delay: 1050ms; }
-
   @keyframes light {
-    from { opacity: 0.25; }
+    from { opacity: 0.2; }
     to { opacity: 1; }
-  }
-
-  @keyframes blink {
-    0% { opacity: 0; }
-    25% { opacity: 1; }
-    50% { opacity: 0; }
-    75% { opacity: 1; }
-    100% { opacity: 1; }
   }
 }

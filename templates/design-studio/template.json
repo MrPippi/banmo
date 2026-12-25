@@ -1,13 +1,24 @@
 {
   "name": "方塊設計工作室",
-  "summary": "給平面設計工作室的一頁式網站，用印刷校色條與裁切記號排版，作品按真實紙張比例展示，報價清楚。",
+  "summary": "給平面設計工作室的一頁式網站，首屏是三個顏色疊印的色塊，作品、流程和報價都清楚。",
   "category": "工作室與專業",
   "industry": "平面設計",
-  "sections": ["店名與色塊", "作品", "合作流程", "報價", "聯絡方式"],
+  "sections": [
+    "店名與色塊",
+    "作品",
+    "合作流程",
+    "報價",
+    "聯絡方式"
+  ],
   "publishedAt": "2026-12-25",
   "assets": [
     {
-      "files": ["images/work-1.jpg", "images/work-2.jpg", "images/work-3.jpg", "images/icon.svg"],
+      "files": [
+        "images/work-1.jpg",
+        "images/work-2.jpg",
+        "images/work-3.jpg",
+        "images/icon.svg"
+      ],
       "type": "image",
       "author": "版模",
       "source": "self",

@@ -25,24 +25,25 @@
 <body>
 
   <!-- ========== 店名與主圖 ========== -->
-  <header class="hero band-a">
-    <p class="alt top">由海拔 1,800 公尺，走到 200 公尺</p>
+  <header class="hero">
+    <!-- 左邊的海拔刻度：只是裝飾，不需要修改 -->
+    <div class="ruler" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
     <div class="hero-text">
+      <nav class="nav" aria-label="主選單">
+        <a href="#teas">各產區的茶</a>
+        <a href="#brew">沖泡方法</a>
+        <a href="#pack">包裝與價格</a>
+      </nav>
+
       <!-- 【修改】店名（共 4 處，這是第 3 處） -->
       <h1>山霧茶行</h1>
 
       <!-- 【修改】賣什麼：一句話，30 個字以內 -->
       <p class="lead">台灣各產區的茶，照海拔高度排給你看。</p>
 
-      <!-- 【修改】地址（共 2 處，這是第 1 處） -->
-      <p>新北市三峽區山霧街 66 號</p>
-
-      <div class="links">
-        <!-- 【修改】電話（共 4 處，這是第 1 處）：改 tel: 後面的號碼 -->
-        <a class="button" href="tel:0200000000">打電話訂茶</a>
-        <a class="button ghost" href="#teas">看今年的茶</a>
-      </div>
+      <!-- 【修改】電話（共 4 處，這是第 1 處）：改 tel: 後面的號碼 -->
+      <a class="button" href="tel:0200000000">打電話訂茶</a>
     </div>
 
     <!-- 【修改】主圖：用同檔名覆蓋 images/field.jpg，建議 1600×900；alt 寫照片內容 -->
@@ -53,75 +54,75 @@
 
     <!-- ========== 各產區的茶 ========== -->
     <section class="teas" id="teas">
-      <h2 class="visually-hidden">各產區的茶</h2>
+      <div class="head">
+        <h2>各產區的茶</h2>
+        <p>由海拔 1,800 公尺，走到 200 公尺。</p>
+      </div>
 
       <!-- 【修改】茶品：一個 <li> 是一支茶，由高到低排。
-           左邊的海拔數字要改；底色用 class 換：
-           band-a 是 1,500 公尺以上、band-b 是 1,000–1,499、band-c 是 500–999、band-d 是 500 以下。
-           焙火程度改 roast-0 到 roast-5（0 是不焙火，5 是重焙）。
-           茶名建議 7 個字以內，會直排顯示 -->
+           海拔數字、焙火程度（輕焙到重焙，或不焙火）和其他說明直接改文字 -->
       <ul class="tea-list">
-        <li class="tea band-a">
-          <p class="alt"><b>1,800<small>公尺</small></b></p>
+        <li>
           <h3>梨山高冷烏龍</h3>
+          <p class="altitude">海拔 1,800 公尺</p>
           <dl>
             <dt>產地</dt><dd>台中市和平區梨山</dd>
-            <dt>焙火</dt><dd><span class="roast roast-1" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>輕焙</dd>
+            <dt>焙火</dt><dd>輕焙</dd>
             <dt>香氣</dt><dd>蘭花香、清甜</dd>
             <dt>四兩</dt><dd class="price">1,600 元</dd>
             <dt>沖泡</dt><dd>90°C，第一泡 45 秒</dd>
           </dl>
         </li>
-        <li class="tea band-b">
-          <p class="alt"><b>1,300<small>公尺</small></b></p>
+        <li>
           <h3>阿里山高山烏龍</h3>
+          <p class="altitude">海拔 1,300 公尺</p>
           <dl>
             <dt>產地</dt><dd>嘉義縣阿里山鄉</dd>
-            <dt>焙火</dt><dd><span class="roast roast-1" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>輕焙</dd>
+            <dt>焙火</dt><dd>輕焙</dd>
             <dt>香氣</dt><dd>花香、乳香、高山韻</dd>
             <dt>四兩</dt><dd class="price">1,000 元</dd>
             <dt>沖泡</dt><dd>95°C，第一泡 50 秒</dd>
           </dl>
         </li>
-        <li class="tea band-c">
-          <p class="alt"><b>800<small>公尺</small></b></p>
+        <li>
           <h3>鹿谷凍頂烏龍</h3>
+          <p class="altitude">海拔 800 公尺</p>
           <dl>
             <dt>產地</dt><dd>南投縣鹿谷鄉</dd>
-            <dt>焙火</dt><dd><span class="roast roast-4" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>中重焙</dd>
+            <dt>焙火</dt><dd>中重焙</dd>
             <dt>香氣</dt><dd>熟果香、焙香</dd>
             <dt>四兩</dt><dd class="price">700 元</dd>
             <dt>沖泡</dt><dd>95°C，第一泡 40 秒</dd>
           </dl>
         </li>
-        <li class="tea band-c">
-          <p class="alt"><b>700<small>公尺</small></b></p>
+        <li>
           <h3>魚池紅玉紅茶</h3>
+          <p class="altitude">海拔 700 公尺</p>
           <dl>
             <dt>產地</dt><dd>南投縣魚池鄉</dd>
-            <dt>焙火</dt><dd><span class="roast" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>不焙火，紅茶</dd>
+            <dt>焙火</dt><dd>不焙火，紅茶</dd>
             <dt>香氣</dt><dd>肉桂、薄荷香</dd>
             <dt>四兩</dt><dd class="price">600 元</dd>
             <dt>沖泡</dt><dd>95°C，第一泡 40 秒</dd>
           </dl>
         </li>
-        <li class="tea band-d">
-          <p class="alt"><b>400<small>公尺</small></b></p>
+        <li>
           <h3>坪林文山包種</h3>
+          <p class="altitude">海拔 400 公尺</p>
           <dl>
             <dt>產地</dt><dd>新北市坪林區</dd>
-            <dt>焙火</dt><dd><span class="roast roast-1" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>輕焙</dd>
+            <dt>焙火</dt><dd>輕焙</dd>
             <dt>香氣</dt><dd>清新花香、回甘</dd>
             <dt>四兩</dt><dd class="price">500 元</dd>
             <dt>沖泡</dt><dd>85°C，第一泡 45 秒</dd>
           </dl>
         </li>
-        <li class="tea band-d">
-          <p class="alt"><b>200<small>公尺</small></b></p>
+        <li>
           <h3>三峽碧螺春</h3>
+          <p class="altitude">海拔 200 公尺</p>
           <dl>
             <dt>產地</dt><dd>新北市三峽區</dd>
-            <dt>焙火</dt><dd><span class="roast roast-0" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>不焙火，綠茶</dd>
+            <dt>焙火</dt><dd>不焙火，綠茶</dd>
             <dt>香氣</dt><dd>豆香、鮮甜</dd>
             <dt>四兩</dt><dd class="price">800 元</dd>
             <dt>沖泡</dt><dd>80°C，第一泡 30 秒</dd>
@@ -131,36 +132,42 @@
     </section>
 
     <!-- ========== 沖泡方法 ========== -->
-    <section class="brew band-d">
-      <p class="alt"><b>50<small>公尺</small></b></p>
+    <section class="brew" id="brew">
       <h2>在家泡一壺好茶</h2>
 
-      <!-- 【修改】照片：用同檔名覆蓋 images/brew.jpg，建議 800×800 -->
-      <img src="images/brew.jpg" alt="蓋碗與公杯裡的茶湯" width="800" height="800" loading="lazy">
+      <div class="brew-body">
+        <!-- 【修改】照片：用同檔名覆蓋 images/brew.jpg，建議 800×800 -->
+        <img src="images/brew.jpg" alt="蓋碗與公杯裡的茶湯" width="800" height="800" loading="lazy">
 
-      <!-- 【修改】沖泡步驟：一個 <li> 是一步。水溫與秒數請看上面每支茶的說明 -->
-      <ul class="steps">
-        <li><h3>溫壺溫杯</h3><p>先用熱水把壺和杯子沖過，茶香才不會被冷器皿吃掉。</p></li>
-        <li><h3>放茶葉</h3><p>每 100 毫升的水放 4 公克。球形烏龍大約蓋住壺底，再多一點點。</p></li>
-        <li><h3>沖水出湯</h3><p>水沿壺邊注入，依各茶標示的水溫與秒數出湯，倒進公杯再分茶。</p></li>
-        <li><h3>續泡</h3><p>第二泡起，每一泡多加 10 秒。好的茶可以泡到五、六泡。</p></li>
-      </ul>
+        <!-- 【修改】沖泡步驟：一個 <li> 是一步。水溫與秒數請看上面每支茶的說明 -->
+        <ul class="steps">
+          <li><h3>溫壺溫杯</h3><p>先用熱水把壺和杯子沖過，茶香才不會被冷器皿吃掉。</p></li>
+          <li><h3>放茶葉</h3><p>每 100 毫升的水放 4 公克。球形烏龍大約蓋住壺底，再多一點點。</p></li>
+          <li><h3>沖水出湯</h3><p>水沿壺邊注入，依各茶標示的水溫與秒數出湯，倒進公杯再分茶。</p></li>
+          <li><h3>續泡</h3><p>第二泡起，每一泡多加 10 秒。好的茶可以泡到五、六泡。</p></li>
+        </ul>
+      </div>
     </section>
 
     <!-- ========== 包裝與價格 ========== -->
-    <section class="pack band-d">
-      <p class="alt"><b>50<small>公尺</small></b></p>
+    <section class="pack" id="pack">
       <h2>包裝與價格</h2>
 
-      <!-- 【修改】包裝規格：一個 <li> 是一種規格。長條的長度用 class 換：
-           size-1 最短、size-2、size-3、size-4 最長，照重量挑一個接近的就好 -->
-      <ul class="ladder">
-        <li class="size-1"><b>試喝包</b><span>25 公克</span><i></i><em>每包 150 元</em></li>
-        <li class="size-2"><b>四兩</b><span>150 公克</span><i></i><em>上面標的單價</em></li>
-        <li class="size-3"><b>半斤</b><span>300 公克</span><i></i><em>單價 × 2，再打 95 折</em></li>
-        <li class="size-4"><b>一斤</b><span>600 公克</span><i></i><em>單價 × 4，再打 9 折</em></li>
-      </ul>
-      <p class="note">茶葉用鋁箔袋真空包裝，附乾燥劑。未開封請放陰涼處，開封後盡快喝完，避免受潮和靠近有氣味的東西。</p>
+      <div class="pack-body">
+        <!-- 【修改】包裝規格：一個 <tr> 是一種規格 -->
+        <table>
+          <thead>
+            <tr><th scope="col">規格</th><th scope="col">重量</th><th scope="col">價格</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>試喝包</td><td>25 公克</td><td>每包 150 元</td></tr>
+            <tr><td>四兩</td><td>150 公克</td><td>上面標的單價</td></tr>
+            <tr><td>半斤</td><td>300 公克</td><td>單價 × 2，再打 95 折</td></tr>
+            <tr><td>一斤</td><td>600 公克</td><td>單價 × 4，再打 9 折</td></tr>
+          </tbody>
+        </table>
+        <p>茶葉用鋁箔袋真空包裝，附乾燥劑。未開封請放陰涼處，開封後盡快喝完，避免受潮和靠近有氣味的東西。</p>
+      </div>
     </section>
 
     <!-- ========== 手機底部的聯絡列 ==========
@@ -173,12 +180,11 @@
     </nav>
 
     <!-- ========== 店面與電話 ========== -->
-    <section class="visit band-d" id="visit">
-      <p class="alt"><b>50<small>公尺</small></b><small class="here">本店</small></p>
+    <section class="visit" id="visit">
       <h2>來店裡喝一杯</h2>
 
       <div class="visit-info">
-        <!-- 【修改】地址（共 2 處，這是第 2 處）和營業時間 -->
+        <!-- 【修改】地址和營業時間 -->
         <p>新北市三峽區山霧街 66 號<br>10:00–19:00，週三公休</p>
 
         <!-- 【修改】電話（共 4 處，這是第 3、4 處）：tel: 後面和顯示的號碼都要改 -->
@@ -191,14 +197,14 @@
           <!-- 【修改】LINE 連結：貼上你的官方帳號連結 -->
           <a class="button" href="https://line.me/" target="_blank" rel="noopener">用 LINE 訂茶</a>
           <!-- 【修改】地圖連結（共 2 處，這是第 2 處） -->
-          <a class="button ghost" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
+          <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
         </div>
       </div>
     </section>
   </main>
 
   <!-- ========== 頁尾 ========== -->
-  <footer class="footer band-d">
+  <footer class="footer">
     <!-- 【修改】店名（共 4 處，這是第 4 處） -->
     <p>山霧茶行</p>
   </footer>

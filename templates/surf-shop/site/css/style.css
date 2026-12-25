@@ -5,10 +5,10 @@
    改冒號後面的值就好，整個網頁會一起變。
    ================================================== */
 :root {
-  --page: #e4f4f1;      /* 網頁底色、第四塊板子 */
-  --ink: #0e2f3b;       /* 文字、深色區塊、地板 */
-  --coral: #ff5e3a;     /* 第一塊板子、按鈕、聯絡區的底色 */
-  --sun: #ffd166;       /* 第二塊板子、深色區塊裡的大字 */
+  --page: #f6fbfa;      /* 網頁底色、深色板子上的字 */
+  --soft: #e1f1ee;      /* 衝浪板背景、海況和聯絡區的淡底色 */
+  --ink: #0e2f3b;       /* 主色：文字、按鈕、頁尾、深色的板子 */
+  --coral: #ff5e3a;     /* 強調色：珊瑚色的板子 */
 }
 
 /* ==================================================
@@ -17,13 +17,16 @@
 
 /* ---------- 共用 ---------- */
 :root {
-  --side: clamp(20px, 4vw, 64px);     /* 左右留白 */
-  --gap: clamp(64px, 9vw, 136px);     /* 區塊間距 */
-  --title: clamp(34px, 4.6vw, 68px);
-  --large: clamp(22px, 2.2vw, 32px);
-  --floor: 80px;                      /* 地板（價格那一條）的高度 */
-  --big: clamp(34px, 4.4vw, 64px);    /* 海況的大字 */
-  --move: 180ms ease-out;             /* 滑過、按下的變化速度 */
+  /* 整頁只有五種字級：店名、段落標題、小標、內文、註記 */
+  --name: clamp(52px, 7vw, 112px);
+  --title: clamp(30px, 3.2vw, 44px);
+  --large: 24px;
+  --body: 18px;
+  --small: 16px;
+
+  --side: max(24px, 5vw, (100vw - 1200px) / 2);  /* 左右留白，內容最寬 1200px */
+  --gap: clamp(72px, 9vw, 136px);                /* 區塊間距 */
+  --move: 180ms ease-out;                        /* 滑過、按下的變化速度 */
 }
 
 * { box-sizing: border-box; }
@@ -36,21 +39,26 @@ body {
   color: var(--ink);
   font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC",
     "Noto Sans CJK TC", system-ui, sans-serif;
-  font-size: 18px;
-  line-height: 1.7;
+  font-size: var(--body);
+  line-height: 1.8;
   overflow-wrap: anywhere;
 }
 
 h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
 
+/* 最後一行不要只剩一個字 */
+h1, h2, h3, .lead { text-wrap: balance; }
+
 /* 標題只在標點後面換行，內文照一般方式換行 */
-h1, h2, h3, h4, .button { word-break: keep-all; overflow-wrap: anywhere; }
+h1, h2, h3, .button { word-break: keep-all; overflow-wrap: anywhere; }
 
 ul, ol { list-style: none; }
 
-h2 { font-size: var(--title); line-height: 1.2; text-wrap: balance; }
+h1 { font-size: var(--name); line-height: 1.1; text-wrap: balance; }
 
-h3 { font-size: var(--large); line-height: 1.3; text-wrap: balance; }
+h2 { font-size: var(--title); line-height: 1.3; text-wrap: balance; }
+
+h3 { font-size: var(--large); line-height: 1.4; text-wrap: balance; }
 
 p { text-wrap: pretty; }
 
@@ -63,11 +71,33 @@ img {
 
 a { color: inherit; }
 
-a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* 首屏以下每一段：標題在上，內容在下，同一條左邊線 */
+section {
+  display: grid;
+  gap: 40px;
+  padding: var(--gap) var(--side);
+}
+
+.tint { background: var(--soft); }
+
+.two-col {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 40px 64px;
+  align-items: start;
+}
+
+.col { display: grid; align-content: start; justify-items: start; gap: 16px; }
+
+.strong { font-weight: 700; }
+
+.wide { aspect-ratio: 16 / 9; }
 
 .button {
   display: inline-block;
-  padding: 14px 28px;
+  padding: 12px 28px;
   border: 3px solid var(--ink);
   background: var(--ink);
   color: var(--page);
@@ -78,38 +108,22 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
   transition: background var(--move), color var(--move), transform var(--move);
 }
 
+.button:hover { background: var(--coral); border-color: var(--coral); color: var(--ink); }
+
 .button:active,
 .quick a:active { transform: translateY(2px); }
 
-.button:hover { background: var(--coral); color: var(--ink); }
-
 .button.plain { background: transparent; color: var(--ink); }
 
-.button.plain:hover { background: var(--ink); color: var(--page); }
+.button.plain:hover { border-color: var(--ink); background: var(--ink); color: var(--page); }
 
-/* 每塊衝浪板的顏色，依順序輪流：珊瑚、黃、深藍、淺色 */
-.board,
-.service-list li::before { --body: var(--coral); --band: var(--sun); --on: var(--ink); }
-
-li:nth-child(4n + 2) > .board,
-.service-list li:nth-child(4n + 2)::before { --body: var(--sun); --band: var(--coral); }
-
-li:nth-child(4n + 3) > .board,
-.service-list li:nth-child(4n + 3)::before {
-  --body: var(--ink);
-  --band: var(--coral);
-  --on: var(--sun);
-}
-
-li:nth-child(4n + 4) > .board,
-.service-list li:nth-child(4n + 4)::before { --body: var(--page); --band: var(--coral); }
+.actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px; }
 
 /* ---------- 店名與衝浪板 ---------- */
 .hero {
-  --hero: max(660px, 100vh);
   display: grid;
   grid-template-columns: 5fr 7fr;
-  height: var(--hero);
+  min-height: max(660px, 100vh);
 }
 
 .hero-text {
@@ -117,297 +131,121 @@ li:nth-child(4n + 4) > .board,
   align-content: center;
   justify-items: start;
   gap: 24px;
-  padding: 0 var(--side);
+  padding: 48px 32px 48px var(--side);
 }
 
-.nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 32px;
-  margin-bottom: clamp(16px, 5vh, 64px);
-}
+.lead { max-width: 17em; font-size: var(--large); font-weight: 700; line-height: 1.5; }
 
-.nav a {
-  display: inline-flex;
-  align-items: center;
-  min-width: 44px;
-  min-height: 44px;
-  font-weight: 700;
-  text-decoration: none;
-  text-underline-offset: 6px;
-  transition: text-decoration-thickness var(--move);
-}
+.hero-text .button { margin-top: 8px; }
 
-.nav a:hover {
-  text-decoration: underline;
-  text-decoration-thickness: 3px;
-}
-
-h1 { font-size: clamp(56px, 8vw, 128px); line-height: 1.1; text-wrap: balance; }
-
-.lead {
-  max-width: 17em;
-  font-size: var(--large);
-  font-weight: 700;
-  line-height: 1.5;
-}
-
-.place { font-size: 20px; }
-
-.actions { display: flex; flex-wrap: wrap; gap: 16px; }
-
-.stage { position: relative; height: 100%; overflow: hidden; }
-
-.wave {
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 66%;
-}
+/* 衝浪板立在淡色的底上，每一塊都是選單的連結 */
+.stage { display: grid; background: var(--soft); }
 
 .rack {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: end;
   gap: clamp(12px, 2.6vw, 40px);
-  padding: 0 var(--side);
-}
-
-/* 地板：價格放在這一條上 */
-.rack::after {
-  content: "";
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: var(--floor);
-  background: var(--ink);
+  padding: 64px var(--side) 0 clamp(24px, 4vw, 64px);
 }
 
 .rack li {
-  --h: 0.76;  /* 板子高度，依順序輪流不同 */
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  width: clamp(76px, 14vw, 170px);
-  height: 100%;
+  --h: 0.8;  /* 板子高度，依順序輪流不同 */
+  height: max(660px, 100vh);
+  display: grid;
+  align-items: end;
 }
 
-.rack li:nth-child(4n + 2) { --h: 0.64; }
-.rack li:nth-child(4n + 3) { --h: 0.88; }
-.rack li:nth-child(4n + 4) { --h: 0.56; }
+.rack li:nth-child(4n + 2) { --h: 0.66; }
+.rack li:nth-child(4n + 3) { --h: 0.9; }
+.rack li:nth-child(4n + 4) { --h: 0.72; }
 
-/* 衝浪板：上下各有一條色帶，字直排放在中間 */
+/* 衝浪板：圓頭，字直排放在中間；顏色只有兩種輪流 */
 .board {
-  position: relative;
   display: grid;
   place-content: center;
-  height: calc((100% - var(--floor)) * var(--h));
-  padding: 22% 0 14%;
-  overflow: hidden;
-  border: 4px solid var(--ink);
+  height: calc((100% - 64px) * var(--h));
   border-radius: 50% 50% 28% 28% / 24% 24% 4% 4%;
-  background: var(--body);
-  color: var(--on);
-  font-size: clamp(30px, 3.4vw, 52px);
-  letter-spacing: 0.12em;
+  background: var(--coral);
+  color: var(--ink);
+  font-size: var(--large);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-decoration: none;
   writing-mode: vertical-rl;
+  transition: transform var(--move);
 }
 
-.board::before,
-.board::after {
-  content: "";
-  position: absolute;
-  right: 0;
-  left: 0;
-  background: var(--band);
-}
+.rack li:nth-child(even) .board { background: var(--ink); color: var(--page); }
 
-.board::before { top: 16%; height: 5%; }
+.board:hover { transform: translateY(-14px); }
 
-.board::after { bottom: 8%; height: 5%; }
+.board:active { transform: translateY(-6px); }
 
-.price {
-  display: grid;
-  place-content: center;
-  height: var(--floor);
-  color: var(--page);
-  font-size: 16px;
-  line-height: 1.35;
-  text-align: center;
-}
-
-.price b { display: block; font-size: 20px; white-space: nowrap; }
+.board:focus-visible { outline-color: var(--ink); outline-offset: 4px; }
 
 /* ---------- 服務與價格 ---------- */
-.services {
-  display: grid;
-  grid-template-columns: 5fr 7fr;
-  gap: var(--side) calc(var(--side) * 1.5);
-  padding: var(--gap) var(--side);
-}
+.two-col img { aspect-ratio: 4 / 5; }
 
-.services-photo { display: grid; align-content: start; gap: 32px; }
+.service-list { display: grid; gap: 32px; }
 
-/* 電腦版照片做成直的，和右邊的清單一樣高 */
-.services-photo img {
-  aspect-ratio: 4 / 5;
-}
-
-.service-list { display: grid; gap: 40px; }
-
-.service-list li {
-  display: grid;
-  grid-template-columns: 56px 1fr;
-  gap: 8px 28px;
-  align-items: start;
-}
-
-.service-list li::before {
-  content: "";
-  grid-row: 1 / 4;
-  width: 56px;
-  height: 128px;
-  border: 4px solid var(--ink);
-  border-radius: 50% 50% 28% 28% / 24% 24% 4% 4%;
-  background: var(--body);
-}
-
-.service-list p { grid-column: 2; }
-
-.service-list h3 { grid-column: 2; }
-
-/* 閱讀順序：名稱、說明、價格 */
-.cost { grid-column: 2; white-space: nowrap; }
-
-.cost b { font-size: var(--large); }
+.service-list li { display: grid; gap: 4px; }
 
 /* ---------- 海況小知識 ---------- */
-.sea {
+.facts {
   display: grid;
-  gap: 40px;
-  padding: var(--gap) var(--side);
-  background: var(--ink);
-  color: var(--page);
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px 48px;
 }
 
-.sea h2 { color: var(--sun); }
+.facts li { display: grid; align-content: start; gap: 8px; }
 
-.facts { display: grid; gap: 32px; }
-
-.facts li {
-  display: grid;
-  grid-template-columns: calc(var(--big) * 8) minmax(0, 1fr);   /* 大字欄剛好放得下最長的一則，說明緊貼在後面 */
-  gap: 8px var(--side);
-  align-items: baseline;
-}
-
-.facts li p:last-child { font-size: 20px; }
-
-.big {
-  color: var(--sun);
-  font-size: var(--big);
-  font-weight: 700;
-  line-height: 1.2;
-  text-wrap: balance;
-}
-
-.sea h3 { margin-top: 24px; }
+.month-box { display: grid; gap: 16px; }
 
 .months {
   display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  align-items: end;
-  gap: 16px clamp(6px, 1vw, 16px);
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px 24px;
 }
 
-.months li {
-  display: grid;
-  align-items: end;
-  justify-items: center;
-  padding-bottom: 12px;
-  border-radius: 50% 50% 24% 24% / 18% 18% 4% 4%;
-  color: var(--ink);
-  font-weight: 700;
-  white-space: nowrap;
-}
+/* 每個月份後面用文字標出適不適合，不靠顏色 */
+.months li::after { margin-left: 0.6em; font-size: var(--small); font-weight: 400; }
 
-.months .high { height: 240px; background: var(--sun); }
-.months .mid { height: 160px; background: var(--coral); }
-.months .low { height: 96px; background: var(--page); }
+.months .high { font-weight: 700; }
 
-.legend { max-width: 40em; }
+.months .high::after { content: "適合"; }
+
+.months .mid::after { content: "可以"; }
+
+.months .low::after { content: "浪大"; }
+
+.month-box p { max-width: 40em; }
 
 /* ---------- 安全與取消規則 ---------- */
-.rules {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--side);
-  padding: var(--gap) var(--side);
-}
+.rules { grid-template-columns: 1fr 1fr; gap: 40px 80px; }
 
-/* 告示牌：上緣是圓的，像衝浪板的頭 */
-.rule-box {
-  display: grid;
-  align-content: start;
-  gap: 24px;
-  padding: clamp(48px, 7vw, 96px) clamp(24px, 4vw, 56px) 40px;
-  border: 6px solid var(--ink);
-  border-radius: 50% 50% 0 0 / 120px 120px 0 0;
-}
+.rules li { padding-left: 1.2em; text-indent: -1.2em; }
 
-.rule-box h2 { font-size: clamp(30px, 3.4vw, 48px); text-align: center; }
+.rules li::before { content: "・"; }
 
-.rule-box li { position: relative; padding-left: 32px; }
+.rules li + li { margin-top: 8px; }
 
-.rule-box li + li { margin-top: 12px; }
-
-.rule-box li::before {
-  content: "";
-  position: absolute;
-  top: 0.35em;
-  left: 0;
-  width: 12px;
-  height: 24px;
-  border: 3px solid var(--ink);
-  border-radius: 50% 50% 28% 28% / 30% 30% 6% 6%;
-  background: var(--coral);
-}
+.rules h2 { margin-bottom: 8px; }
 
 /* ---------- 地址與電話 ---------- */
-.contact {
-  display: grid;
-  grid-template-columns: 5fr 7fr;
-  gap: var(--side) calc(var(--side) * 2);
-  padding: var(--gap) var(--side);
-  background: var(--coral);
-}
-
-.contact-text,
-.contact-call {
-  display: grid;
-  align-content: start;
-  justify-items: start;
-  gap: 24px;
-}
-
-.address { font-size: var(--large); font-weight: 700; }
+.contact { grid-template-columns: 1fr 1fr; gap: 40px 80px; }
 
 .phone {
-  font-size: clamp(40px, 6.4vw, 100px);
+  padding: 6px 0;
+  font-size: var(--large);
   font-weight: 700;
-  line-height: 1.15;
+  line-height: 1.4;
   text-decoration: none;
   white-space: nowrap;
-  padding: 4px 0;
-  transition: text-decoration-color var(--move);
+  transition: color var(--move);
 }
 
-.phone:hover { text-decoration: underline; text-decoration-thickness: 6px; text-underline-offset: 8px; }
+.phone:hover { text-decoration: underline; text-underline-offset: 6px; }
 
 /* ---------- 手機底部的聯絡列（電腦不顯示） ---------- */
 .quick { display: none; }
@@ -417,95 +255,64 @@ h1 { font-size: clamp(56px, 8vw, 128px); line-height: 1.1; text-wrap: balance; }
   padding: 32px var(--side);
   background: var(--ink);
   color: var(--page);
-  font-size: var(--title);
   font-weight: 700;
-  line-height: 1.2;
 }
 
 /* ---------- 平板 ---------- */
 @media (max-width: 1000px) {
-  .hero { grid-template-columns: 1fr; height: auto; padding-top: 8px; }
+  .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
 
-  .hero-text { padding: 16px var(--side) 40px; }
+  .hero-text { padding: 40px var(--side); }
 
-  .stage { height: 560px; }
+  .rack li { height: 480px; }
 
-  .services,
+  .two-col,
   .rules,
   .contact { grid-template-columns: 1fr; }
 
-  .services-photo img {
-    aspect-ratio: 3 / 2;
-  }
+  .two-col img { aspect-ratio: 3 / 2; }
 
-  .facts li { grid-template-columns: 1fr; }
+  .facts { grid-template-columns: 1fr; }
 }
 
 /* ---------- 手機 ---------- */
 @media (max-width: 700px) {
-  :root { --floor: 76px; }
+  :root { --name: 64px; }
 
-  .nav { gap: 4px 20px; margin-bottom: 8px; }
+  .hero { min-height: 100vh; grid-template-rows: auto 1fr; }
 
-  .hero-text { gap: 16px; }
+  .hero-text { padding: 32px 24px; gap: 16px; }
+
+  .rack { gap: 8px; padding: 48px 24px 0; }
+
+  .rack li { height: 100%; min-height: 420px; }
+
+  .board { height: calc((100% - 48px) * var(--h)); letter-spacing: 0.1em; }
+
+  .months { grid-template-columns: repeat(3, 1fr); }
 
   .actions { display: grid; width: 100%; }
 
-  .stage { height: 520px; }
-
-  .rack { gap: 8px; padding: 0 20px; }
-
-  .rack li { flex: 1; width: auto; }
-
-  .board { font-size: 28px; border-width: 3px; }
-
-  .price { font-size: 14px; }
-
-  .price b { font-size: 17px; }
-
-  .service-list li { grid-template-columns: 44px 1fr; }
-
-  .service-list li::before { width: 44px; height: 104px; }
-
-  .months { grid-template-columns: repeat(6, 1fr); }
-
-  .months .high { height: 180px; }
-  .months .mid { height: 124px; }
-  .months .low { height: 80px; }
-
-  .rule-box {
-    border-radius: 50% 50% 0 0 / 80px 80px 0 0;
-  }
-
-  .contact-call .button { width: 100%; }
-
-  /* 底部聯絡列：兩塊衝浪板立在深色地板上 */
   .quick {
     position: sticky;
     bottom: 0;
     z-index: 1;
     display: grid;
     grid-template-columns: 3fr 2fr;
-    gap: 12px;
-    padding: 10px 16px 0;
-    background: var(--ink);
   }
 
   .quick a {
     display: grid;
     place-items: center;
     min-height: 56px;
-    border-radius: 50% 50% 0 0 / 28px 28px 0 0;
-    background: var(--coral);
-    color: var(--ink);
+    background: var(--ink);
+    color: var(--page);
     font-weight: 700;
     text-decoration: none;
     transition: background var(--move), transform var(--move);
   }
 
-  .quick a + a { background: var(--sun); }
-
-  .quick a:hover { background: var(--page); }
+  .quick a + a { background: var(--coral); color: var(--ink); }
 }
 
 /* ---------- 動畫：不要的話整段刪掉 ---------- */
@@ -529,9 +336,4 @@ h1 { font-size: clamp(56px, 8vw, 128px); line-height: 1.1; text-wrap: balance; }
     85%  { transform: rotate(-1.2deg); }
     to   { transform: rotate(0); }
   }
-
-  /* 滑鼠移到板子上，板子往上抽出一點 */
-  .board { transition: transform var(--move); }
-
-  .rack li:hover .board { transform: translateY(-14px); }
 }

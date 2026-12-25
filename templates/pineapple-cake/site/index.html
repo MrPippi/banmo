@@ -35,37 +35,24 @@
 
     <!-- 攤開的禮盒：下面這 10 個 <i></i> 就是 10 顆鳳梨酥，不需要修改 -->
     <div class="table">
-      <div class="box box-10">
+      <div class="box">
         <div class="tray"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      </div>
-
-      <div class="bottom">
-        <div class="lid-info">
-          <!-- 【修改】賣什麼：一句話，20 個字以內 -->
-          <p class="lead">手工鳳梨酥禮盒<br><span class="nw">6 入、10 入、15 入</span></p>
-
-          <!-- 【修改】地址（共 2 處，這是第 1 處） -->
-          <p>台中市旺來路 88 號</p>
-
-          <!-- 【修改】電話（共 4 處，這是第 1 處）：改 tel: 後面的號碼 -->
-          <a class="button" href="tel:0400000000">打電話訂購</a>
-        </div>
-        <!-- 【修改】主圖：用同檔名覆蓋 images/cake.jpg，建議 1200×800；alt 寫照片內容 -->
-        <img class="hero-photo" src="images/cake.jpg" alt="切開的鳳梨酥，露出金黃的鳳梨餡" width="1200" height="800">
       </div>
     </div>
 
-    <!-- 盒蓋：印著店名 -->
+    <!-- 綠色直式招牌：印著店名 -->
     <div class="lid">
-      <svg class="pine" viewBox="0 0 80 110" aria-hidden="true">
-        <path d="M40 30 L24 6 L35 20 L40 0 L45 20 L56 6 Z"/>
-        <ellipse cx="40" cy="72" rx="27" ry="36"/>
-        <path d="M18 56 L62 98 M18 74 L52 106 M28 40 L68 80 M62 56 L18 98 M62 74 L28 106 M52 40 L12 80"/>
-      </svg>
-
       <!-- 【修改】店名（共 4 處，這是第 3 處）：
            不是 5 個字的話，也要改 css/style.css 最上面的「店名字數」 -->
       <h1 class="name">金旺來餅舖</h1>
+    </div>
+
+    <div class="lid-info">
+      <!-- 【修改】賣什麼：一句話，20 個字以內 -->
+      <p class="lead">手工鳳梨酥禮盒，6 入、10 入、15 入</p>
+
+      <!-- 【修改】電話（共 4 處，這是第 1 處）：改 tel: 後面的號碼 -->
+      <a class="button" href="tel:0400000000">打電話訂購</a>
     </div>
   </header>
 
@@ -73,53 +60,36 @@
 
     <!-- ========== 禮盒規格與價格 ========== -->
     <section class="sizes" id="sizes">
-      <h2>三種禮盒，一次比給你看</h2>
-      <p class="note">下面三個盒子的大小，就是實際格數的比例，一格一顆。</p>
+      <h2>三種禮盒</h2>
 
-      <!-- 【修改】禮盒規格：一個 <li> 是一種禮盒。
-           盒子的 class 用 box-6、box-10 或 box-15，裡面的 <i></i> 要和入數一樣多 -->
+      <!-- 【修改】禮盒規格：一個 <li> 是一種禮盒，複製就能增加 -->
       <ul class="size-list">
         <li>
-          <div class="box box-6">
-            <div class="tray"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          </div>
-          <div class="size-info">
-            <h3>6 入小禮盒</h3>
-            <p class="price">270 元</p>
-            <dl>
-              <dt>內容</dt><dd>鳳梨酥 6 顆，每顆 40 公克</dd>
-              <dt>保存</dt><dd>常溫 21 天</dd>
-              <dt>適合</dt><dd>拜訪長輩、辦公室分享</dd>
-            </dl>
-          </div>
+          <h3>6 入小禮盒</h3>
+          <p class="price">270 元</p>
+          <dl>
+            <dt>內容</dt><dd>鳳梨酥 6 顆，每顆 40 公克</dd>
+            <dt>保存</dt><dd>常溫 21 天</dd>
+            <dt>適合</dt><dd>拜訪長輩、辦公室分享</dd>
+          </dl>
         </li>
         <li>
-          <div class="box box-10">
-            <div class="tray"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          </div>
-          <div class="size-info">
-            <h3>10 入經典禮盒</h3>
-            <p class="price">450 元</p>
-            <dl>
-              <dt>內容</dt><dd>鳳梨酥 10 顆，每顆 40 公克</dd>
-              <dt>保存</dt><dd>常溫 21 天</dd>
-              <dt>適合</dt><dd>節慶送禮、家人聚會</dd>
-            </dl>
-          </div>
+          <h3>10 入經典禮盒</h3>
+          <p class="price">450 元</p>
+          <dl>
+            <dt>內容</dt><dd>鳳梨酥 10 顆，每顆 40 公克</dd>
+            <dt>保存</dt><dd>常溫 21 天</dd>
+            <dt>適合</dt><dd>節慶送禮、家人聚會</dd>
+          </dl>
         </li>
         <li>
-          <div class="box box-15">
-            <div class="tray"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          </div>
-          <div class="size-info">
-            <h3>15 入分享禮盒</h3>
-            <p class="price">660 元</p>
-            <dl>
-              <dt>內容</dt><dd>鳳梨酥 15 顆，每顆 40 公克</dd>
-              <dt>保存</dt><dd>常溫 21 天</dd>
-              <dt>適合</dt><dd>公司送禮、婚喜活動</dd>
-            </dl>
-          </div>
+          <h3>15 入分享禮盒</h3>
+          <p class="price">660 元</p>
+          <dl>
+            <dt>內容</dt><dd>鳳梨酥 15 顆，每顆 40 公克</dd>
+            <dt>保存</dt><dd>常溫 21 天</dd>
+            <dt>適合</dt><dd>公司送禮、婚喜活動</dd>
+          </dl>
         </li>
       </ul>
     </section>
@@ -128,12 +98,17 @@
     <section class="label-area" id="label">
       <h2>成分與過敏原提醒</h2>
 
-      <!-- 【修改】口味：一個 <li> 是一種口味，不賣就刪掉一個 -->
-      <ul class="flavors">
-        <li><i></i><h3>原味鳳梨</h3><p>鳳梨與冬瓜熬成，酸甜平均。</p></li>
-        <li><i></i><h3>蛋黃鳳梨</h3><p>餡裡包一顆鹹蛋黃，口感綿密。</p></li>
-        <li><i></i><h3>純鳳梨</h3><p>不加冬瓜，鳳梨纖維明顯、酸味較重。</p></li>
-      </ul>
+      <div class="flavor-row">
+        <!-- 【修改】主圖：用同檔名覆蓋 images/cake.jpg，建議 1200×800；alt 寫照片內容 -->
+        <img src="images/cake.jpg" alt="切開的鳳梨酥，露出金黃的鳳梨餡" width="1200" height="800" loading="lazy">
+
+        <!-- 【修改】口味：一個 <li> 是一種口味，不賣就刪掉一個 -->
+        <ul class="flavors">
+          <li><h3>原味鳳梨</h3><p>鳳梨與冬瓜熬成，酸甜平均。</p></li>
+          <li><h3>蛋黃鳳梨</h3><p>餡裡包一顆鹹蛋黃，口感綿密。</p></li>
+          <li><h3>純鳳梨</h3><p>不加冬瓜，鳳梨纖維明顯、酸味較重。</p></li>
+        </ul>
+      </div>
 
       <!-- 【修改】盒子背面的標示：依實際配方與包裝照著改。
            食品的標示請以你的實際產品和主管機關規定為準 -->
@@ -151,36 +126,38 @@
     <section class="ship" id="ship">
       <h2>宅配與大量訂購</h2>
 
-      <!-- 【修改】照片：用同檔名覆蓋 images/box.jpg，建議 800×800 -->
-      <img src="images/box.jpg" alt="包好的禮盒與提袋" width="800" height="800" loading="lazy">
+      <div class="ship-row">
+        <!-- 【修改】照片：用同檔名覆蓋 images/box.jpg，建議 800×800 -->
+        <img src="images/box.jpg" alt="包好的禮盒與提袋" width="800" height="800" loading="lazy">
 
-      <div class="ship-text">
-        <!-- 【修改】宅配的做法：一個 <li> 是一個步驟 -->
-        <ul class="steps">
-          <li>
-            <h3>下單</h3>
-            <p>打電話或用 LINE 告訴我們口味、盒數和收件地址。</p>
-          </li>
-          <li>
-            <h3>包裝</h3>
-            <p>收到款項後，禮盒加上紙袋與保冷包，用紙箱封好。</p>
-          </li>
-          <li>
-            <h3>出貨</h3>
-            <p>三個工作天內寄出，全台常溫宅配，每箱最多 6 盒。</p>
-          </li>
-        </ul>
+        <div class="ship-text">
+          <!-- 【修改】宅配的做法：一個 <li> 是一個步驟 -->
+          <ul class="steps">
+            <li>
+              <h3>下單</h3>
+              <p>打電話或用 LINE 告訴我們口味、盒數和收件地址。</p>
+            </li>
+            <li>
+              <h3>包裝</h3>
+              <p>收到款項後，禮盒加上紙袋與保冷包，用紙箱封好。</p>
+            </li>
+            <li>
+              <h3>出貨</h3>
+              <p>三個工作天內寄出，全台常溫宅配，每箱最多 6 盒。</p>
+            </li>
+          </ul>
 
-        <!-- 【修改】運費與大量訂購的條件 -->
-        <p>宅配每箱運費 150 元，單筆滿 1,500 元免運費。離島與偏遠地區請先來電詢問。需要指定到貨日，請在下單時告訴我們，我們會提前三天出貨。</p>
+          <!-- 【修改】運費與大量訂購的條件 -->
+          <p>宅配每箱運費 150 元，單筆滿 1,500 元免運費。離島與偏遠地區請先來電詢問。需要指定到貨日，請在下單時告訴我們，我們會提前三天出貨。</p>
 
-        <h3>大量訂購</h3>
-        <ul class="bulk">
-          <li><b>10 盒起</b><span>每盒 95 折</span></li>
-          <li><b>30 盒起</b><span>每盒 9 折</span></li>
-          <li><b>100 盒起</b><span>請來電報價</span></li>
-        </ul>
-        <p>婚禮、公司送禮和活動回禮，請至少提前兩週訂購。可以另外印上公司或活動名稱的小卡。</p>
+          <h3>大量訂購</h3>
+          <ul class="bulk">
+            <li><b>10 盒起</b><span>每盒 95 折</span></li>
+            <li><b>30 盒起</b><span>每盒 9 折</span></li>
+            <li><b>100 盒起</b><span>請來電報價</span></li>
+          </ul>
+          <p>婚禮、公司送禮和活動回禮，請至少提前兩週訂購。可以另外印上公司或活動名稱的小卡。</p>
+        </div>
       </div>
     </section>
 
@@ -197,20 +174,24 @@
     <section class="visit" id="visit">
       <h2>歡迎到店裡挑禮盒</h2>
 
-      <div class="visit-info">
-        <!-- 【修改】地址（共 2 處，這是第 2 處）和營業時間 -->
-        <p>台中市旺來路 88 號<br>每天 09:00–20:00，過年期間公告於店門口</p>
+      <div class="visit-row">
+        <div class="visit-info">
+          <!-- 【修改】地址和營業時間 -->
+          <p>台中市旺來路 88 號<br>每天 09:00–20:00，過年期間公告於店門口</p>
 
-        <!-- 【修改】電話（共 4 處，這是第 3、4 處）：tel: 後面和顯示的號碼都要改 -->
-        <a class="phone" href="tel:0400000000">04-0000-0000</a>
+          <!-- 【修改】電話（共 4 處，這是第 3、4 處）：tel: 後面和顯示的號碼都要改 -->
+          <a class="phone" href="tel:0400000000">04-0000-0000</a>
+        </div>
 
-        <p>在旺來路上，綠色招牌的店面。現場可以試吃，也可以拿現成的禮盒。大量訂購請先電話預約。</p>
+        <div class="visit-info">
+          <p>在旺來路上，綠色招牌的店面。現場可以試吃，也可以拿現成的禮盒。大量訂購請先電話預約。</p>
 
-        <div class="links">
-          <!-- 【修改】LINE 連結：貼上你的官方帳號連結 -->
-          <a class="button" href="https://line.me/" target="_blank" rel="noopener">用 LINE 詢問</a>
-          <!-- 【修改】地圖連結（共 2 處，這是第 2 處） -->
-          <a class="button alt" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
+          <div class="links">
+            <!-- 【修改】LINE 連結：貼上你的官方帳號連結 -->
+            <a class="button" href="https://line.me/" target="_blank" rel="noopener">用 LINE 詢問</a>
+            <!-- 【修改】地圖連結（共 2 處，這是第 2 處） -->
+            <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
+          </div>
         </div>
       </div>
     </section>

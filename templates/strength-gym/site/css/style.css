@@ -7,10 +7,10 @@
 :root {
   --name-length: 5;     /* 店名字數：鐵磅健身房是 5 個字 */
 
-  --black: #101211;     /* 網頁底色、槓片上的字 */
+  --black: #101211;     /* 網頁底色、按鈕上的字 */
   --white: #f2f4f0;     /* 文字、白色槓片 */
-  --lime: #c6ff3d;      /* 螢光綠：按鈕、重點、綠色槓片 */
-  --steel: #2b302d;     /* 槓鈴的桿子、卡片底色 */
+  --lime: #c6ff3d;      /* 螢光綠：按鈕、綠色槓片 */
+  --steel: #2b302d;     /* 啞鈴的握把（店名）、課程那一段和頁尾的底色 */
 }
 
 /* ==================================================
@@ -19,20 +19,20 @@
 
 /* ---------- 共用 ---------- */
 :root {
-  --side: clamp(20px, 3vw, 48px);
-  --gap: clamp(72px, 10vw, 144px);
-  --title: clamp(34px, 4.6vw, 64px);
-  --move: 180ms ease-out;           /* 滑過、按下的變化速度 */
+  /* 整頁只有五種字級：店名、段落標題、小標、內文、註記 */
+  --title: clamp(30px, 3vw, 42px);
+  --large: 24px;
+  --body: 18px;
+  --small: 16px;
+
+  --side: max(24px, 5vw, (100vw - 1200px) / 2);  /* 左右留白，內容最寬 1200px */
+  --gap: clamp(72px, 9vw, 120px);                /* 區塊間距 */
+  --move: 180ms ease-out;                        /* 滑過、按下的變化速度 */
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
-html {
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-}
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
 body {
   margin: 0;
@@ -40,35 +40,22 @@ body {
   color: var(--white);
   font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC",
     "Noto Sans CJK TC", system-ui, sans-serif;
-  font-size: 18px;
-  line-height: 1.7;
+  font-size: var(--body);
+  line-height: 1.8;
 }
 
-h1, h2, h3, p, ul, ol {
-  margin: 0;
-  padding: 0;
-}
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
 
-ul, ol {
-  list-style: none;
-}
+/* 最後一行不要只剩一個字 */
+p { text-wrap: pretty; }
 
-h1, h2, h3 {
-  word-break: keep-all;
-  overflow-wrap: anywhere;
-}
+h1, h2, h3, .lead { text-wrap: balance; }
 
-h2 {
-  font-size: var(--title);
-  font-weight: 900;
-  line-height: 1.2;
-  text-wrap: balance;
-}
+ul { list-style: none; }
 
-h3 {
-  font-size: clamp(26px, 2.6vw, 36px);
-  line-height: 1.3;
-}
+h2 { font-size: var(--title); font-weight: 900; line-height: 1.3; }
+
+h3 { font-size: var(--large); line-height: 1.4; }
 
 img {
   display: block;
@@ -77,47 +64,36 @@ img {
   object-fit: cover;
 }
 
-a {
-  color: inherit;
-}
+a { color: inherit; }
 
-a:focus-visible {
-  outline: 3px solid var(--lime);
-  outline-offset: 3px;
-}
+a:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
 
-.buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+/* 首屏以下每一段：左邊標題，右邊內容 */
+section {
+  display: grid;
+  grid-template-columns: 4fr 8fr;
+  align-items: start;
+  gap: 32px 64px;
+  padding: var(--gap) var(--side);
 }
 
 .button {
   display: inline-block;
-  padding: 14px 28px;
+  padding: 12px 28px;
   background: var(--lime);
   color: var(--black);
-  font-weight: 900;
+  font-weight: 700;
+  text-align: center;
   text-decoration: none;
-  transition: background var(--move), color var(--move), transform var(--move);
+  transition: background var(--move), transform var(--move);
 }
+
+.button:hover { background: var(--white); }
 
 .button:active,
-.quick a:active {
-  transform: translateY(2px);
-}
+.quick a:active { transform: translateY(2px); }
 
-.button.line {
-  background: transparent;
-  color: var(--white);
-  outline: 3px solid var(--white);
-  outline-offset: -3px;
-}
-
-.button:hover {
-  background: var(--white);
-  color: var(--black);
-}
+.note { font-size: var(--small); }
 
 /* ---------- 店名與槓鈴 ---------- */
 .hero {
@@ -126,74 +102,50 @@ a:focus-visible {
   min-height: max(640px, 100vh);
 }
 
-.nav {
-  display: flex;
-  gap: 32px;
-  padding: 16px var(--side);
-}
+.nav { display: flex; flex-wrap: wrap; gap: 0 32px; padding: 8px var(--side); }
 
 .nav a {
   display: grid;
   place-items: center;
   min-width: 44px;
   min-height: 44px;
-  padding: 8px 4px;
   font-weight: 700;
   text-decoration: none;
   transition: color var(--move);
 }
 
-.nav a:hover {
-  color: var(--lime);
-}
+.nav a:hover { color: var(--lime); }
 
-/* 槓鈴：左槓片、桿子（店名）、右槓片排成一橫列 */
+/* 啞鈴：左槓片、握把（店名）、右槓片排成一橫列 */
 .barbell {
-  --plate-w: clamp(30px, 6vw, 104px);
-  --bar-h: clamp(260px, calc(100vh - 300px), 640px);
+  --plate-w: clamp(32px, 7vw, 112px);
+  --bar-h: clamp(220px, calc(100vh - 360px), 520px);
   container-type: inline-size;
   display: flex;
   align-items: center;
-  height: var(--bar-h);
   align-self: center;
+  height: var(--bar-h);
 }
 
 .stack {
   display: flex;
   align-items: center;
   flex: none;
-  /* 四片槓片加三個間隔；寫明寬度，Safari 轉向時才會跟著變窄 */
-  width: calc(var(--plate-w) * 4 + 12px);
+  /* 兩片槓片加一個間隔；寫明寬度，Safari 轉向時才會跟著變窄 */
+  width: calc(var(--plate-w) * 2 + 4px);
   height: 100%;
   gap: 4px;
 }
 
-.stack.right {
-  flex-direction: row;
-}
-
-.stack li {
-  display: grid;
-  place-content: center;
+.stack span {
   width: var(--plate-w);
-  border-radius: 14px;
+  border-radius: 12px;
   background: var(--lime);
-  color: var(--black);
-  font-size: clamp(14px, 1.6vw, 26px);
-  font-weight: 900;
-  line-height: 1;
-  writing-mode: vertical-rl;
 }
 
-.stack li:nth-child(even) {
-  background: var(--white);
-}
-
-/* 槓片由大到小：左邊從外往內變小，右邊相反 */
-.left li:nth-child(1), .right li:nth-child(4) { height: 100%; }
-.left li:nth-child(2), .right li:nth-child(3) { height: 80%; }
-.left li:nth-child(3), .right li:nth-child(2) { height: 62%; }
-.left li:nth-child(4), .right li:nth-child(1) { height: 44%; }
+/* 外側的綠色槓片最大，內側的白色槓片小一點 */
+.left span:nth-child(1), .right span:nth-child(2) { height: 100%; }
+.left span:nth-child(2), .right span:nth-child(1) { height: 68%; background: var(--white); }
 
 .bar {
   flex: 1;
@@ -201,15 +153,16 @@ a:focus-visible {
   display: grid;
   place-content: center;
   padding: 0.1em 0.15em;
-  margin: 0 -2px;
   background: var(--steel);
-  /* 字的大小依店名字數計算，剛好排滿桿子（桿子寬度約為整排的一半） */
-  font-size: min(calc(46cqw / var(--name-length)), calc(var(--bar-h) * 0.5));
+  /* 字的大小依店名字數計算，剛好排滿握把 */
+  font-size: min(
+    calc((100cqw - var(--plate-w) * 4 - 8px) / (var(--name-length) + 0.4)),
+    calc(var(--bar-h) * 0.5)
+  );
   font-weight: 900;
   line-height: 1;
   white-space: nowrap;
   text-align: center;
-  overflow: visible;
 }
 
 .hero-info {
@@ -221,312 +174,109 @@ a:focus-visible {
   padding: 32px var(--side) 48px;
 }
 
-.lead {
-  max-width: 28em;
-  font-size: clamp(20px, 2vw, 28px);
-  font-weight: 700;
-  line-height: 1.5;
-}
+.lead { max-width: 28em; font-size: var(--large); font-weight: 700; line-height: 1.5; }
 
 /* ---------- 會籍價格 ---------- */
-.plans {
-  padding: var(--gap) var(--side);
-}
+.plans-body,
+.gear-body,
+.visit-body { display: grid; gap: 24px; }
 
-/* 會籍：每個方案是一片槓片，越貴越高 */
-.plate-list {
+.plan-list { display: grid; gap: 12px; }
+
+.plan-list li {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  align-items: end;
-  gap: 16px;
-  margin-top: 56px;
+  grid-template-columns: 6em 5.5em 7em 1fr;
+  gap: 0 20px;
+  align-items: baseline;
+  padding: 6px 0;
 }
 
-.plate-list li {
-  display: grid;
-  align-content: end;
-  gap: 8px;
-  padding: 24px 20px 32px;
-  border-radius: 28px;
-  background: var(--steel);
-}
+.price { font-weight: 700; }
 
-.plate-list li:nth-child(1) { min-height: 320px; }
-.plate-list li:nth-child(2) { min-height: 400px; }
-.plate-list li:nth-child(3) { min-height: 480px; }
-.plate-list li:nth-child(4) { min-height: 560px; background: var(--lime); color: var(--black); }
-
-.weight {
-  white-space: nowrap;
-  font-size: clamp(56px, 6.5vw, 104px);
-  font-weight: 900;
-  line-height: 1;
-  color: var(--lime);
-}
-
-.weight small {
-  font-size: 0.34em;
-}
-
-.plate-list li:nth-child(4) .weight {
-  color: var(--black);
-}
-
-.price {
-  white-space: nowrap;
-  font-size: clamp(28px, 3vw, 44px);
-  font-weight: 900;
-  line-height: 1.2;
-}
-
-.plans-note {
-  max-width: 36em;
-  margin-top: 40px;
-}
+.period { font-variant-numeric: tabular-nums; }
 
 /* ---------- 器材 ---------- */
-.gear {
-  display: grid;
-  gap: 48px;
-  padding: var(--gap) var(--side);
-  background: var(--steel);
-}
+.gear { background: var(--steel); }
 
-.gear-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 0.4em;
-  font-size: clamp(40px, 8vw, 128px);
-  font-weight: 900;
-  line-height: 1.15;
-}
+.gear-list { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 32px; }
 
-.gear-list li:nth-child(odd) {
-  color: var(--lime);
-}
-
-.gear img {
-  aspect-ratio: 16 / 7;
-}
+.gear img { aspect-ratio: 16 / 9; }
 
 /* ---------- 教練 ---------- */
-.coach {
-  padding: var(--gap) var(--side);
-}
-
-.coach-list {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 48px var(--side);
-  margin-top: 56px;
-}
+.coach-list { display: grid; gap: 40px; }
 
 .coach-list li {
   display: grid;
-  grid-template-columns: minmax(120px, 2fr) 3fr;
-  gap: 24px;
+  grid-template-columns: 180px 1fr;
+  gap: 24px 40px;
   align-items: start;
 }
 
-.coach-list li > div {
-  display: grid;
-  gap: 12px;
-}
+.coach-list img { aspect-ratio: 4 / 5; }
 
-.coach-list img {
-  aspect-ratio: 4 / 5;
-}
-
-.coach-list p {
-  text-wrap: pretty;
-}
-
-.time {
-  color: var(--lime);
-  font-weight: 700;
-}
-
-.slots {
-  padding: 12px 16px;
-  background: var(--steel);
-}
+.coach-text { display: grid; gap: 8px; }
 
 /* ---------- 營業時間與地址 ---------- */
-.visit {
-  display: grid;
-  gap: 24px;
-  justify-items: start;
-  padding: var(--gap) var(--side);
-  background: var(--lime);
-  color: var(--black);
-}
+.address { font-size: var(--large); font-weight: 700; line-height: 1.4; }
 
-.visit h2 {
-  max-width: 16em;
-}
-
-/* 電腦：左邊放大的「24 小時開放」，右邊放地址、說明和按鈕 */
-@media (min-width: 1001px) {
-  .visit {
-    grid-template-columns: 1fr 1fr;
-    column-gap: var(--side);
-    align-items: center;
-  }
-
-  .visit h2 {
-    grid-column: 1;
-    grid-row: 1 / 5;
-    max-width: none;
-    font-size: clamp(56px, 7.4vw, 120px);
-    line-height: 1.1;
-  }
-
-  .visit > :not(h2) {
-    grid-column: 2;
-  }
-}
-
-.visit p {
-  max-width: 34em;
+.phone {
+  justify-self: start;
+  padding: 8px 0;
+  font-size: var(--large);
   font-weight: 700;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: color var(--move);
 }
 
-.visit .address {
-  font-size: clamp(28px, 3.4vw, 48px);
-  font-weight: 900;
-}
+.phone:hover { color: var(--lime); }
 
-.visit .button {
-  background: var(--black);
-  color: var(--white);
-}
-
-.visit .button.line {
-  background: transparent;
-  color: var(--black);
-  outline-color: var(--black);
-}
-
-.visit .button:hover {
-  background: var(--white);
-  color: var(--black);
-}
+.buttons { display: flex; flex-wrap: wrap; gap: 12px; }
 
 /* ---------- 手機底部的聯絡列（電腦不顯示） ---------- */
-.quick {
-  display: none;
-}
+.quick { display: none; }
 
 /* ---------- 頁尾 ---------- */
 .footer {
-  padding: 32px var(--side);
-  font-size: var(--title);
-  font-weight: 900;
-  line-height: 1.2;
+  padding: 20px var(--side);
+  background: var(--steel);
+  font-weight: 700;
 }
 
 /* ---------- 平板 ---------- */
 @media (max-width: 1000px) {
-  .plate-list {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .plate-list li:nth-child(n) {
-    min-height: 0;
-  }
-
-  .plate-list li:nth-child(odd) {
-    min-height: 260px;
-  }
+  section { grid-template-columns: 1fr; }
 }
 
 /* ---------- 手機 ---------- */
 @media (max-width: 700px) {
-  .hero {
-    min-height: 0;
-  }
+  /* 首屏至少一個畫面高，手機底部的聯絡列才不會一開始就和首屏按鈕重複 */
+  .hero { min-height: 100vh; }
 
-  .nav {
-    justify-content: space-between;
-    gap: 12px;
-  }
+  .barbell { --bar-h: clamp(200px, 36vh, 320px); }
 
-  /* 手機：槓片固定寬度，桿子在中間放店名 */
-  .barbell {
-    --plate-w: 22px;
-    --bar-h: 260px;
-    margin: 24px 0;
-  }
+  section { gap: 24px; }
 
-  .stack li {
-    font-size: 14px;
-    border-radius: 8px;
-  }
+  .plan-list li { grid-template-columns: 1fr auto; gap: 0 16px; padding: 8px 0; }
 
-  .bar {
-    font-size: min(calc(44cqw / var(--name-length)), 56px);
-  }
+  .plan-list .period { grid-row: 2; }
 
-  .hero-info {
-    padding-bottom: 40px;
-  }
+  .plan-list .price { grid-column: 2; grid-row: 1; }
 
-  .buttons .button {
-    flex: 1 1 100%;
-    text-align: center;
-  }
+  .plan-list .desc { grid-column: 1 / -1; grid-row: 3; }
 
-  .plate-list {
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-  }
+  .gear-list { gap: 4px 16px; }
 
-  .plate-list li {
-    padding: 20px 16px 24px;
-    border-radius: 20px;
-  }
+  .coach-list li { grid-template-columns: 1fr; }
 
-  .plate-list li:nth-child(n) {
-    min-height: 0;
-  }
+  .coach-list img { max-width: 220px; }
 
-  .price {
-    font-size: 22px;
-  }
-
-  .plate-list li {
-    min-width: 0;
-  }
-
-  .weight {
-    font-size: 44px;
-  }
-
-  .weight small {
-    font-size: 20px;
-  }
-
-  .coach-list {
-    grid-template-columns: 1fr;
-  }
-
-  .coach-list li {
-    grid-template-columns: 1fr 2fr;
-    gap: 16px;
-  }
-
-  .gear img {
-    aspect-ratio: 4 / 3;
-  }
-
-  /* 底部聯絡列：方正的螢光綠，像槓片；第二顆是鋼灰色 */
   .quick {
     position: sticky;
     bottom: 0;
     z-index: 1;
     display: grid;
     grid-template-columns: 3fr 2fr;
-    border-top: 3px solid var(--black);
   }
 
   .quick a {
@@ -535,62 +285,40 @@ a:focus-visible {
     min-height: 56px;
     background: var(--lime);
     color: var(--black);
-    font-weight: 900;
+    font-weight: 700;
     text-decoration: none;
     transition: background var(--move), color var(--move), transform var(--move);
   }
 
-  .quick a + a {
-    background: var(--steel);
-    color: var(--white);
-  }
+  .quick a + a { background: var(--steel); color: var(--white); }
 }
 
 /* ---------- 動畫：不要的話整段刪掉 ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
+  html { scroll-behavior: smooth; }
 
-  .hero {
-    overflow-x: clip;
-  }
+  .hero { overflow-x: clip; }
 
-  /* 打開網頁時，槓片從兩邊滑上槓：先裝靠近中間的，最外面的最後裝 */
-  .stack li {
-    animation: slide-on 350ms ease-out backwards;
-  }
+  /* 打開網頁時，槓片從兩邊滑上槓：先裝內側的白片，再裝外側的綠片 */
+  .stack span { animation: slide-on 350ms ease-out backwards; }
 
-  .left li { --from: -500%; }
-  .right li { --from: 500%; }
+  .left span { --from: -500%; }
+  .right span { --from: 500%; }
 
-  .left li:nth-child(4), .right li:nth-child(1) { animation-delay: 0ms; }
-  .left li:nth-child(3), .right li:nth-child(2) { animation-delay: 150ms; }
-  .left li:nth-child(2), .right li:nth-child(3) { animation-delay: 300ms; }
-  .left li:nth-child(1), .right li:nth-child(4) { animation-delay: 450ms; }
+  .left span:nth-child(2), .right span:nth-child(1) { animation-delay: 0ms; }
+  .left span:nth-child(1), .right span:nth-child(2) { animation-delay: 200ms; }
 
   @keyframes slide-on {
     from { transform: translateX(var(--from)); opacity: 0; }
   }
 
-  /* 最外側的槓片裝上去時，整支槓微微一震 */
-  .barbell {
-    animation: clang 300ms ease-out 800ms;
-  }
+  /* 外側的槓片裝上去時，整支啞鈴微微一震 */
+  .barbell { animation: clang 300ms ease-out 550ms; }
 
   @keyframes clang {
     0%, 100% { transform: translateX(0); }
     25% { transform: translateX(-4px); }
     50% { transform: translateX(4px); }
     75% { transform: translateX(-2px); }
-  }
-
-  /* 滑鼠經過會籍，槓片往上抬一點 */
-  .plate-list li {
-    transition: transform var(--move);
-  }
-
-  .plate-list li:hover {
-    transform: translateY(-8px);
   }
 }

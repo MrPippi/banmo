@@ -5,10 +5,10 @@
    改冒號後面的值就好，整個網頁會一起變。
    ================================================== */
 :root {
-  --page: #ffffff;      /* 網頁底色 */
-  --navy: #10324a;      /* 文字、表格標題、頁尾 */
-  --teal: #0b7a76;      /* 按鈕、星期以外的重點色（白字要看得清楚） */
-  --mint: #dff3f1;      /* 表格格子、淺色區塊 */
+  --page: #fafdfd;      /* 網頁底色 */
+  --navy: #10324a;      /* 文字 */
+  --teal: #0b7a76;      /* 主色：按鈕、頁尾（白字要看得清楚） */
+  --mint: #e3f3f1;      /* 淡底色：門診時間、醫師、交通 */
 }
 
 /* ==================================================
@@ -17,21 +17,21 @@
 
 /* ---------- 共用 ---------- */
 :root {
-  --side: clamp(20px, 3vw, 48px);     /* 左右留白 */
-  --gap: clamp(72px, 9vw, 140px);     /* 區塊間距 */
-  --title: clamp(32px, 4.2vw, 60px);
-  --large: clamp(22px, 2vw, 28px);
-  --move: 180ms ease-out;             /* 滑過、按下的變化速度 */
+  /* 整頁只有五種字級：診所名稱、段落標題、小標、內文、註記 */
+  --name: clamp(44px, 5.6vw, 84px);
+  --title: clamp(30px, 3vw, 42px);
+  --large: 24px;
+  --body: 18px;
+  --small: 16px;
+
+  --side: max(24px, 5vw, (100vw - 1200px) / 2);  /* 左右留白，內容最寬 1200px */
+  --gap: clamp(72px, 9vw, 136px);                /* 區塊間距 */
+  --move: 180ms ease-out;                        /* 滑過、按下的變化速度 */
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
-html {
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-}
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
 body {
   margin: 0;
@@ -39,54 +39,47 @@ body {
   color: var(--navy);
   font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC",
     "Noto Sans CJK TC", system-ui, sans-serif;
-  font-size: 18px;
-  line-height: 1.7;
+  font-size: var(--body);
+  line-height: 1.8;
 }
 
-h1, h2, h3, p, ul, dl, dd {
-  margin: 0;
-  padding: 0;
+h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+
+/* 最後一行不要只剩一個字 */
+p { text-wrap: pretty; }
+
+h1, h2, h3, .lead { text-wrap: balance; }
+
+ul { list-style: none; }
+
+h1 { font-size: var(--name); line-height: 1.15; word-break: keep-all; overflow-wrap: anywhere; }
+
+h2 { font-size: var(--title); line-height: 1.3; word-break: keep-all; overflow-wrap: anywhere; }
+
+h3 { font-size: var(--large); line-height: 1.4; }
+
+img { display: block; width: 100%; height: auto; object-fit: cover; }
+
+a { color: inherit; }
+
+a:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+
+/* 首屏以下每一段：左邊標題，右邊內容 */
+section {
+  display: grid;
+  grid-template-columns: 4fr 8fr;
+  align-items: start;
+  gap: 32px 64px;
+  padding: var(--gap) var(--side);
 }
 
-ul {
-  list-style: none;
-}
+.tinted { background: var(--mint); }
 
-h1, h2, h3 {
-  word-break: keep-all;
-  overflow-wrap: anywhere;
-  text-wrap: balance;
-}
-
-h2 {
-  font-size: var(--title);
-  line-height: 1.2;
-}
-
-h3 {
-  font-size: var(--large);
-  line-height: 1.3;
-}
-
-img {
-  display: block;
-  width: 100%;
-  height: auto;
-  object-fit: cover;
-}
-
-a {
-  color: inherit;
-}
-
-a:focus-visible {
-  outline: 3px solid var(--navy);
-  outline-offset: 3px;
-}
+.body { display: grid; gap: 40px; }
 
 .button {
   display: inline-block;
-  padding: 14px 28px;
+  padding: 12px 28px;
   background: var(--teal);
   color: #ffffff;
   font-weight: 700;
@@ -95,14 +88,10 @@ a:focus-visible {
   transition: background var(--move), transform var(--move);
 }
 
-.button:hover {
-  background: var(--navy);
-}
+.button:hover { background: var(--navy); }
 
 .button:active,
-.quick a:active {
-  transform: translateY(2px);
-}
+.quick a:active { transform: translateY(2px); }
 
 /* 只給螢幕閱讀器看的字（休診格裡的「休診」） */
 .sr {
@@ -114,490 +103,187 @@ a:focus-visible {
   white-space: nowrap;
 }
 
-/* ---------- 診所名稱與門診時間表 ---------- */
+/* ---------- 診所名稱與醫師照片 ---------- */
 .hero {
   display: grid;
-  grid-template-columns: 1fr 2fr;
-  grid-template-rows: 1fr auto;
-  gap: 16px var(--side);
-  min-height: max(640px, 100vh);
-  padding: var(--side);
+  grid-template-columns: 5fr 7fr;
+  gap: 48px;
+  min-height: max(600px, 100vh);
+  padding-left: var(--side);
 }
 
 .intro {
-  grid-row: 1 / -1;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 20px;
-  padding: 8px 0;
+  padding: 24px 0 48px;
 }
 
-.intro h1 {
-  font-size: clamp(40px, 4.4vw, 72px);
-  line-height: 1.15;
-}
-
-.lead {
-  font-size: var(--large);
-  font-weight: 700;
-  line-height: 1.4;
-}
-
-.portrait {
-  flex: 1;
-  min-height: 220px;
-  margin-top: 8px;
-}
-
-.nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 24px;
-}
+.nav { display: flex; flex-wrap: wrap; gap: 0 28px; }
 
 .nav a {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
   min-width: 44px;
-  font-weight: 700;
-  text-underline-offset: 4px;
-  transition: text-decoration-thickness var(--move), color var(--move);
+  min-height: 44px;
+  text-decoration: none;
+  transition: text-decoration-thickness var(--move), transform var(--move);
 }
 
-.nav a:hover {
-  color: var(--teal);
-  text-decoration-thickness: 3px;
+.nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+
+.nav a:active { transform: translateY(2px); }
+
+.headline {
+  display: grid;
+  justify-items: start;
+  gap: 20px;
+  margin-block: auto;
 }
 
-/* ---------- 手機底部的聯絡列（電腦不顯示） ---------- */
-.quick {
-  display: none;
-}
+.lead { font-size: var(--large); font-weight: 700; line-height: 1.5; }
 
-.note {
-  grid-column: 2;
-}
+.headline .button { margin-top: 12px; }
 
-/* ---------- 表格共用 ---------- */
-table {
-  border-collapse: separate;
-  border-spacing: 6px;
-}
-
-caption {
-  padding-bottom: 8px;
-  text-align: left;
-  font-weight: 700;
+/* 照片下緣裁成微笑的弧線 */
+.portrait {
+  height: calc(100% - 72px);
+  min-height: 0;
+  /* 上緣是平的，下緣是笑開的嘴巴 */
+  clip-path: ellipse(72% 100% at 50% 0);
 }
 
 /* ---------- 門診時間表 ---------- */
-.timetable {
-  width: calc(100% + 12px);
-  margin: -6px;
-  table-layout: fixed;
-}
+table { width: 100%; border-collapse: collapse; text-align: center; }
 
-.timetable caption {
-  padding: 6px 6px 8px;
-  caption-side: top;
-}
+caption { padding-bottom: 12px; text-align: left; }
 
-.timetable th,
-.timetable td {
-  text-align: center;
-  vertical-align: middle;
-}
+th, td { padding: 10px 4px; vertical-align: middle; }
 
-.timetable thead th {
-  padding: 14px 0;
-  background: var(--navy);
-  color: #ffffff;
-  font-size: var(--large);
-}
+.timetable th { font-weight: 700; }
 
-.timetable thead td {
-  width: 17%;
-}
+.timetable thead th { padding-bottom: 14px; }
 
-.timetable tbody th {
-  background: var(--teal);
-  color: #ffffff;
-  font-size: var(--large);
-  line-height: 1.3;
-}
+.timetable tbody th { text-align: left; }
 
-.timetable small {
-  display: block;
-  font-size: 15px;
-  font-weight: 400;
-}
+.timetable small { display: block; font-size: var(--small); font-weight: 400; line-height: 1.5; }
 
-/* 格子高度跟著螢幕高度，讓整張表剛好排滿第一個畫面 */
-.timetable tbody td {
-  height: max(110px, calc((100vh - 230px) / 3));
-  background: var(--mint);
-  font-size: clamp(32px, 4.4vw, 72px);
-  font-weight: 700;
-  transition: background var(--move), color var(--move);
-}
+.timetable td { font-size: var(--large); font-weight: 700; }
 
-/* 滑過某位醫師的格子，同一位醫師的所有格子一起變色 */
-.timetable:has(.d1:hover) .d1,
-.timetable:has(.d2:hover) .d2,
-.timetable:has(.d3:hover) .d3,
-.timetable:has(.d4:hover) .d4 {
-  background: var(--navy);
-  color: #ffffff;
-}
-
-/* 休診的格子：白底、淡框，寫一個「休」字 */
-.timetable .off {
-  background: var(--page);
-  border: 3px solid var(--mint);
-  font-size: clamp(22px, 2vw, 28px);
-  font-weight: 400;
-}
+.timetable .off { font-size: var(--body); font-weight: 400; opacity: 0.6; }
 
 /* ---------- 看診項目與自費參考 ---------- */
-.services {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 48px var(--side);
-  padding: var(--gap) var(--side);
-  background: var(--mint);
-}
+.service-list { display: grid; gap: 28px; }
 
-.services h2 {
-  grid-column: 1 / -1;
-}
+.service-list p { margin-top: 4px; max-width: 36em; }
 
-.service-list {
-  display: grid;
-  gap: 16px;
-  align-content: start;
-}
+.price th, .price td { padding: 8px 0; text-align: left; }
 
-.service-list li {
-  padding: 20px 24px;
-  border-left: 8px solid var(--teal);
-  background: var(--page);
-}
+.price td { text-align: right; font-weight: 700; white-space: nowrap; }
 
-.service-list p {
-  font-size: 20px;
-  text-wrap: pretty;
-}
+.price thead th { font-size: var(--small); }
 
-.service-list h3 {
-  margin-bottom: 4px;
-  font-size: clamp(24px, 2.4vw, 34px);
-}
+.price thead th + th { text-align: right; }
 
-.price {
-  width: 100%;
-  align-self: start;
-  background: var(--page);
-  border-spacing: 0;
-}
+.price td, .price tbody th { padding-left: 16px; }
 
-.price caption {
-  padding: 16px 20px;
-  background: var(--navy);
-  color: #ffffff;
-}
-
-.price th,
-.price td {
-  padding: 20px;
-  text-align: left;
-}
-
-.price thead th {
-  background: var(--teal);
-  color: #ffffff;
-}
-
-.price tbody tr:nth-child(even) {
-  background: var(--mint);
-}
-
-.price td {
-  text-align: right;
-  font-weight: 700;
-  white-space: nowrap;
-}
+.price tbody th { padding-left: 0; font-weight: 400; }
 
 /* ---------- 醫師與診所環境 ---------- */
-.doctors {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--side);
-  align-items: center;
-  padding: var(--gap) var(--side);
-}
+dt { margin-top: 20px; font-weight: 700; font-size: var(--large); }
 
-.doctors > img {
-  aspect-ratio: 3 / 2;
-}
+dt:first-child { margin-top: 0; }
 
-.doctor-text {
-  display: grid;
-  gap: 28px;
-}
-
-dt {
-  margin-top: 16px;
-  font-size: var(--large);
-  font-weight: 700;
-}
+.body img { aspect-ratio: 2 / 1; }
 
 /* ---------- 初診須知 ---------- */
-.first-visit {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 24px var(--side);
-  padding: var(--gap) var(--side);
-  background: var(--navy);
-  color: #ffffff;
-}
-
-.first-visit h2 {
-  grid-row: 1 / 3;
-}
-
-.bring li {
-  position: relative;
-  font-size: 20px;
-  padding: 18px 0 18px 28px;
-}
-
-.bring li::before {
-  content: "";
-  position: absolute;
-  top: 1.65em;
-  left: 0;
-  width: 12px;
-  height: 12px;
-  background: var(--mint);
-}
-
-.first-visit p {
-  font-weight: 700;
-}
+.bring { display: grid; gap: 12px; max-width: 36em; }
 
 /* ---------- 交通與停車 ---------- */
-.access {
-  display: grid;
-  grid-template-columns: 7fr 5fr;
-  gap: 40px var(--side);
-  padding: var(--gap) var(--side);
-}
+.access-text { display: grid; gap: 12px; max-width: 36em; }
 
-.access-text {
-  display: grid;
-  gap: 20px;
-  align-content: start;
-  max-width: 34em;
-}
+.contact { display: grid; justify-items: start; gap: 12px; }
 
-.access h2 {
-  margin-bottom: 8px;
-}
-
-.contact {
-  display: grid;
-  gap: 20px;
-  align-content: end;
-  justify-items: start;
-}
-
-.address {
-  font-size: var(--large);
-  font-weight: 700;
-}
+.address { font-weight: 700; }
 
 .phone {
-  font-size: var(--title);
+  display: inline-block;
+  padding: 6px 0;
+  font-size: var(--large);
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.4;
   text-decoration: none;
   transition: color var(--move);
 }
 
-.phone {
-  display: inline-block;
-  padding: 4px 0;
-}
+.phone:hover { color: var(--teal); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 
-.phone:hover {
-  color: var(--teal);
-}
+.contact .button { margin-top: 8px; }
+
+/* ---------- 手機底部的聯絡列（電腦不顯示） ---------- */
+.quick { display: none; }
 
 /* ---------- 頁尾 ---------- */
 .footer {
-  padding: 48px var(--side);
+  padding: 32px var(--side);
   background: var(--teal);
   color: #ffffff;
-  font-size: clamp(28px, 3.4vw, 48px);
   font-weight: 700;
 }
 
 /* ---------- 平板 ---------- */
 @media (max-width: 1000px) {
-  .hero {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto;
-    min-height: 0;
-  }
+  .hero { grid-template-columns: 1fr; gap: 0; padding: 0; }
 
-  .intro {
-    grid-row: auto;
-  }
+  .intro { padding: 24px var(--side) 32px; }
 
-  .nav {
-    margin-top: 4px;
-  }
+  .portrait { height: 420px; margin-bottom: 48px; }
 
-  .note {
-    grid-column: 1;
-  }
-
-  .timetable tbody td {
-    height: 96px;
-  }
-
-  .services,
-  .doctors,
-  .first-visit,
-  .access {
-    grid-template-columns: 1fr;
-  }
-
-  .first-visit h2 {
-    grid-row: auto;
-  }
-
-  /* 平板與手機：診所名和電話先，接著是時間表，照片與選單放最後 */
-  .intro {
-    display: contents;
-  }
-
-  .first-visit {
-    grid-template-columns: 1fr;
-  }
-
-  .timetable { order: 1; }
-  .note { order: 2; }
-  .portrait { order: 3; aspect-ratio: 16 / 9; min-height: 0; }
-  .nav { order: 4; }
-
-  .intro .button {
-    justify-self: start;
-  }
+  section { grid-template-columns: 1fr; }
 }
 
 /* ---------- 手機 ---------- */
 @media (max-width: 700px) {
-  .hero {
-    padding: 20px 12px;
-  }
+  :root { --side: 20px; }
 
-  .intro .button {
-    width: 100%;
-  }
+  .intro { min-height: 62vh; }
 
-  .timetable {
-    width: 100%;
-    min-width: 0;
-    margin: 0;
-    border-spacing: 4px;
-  }
+  .portrait { height: 320px; }
 
-  .timetable thead td {
-    width: 54px;
-  }
+  .nav { gap: 0 20px; }
 
-  .timetable .off {
-    font-size: 18px;
-  }
+  .timetable th, .timetable td { padding-inline: 2px; }
 
-  .price th,
-  .price td {
-    padding: 14px 12px;
-  }
+  .timetable .off { font-size: var(--small); }
 
-  /* 手機底部的聯絡列：像門診表的格子 */
   .quick {
     position: sticky;
     bottom: 0;
     z-index: 1;
     display: grid;
     grid-template-columns: 3fr 2fr;
-    gap: 6px;
-    padding: 6px;
-    background: var(--mint);
   }
 
   .quick a {
     display: grid;
     place-items: center;
-    min-height: 56px;
+    min-height: 60px;
     background: var(--teal);
     color: #ffffff;
     font-weight: 700;
     text-decoration: none;
-    transition: background var(--move), transform var(--move);
   }
 
-  .quick a + a {
-    background: var(--navy);
-  }
-
-  .timetable thead th {
-    padding: 10px 0;
-    font-size: 17px;
-  }
-
-  .timetable tbody th {
-    padding: 0 2px;
-    font-size: 18px;
-  }
-
-  .timetable small {
-    font-size: 14px;
-    line-height: 1.3;
-  }
-
-  .timetable tbody td {
-    height: 84px;
-    font-size: 26px;
-  }
+  .quick a + a { background: var(--navy); }
 }
 
 /* ---------- 動畫：不要的話整段刪掉 ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
+  html { scroll-behavior: smooth; }
 
-  /* 打開網頁時，門診表的格子依時段（上午、下午、晚上）由左到右填上醫師的姓 */
-  .timetable tbody td {
-    animation: fill 380ms ease-out backwards;
-    animation-delay: calc(var(--row, 0) * 350ms + var(--col, 0) * 80ms);
-  }
+  /* 打開網頁時，照片的微笑弧線由左到右展開 */
+  .portrait { animation: smile 900ms ease-out both; }
 
-  .timetable tbody tr:nth-child(2) { --row: 1; }
-  .timetable tbody tr:nth-child(3) { --row: 2; }
-  .timetable tbody td:nth-child(2) { --col: 1; }
-  .timetable tbody td:nth-child(3) { --col: 2; }
-  .timetable tbody td:nth-child(4) { --col: 3; }
-  .timetable tbody td:nth-child(5) { --col: 4; }
-  .timetable tbody td:nth-child(6) { --col: 5; }
-  .timetable tbody td:nth-child(7) { --col: 6; }
-
-  @keyframes fill {
+  @keyframes smile {
     from { clip-path: inset(0 100% 0 0); }
     to { clip-path: inset(0); }
   }

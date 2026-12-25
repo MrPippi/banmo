@@ -27,7 +27,7 @@
   <!-- ========== 店名與豆花碗 ========== -->
   <header class="hero">
     <nav class="nav" aria-label="主選單">
-      <a href="#toppings">自己配一碗</a>
+      <a href="#toppings">配料</a>
       <a href="#seasons">冰品與熱品</a>
       <a href="#visit">營業時間</a>
     </nav>
@@ -38,10 +38,7 @@
 
     <div class="hero-info">
       <!-- 【修改】賣什麼：一句話，18 個字以內 -->
-      <p class="lead">每天現做的手工豆花，配料自己選</p>
-
-      <!-- 【修改】營業時間（共 2 處，這是第 1 處）、地址（共 2 處，這是第 1 處） -->
-      <p>每天 11:00–22:00<br>台南市豆花街 6 號</p>
+      <p class="lead">每天現做的手工豆花，<br>配料自己選</p>
 
       <!-- 【修改】電話（共 4 處，這是第 1 處）：改 tel: 後面的號碼 -->
       <a class="button" href="tel:060000000">打電話訂豆花</a>
@@ -55,12 +52,13 @@
 
     <!-- ========== 店的故事 ========== -->
     <section class="story">
+      <!-- 【修改】店的故事：標題和兩段介紹 -->
+      <h2>豆漿現磨，豆花現點</h2>
+
       <!-- 【修改】店面照片：用同檔名覆蓋 images/shop.jpg，建議 1200×800 -->
       <img src="images/shop.jpg" alt="店門口的木桌和招牌" width="1200" height="800" loading="lazy">
 
       <div class="story-text">
-        <!-- 【修改】店的故事：標題和兩段介紹 -->
-        <h2>豆漿現磨，<br>豆花現點</h2>
         <p>每天清晨磨豆漿，煮開後點成豆花，一鍋一鍋慢慢蒸。做到下午賣完為止，所以有時傍晚會提早收攤。</p>
         <p>糖水用黑糖和二砂熬成，配料也都是自己煮的。坐下來慢慢吃，也可以外帶回家。</p>
       </div>
@@ -69,24 +67,24 @@
     <!-- ========== 自己配一碗 ========== -->
     <section class="toppings" id="toppings">
       <h2>自己配一碗</h2>
-      <p class="intro">先選一碗豆花，再挑喜歡的配料，每樣加價不同。</p>
+      <p>先選一碗豆花，再挑喜歡的配料，每樣加價不同。</p>
 
       <!-- 【修改】配料：一個 <li> 是一種配料，複製就能增加，不賣就刪掉。
-           第一個是基本款價格，圓形大小和顏色會自動排列 -->
-      <ul class="dots">
-        <li><b>一碗豆花</b> <span>50 元</span></li>
-        <li><b>花生</b> <span>+10 元</span></li>
-        <li><b>紅豆</b> <span>+10 元</span></li>
-        <li><b>綠豆</b> <span>+10 元</span></li>
-        <li><b>芋圓</b> <span>+15 元</span></li>
-        <li><b>地瓜圓</b> <span>+15 元</span></li>
-        <li><b>薏仁</b> <span>+10 元</span></li>
-        <li><b>粉圓</b> <span>+10 元</span></li>
-        <li><b>仙草</b> <span>+10 元</span></li>
-        <li><b>湯圓</b> <span>+15 元</span></li>
-        <li><b>愛玉</b> <span>+15 元</span></li>
-        <li><b>蜜豆</b> <span>+10 元</span></li>
-        <li><b>燕麥</b> <span>+10 元</span></li>
+           第一個是基本款價格，其餘是加價 -->
+      <ul class="list">
+        <li><b>一碗豆花</b> <b>50 元</b></li>
+        <li><span>花生</span> <span>+10 元</span></li>
+        <li><span>紅豆</span> <span>+10 元</span></li>
+        <li><span>綠豆</span> <span>+10 元</span></li>
+        <li><span>芋圓</span> <span>+15 元</span></li>
+        <li><span>地瓜圓</span> <span>+15 元</span></li>
+        <li><span>薏仁</span> <span>+10 元</span></li>
+        <li><span>粉圓</span> <span>+10 元</span></li>
+        <li><span>仙草</span> <span>+10 元</span></li>
+        <li><span>湯圓</span> <span>+15 元</span></li>
+        <li><span>愛玉</span> <span>+15 元</span></li>
+        <li><span>蜜豆</span> <span>+10 元</span></li>
+        <li><span>燕麥</span> <span>+10 元</span></li>
       </ul>
     </section>
 
@@ -96,10 +94,10 @@
 
       <div class="pair">
         <!-- 【修改】夏季冰品：一個 <li> 是一項，價格寫在 <b> 裡 -->
-        <article class="summer">
+        <div>
           <h3>夏季冰品</h3>
           <p>每年 4 月到 10 月</p>
-          <ul>
+          <ul class="list">
             <li><span>冰豆花</span> <b>55 元</b></li>
             <li><span>四果冰</span> <b>60 元</b></li>
             <li><span>紅豆牛奶冰</span> <b>65 元</b></li>
@@ -107,13 +105,13 @@
             <li><span>檸檬愛玉</span> <b>55 元</b></li>
             <li><span>仙草蜜</span> <b>50 元</b></li>
           </ul>
-        </article>
+        </div>
 
         <!-- 【修改】冬季熱品 -->
-        <article class="winter">
+        <div>
           <h3>冬季熱品</h3>
           <p>每年 11 月到隔年 3 月</p>
-          <ul>
+          <ul class="list">
             <li><span>熱豆花</span> <b>55 元</b></li>
             <li><span>薑汁豆花</span> <b>60 元</b></li>
             <li><span>花生湯</span> <b>55 元</b></li>
@@ -121,7 +119,7 @@
             <li><span>芝麻糊</span> <b>55 元</b></li>
             <li><span>熱豆漿</span> <b>30 元</b></li>
           </ul>
-        </article>
+        </div>
       </div>
     </section>
 
@@ -136,17 +134,16 @@
 
     <!-- ========== 營業時間與地址 ========== -->
     <section class="visit" id="visit">
-      <!-- 【修改】營業時間（共 2 處，這是第 2 處）：圓裡的字，每行一項 -->
       <div class="hours">
         <h2>營業時間</h2>
-        <p>每天</p>
-        <p class="time">11:00–22:00</p>
+        <!-- 【修改】營業時間：每天幾點到幾點，和公休日 -->
+        <p class="strong">每天 11:00–22:00</p>
         <p>每月第一個週二公休</p>
       </div>
 
       <div class="contact">
-        <!-- 【修改】地址（共 2 處，這是第 2 處） -->
-        <p class="address">台南市豆花街 6 號</p>
+        <!-- 【修改】地址 -->
+        <h2>台南市豆花街 6 號</h2>
 
         <!-- 【修改】電話（共 4 處，這是第 3、4 處）：tel: 後面和顯示的號碼都要改 -->
         <a class="phone" href="tel:060000000">06-000-0000</a>

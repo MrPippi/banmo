@@ -5,12 +5,13 @@
    改冒號後面的值就好，整個網頁會一起變。
    ================================================== */
 :root {
-  --page: #f2ecee;      /* 網頁底色 */
-  --text: #33222a;      /* 文字、深色甲片 */
-  --berry: #c23b5a;     /* 按鈕、莓果色甲片 */
-  --peach: #f0a9a0;     /* 蜜桃色甲片、色卡 */
-  --paper: #ffffff;     /* 色卡紙、卡片 */
-  --on-berry: #ffffff;  /* 莓果色上的字 */
+  --berry: #c23b5a;     /* 主色：按鈕、頁尾、店名、甲片 */
+  --berry-light: #eeb4c1; /* 甲片的淺色 */
+  --berry-dark: #7c2339;  /* 甲片的深色 */
+  --page: #fbf6f7;      /* 網頁底色 */
+  --paper: #f3e7ea;     /* 預約須知、地址的淡底色 */
+  --text: #33222a;      /* 文字 */
+  --on-berry: #ffffff;  /* 主色上的字 */
 }
 
 /* ==================================================
@@ -19,23 +20,22 @@
 
 /* ---------- 共用 ---------- */
 :root {
-  --side: clamp(20px, 4vw, 64px);     /* 左右留白 */
-  --gap: clamp(72px, 9vw, 140px);     /* 區塊間距 */
-  --title: clamp(34px, 4.4vw, 64px);
-  /* 甲片形狀：上方是圓弧的長橢圓 */
-  --nail: 999px 999px 22px 22px;
-  --arch: 240px 240px 22px 22px;      /* 寬的拱形（照片、地址卡） */
-  --move: 180ms ease-out;             /* 滑過、按下的變化速度 */
+  /* 整頁只有五種字級：店名、段落標題、小標、內文、註記 */
+  --name: clamp(52px, 6vw, 88px);
+  --title: clamp(30px, 3.2vw, 44px);
+  --large: 24px;
+  --body: 18px;
+  --small: 16px;
+
+  --side: max(24px, 5vw, (100vw - 1200px) / 2);  /* 左右留白，內容最寬 1200px */
+  --gap: clamp(72px, 9vw, 136px);                /* 區塊間距 */
+  --nail: 999px 999px 24px 24px;                 /* 甲片形狀：上方是圓弧 */
+  --move: 180ms ease-out;                        /* 滑過、按下的變化速度 */
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
-html {
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-}
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
 body {
   margin: 0;
@@ -43,121 +43,76 @@ body {
   color: var(--text);
   font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC",
     "Noto Sans CJK TC", system-ui, sans-serif;
-  font-size: 18px;
-  line-height: 1.75;
+  font-size: var(--body);
+  line-height: 1.8;
 }
 
-h1, h2, h3, p, ul {
-  margin: 0;
-  padding: 0;
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+
+/* 最後一行不要只剩一個字 */
+p { text-wrap: pretty; }
+
+h1, h2, h3, .lead { text-wrap: balance; }
+
+ul { list-style: none; }
+
+h1 { font-size: var(--name); line-height: 1.15; letter-spacing: 0.04em; color: var(--berry); word-break: keep-all; overflow-wrap: anywhere; }
+
+h2 { font-size: var(--title); line-height: 1.3; }
+
+h3 { font-size: var(--large); line-height: 1.4; }
+
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+a { color: inherit; }
+
+a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+
+/* 首屏以下每一段：標題在上，內容在下 */
+section {
+  display: grid;
+  gap: 40px;
+  padding: var(--gap) var(--side);
 }
 
-ul {
-  list-style: none;
-}
-
-h1, h2, h3 {
-  line-height: 1.2;
-  text-wrap: balance;
-  word-break: keep-all;
-  overflow-wrap: anywhere;
-}
-
-h2 {
-  font-size: var(--title);
-}
-
-p {
-  text-wrap: pretty;
-}
-
-img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-a {
-  color: inherit;
-}
-
-a:focus-visible {
-  outline: 3px solid var(--text);
-  outline-offset: 3px;
-}
+.tinted { background: var(--paper); }
 
 .button {
-  display: inline-grid;
-  place-items: center;
-  min-height: 48px;
-  padding: 10px 30px;
-  border: 2px solid var(--berry);
+  display: inline-block;
+  padding: 12px 28px;
   border-radius: 999px;
   background: var(--berry);
   color: var(--on-berry);
   font-weight: 700;
   text-decoration: none;
-  white-space: nowrap;
-  transition: background var(--move), border-color var(--move), color var(--move), transform var(--move);
+  transition: background var(--move), transform var(--move);
 }
+
+.button:hover { background: var(--berry-dark); }
 
 .button:active,
 .quick a:active { transform: translateY(2px); }
 
-.button:hover {
-  border-color: var(--text);
-  background: var(--text);
-}
-
-.button.alt {
-  background: transparent;
-  color: var(--text);
-  border-color: var(--text);
-}
-
-.button.alt:hover {
-  background: var(--text);
-  color: var(--page);
-}
-
 /* ---------- 店名與甲片 ---------- */
 .hero {
-  --hand: min(80vh, 860px);          /* 手的高度 */
+  --hand: min(66vh, 640px);   /* 手的高度 */
   display: grid;
-  grid-template-columns: 4fr 7fr;
+  grid-template-columns: 5fr 7fr;
   align-items: center;
-  gap: var(--side);
-  min-height: 100vh;
-  padding: 40px var(--side);
+  gap: 64px;
+  min-height: max(600px, 100vh);
+  padding: 48px var(--side);
 }
 
 .hero-text {
   display: grid;
   justify-items: start;
-  gap: 24px;
+  gap: 20px;
 }
 
-.open { font-size: clamp(18px, 1.5vw, 22px); }
+.lead { max-width: 14em; font-size: var(--large); font-weight: 700; line-height: 1.5; }
 
-h1 {
-  font-size: clamp(56px, 6.8vw, 112px);
-  letter-spacing: 0.04em;
-  color: var(--berry);
-}
-
-.lead {
-  font-size: clamp(22px, 2.6vw, 40px);
-  font-weight: 700;
-  line-height: 1.5;
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 10px;
-}
+.hero-text .button { margin-top: 12px; }
 
 /* 五片甲片排成一隻手：指尖高低錯落，中指最高 */
 .hand {
@@ -169,361 +124,143 @@ h1 {
 }
 
 .hand li {
-  display: grid;
-  place-items: end center;
   overflow: hidden;
   border-radius: var(--nail);
   background: var(--paper);
 }
 
-.hand b {
-  padding: 0 0 18px;
-  font-size: clamp(16px, 1.4vw, 20px);
-  letter-spacing: 0.1em;
-  writing-mode: vertical-rl;
-}
+.n1 { height: 52%; margin-bottom: 0; }
+.n2 { height: 64%; margin-bottom: 26%; }
+.n3 { height: 68%; margin-bottom: 32%; }
+.n4 { height: 62%; margin-bottom: 24%; }
+.n5 { height: 50%; margin-bottom: 10%; }
 
-.n1 { height: calc(var(--hand) * 0.52); margin-bottom: 0; }
-.n2 { height: calc(var(--hand) * 0.64); margin-bottom: calc(var(--hand) * 0.26); }
-.n3 { height: calc(var(--hand) * 0.68); margin-bottom: calc(var(--hand) * 0.32); }
-.n4 { height: calc(var(--hand) * 0.62); margin-bottom: calc(var(--hand) * 0.24); }
-.n5 { height: calc(var(--hand) * 0.5);  margin-bottom: calc(var(--hand) * 0.1); }
-
-.hand .solid-a { background: var(--peach); }
-.hand .solid-b { background: var(--berry); color: var(--on-berry); }
-.hand .solid-c { background: var(--text); color: var(--page); }
+.hand .solid-a { background: var(--berry-light); }
+.hand .solid-b { background: var(--berry); }
+.hand .solid-c { background: var(--berry-dark); }
 
 /* ---------- 款式色卡價目 ---------- */
-.menu {
-  padding: var(--gap) var(--side);
-  background: var(--peach);
-}
+.body { display: grid; gap: 24px; }
 
-.intro {
-  margin-top: 16px;
-  font-size: 20px;
-}
-
-/* 每個款式是一片甲片色卡，底部有穿環的小洞 */
 .swatches {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 64px 32px;
-  margin: 56px 0 40px;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px 64px;
+  margin: 16px 0;
 }
 
 .swatches li {
-  position: relative;
   display: grid;
-  align-content: start;
-  gap: 8px;
-  min-height: 380px;
-  padding: 96px 22px 64px;
-  border-radius: var(--nail);
-  background: var(--paper);
-  text-align: center;
+  grid-template-columns: 1fr auto;
+  gap: 4px 24px;
 }
 
-.swatches li:nth-child(3n + 2) {
-  background: var(--text);
-  color: var(--page);
-}
+.swatches p { grid-column: 1 / -1; }
 
-.swatches li:nth-child(3n) {
-  background: var(--berry);
-  color: var(--on-berry);
-}
+.swatches b { font-size: var(--large); white-space: nowrap; }
 
-.swatches li::after {
-  content: "";
-  position: absolute;
-  bottom: 22px;
-  left: 50%;
-  width: 22px;
-  height: 22px;
-  margin-left: -11px;
-  border: 4px solid var(--peach);
-  border-radius: 50%;
-}
-
-.swatches li {
-  transition: transform var(--move);
-}
-
-/* 滑過色卡，像拿起一片甲片 */
-.swatches li:hover {
-  transform: translateY(-6px);
-}
-
-.swatches h3 {
-  font-size: clamp(24px, 2.2vw, 34px);
-}
-
-.swatches p {
-  font-size: clamp(16px, 1.35vw, 20px);
-  line-height: 1.6;
-}
-
-.swatches b {
-  margin-top: 8px;
-  font-size: clamp(26px, 2.4vw, 38px);
-  white-space: nowrap;
-}
-
-.swatches small {
-  font-size: clamp(16px, 1.3vw, 19px);
-  white-space: nowrap;
-}
-
-.note {
-  font-weight: 700;
-}
+.swatches small { grid-column: 1 / -1; font-size: var(--small); }
 
 /* ---------- 預約須知 ---------- */
-.rules {
-  padding: var(--gap) var(--side);
-}
-
-/* 三張須知也是甲片形，高低錯落 */
 .rule-list {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  align-items: end;
-  gap: var(--side);
-  margin-top: 64px;
+  gap: 40px 56px;
 }
 
-.rule-list li {
-  display: grid;
-  align-content: start;
-  gap: 14px;
-  padding: 88px 32px 48px;
-  text-align: center;  /* 上面是圓弧，置中才不會碰到邊 */
-  border-radius: var(--nail);
-  background: var(--paper);
-}
-
-.rule-list li:nth-child(2) {
-  padding-top: 120px;
-  background: var(--peach);
-}
-
-.rule-list li:nth-child(3) {
-  padding-top: 72px;
-}
-
-.rule-list h3 {
-  font-size: 28px;
-  color: var(--berry);
-}
-
-.rule-list li:nth-child(2) h3 {
-  color: var(--text);
-}
+.rule-list p { margin-top: 8px; }
 
 /* ---------- 店內環境 ---------- */
 .room {
-  display: grid;
-  grid-template-columns: 7fr 5fr;
+  grid-template-columns: 5fr 7fr;
   align-items: center;
-  gap: var(--side);
-  padding: 0 var(--side) var(--gap);
+  gap: 40px 80px;
 }
 
-.room img {
-  aspect-ratio: 3 / 2;
-  height: auto;
-  border-radius: var(--arch);
-}
+.room-text { display: grid; gap: 20px; }
 
-.room-text {
-  display: grid;
-  gap: 20px;
-}
+.room img { aspect-ratio: 3 / 2; height: auto; border-radius: 24px; }
 
-/* ---------- 地址與預約 ---------- */
+/* ---------- 營業時間、地址與預約 ---------- */
 .visit {
-  padding: 0 var(--side) var(--gap);
+  grid-template-columns: 5fr 7fr;
+  align-items: start;
+  gap: 72px 80px;
+  background: var(--paper);
 }
 
-.visit-card {
+.hours { display: grid; gap: 20px; }
+
+.contact {
   display: grid;
   justify-items: start;
-  gap: 22px;
-  padding: clamp(120px, 12vw, 150px) clamp(24px, 9vw, 140px) clamp(40px, 6vw, 80px);
-  border-radius: var(--arch);
-  background: var(--berry);
-  color: var(--on-berry);
+  gap: 16px;
 }
 
-.visit-card h2 {
-  font-size: clamp(28px, 3.6vw, 52px);
-}
+.contact p { max-width: 32em; }
 
-.visit-card h2 span {
+.contact .button { margin-top: 8px; }
+
+.phone,
+.line {
   display: inline-block;
-}
-
-.visit-card .phone {
-  display: inline-grid;
-  align-items: center;
-  min-height: 44px;
-  transition: opacity var(--move), transform var(--move);
-  font-size: var(--title);
+  padding: 6px 0;
   font-weight: 700;
-  line-height: 1.2;
-  white-space: nowrap;
   text-decoration: none;
+  transition: color var(--move);
 }
 
-.visit-card .phone:hover { opacity: 0.8; }
+.phone { font-size: var(--large); line-height: 1.4; }
 
-.visit-card .phone:active { transform: translateY(2px); }
+.phone:hover,
+.line:hover { color: var(--berry); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 
 /* ---------- 手機底部的聯絡列（電腦不顯示） ---------- */
 .quick { display: none; }
 
-.visit-card p {
-  max-width: 30em;
-}
-
-.visit-card .button {
-  border-color: var(--paper);
-  background: var(--paper);
-  color: var(--text);
-}
-
-.visit-card .button:hover {
-  background: var(--text);
-  border-color: var(--text);
-  color: var(--paper);
-}
-
 /* ---------- 頁尾 ---------- */
 .footer {
   padding: 32px var(--side);
-  background: var(--text);
-  color: var(--page);
-  font-size: var(--title);
-  line-height: 1.2;
+  background: var(--berry);
+  color: var(--on-berry);
   font-weight: 700;
 }
 
 /* ---------- 平板 ---------- */
 @media (max-width: 1000px) {
-  .hero {
-    --hand: min(46vh, 420px);
-    grid-template-columns: 1fr;
-    min-height: 0;
-    padding-top: 48px;
-  }
+  .hero { grid-template-columns: 1fr; gap: 48px; }
 
-  .hand {
-    margin-top: 16px;
-  }
+  .rule-list { grid-template-columns: 1fr; }
 
-  .rule-list {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-
-  .rule-list li,
-  .rule-list li:nth-child(2),
-  .rule-list li:nth-child(3) {
-    padding: 72px 32px 40px;
-  }
-
-  .room {
-    grid-template-columns: 1fr;
-  }
-
-  .swatches {
-    grid-template-columns: repeat(2, 1fr);
-  }
+  .room,
+  .visit { grid-template-columns: 1fr; }
 }
 
 /* ---------- 手機 ---------- */
 @media (max-width: 700px) {
-  .hero {
-    --hand: 300px;
-    gap: 20px;
-    padding-top: 32px;
-  }
+  .hero { --hand: 320px; padding: 56px 24px; }
 
-  h1 {
-    font-size: clamp(48px, 15vw, 64px);
-  }
+  .swatches { grid-template-columns: 1fr; gap: 24px; }
 
-  .actions .button {
-    flex: 1;
-    text-align: center;
-  }
-
-  .hand b {
-    font-size: 15px;
-  }
-
-  .swatches {
-    gap: 40px 12px;
-  }
-
-  .swatches li {
-    min-height: 360px;
-    padding: 80px 14px 60px;
-  }
-
-  .swatches h3 {
-    font-size: 22px;
-  }
-
-  .swatches b {
-    font-size: 24px;
-  }
-
-  .rule-list li,
-  .rule-list li:nth-child(2),
-  .rule-list li:nth-child(3) {
-    padding: 64px 24px 36px;
-  }
-
-  .visit-card {
-    --arch: 160px 160px 22px 22px;
-    padding: 96px 24px 40px;
-  }
-
-  /* 聯絡列：兩顆圓角膠囊，像甲片一樣圓潤，莓果色那顆是主要動作 */
   .quick {
     position: sticky;
     bottom: 0;
     z-index: 1;
     display: grid;
     grid-template-columns: 3fr 2fr;
-    gap: 10px;
-    padding: 10px 14px;
-    background: var(--page);
-    border-top: 2px solid var(--text);
   }
 
   .quick a {
     display: grid;
     place-items: center;
-    min-height: 56px;
-    border: 2px solid var(--berry);
-    border-radius: 999px;
+    min-height: 60px;
     background: var(--berry);
     color: var(--on-berry);
     font-weight: 700;
     text-decoration: none;
-    transition: background var(--move), color var(--move), transform var(--move);
   }
 
-  .quick a + a {
-    border-color: var(--text);
-    background: transparent;
-    color: var(--text);
-  }
-
-  .quick a:hover { background: var(--text); border-color: var(--text); color: var(--page); }
+  .quick a + a { background: var(--text); }
 }
 
 /* ---------- 動畫：不要的話整段刪掉 ---------- */
@@ -531,11 +268,8 @@ h1 {
   html { scroll-behavior: smooth; }
 
   /* 打開網頁時，指甲油由甲尖往下刷滿，五片依序上色 */
-  .hand li {
-    animation: polish 800ms cubic-bezier(0.4, 0, 0.2, 1) both;
-  }
+  .hand li { animation: polish 800ms cubic-bezier(0.4, 0, 0.2, 1) both; }
 
-  .hand .n1 { animation-delay: 0ms; }
   .hand .n2 { animation-delay: 160ms; }
   .hand .n3 { animation-delay: 320ms; }
   .hand .n4 { animation-delay: 480ms; }

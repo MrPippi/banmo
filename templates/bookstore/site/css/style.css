@@ -7,13 +7,13 @@
 :root {
   --name-length: 4;     /* 店名字數：慢讀書店是 4 個字 */
 
-  --page: #e3e6e4;      /* 網頁底色 */
-  --text: #1e2430;      /* 文字、書架木板、店名書背 */
-  --blue: #274690;      /* 藍色書背、按鈕 */
-  --coral: #e2725b;     /* 珊瑚色書背 */
-  --yellow: #f0c05a;    /* 黃色書背、活動日期 */
-  --green: #3d5a4c;     /* 綠色書背、地址區底色 */
-  --paper: #ffffff;     /* 書封與活動紙條 */
+  --blue: #274690;      /* 主色：書背、按鈕、頁尾 */
+  --navy: #1b2f63;      /* 主色的深色：幾本細書背、按鈕滑過 */
+  --coral: #e2725b;     /* 強調色：一本珊瑚色書背 */
+  --page: #f8f9f8;      /* 網頁底色 */
+  --tint: #e9edf3;      /* 淡底色：活動那一段 */
+  --text: #1e2430;      /* 文字、書架木板 */
+  --white: #ffffff;     /* 書背、按鈕和頁尾上的字 */
 }
 
 /* ==================================================
@@ -22,18 +22,21 @@
 
 /* ---------- 共用 ---------- */
 :root {
-  --side: clamp(20px, 3vw, 48px);
-  --gap: clamp(72px, 10vw, 150px);
-  --title: clamp(36px, 5vw, 72px);
-  --large: clamp(22px, 2.2vw, 30px);
-  --move: 180ms ease-out;   /* 滑過、按下的變化速度 */
+  /* 整頁只有五種字級：店名、段落標題、小標、內文、註記 */
+  --name: clamp(30px, 3.2vw, 44px);
+  --title: clamp(30px, 3vw, 42px);
+  --large: 24px;
+  --body: 18px;
+  --small: 16px;
+
+  --side: max(24px, 5vw, (100vw - 1200px) / 2);  /* 左右留白，內容最寬 1200px */
+  --gap: clamp(72px, 9vw, 136px);                /* 區塊間距 */
+  --move: 180ms ease-out;                        /* 滑過、按下的變化速度 */
 }
 
 * { box-sizing: border-box; }
 
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-
-p { text-wrap: pretty; }
 
 body {
   margin: 0;
@@ -41,21 +44,22 @@ body {
   color: var(--text);
   font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC",
     "Noto Sans CJK TC", system-ui, sans-serif;
-  font-size: 18px;
-  line-height: 1.7;
+  font-size: var(--body);
+  line-height: 1.8;
 }
 
 h1, h2, h3, p, ul { margin: 0; padding: 0; }
+
+/* 最後一行不要只剩一個字 */
+p { text-wrap: pretty; }
+
+h1, h2, h3, .lead { text-wrap: balance; }
+
 ul { list-style: none; }
 
-h2 {
-  font-size: var(--title);
-  line-height: 1.2;
-  word-break: keep-all;
-  overflow-wrap: anywhere;
-}
+h2 { font-size: var(--title); line-height: 1.3; }
 
-h3 { font-size: var(--large); line-height: 1.35; }
+h3 { font-size: var(--large); line-height: 1.4; }
 
 img {
   display: block;
@@ -65,56 +69,56 @@ img {
 }
 
 a { color: inherit; }
+
 a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+
+/* 首屏以下每一段：左邊標題，右邊內容 */
+section {
+  display: grid;
+  grid-template-columns: 4fr 8fr;
+  align-items: start;
+  gap: 32px 64px;
+  padding: var(--gap) var(--side);
+}
+
+section > h2 { grid-column: 1; }
+
+section > :not(h2) { grid-column: 2; }
 
 .button {
   display: inline-block;
-  padding: 14px 26px;
+  padding: 12px 28px;
   background: var(--blue);
-  color: #fff;
+  color: var(--white);
   font-weight: 700;
+  text-align: center;
   text-decoration: none;
-  transition: background var(--move), color var(--move), transform var(--move);
+  transition: background var(--move), transform var(--move);
 }
+
+.button:hover { background: var(--navy); }
 
 .button:active,
 .quick a:active { transform: translateY(2px); }
 
-.button.alt { background: var(--yellow); color: var(--text); }
-
-.button:hover { background: var(--text); color: var(--page); }
-
 /* ---------- 書背首屏 ---------- */
 .hero {
-  --hero-height: max(640px, 100vh);
+  --hero-height: max(600px, 100vh);
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);   /* 書背是直排字，寫明寬度 */
   grid-template-rows: auto 1fr;
   height: var(--hero-height);
   padding: 0 var(--side);
 }
 
 .intro {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px 40px;
-  padding: 28px 0 24px;
+  display: grid;
+  justify-items: start;
+  gap: 20px;
+  padding: 56px 0 40px;
 }
 
-.lead {
-  max-width: 24em;
-  font-size: var(--large);
-  font-weight: 700;
-  line-height: 1.4;
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
+.lead { max-width: 20em; font-size: var(--large); line-height: 1.5; }
 
 /* 書架：書背靠底部排成一列，下面是一條木板 */
 .shelf {
@@ -127,432 +131,177 @@ a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
 }
 
 .spine {
+  display: flex;
   flex: none;
+  align-items: center;
+  justify-content: center;
   width: 84px;
+  margin: 0;
   padding: 24px 0;
   background: var(--blue);
-  color: #fff;
-  font-size: clamp(22px, 2vw, 30px);
+  color: var(--white);
+  font-size: var(--body);
   font-weight: 700;
   line-height: 1;
   letter-spacing: 0.18em;
-  text-align: center;
   text-decoration: none;
   writing-mode: vertical-rl;
   word-break: keep-all;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  transition: background var(--move);
 }
 
-a.spine:hover { background: var(--text); color: var(--page); }
+a.spine:hover { background: var(--text); }
 
-/* 能點的書背：頂端插一條書籤，看得出來可以點 */
-a.spine {
-  position: relative;
-  min-width: 44px;
-  transition: background var(--move), color var(--move), transform var(--move);
-}
+a.spine:focus-visible { outline-offset: -6px; outline-color: var(--white); }
 
-a.spine::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  right: 12px;
-  width: 14px;
-  height: 34px;
-  background: var(--paper);
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
-}
-
-a.spine:active { transform: translateY(-6px); }
-a.spine:focus-visible { outline-offset: -5px; }
-
-/* 店名：最厚也最高，字大小依店名字數計算 */
+/* 店名：最厚也最高，字大小依店名字數計算（店名字數寫在最上面） */
 .spine.name {
   width: clamp(110px, 12vw, 190px);
   height: 100%;
-  background: var(--text);
-  color: var(--page);
   font-size: min(96px, calc((var(--hero-height) - 270px) / var(--name-length)));
   letter-spacing: 0.1em;
-  border-right: 8px solid var(--yellow);
 }
 
 /* 空白書背：只是裝飾，高低厚薄不同 */
-.spine.blank {
-  flex: 1 1 24px;
-  max-width: 110px;
-  padding: 0;
-}
+.spine.blank { flex: 1 1 24px; max-width: 110px; padding: 0; }
 
-/* 書背的高低和顏色用循環排列，增加或刪掉書背時仍然有高低變化 */
-.shelf > .spine:nth-child(5n + 1) { height: 66%; }
-.shelf > .spine:nth-child(5n + 2) { height: 84%; }
-.shelf > .spine:nth-child(5n + 3) { height: 56%; }
-.shelf > .spine:nth-child(5n + 4) { height: 76%; }
-.shelf > .spine:nth-child(5n + 5) { height: 62%; }
-.shelf > .spine:nth-child(4n + 1) { background: var(--green); }
-.shelf > .spine:nth-child(4n + 2) { background: var(--coral); color: var(--text); }
-.shelf > .spine:nth-child(4n + 3) { background: var(--yellow); color: var(--text); }
-.shelf > .spine:nth-child(4n + 4) { background: var(--blue); }
-.shelf > .spine.blank:nth-child(3n) { flex-basis: 14px; max-width: 40px; }
-.shelf > .spine.name { height: 100%; background: var(--text); color: var(--page); }
-a.spine:hover { background: var(--text); color: var(--page); }
+/* 書背的高低用循環排列，增加或刪掉書背時仍然有高低變化 */
+.shelf > .spine:nth-child(4n + 1) { height: 66%; }
+.shelf > .spine:nth-child(4n + 2) { height: 84%; }
+.shelf > .spine:nth-child(4n + 3) { height: 56%; }
+.shelf > .spine:nth-child(4n + 4) { height: 76%; }
+.shelf > .spine.blank:nth-child(3n) { background: var(--navy); }
+.shelf > .spine.blank:nth-child(4) { background: var(--coral); }
+.shelf > .spine.name { height: 100%; }
 
 /* ---------- 本月選書 ---------- */
-.picks { padding: var(--gap) var(--side) 0; }
+.note { max-width: 36em; }
 
-.picks-head {
-  display: grid;
-  grid-template-columns: 5fr 7fr;
-  gap: 24px var(--side);
-  align-items: end;
-}
+.books { display: grid; gap: 32px; }
 
-.note {
-  padding: 24px 28px;
-  background: var(--yellow);
-  font-size: 19px;
-}
-
-.books {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 32px var(--side);
-  margin-top: 56px;
-}
-
-.books li {
-  display: grid;
-  align-content: start;
-  gap: 10px;
-}
-
-.books h3 { margin-top: 12px; }
+.books p { margin-top: 4px; }
 
 .price { font-weight: 700; }
 
-/* 用 CSS 畫的書封 */
-.cover {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  aspect-ratio: 2 / 3;
-  max-width: 340px;
-  padding: 8% 9%;
-  overflow: hidden;
-  border-left: 14px solid rgba(0, 0, 0, 0.22);
-  color: #fff;
-}
-
-.cover b {
-  position: relative;
-  z-index: 1;
-  font-size: clamp(26px, 3vw, 42px);
-  line-height: 1.25;
-  overflow-wrap: anywhere;
-}
-
-.cover i {
-  position: relative;
-  z-index: 1;
-  font-size: 18px;
-  font-style: normal;
-  letter-spacing: 0.2em;
-}
-
-.cover::before {
-  content: "";
-  position: absolute;
-  right: -18%;
-  bottom: 14%;
-  width: 70%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--yellow);
-}
-
-.c1 { background: var(--blue); }
-
-.c2 { background: var(--green); }
-
-.c2::before {
-  right: 12%;
-  bottom: 0;
-  width: 30%;
-  aspect-ratio: 1 / 2.4;
-  border-radius: 40% 40% 0 0;
-  background: var(--coral);
-}
-
-.c3 { background: var(--coral); color: var(--text); }
-
-.c3::before {
-  right: -10%;
-  bottom: 20%;
-  width: 80%;
-  border-radius: 0;
-  background: repeating-linear-gradient(90deg, var(--text) 0 12%, transparent 12% 24%);
-  aspect-ratio: 2 / 1;
-  opacity: 0.9;
-}
-
 /* ---------- 店內照片 ---------- */
 .inside {
-  display: grid;
-  grid-template-columns: 8fr 4fr;
-  gap: var(--side);
-  align-items: end;
-  padding: var(--gap) var(--side) 0;
+  grid-template-columns: 7fr 5fr;
+  align-items: center;
+  gap: 40px 80px;
+  padding-top: 0;
 }
+
+.inside > :not(h2) { grid-column: auto; }
 
 .inside img { aspect-ratio: 16 / 9; }
 
-
-.inside p {
-  font-size: var(--large);
-  font-weight: 700;
-  line-height: 1.5;
-}
-
 /* ---------- 活動時間表 ---------- */
-.events { padding: var(--gap) var(--side) 0; }
+.events { background: var(--tint); }
 
-/* 活動：一本本平放疊起來的書，書脊在左邊，每本稍微錯開 */
-.event-list {
-  display: grid;
-  gap: 6px;
-  margin-top: 40px;
-}
+.event-list { display: grid; gap: 28px; }
 
 .event-list li {
   display: grid;
-  grid-template-columns: minmax(180px, 2fr) 8fr;
-  gap: 8px var(--side);
-  align-items: center;
-  padding: 18px var(--side) 18px 0;
-  background: var(--blue);
-  color: #fff;
-  border-left: 18px solid var(--text);
-  border-bottom: 6px solid var(--paper);
-}
-
-.event-list li:nth-child(4n + 2) { background: var(--green); }
-.event-list li:nth-child(4n + 3) { background: var(--coral); color: var(--text); }
-.event-list li:nth-child(4n + 4) { background: var(--yellow); color: var(--text); }
-.event-list li:nth-child(4n + 1) { margin-right: 6%; }
-.event-list li:nth-child(4n + 2) { margin-left: 5%; margin-right: 2%; }
-.event-list li:nth-child(4n + 3) { margin-left: 2%; margin-right: 8%; }
-.event-list li:nth-child(4n + 4) { margin-left: 7%; }
-
-.date {
-  display: block;
-  padding: 0 var(--side);
-  font-size: var(--large);
-  line-height: 1.3;
-  white-space: nowrap;
-}
-
-.date small {
-  display: block;
-  font-size: 18px;
-  font-weight: 400;
+  grid-template-columns: 11em 1fr;
+  gap: 4px 40px;
 }
 
 /* ---------- 營業時間 ---------- */
-.hours {
-  display: grid;
-  grid-template-columns: 5fr 7fr;
-  gap: var(--side);
-  align-items: end;
-  padding: var(--gap) var(--side) 0;
-}
-
-.hours img { aspect-ratio: 4 / 3; }
-
 .hours-box { display: grid; gap: 24px; }
 
-.week {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 6px;
-}
+.hours-box img { aspect-ratio: 2 / 1; }
 
 .week li {
   display: grid;
-  align-content: start;
-  gap: 8px;
-  padding: 16px 2px;
-  background: var(--paper);
-  text-align: center;
+  grid-template-columns: 8em 1fr;
+  padding: 4px 0;
 }
 
-.week b { font-size: 22px; }
-
-.week span { font-size: 16px; line-height: 1.3; white-space: nowrap; }
-
-.week .closed { background: var(--coral); }
+.hours-box p { font-size: var(--small); }
 
 /* ---------- 地址與聯絡 ---------- */
-.address {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-auto-flow: row;
-  justify-items: start;
-  align-content: center;
-  gap: 16px var(--side);
-  margin-top: var(--gap);
-  padding: calc(var(--gap) * 0.6) var(--side);
-  background: var(--green);
-  color: #fff;
-}
+.address-body { display: grid; justify-items: start; gap: 16px; }
 
-.where { font-size: var(--large); font-weight: 700; }
+.address-body p { max-width: 32em; }
+
+.links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
 
 .phone {
-  padding: 4px 0;
-  transition: color var(--move);
-  font-size: var(--title);
+  padding: 6px 0;
+  font-size: var(--large);
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.4;
   text-decoration: none;
 }
 
-.phone:hover { color: var(--yellow); }
-.address > :nth-child(-n + 3) { grid-column: 1; }
-
-/* 右邊放交通方式和地圖按鈕 */
-.way {
-  grid-column: 2;
-  grid-row: 1 / 4;
-  align-self: center;
-  max-width: 28em;
-  padding-left: var(--side);
-  border-left: 6px solid var(--yellow);
-  font-size: var(--large);
-  line-height: 1.6;
-}
-
-.address .button {
-  grid-column: 2;
-  grid-row: 4;
-  margin-left: calc(var(--side) + 6px);
-}
+.phone:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 
 /* ---------- 手機底部的聯絡列（電腦不顯示） ---------- */
 .quick { display: none; }
 
 /* ---------- 頁尾 ---------- */
 .footer {
-  padding: 28px var(--side);
-  background: var(--text);
-  color: var(--page);
-  font-size: var(--large);
+  padding: 32px var(--side);
+  background: var(--blue);
+  color: var(--white);
   font-weight: 700;
-  letter-spacing: 0.3em;
 }
 
 /* ---------- 平板 ---------- */
-@media (max-width: 1100px) {
-  .picks-head,
-  .inside,
-  .hours { grid-template-columns: 1fr; }
+@media (max-width: 1000px) {
+  section { grid-template-columns: 1fr; }
 
-  .books { grid-template-columns: repeat(3, 1fr); gap: 24px 20px; }
-  .spine { width: 64px; }
-    .spine.name { width: 100px; }
+  section > h2,
+  section > :not(h2) { grid-column: 1; }
 
-  .week { grid-template-columns: 1fr; }
-
-  .address { grid-template-columns: 1fr; }
-  .address > *,
-  .way,
-  .address .button { grid-column: 1; grid-row: auto; margin-left: 0; }
-  .way { padding-left: 0; border-left: 0; font-size: 18px; max-width: 32em; }
-
-  .week li {
-    display: flex;
-    gap: 16px;
-    align-items: baseline;
-    padding: 12px 16px;
-    text-align: left;
-  }
-
-  .week span { font-size: 18px; }
+  .inside { grid-template-columns: 1fr; }
 }
 
 /* ---------- 手機 ---------- */
 @media (max-width: 700px) {
-  .hero { --hero-height: max(600px, 100svh); }
+  .intro { padding: 32px 0 28px; }
 
-  .intro { padding: 20px 0 16px; }
+  .spine { width: 48px; padding: 16px 0; }
 
-  .actions { width: 100%; }
-  .actions .button { flex: 1 1 140px; text-align: center; padding: 12px 14px; }
+  .spine.name {
+    width: 76px;
+    font-size: min(40px, calc((var(--hero-height) - 310px) / var(--name-length)));
+  }
 
-  .shelf { gap: 4px; }
-  .spine { width: 48px; padding: 16px 0; font-size: 20px; letter-spacing: 0.12em; }
-  .spine.name { width: 76px; font-size: min(40px, calc((var(--hero-height) - 310px) / var(--name-length))); border-right-width: 5px; }
   .spine.blank { flex: 1 1 10px; max-width: 24px; }
-  .shelf > .blank:nth-child(n + 12) { display: none; }
 
-  .books { grid-template-columns: 1fr; gap: 40px; }
+  .event-list li { grid-template-columns: 1fr; }
 
-  .books li {
-    grid-template-columns: 38% 1fr;
-    column-gap: 20px;
-    align-items: start;
-  }
+  .week li { grid-template-columns: 7em 1fr; }
 
-  .books .cover { grid-row: 1 / 4; padding: 10% 8%; }
-  .books h3 { margin-top: 0; }
-  .cover b { font-size: 18px; }
-  .cover i { font-size: 16px; }
+  .links .button { width: 100%; }
 
-  .event-list li {
-    grid-template-columns: 1fr;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-    padding: 16px 20px 16px 16px;
-  }
-
-  .date { padding: 0; }
-
-  /* 書擋：深色木板上放兩本書，貼在畫面底部 */
   .quick {
     position: sticky;
     bottom: 0;
     z-index: 1;
-    display: flex;
-    gap: 6px;
-    align-items: flex-end;
-    padding: 10px var(--side) 0;
-    background: var(--text);
-    border-top: 6px solid var(--yellow);
+    display: grid;
+    grid-template-columns: 3fr 2fr;
   }
 
   .quick a {
     display: grid;
     place-items: center;
-    flex: 3;
-    min-height: 56px;
+    min-height: 60px;
     background: var(--blue);
-    color: #fff;
+    color: var(--white);
     font-weight: 700;
     text-decoration: none;
-    transition: background var(--move), transform var(--move);
   }
 
-  .quick a + a { flex: 2; min-height: 48px; background: var(--yellow); color: var(--text); }
-  .quick a:hover { background: var(--coral); color: var(--text); }
+  .quick a + a { background: var(--text); }
 }
 
-/* ---------- 小螢幕手機 ---------- */
 @media (max-width: 420px) {
-  .spine { width: 44px; font-size: 18px; }
+  .spine { width: 44px; }
+
   .spine.name { width: 60px; }
+
   .shelf > .blank:nth-child(n + 8) { display: none; }
 }
 
@@ -561,28 +310,19 @@ a.spine:hover { background: var(--text); color: var(--page); }
   html { scroll-behavior: smooth; }
 
   /* 打開網頁時，書背一本一本從書架下面推上來站好 */
-  .shelf > .spine {
-    animation: push 520ms cubic-bezier(0.2, 0.9, 0.3, 1.05) backwards;
-  }
+  .shelf > .spine { animation: push 520ms cubic-bezier(0.2, 0.9, 0.3, 1.05) backwards; }
 
   .shelf > .spine:nth-child(2) { animation-delay: 80ms; }
-  .shelf > .spine:nth-child(3) { animation-delay: 140ms; }
-  .shelf > .spine:nth-child(4) { animation-delay: 200ms; }
-  .shelf > .spine:nth-child(5) { animation-delay: 260ms; }
-  .shelf > .spine:nth-child(6) { animation-delay: 320ms; }
-  .shelf > .spine:nth-child(7) { animation-delay: 380ms; }
-  .shelf > .spine:nth-child(8) { animation-delay: 440ms; }
-  .shelf > .spine:nth-child(9) { animation-delay: 500ms; }
-  .shelf > .spine:nth-child(10) { animation-delay: 560ms; }
-  .shelf > .spine:nth-child(11) { animation-delay: 620ms; }
-  .shelf > .spine:nth-child(12) { animation-delay: 680ms; }
-  .shelf > .spine:nth-child(13) { animation-delay: 740ms; }
-  .shelf > .spine:nth-child(14) { animation-delay: 800ms; }
+  .shelf > .spine:nth-child(3) { animation-delay: 160ms; }
+  .shelf > .spine:nth-child(4) { animation-delay: 240ms; }
+  .shelf > .spine:nth-child(5) { animation-delay: 320ms; }
+  .shelf > .spine:nth-child(6) { animation-delay: 400ms; }
+  .shelf > .spine:nth-child(7) { animation-delay: 480ms; }
+  .shelf > .spine:nth-child(8) { animation-delay: 560ms; }
+  .shelf > .spine:nth-child(9) { animation-delay: 640ms; }
+  .shelf > .spine:nth-child(10) { animation-delay: 720ms; }
 
   @keyframes push {
-    from { transform: translateY(105%); }
+    from { transform: translateY(100%); }
   }
-
-  /* 滑鼠經過書背，把書抽出來一點 */
-  a.spine:hover { transform: translateY(-18px); }
 }

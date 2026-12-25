@@ -7,12 +7,11 @@
 :root {
   --name-length: 5;       /* 店名字數：金旺來餅舖是 5 個字 */
 
-  --page: #f8d24a;        /* 網頁底色（桌面）和按鈕文字 */
-  --text: #3a2510;        /* 文字、外盒、深色區塊 */
-  --lid: #0f6b4f;         /* 盒蓋、按鈕、綠色區塊 */
-  --paper: #ffffff;       /* 白色區塊和盒蓋上的字 */
-  --cake: #e0a62a;        /* 鳳梨酥的顏色（比底色深一點的黃） */
-  --lining: #fff3c4;      /* 盒子裡的襯紙 */
+  --page: #fdfaf0;        /* 網頁底色、綠色區塊上的字 */
+  --text: #3a2510;        /* 文字、禮盒的外盒 */
+  --lid: #0f6b4f;         /* 主色：招牌、按鈕、頁尾 */
+  --cake: #e0a62a;        /* 強調色：鳳梨酥 */
+  --lining: #fdfaf0;      /* 盒子裡的襯紙（和網頁底色同色） */
 }
 
 /* ==================================================
@@ -21,13 +20,17 @@
 
 /* ---------- 共用 ---------- */
 :root {
-  --side: clamp(20px, 3vw, 48px);     /* 左右留白 */
-  --gap: clamp(72px, 9vw, 144px);     /* 區塊間距 */
-  --title: clamp(34px, 4.4vw, 64px);
-  --large: clamp(22px, 2vw, 30px);
-  --cell: clamp(38px, 5vw, 76px);     /* 禮盒比例圖裡一顆鳳梨酥的大小 */
-  --emboss: rgba(58, 37, 16, 0.4);    /* 鳳梨酥表面的壓紋 */
-  --move: 180ms ease-out;             /* 滑過、按下的變化速度 */
+  /* 整頁只有五種字級：店名、段落標題、小標、內文、註記 */
+  --name: min(120px, calc((var(--hero-height) - 300px) / var(--name-length)));
+  --title: clamp(30px, 3.2vw, 44px);
+  --large: 24px;
+  --body: 18px;
+  --small: 16px;
+
+  --hero-height: max(700px, 100vh);
+  --side: max(24px, 5vw, (100vw - 1200px) / 2);  /* 左右留白，內容最寬 1200px */
+  --gap: clamp(72px, 9vw, 136px);                /* 區塊間距 */
+  --move: 180ms ease-out;                        /* 滑過、按下的變化速度 */
   --serif: "Songti TC", "Noto Serif TC", "Noto Serif CJK TC", "PMingLiU", serif;
 }
 
@@ -41,24 +44,25 @@ body {
   color: var(--text);
   font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC",
     "Noto Sans CJK TC", system-ui, sans-serif;
-  font-size: 18px;
-  line-height: 1.7;
+  font-size: var(--body);
+  line-height: 1.8;
 }
 
 h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+
+/* 最後一行不要只剩一個字 */
+h1, h2, h3, .lead { text-wrap: balance; }
 
 ul { list-style: none; }
 
 h2 {
   font-family: var(--serif);
   font-size: var(--title);
-  line-height: 1.2;
+  line-height: 1.3;
   text-wrap: balance;
-  word-break: keep-all;
-  overflow-wrap: anywhere;
 }
 
-h3 { font-size: var(--large); line-height: 1.3; text-wrap: balance; }
+h3 { font-size: var(--large); line-height: 1.4; }
 
 p { text-wrap: pretty; }
 
@@ -73,85 +77,53 @@ a { color: inherit; }
 
 a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
 
+/* 首屏以下每一段都用同樣的留白和同一條左邊線 */
+section {
+  display: grid;
+  gap: 40px;
+  padding: var(--gap) var(--side);
+}
+
 .button {
   display: inline-block;
-  padding: 14px 28px;
+  padding: 12px 28px;
   border-radius: 999px;
   background: var(--lid);
-  color: var(--paper);
+  color: var(--page);
   font-weight: 700;
+  text-align: center;
   text-decoration: none;
   white-space: nowrap;
-  transition: background var(--move), color var(--move), transform var(--move);
+  transition: background var(--move), transform var(--move);
 }
+
+.button:hover { background: var(--text); }
 
 .button:active,
 .quick a:active { transform: translateY(2px); }
 
-.button:hover { background: var(--text); }
-.button.alt { background: var(--text); }
-.button.alt:hover { background: var(--lid); }
-.price { font-size: var(--large); font-weight: 700; white-space: nowrap; }
+.price { font-weight: 700; }
 
-/* ---------- 禮盒與鳳梨酥（全頁共用的形狀） ---------- */
-.box {
-  display: inline-block;
-  padding: 14px;
-  border-radius: 14px;
-  background: var(--text);
-}
+dl { display: grid; grid-template-columns: 5em 1fr; gap: 4px 16px; }
 
-.tray {
-  display: grid;
-  grid-template-columns: repeat(var(--cols), var(--cell));
-  gap: 8px;
-  padding: 10px;
-  border-radius: 6px;
-  background: var(--lining);
-}
-
-.box-6 { --cols: 3; }
-.box-10, .box-15 { --cols: 5; }
-
-.tray i,
-.flavors i {
-  position: relative;
-  display: block;
-  aspect-ratio: 1;
-  border-radius: 26%;
-  background: var(--cake);
-}
-
-/* 鳳梨酥表面的壓紋：一個內框加交叉斜線 */
-.tray i::after,
-.flavors i::after {
-  content: "";
-  position: absolute;
-  inset: 18%;
-  border: 2px solid var(--emboss);
-  border-radius: 18%;
-  background:
-    repeating-linear-gradient(45deg, var(--emboss) 0 2px, transparent 2px 10px),
-    repeating-linear-gradient(-45deg, var(--emboss) 0 2px, transparent 2px 10px);
-}
+dt { font-weight: 700; }
 
 /* ---------- 店名與禮盒 ---------- */
 .hero {
-  --hero-height: max(700px, 100vh);
   display: grid;
-  grid-template-columns: 1fr clamp(300px, 27vw, 400px);
-  grid-template-rows: auto 1fr;
-  gap: 0 var(--side);
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr auto;
+  gap: 0 clamp(24px, 4vw, 64px);
   height: var(--hero-height);
-  padding: 0 var(--side) var(--side);
+  padding: 0 var(--side);
 }
 
-.nav { display: flex; gap: 32px; padding: 14px 0; }
+.nav { display: flex; gap: 32px; padding: 16px 0; }
+
 .nav a {
   padding: 8px 0;
   font-weight: 700;
   text-decoration: none;
-  transition: text-decoration-thickness var(--move);
 }
 
 .nav a:hover {
@@ -162,190 +134,153 @@ a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
 
 .table {
   display: grid;
-  grid-template-rows: auto 1fr;
-  gap: var(--side);
+  align-content: center;
   min-height: 0;
+  padding-bottom: 24px;
 }
 
-.table .box { display: block; }
-.table .tray { grid-template-columns: repeat(5, 1fr); }
+/* 禮盒：深色外盒，裡面 5×2 顆鳳梨酥 */
+.box {
+  width: min(100%, calc((var(--hero-height) - 300px) * 2.4));
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--text);
+}
 
-.bottom {
+.tray {
   display: grid;
-  grid-template-columns: minmax(260px, 1fr) 2fr;
-  gap: var(--side);
-  min-height: 0;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  padding: 10px;
+  border-radius: 6px;
+  background: var(--lining);
 }
 
-.lid-info { display: grid; align-content: space-between; gap: 16px; }
-
-.lead {
-  font-family: var(--serif);
-  font-size: clamp(22px, 2vw, 30px);
-  font-weight: 700;
-  line-height: 1.4;
+.tray i {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 26%;
+  background: var(--cake);
 }
 
-.lid-info .button { justify-self: start; }
-.hero-photo { height: 100%; min-height: 0; border-radius: 14px; }
+/* 鳳梨酥表面的壓紋：一個內框 */
+.tray i::after {
+  content: "";
+  position: absolute;
+  inset: 20%;
+  border: 3px solid rgba(58, 37, 16, 0.35);
+  border-radius: 18%;
+}
 
-/* 盒蓋：綠色底，店名用明體直排 */
+/* 綠色直式招牌：店名用明體直排，寬度由字大小決定 */
 .lid {
   grid-column: 2;
-  grid-row: 1 / -1;
+  grid-row: 1 / 3;
   display: grid;
-  grid-template-rows: auto 1fr;
-  justify-items: center;
-  gap: 24px;
-  padding: 40px 20px;
-  border-radius: 14px;
+  place-content: center;
+  padding: 0 0.3em;
   background: var(--lid);
-  color: var(--paper);
-  outline: 3px solid var(--page);
-  outline-offset: -14px;
-}
-
-.pine {
-  width: 64px;
-  fill: var(--page);
-  stroke: var(--lid);
-  stroke-width: 2.5;
+  color: var(--page);
+  font-size: var(--name);
 }
 
 .name {
-  align-self: center;
   font-family: var(--serif);
-  /* 字的大小依店名字數計算，剛好排滿盒蓋 */
-  font-size: min(150px, calc((var(--hero-height) - 340px) / var(--name-length)));
-  line-height: 1.1;
+  font-size: inherit;
+  line-height: 1.15;
   letter-spacing: 0.08em;
   writing-mode: vertical-rl;
 }
 
-/* ---------- 禮盒規格與價格 ---------- */
-.sizes { padding: var(--gap) var(--side); background: var(--paper); }
-.note { margin-top: 16px; }
-
-.size-list {
+.lid-info {
+  grid-column: 1 / -1;
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 40px var(--side);
-  margin-top: 40px;
-}
-
-.size-list li { display: grid; gap: 20px; }
-.size-list .box { justify-self: start; }
-.size-info { display: grid; gap: 8px; }
-dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; }
-
-dt { font-weight: 700; }
-
-/* ---------- 成分與過敏原 ---------- */
-.label-area {
-  display: grid;
-  grid-template-columns: 5fr 7fr;
-  gap: 48px var(--side);
-  padding: var(--gap) var(--side);
-  background: var(--lid);
-  color: var(--paper);
-}
-
-.label-area h2 { grid-column: 1 / -1; }
-.flavors { display: grid; align-content: start; gap: 32px; }
-
-.flavors li {
-  display: grid;
-  grid-template-columns: clamp(84px, 9vw, 120px) 1fr;
-  gap: 4px 24px;
   align-items: center;
+  justify-content: space-between;
+  gap: 24px 48px;
+  padding: 28px 0;
 }
 
-.flavors i { grid-row: 1 / 3; }
-.flavors p { align-self: start; }
-
-/* 盒底標示：像貼在盒底的白色標籤 */
-.label {
-  grid-template-columns: 7em 1fr;
-  gap: 0;
-  padding: 12px 28px;
-  border-radius: 14px;
-  background: var(--paper);
-  color: var(--text);
-  outline: 3px solid var(--page);
-  outline-offset: -10px;
-}
-
-.label dt,
-.label dd { padding: 16px 0; border-bottom: 2px dotted var(--text); }
-
-.label dt:nth-last-of-type(1),
-.label dd:last-of-type { border-bottom: 0; }
-
-/* ---------- 宅配與大量訂購 ---------- */
-.ship {
-  display: grid;
-  grid-template-columns: 5fr 7fr;
-  gap: 48px var(--side);
-  align-items: start;
-  padding: var(--gap) var(--side);
-}
-
-.ship h2 { grid-column: 1 / -1; }
-.ship img { aspect-ratio: 1; border-radius: 14px; }
-.ship-text { display: grid; gap: 28px; }
-
-.steps,
-.bulk { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-
-.steps li,
-.bulk li {
-  display: grid;
-  align-content: start;
-  gap: 8px;
-  padding: 20px;
-  border-radius: 22px;
-  background: var(--text);
-  color: var(--page);
-}
-
-.bulk li { background: var(--paper); color: var(--text); }
-
-.bulk b {
+.lead {
   font-family: var(--serif);
   font-size: var(--large);
-  white-space: nowrap;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* ---------- 禮盒規格與價格 ---------- */
+.size-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px 56px;
+}
+
+.size-list li { display: grid; align-content: start; gap: 8px; }
+
+.size-list dl { margin-top: 12px; }
+
+/* ---------- 成分與過敏原 ---------- */
+.flavor-row {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  align-items: center;
+  gap: 40px 80px;
+}
+
+.flavor-row img { aspect-ratio: 3 / 2; border-radius: 14px; }
+
+.flavors { display: grid; gap: 24px; }
+
+.label { grid-template-columns: 7em 1fr; gap: 12px 24px; max-width: 880px; }
+
+/* ---------- 宅配與大量訂購 ---------- */
+.ship-row {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  align-items: start;
+  gap: 40px 80px;
+}
+
+.ship-row img { aspect-ratio: 1; border-radius: 14px; }
+
+.ship-text { display: grid; gap: 24px; }
+
+.steps { display: grid; gap: 16px; }
+
+.steps li { display: grid; grid-template-columns: 4em 1fr; gap: 4px 16px; }
+
+.bulk li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 4px 0;
 }
 
 /* ---------- 店面與電話 ---------- */
-.visit {
+.visit-row {
   display: grid;
   grid-template-columns: 5fr 7fr;
-  gap: 40px var(--side);
-  padding: var(--gap) var(--side);
-  background: var(--text);
-  color: var(--page);
+  align-items: start;
+  gap: 40px 80px;
 }
 
-.visit-info { display: grid; justify-items: start; gap: 24px; }
+.visit-info { display: grid; justify-items: start; gap: 16px; }
+
+.visit-info p { max-width: 32em; }
 
 .phone {
-  color: var(--paper);
-  font-family: var(--serif);
-  font-size: clamp(40px, 5.6vw, 88px);
+  padding: 6px 0;
+  font-size: var(--large);
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1.4;
   text-decoration: none;
-  white-space: nowrap;
+  transition: color var(--move);
 }
 
-.phone { padding: 4px 0; transition: color var(--move); }
+.phone:hover { color: var(--lid); }
 
-.phone:hover { color: var(--page); }
 .links { display: flex; flex-wrap: wrap; gap: 16px; }
-.visit .button { background: var(--page); color: var(--text); }
-.visit .button.alt { background: var(--lid); color: var(--paper); }
-.visit .button:hover { background: var(--paper); color: var(--text); }
 
 /* ---------- 手機底部的聯絡列（電腦不顯示） ---------- */
 .quick { display: none; }
@@ -354,117 +289,68 @@ dt { font-weight: 700; }
 .footer {
   padding: 32px var(--side);
   background: var(--lid);
-  color: var(--paper);
-  font-family: var(--serif);
-  font-size: var(--title);
+  color: var(--page);
   font-weight: 700;
-  line-height: 1.2;
 }
 
 /* ---------- 平板 ---------- */
 @media (max-width: 1000px) {
   .hero {
     grid-template-columns: 1fr;
-    grid-template-rows: auto auto auto;
+    grid-template-rows: auto;
     height: auto;
-    gap: var(--side) 0;
   }
 
   .lid {
     grid-column: 1;
     grid-row: 2;
-    grid-template-rows: none;
-    grid-template-columns: auto 1fr;
-    justify-items: start;
-    align-items: center;
-    gap: 24px;
-    padding: 28px 36px;
+    place-content: center start;
+    margin: 0 calc(-1 * var(--side));
+    padding: 24px var(--side);
+    font-size: var(--title);
   }
 
-  .pine { width: 72px; }
+  .name { writing-mode: horizontal-tb; letter-spacing: 0.04em; }
 
-  .name {
-    font-size: min(120px, calc((100vw - 220px) / var(--name-length)));
-    writing-mode: horizontal-tb;
-    letter-spacing: 0.04em;
-    white-space: nowrap;
-  }
+  .table { grid-row: 3; margin-top: 24px; }
 
-  .table { grid-row: 3; }
-  .bottom { grid-template-columns: 1fr 1fr; }
-  .size-list { flex-direction: column; align-items: stretch; }
-  .size-list li { grid-template-columns: auto 1fr; align-items: end; gap: 32px; }
+  .lid-info { grid-row: 4; }
 
-  .label-area,
-  .ship,
-  .visit { grid-template-columns: 1fr; }
-  .ship img { aspect-ratio: 3 / 2; }
+  .lid-info { flex-wrap: wrap; }
+
+  .size-list,
+  .flavor-row,
+  .ship-row,
+  .visit-row { grid-template-columns: 1fr; }
 }
 
 /* ---------- 手機 ---------- */
 @media (max-width: 700px) {
-  :root {
-    /* 手機上讓最大的 5 格禮盒剛好排進畫面 */
-    --cell: calc((100vw - 2 * var(--side) - 28px - 20px - 32px) / 5);
-  }
+  /* 首屏撐滿一個畫面，聯絡列才不會一開始就出現 */
+  .hero { min-height: 100svh; grid-template-rows: auto auto 1fr auto; }
 
   .nav { justify-content: space-between; gap: 8px; }
 
-  .nav a {
+  .nav a,
+  .phone {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
     min-width: 44px;
     min-height: 44px;
-    padding: 0;
   }
 
-  .phone { display: inline-flex; align-items: center; min-height: 44px; }
+  .nav a { justify-content: center; padding: 0; }
 
-  /* 首屏撐滿一個畫面，聯絡列才不會一開始就出現 */
-  .hero { min-height: 100svh; }
+  .lid-info { display: grid; gap: 16px; }
 
-  .lid {
-    grid-template-columns: 1fr;
-    justify-items: center;
-    padding: 24px 20px 28px;
-    text-align: center;
-  }
+  .tray { gap: 5px; padding: 6px; }
 
-  .pine { width: 48px; }
+  .box { padding: 8px; }
 
-  .name {
-    font-size: min(80px, calc((100vw - 2 * var(--side) - 40px) / var(--name-length)));
-  }
+  .label { grid-template-columns: 5em 1fr; }
 
-  .bottom { grid-template-columns: 1fr; }
-  .lid-info .button { justify-self: stretch; text-align: center; }
-  .hero-photo { aspect-ratio: 3 / 2; }
+  .links .button { flex: 1 1 100%; }
 
-  /* 禮盒規格：左邊盒子，右邊名稱和價格，內容說明在下面一整行 */
-  .size-list { --cell: 26px; gap: 28px; }
-  .size-list .box { padding: 8px; }
-  .size-list .tray { gap: 5px; padding: 6px; }
-  .size-list li { grid-template-columns: auto 1fr; align-items: center; gap: 12px 16px; }
-  .size-list .box { grid-row: 1 / 3; }
-  .size-info { display: contents; }
-  .size-info h3 { align-self: end; }
-  .size-info .price { align-self: start; }
-  .size-info dl { grid-column: 1 / -1; }
-
-  /* 成分標示：左邊項目，右邊內容 */
-  .label { grid-template-columns: 5em 1fr; padding: 8px 20px; }
-  .label dt, .label dd { padding: 12px 0; }
-  .label dt:nth-last-of-type(1), .label dd:last-of-type { border-bottom: 0; }
-
-  /* 宅配三步和大量訂購：一項一列，標題在左、說明在右 */
-  .ship img { aspect-ratio: 16 / 9; }
-  .steps, .bulk { grid-template-columns: 1fr; gap: 10px; }
-  .steps li { grid-template-columns: 3em 1fr; align-items: baseline; gap: 12px; padding: 14px 18px; }
-  .bulk li { grid-template-columns: 1fr auto; align-items: baseline; gap: 12px; padding: 12px 18px; }
-  .ship-text { gap: 20px; }
-
-  /* 手機聯絡列：綠色盒蓋底，圓角膠囊按鈕 */
   .quick {
     position: sticky;
     bottom: 0;
@@ -485,50 +371,39 @@ dt { font-weight: 700; }
     color: var(--text);
     font-weight: 700;
     text-decoration: none;
-    transition: background var(--move), color var(--move), transform var(--move);
+    transition: transform var(--move);
   }
 
-  .quick a + a {
-    background: var(--text);
-    color: var(--page);
-  }
-  .visit .links .button { flex: 1 1 100%; text-align: center; }
+  .quick a + a { background: var(--text); color: var(--page); }
 }
-
-.nw { white-space: nowrap; }
 
 /* ---------- 動畫：不要的話整段刪掉 ---------- */
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 
   /* 打開禮盒：盒子從中間打開，裡面的鳳梨酥一顆一顆放好 */
-  .table .box { animation: open 500ms ease-out backwards; }
+  .box { animation: open 500ms ease-out backwards; }
 
   @keyframes open {
     from { clip-path: inset(50% 0 50% 0); }
     to { clip-path: inset(0); }
   }
 
-  .table .tray i { animation: place 360ms ease-out backwards; }
+  .tray i { animation: place 360ms ease-out backwards; }
 
-  .table .tray i:nth-child(1) { animation-delay: 400ms; }
-  .table .tray i:nth-child(2) { animation-delay: 520ms; }
-  .table .tray i:nth-child(3) { animation-delay: 640ms; }
-  .table .tray i:nth-child(4) { animation-delay: 760ms; }
-  .table .tray i:nth-child(5) { animation-delay: 880ms; }
-  .table .tray i:nth-child(6) { animation-delay: 1000ms; }
-  .table .tray i:nth-child(7) { animation-delay: 1120ms; }
-  .table .tray i:nth-child(8) { animation-delay: 1240ms; }
-  .table .tray i:nth-child(9) { animation-delay: 1360ms; }
-  .table .tray i:nth-child(10) { animation-delay: 1480ms; }
+  .tray i:nth-child(1) { animation-delay: 400ms; }
+  .tray i:nth-child(2) { animation-delay: 520ms; }
+  .tray i:nth-child(3) { animation-delay: 640ms; }
+  .tray i:nth-child(4) { animation-delay: 760ms; }
+  .tray i:nth-child(5) { animation-delay: 880ms; }
+  .tray i:nth-child(6) { animation-delay: 1000ms; }
+  .tray i:nth-child(7) { animation-delay: 1120ms; }
+  .tray i:nth-child(8) { animation-delay: 1240ms; }
+  .tray i:nth-child(9) { animation-delay: 1360ms; }
+  .tray i:nth-child(10) { animation-delay: 1480ms; }
 
   @keyframes place {
     from { transform: translateY(-24px) scale(0.6); opacity: 0; }
     to { transform: none; opacity: 1; }
   }
-
-  /* 滑過禮盒規格，鳳梨酥微微跳起 */
-  .size-list .tray i { transition: transform var(--move); }
-
-  .size-list .box:hover .tray i { transform: translateY(-4px); }
 }

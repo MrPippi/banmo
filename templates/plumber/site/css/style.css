@@ -5,43 +5,35 @@
    改冒號後面的值就好，整個網頁會一起變。
    ================================================== */
 :root {
-  --pipe-color: #0077b6;  /* 水管、標題旁的接頭線條 */
-  --ink: #14242e;         /* 文字、水管接頭、頁尾底色 */
-  --valve: #ff8c1a;       /* 電話按鈕、閥門、金額 */
-  --page: #eaf1f4;        /* 網頁底色 */
-  --paper: #ffffff;       /* 卡片底色 */
+  --pipe: #0077b6;    /* 主色：按鈕、水龍頭、頁尾 */
+  --valve: #ff8c1a;   /* 強調色：水龍頭的閥門 */
+  --page: #f5f9fb;    /* 網頁底色 */
+  --tint: #e4eef3;    /* 淡底色：費用那一段 */
+  --ink: #14242e;     /* 文字 */
+  --white: #ffffff;   /* 按鈕和頁尾上的字 */
 }
 
 /* ==================================================
    以下是版面設定，不熟 CSS 可以不用改
-   左邊的水管是一整條，高度會跟著頁面內容自動變長變短。
    ================================================== */
 
-/* ---------- 共用與水管尺寸 ---------- */
+/* ---------- 共用 ---------- */
 :root {
-  --side: clamp(16px, 3vw, 48px);        /* 右邊留白 */
-  --left: clamp(10px, 2.6vw, 40px);      /* 水管離螢幕左邊的距離 */
-  --pipe: clamp(24px, 4vw, 56px);        /* 水管粗細 */
-  --lane-gap: clamp(16px, 4vw, 64px);    /* 水管和內容之間的距離 */
-  --lane: calc(var(--left) + var(--pipe) + var(--lane-gap));
-  --reach: calc(var(--pipe) / 2 + var(--lane-gap));  /* 水管中心到內容的距離 */
-  --arm: calc(var(--pipe) * 0.55);       /* 支管粗細 */
-  --faucet-top: 64px;
-  --end-height: calc(var(--pipe) * 3);
-  --gap: clamp(72px, 9vw, 130px);
-  --title: clamp(32px, 4.4vw, 64px);
-  --large: clamp(26px, 2.8vw, 40px);
-  --move: 180ms ease-out;                /* 滑過、按下的變化速度 */
+  /* 整頁只有五種字級：店名、段落標題、小標、內文、註記 */
+  --name: clamp(44px, 5.6vw, 84px);
+  --title: clamp(30px, 3vw, 42px);
+  --large: 24px;
+  --body: 18px;
+  --small: 16px;
+
+  --side: max(24px, 5vw, (100vw - 1200px) / 2);  /* 左右留白，內容最寬 1200px */
+  --gap: clamp(72px, 9vw, 136px);                /* 區塊間距 */
+  --move: 180ms ease-out;                        /* 滑過、按下的變化速度 */
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
-html {
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-}
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
 body {
   margin: 0;
@@ -49,38 +41,24 @@ body {
   color: var(--ink);
   font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC",
     "Noto Sans CJK TC", system-ui, sans-serif;
-  font-size: 18px;
-  line-height: 1.7;
+  font-size: var(--body);
+  line-height: 1.8;
 }
 
-h1, h2, h3, p, ul, ol {
-  margin: 0;
-  padding: 0;
-}
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
 
-ul, ol {
-  list-style: none;
-}
+/* 最後一行不要只剩一個字 */
+p { text-wrap: pretty; }
 
-p {
-  text-wrap: pretty;
-}
+h1, h2, h3, .lead { text-wrap: balance; }
 
-h1, h2, h3 {
-  word-break: keep-all;
-  overflow-wrap: anywhere;
-}
+ul, ol { list-style: none; }
 
-h2 {
-  font-size: var(--title);
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-}
+h1 { font-size: var(--name); line-height: 1.2; }
 
-h3 {
-  font-size: var(--large);
-  line-height: 1.25;
-}
+h2 { font-size: var(--title); line-height: 1.3; }
+
+h3 { font-size: var(--large); line-height: 1.4; }
 
 img {
   display: block;
@@ -89,572 +67,240 @@ img {
   object-fit: cover;
 }
 
-a {
-  color: inherit;
+a { color: inherit; }
+
+a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* 首屏以下每一段：左邊標題，右邊內容 */
+section {
+  display: grid;
+  grid-template-columns: 4fr 8fr;
+  align-items: start;
+  gap: 32px 64px;
+  padding: var(--gap) var(--side);
 }
 
-a:focus-visible {
-  outline: 3px solid var(--ink);
-  outline-offset: 3px;
-}
+section > h2 { grid-column: 1; }
 
-.button {
+section > :not(h2) { grid-column: 2; }
+
+.note { font-size: var(--small); }
+
+.button,
+.call {
   display: inline-block;
-  padding: 14px 28px;
-  background: var(--ink);
-  color: #ffffff;
+  padding: 12px 28px;
+  background: var(--pipe);
+  color: var(--white);
   font-weight: 700;
+  text-align: center;
   text-decoration: none;
-  transition: background var(--move), color var(--move), transform var(--move);
+  transition: background var(--move), transform var(--move);
 }
 
-.button:hover {
-  background: var(--valve);
-  color: var(--ink);
-}
+.button:hover,
+.call:hover { background: var(--ink); }
 
 .button:active,
 .call:active,
-.quick a:active {
-  transform: translateY(2px);
-}
+.quick a:active { transform: translateY(2px); }
 
-/* ---------- 左邊那條水管 ---------- */
-.run {
-  position: relative;
-  padding: 0 var(--side) 0 var(--lane);
-}
+.call { font-size: var(--large); line-height: 1.4; }
 
-.run::before {
-  content: "";
-  position: absolute;
-  left: var(--left);
-  top: calc(var(--faucet-top) + var(--pipe) * 2);
-  bottom: var(--end-height);
-  width: var(--pipe);
-  background: var(--pipe-color);
-}
+.call span { margin-right: 0.8em; }
 
-/* 每個區塊開頭都有一個接頭 */
-main > section {
-  position: relative;
-  padding-top: var(--gap);
-}
-
-main > section::before {
-  content: "";
-  position: absolute;
-  top: calc(var(--gap) - 12px);
-  left: calc(var(--lane-gap) * -1 - var(--pipe) * 1.15);
-  width: calc(var(--pipe) * 1.3);
-  height: 22px;
-  background: var(--ink);
-}
-
-/* ---------- 水龍頭與店名 ---------- */
+/* ---------- 店名與電話 ---------- */
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-  gap: 0 clamp(24px, 4vw, 64px);
-  padding: var(--faucet-top) 0 0;
+  grid-template-columns: 1fr 1fr;
+  min-height: max(600px, 100vh);
 }
 
+.hero-text {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 20px;
+  padding: 48px 32px 48px var(--side);
+}
+
+.hero-text .call { margin-top: 12px; }
+
+.lead { font-size: var(--large); line-height: 1.5; }
+
+.hero-photo { height: 100%; min-height: 0; }
+
+/* 水龍頭：一支橫管、一個閥門和一滴水 */
 .faucet {
-  --spout: clamp(150px, 22vw, 320px);
-  position: absolute;
-  top: var(--faucet-top);
-  left: var(--left);
-  width: var(--spout);
-  height: calc(var(--pipe) * 2.4);
-  border: solid var(--pipe-color);
-  border-width: var(--pipe) var(--pipe) 0;
-  border-radius: calc(var(--pipe) * 1.6) calc(var(--pipe) * 1.6) 0 0;
+  position: relative;
+  width: 140px;
+  height: 130px;
+  margin: 100px 0 16px;
+  transform: scale(1.7);
+  transform-origin: left bottom;
 }
 
-/* 出水口 */
+.faucet::before,
 .faucet::after {
   content: "";
   position: absolute;
-  right: calc(var(--pipe) * -1.25);
-  bottom: calc(var(--pipe) * -0.4);
-  width: calc(var(--pipe) * 1.5);
-  height: calc(var(--pipe) * 0.6);
-  background: var(--ink);
+  background: var(--pipe);
 }
 
-/* 水滴 */
-.drop {
-  position: absolute;
-  right: calc(var(--pipe) * -0.8);
-  top: calc(100% + var(--pipe) * 0.7);
-  width: calc(var(--pipe) * 0.6);
-  height: calc(var(--pipe) * 0.6);
-  background: var(--pipe-color);
-  border-radius: 0 50% 50% 50%;
-  transform: rotate(45deg);
-}
+/* 橫管從畫面左邊伸進來 */
+.faucet::before { left: -300px; top: 36px; width: 420px; height: 28px; }
 
-/* 旋鈕 */
+.faucet::after { left: 92px; top: 36px; width: 28px; height: 52px; border-radius: 0 0 8px 8px; }
+
 .handle {
   position: absolute;
-  top: calc(var(--pipe) * -1.7);
-  left: calc(50% - var(--pipe) * 0.15);
-  width: calc(var(--pipe) * 0.3);
-  height: calc(var(--pipe) * 0.7);
-  background: var(--ink);
+  left: 52px;
+  top: 14px;
+  width: 12px;
+  height: 22px;
+  background: var(--valve);
 }
 
 .handle::before {
   content: "";
   position: absolute;
-  top: calc(var(--pipe) * -0.2);
-  left: calc(var(--pipe) * -0.75);
-  width: calc(var(--pipe) * 1.8);
-  height: calc(var(--pipe) * 0.38);
+  left: -18px;
+  top: -10px;
+  width: 48px;
+  height: 12px;
+  border-radius: 6px;
   background: var(--valve);
-  border-radius: 999px;
 }
 
-.hero-text {
-  display: grid;
-  align-content: start;
-  justify-items: start;
-  gap: 24px;
-  padding-top: calc(var(--pipe) * 4.6);
-}
-
-h1 {
-  font-size: clamp(40px, 7.2vw, 108px);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-}
-
-.lead {
-  max-width: 24em;
-  font-size: var(--large);
-  font-weight: 700;
-  line-height: 1.4;
-}
-
-.note {
-  max-width: 28em;
-}
-
-.hero-photo {
-  align-self: stretch;
-  height: 100%;
-  min-height: 360px;
-}
-
-/* ---------- 電話按鈕（超大） ---------- */
-.call {
-  display: inline-grid;
-  padding: 14px 32px 18px;
-  background: var(--valve);
-  color: var(--ink);
-  font-size: clamp(34px, 5.4vw, 84px);
-  font-weight: 700;
-  line-height: 1.1;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: background var(--move), color var(--move), transform var(--move);
-}
-
-.call span {
-  font-size: 20px;
-  line-height: 1.5;
-}
-
-.call:hover {
-  background: var(--ink);
-  color: #ffffff;
-}
-
-/* ---------- 服務項目與自己檢查：從水管接出去的支管 ---------- */
-.service-list,
-.step-list {
-  display: grid;
-  gap: 28px;
-  margin-top: 48px;
-}
-
-.service-list li,
-.step-list li {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 0.5fr) minmax(0, 1fr);
-  gap: 12px 40px;
-  align-content: start;
-  padding: 28px 32px 32px;
-  background: var(--paper);
-}
-
-/* 支管 */
-.service-list li::before,
-.step-list li::before {
-  content: "";
+.drop {
   position: absolute;
-  top: 36px;
-  left: calc(var(--reach) * -1);
-  width: var(--reach);
-  height: var(--arm);
-  background: var(--pipe-color);
-  border-right: 14px solid var(--ink);
+  left: 97px;
+  top: 100px;
+  width: 18px;
+  height: 18px;
+  background: var(--pipe);
+  border-radius: 50% 0 50% 50%;
+  transform: rotate(-45deg);
 }
 
-/* 水管上的三通接頭 */
-.service-list li::after,
-.step-list li::after {
-  content: "";
-  position: absolute;
-  top: 28px;
-  left: calc(var(--reach) * -1 - var(--pipe) * 0.65);
-  width: calc(var(--pipe) * 1.3);
-  height: calc(var(--arm) + 16px);
-  background: var(--ink);
-}
-
-.service-list h3 {
-  font-size: clamp(34px, 4vw, 56px);
-}
-
-.step-list li {
-  grid-template-columns: 1fr;
-}
-
-/* ---------- 費用 ---------- */
-.fee-list {
+/* ---------- 服務項目 ---------- */
+.service-list {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-  margin-top: 48px;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px 56px;
 }
+
+.service-list p { margin-top: 8px; }
+
+/* ---------- 費用說明 ---------- */
+.fees { background: var(--tint); }
+
+.fee-list { display: grid; gap: 32px; }
 
 .fee-list li {
   display: grid;
-  align-content: start;
-  gap: 8px;
-  padding: 32px;
-  background: var(--ink);
-  color: #ffffff;
+  grid-template-columns: 7em 5em 1fr;
+  gap: 4px 24px;
 }
 
-.price {
-  color: var(--valve);
-  font-size: clamp(44px, 5vw, 76px);
-  font-weight: 700;
-  line-height: 1.1;
-}
-
-.fee-list li p:last-child {
-  font-size: clamp(18px, 1.5vw, 22px);
-}
-
-.fee-note {
-  max-width: 40em;
-  margin-top: 32px;
-}
+.price { font-weight: 700; }
 
 /* ---------- 先自己檢查 ---------- */
-.danger {
-  display: grid;
-  gap: 16px;
-  margin-top: 56px;
-  padding: 32px;
-  background: var(--paper);
-  border: 10px solid var(--valve);
-}
+.step-list { display: grid; gap: 32px; }
 
-.danger ul {
-  display: grid;
-  gap: 12px;
-}
+.step-list p { margin-top: 8px; }
+
+.danger { display: grid; gap: 12px; }
+
+.danger ul { display: grid; gap: 12px; }
 
 /* ---------- 施工方式 ---------- */
-.work {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 40px;
-  align-items: center;
-}
+.work-list { display: grid; gap: 8px; }
 
-.work-text {
-  display: grid;
-  gap: 24px;
-}
-
-.work-text li {
-  position: relative;
-  padding-left: 40px;
-}
-
-.work-text li + li {
-  margin-top: 12px;
-}
-
-.work-text li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.7em;
-  width: 24px;
-  height: 12px;
-  background: var(--pipe-color);
-  border-right: 6px solid var(--ink);
-}
-
-.work img {
-  aspect-ratio: 3 / 2;
-}
+.work img { aspect-ratio: 3 / 2; margin-top: 16px; }
 
 /* ---------- 聯絡方式 ---------- */
-.contact {
+.contact-body {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: start;
-  gap: 28px clamp(32px, 5vw, 80px);
-  padding-bottom: var(--gap);
-}
-
-.contact h2 {
-  grid-column: 1 / -1;
-}
-
-.contact .call {
-  font-size: clamp(34px, 6vw, 96px);
-}
-
-.contact-info {
-  display: grid;
-  gap: 12px;
-}
-
-.links {
-  display: flex;
-  flex-wrap: wrap;
+  justify-items: start;
   gap: 16px;
-  margin-top: 12px;
 }
+
+.contact-body p { max-width: 32em; }
+
+.links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
 
 /* ---------- 手機底部的聯絡列（電腦不顯示） ---------- */
-.quick {
-  display: none;
-}
+.quick { display: none; }
 
-/* ---------- 水管收尾與頁尾 ---------- */
-.end {
-  height: var(--end-height);
-  margin: 0 calc(var(--side) * -1) 0 calc((var(--lane) - var(--left)) * -1);
-  border: solid var(--pipe-color);
-  border-width: 0 0 var(--pipe) var(--pipe);
-  border-bottom-left-radius: calc(var(--pipe) * 1.6);
-}
-
+/* ---------- 頁尾 ---------- */
 .footer {
-  padding: 40px var(--side);
-  background: var(--ink);
-  color: #ffffff;
-  font-size: var(--title);
+  padding: 32px var(--side);
+  background: var(--pipe);
+  color: var(--white);
   font-weight: 700;
-  line-height: 1.2;
-  text-align: center;
-}
-
-/* ---------- 桌面：自己檢查的三步驟接在一條橫管上 ---------- */
-@media (min-width: 1001px) {
-  .step-list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 32px;
-    margin: 80px 0 0 calc(var(--reach) * -1);
-    padding: 0 0 0 var(--reach);
-    border-top: 16px solid var(--pipe-color);
-    position: relative;
-  }
-
-  .step-list::before {
-    content: "";
-    position: absolute;
-    top: -24px;
-    left: calc(var(--pipe) * -0.65);
-    width: calc(var(--pipe) * 1.3);
-    height: 32px;
-    background: var(--ink);
-  }
-
-  .step-list li {
-    padding: 48px 0 0;
-    background: none;
-  }
-
-  /* 閥門取代編號 */
-  .step-list li::before {
-    top: -28px;
-    left: 0;
-    width: 40px;
-    height: 40px;
-    background: var(--valve);
-    border: 7px solid var(--ink);
-    border-radius: 50%;
-  }
-
-  .step-list li::after {
-    display: none;
-  }
 }
 
 /* ---------- 平板 ---------- */
 @media (max-width: 1000px) {
-  .hero {
-    grid-template-columns: 1fr;
-  }
+  .faucet { margin-top: 0; transform: none; }
 
-  .hero-photo {
-    height: auto;
-    min-height: 0;
-    aspect-ratio: 4 / 3;
-    margin-top: 48px;
-  }
+  section { grid-template-columns: 1fr; }
 
-  .fee-list {
-    grid-template-columns: 1fr;
-  }
-
-  .work,
-  .contact {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .contact .call {
-    justify-self: start;
-    font-size: clamp(34px, 5.4vw, 84px);
-  }
+  section > h2,
+  section > :not(h2) { grid-column: 1; }
 }
 
 /* ---------- 手機 ---------- */
 @media (max-width: 700px) {
-  :root {
-    --faucet-top: 56px;
-    --gap: 64px;
-    --side: 14px;        /* 水管細一點、靠邊一點，內容才有地方放 */
-    --left: 8px;
-    --pipe: 22px;
-    --lane-gap: 12px;
-  }
+  .hero { grid-template-columns: 1fr; grid-template-rows: auto minmax(240px, 1fr); }
 
-  body {
-    font-size: 17px;
-  }
+  .hero-text { padding: 40px 24px; }
 
-  .service-list li,
-  .step-list li {
-    grid-template-columns: 1fr;
-    padding: 24px 16px 28px;
-  }
+  .hero-text .call { width: 100%; }
 
-  .service-list li::before,
-  .step-list li::before {
-    top: 28px;
-    border-right-width: 8px;
-  }
+  .hero-photo { height: 0; min-height: 100%; }
 
-  .service-list li::after,
-  .step-list li::after {
-    top: 22px;
-  }
+  .call span { display: block; margin: 0; font-size: var(--small); }
 
-  .call {
-    padding: 12px 20px 16px;
-    font-size: clamp(30px, 9vw, 48px);
-  }
+  .service-list { grid-template-columns: 1fr; }
 
-  .fee-list li {
-    padding: 24px 16px;
-  }
+  .fee-list li { grid-template-columns: 1fr; }
 
-  .danger {
-    padding: 24px 18px;
-    border-width: 8px;
-  }
+  .links .button { width: 100%; }
 
-  .button {
-    min-height: 48px;
-    padding: 12px 20px;
-  }
-
-  /* 底部聯絡列：一段水管，橘色閥門是電話，藍色管子是 LINE，中間用黑色接頭連起來 */
   .quick {
     position: sticky;
     bottom: 0;
     z-index: 1;
     display: grid;
     grid-template-columns: 3fr 2fr;
-    gap: 14px;
-    margin: 0 calc(var(--side) * -1) 0 calc(var(--lane) * -1);
-    padding: 0;
-    border-top: 8px solid var(--ink);
-    background: var(--ink);
   }
 
   .quick a {
     display: grid;
     place-items: center;
     min-height: 60px;
-    background: var(--valve);
-    color: var(--ink);
+    background: var(--pipe);
+    color: var(--white);
     font-weight: 700;
     text-decoration: none;
-    transition: background var(--move), color var(--move), transform var(--move);
   }
 
-  .quick .chat {
-    background: var(--pipe-color);
-    color: #ffffff;
-  }
-
-  .quick a:hover {
-    background: #ffffff;
-    color: var(--ink);
-  }
-}
-
-@media (max-width: 700px) {
-  .contact .call {
-    font-size: clamp(28px, 9vw, 48px);
-  }
+  .quick a + a { background: var(--ink); }
 }
 
 /* ---------- 動畫：不要的話整段刪掉 ---------- */
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 
-  /* 水龍頭滴三滴水：水滴長大、掉下去、消失，最後停在原本的樣子 */
-  .drop {
-    animation: drip 3500ms linear 200ms backwards;
-  }
+  /* 打開網頁時，水龍頭滴下三滴水 */
+  .drop { animation: drip 1400ms ease-in 3 both; }
 
   @keyframes drip {
-    0%   { transform: rotate(45deg) scale(0.2); opacity: 0; }
-    8%   { transform: rotate(45deg) scale(1); opacity: 1; }
-    12%  { transform: rotate(45deg) scale(1); opacity: 1; animation-timing-function: ease-in; }
-    24%  { transform: translateY(130px) rotate(45deg); opacity: 0; }
-    26%  { transform: rotate(45deg) scale(0.2); opacity: 0; }
-    34%  { transform: rotate(45deg) scale(1); opacity: 1; }
-    38%  { transform: rotate(45deg) scale(1); opacity: 1; animation-timing-function: ease-in; }
-    50%  { transform: translateY(130px) rotate(45deg); opacity: 0; }
-    52%  { transform: rotate(45deg) scale(0.2); opacity: 0; }
-    60%  { transform: rotate(45deg) scale(1); opacity: 1; }
-    64%  { transform: rotate(45deg) scale(1); opacity: 1; animation-timing-function: ease-in; }
-    76%  { transform: translateY(130px) rotate(45deg); opacity: 0; }
-    78%  { transform: rotate(45deg) scale(0.2); opacity: 0; }
-    100% { transform: rotate(45deg) scale(1); opacity: 1; }
-  }
-
-  /* 滑鼠移到電話上，旋鈕轉一下 */
-  .handle {
-    transition: transform var(--move);
-  }
-
-  .hero:has(.call:hover) .handle {
-    transform: rotate(12deg);
+    0% { opacity: 0; transform: translateY(-12px) rotate(-45deg) scale(0.4); }
+    25% { opacity: 1; transform: rotate(-45deg); }
+    80% { opacity: 1; transform: translateY(40px) rotate(-45deg); }
+    100% { opacity: 0; transform: translateY(56px) rotate(-45deg); }
   }
 }

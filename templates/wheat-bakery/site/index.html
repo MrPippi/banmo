@@ -24,48 +24,59 @@
 </head>
 <body>
 
-  <!-- ========== 店名與出爐時刻表 ========== -->
+  <!-- ========== 店名與吐司 ========== -->
   <header class="hero">
-    <div class="board-side">
+    <div class="intro">
+      <nav class="nav" aria-label="主選單">
+        <a href="#times">出爐時間</a>
+        <a href="#prices">價目表</a>
+        <a href="#reserve">預訂方式</a>
+      </nav>
+
       <!-- 【修改】店名（共 4 處，這是第 3 處） -->
       <h1>小麥田麵包</h1>
 
       <!-- 【修改】賣什麼：一句話，30 個字以內 -->
       <p class="lead">天亮前開始揉麵，一天分七爐出爐，想吃熱的就照時間來。</p>
 
-      <div class="actions">
-        <!-- 【修改】電話（共 4 處，這是第 1 處）：改 tel: 後面的號碼 -->
-        <a class="button" href="tel:060000000">打電話預訂</a>
-        <a class="button alt" href="#prices">看價目表</a>
-      </div>
-
-      <!-- 【修改】出爐時刻表：一行 <li> 是一爐。左邊是時間（用 24 小時制，例如 07:30），
-           中間是麵包名，右邊是分類。加一爐就複製一行 -->
-      <ol class="board" aria-label="每日出爐時刻表">
-        <li><span class="time">07:00</span> <b>鮮奶吐司</b> <span class="tag">吐司</span></li>
-        <li><span class="time">07:30</span> <b>全麥核桃歐包</b> <span class="tag">歐式</span></li>
-        <li><span class="time">08:30</span> <b>奶油可頌</b> <span class="tag">歐式</span></li>
-        <li><span class="time">10:00</span> <b>菠蘿麵包</b> <span class="tag">台式</span></li>
-        <li><span class="time">11:30</span> <b>鹹蔥麵包</b> <span class="tag">台式</span></li>
-        <li><span class="time">14:00</span> <b>檸檬磅蛋糕</b> <span class="tag">甜點</span></li>
-        <li><span class="time">16:00</span> <b>第二爐吐司</b> <span class="tag">吐司</span></li>
-      </ol>
+      <!-- 【修改】電話（共 4 處，這是第 1 處）：改 tel: 後面的號碼 -->
+      <a class="button" href="tel:060000000">打電話預訂</a>
     </div>
 
     <!-- 【修改】烤箱照片：用同檔名覆蓋 images/oven.jpg，建議 800×1000；alt 寫照片內容 -->
-    <img class="oven" src="images/oven.jpg" alt="剛出爐的麵包放在烤盤上" width="800" height="1000">
+    <img class="toast" src="images/oven.jpg" alt="剛出爐的麵包放在烤盤上" width="800" height="1000">
   </header>
 
   <main>
 
-    <!-- ========== 分類價目 ========== -->
+    <!-- ========== 出爐時刻表 ========== -->
+    <section class="times" id="times">
+      <h2>出爐時刻表</h2>
+
+      <!-- 【修改】出爐時刻表：一行 <tr> 是一爐。左邊是時間（用 24 小時制，例如 07:30），
+           中間是麵包名，右邊是分類。加一爐就複製一行 -->
+      <table>
+        <thead>
+          <tr><th scope="col">時間</th><th scope="col">麵包</th><th scope="col">分類</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="time">07:00</td><td>鮮奶吐司</td><td>吐司</td></tr>
+          <tr><td class="time">07:30</td><td>全麥核桃歐包</td><td>歐式</td></tr>
+          <tr><td class="time">08:30</td><td>奶油可頌</td><td>歐式</td></tr>
+          <tr><td class="time">10:00</td><td>菠蘿麵包</td><td>台式</td></tr>
+          <tr><td class="time">11:30</td><td>鹹蔥麵包</td><td>台式</td></tr>
+          <tr><td class="time">14:00</td><td>檸檬磅蛋糕</td><td>甜點</td></tr>
+          <tr><td class="time">16:00</td><td>第二爐吐司</td><td>吐司</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ========== 價目表 ========== -->
     <section class="prices" id="prices">
       <div class="prices-head">
-        <div>
-          <h2>價目表</h2>
-          <!-- 【修改】價目說明：沒有就刪掉這一段 -->
-          <p>每一類旁邊標了出爐時間。售完就沒有，想吃哪一爐，可以先打電話請我們保留。</p>
-        </div>
+        <h2>價目表</h2>
+        <!-- 【修改】價目說明：沒有就刪掉這一段 -->
+        <p>每一類旁邊標了出爐時間。售完就沒有，想吃哪一爐，可以先打電話請我們保留。</p>
         <!-- 【修改】麵包照片：用同檔名覆蓋 images/loaf.jpg，建議 1200×800 -->
         <img src="images/loaf.jpg" alt="切開的全麥歐包" width="1200" height="800" loading="lazy">
       </div>
@@ -119,11 +130,11 @@
 
     <!-- ========== 預訂方式 ========== -->
     <section class="reserve" id="reserve">
-      <!-- 【修改】店內照片：用同檔名覆蓋 images/counter.jpg，建議 800×600 -->
-      <img src="images/counter.jpg" alt="店內櫃檯和麵包架" width="800" height="600" loading="lazy">
+      <h2>預訂方式</h2>
 
       <div class="reserve-body">
-        <h2>預訂方式</h2>
+        <!-- 【修改】店內照片：用同檔名覆蓋 images/counter.jpg，建議 800×600 -->
+        <img src="images/counter.jpg" alt="店內櫃檯和麵包架" width="800" height="600" loading="lazy">
 
         <!-- 【修改】預訂時間：左邊是截止時間，右邊是說明 -->
         <ul class="deadline">
@@ -146,18 +157,17 @@
 
     <!-- ========== 地址與電話 ========== -->
     <section class="contact" id="contact">
-      <div>
-        <h2>來店取麵包</h2>
+      <h2>來店取麵包</h2>
+
+      <div class="contact-body">
         <!-- 【修改】營業時間和地址 -->
         <p>每天 06:30–19:00，每月第一個週一公休<br>台南市中西區小麥路 36 號</p>
-      </div>
 
-      <div class="contact-call">
         <!-- 【修改】電話（共 4 處，這是第 3、4 處）：tel: 後面和顯示的號碼都要改 -->
         <a class="phone" href="tel:060000000">06-000-0000</a>
 
         <!-- 【修改】地圖連結（共 2 處，這是第 2 處） -->
-        <a class="button dark" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
+        <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
       </div>
     </section>
   </main>

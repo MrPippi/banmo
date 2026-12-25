@@ -6,7 +6,6 @@
   2. 照片放在 images 資料夾，用相同檔名覆蓋就會換掉。
   3. 顏色在 css/style.css 最上面。
   4. 不需要的區塊，從 <section> 刪到對應的 </section>。
-  整頁像一張剪紙拼貼：每一塊色紙就是一個區塊，文字放在色紙裡，改文字不會影響形狀。
 -->
 <head>
   <meta charset="utf-8">
@@ -28,28 +27,20 @@
   <!-- ========== 店名與主圖 ========== -->
   <header class="hero">
 
-    <!-- 紅色色紙：店名和一句話 -->
-    <div class="paper red">
+    <!-- 紅色色紙：店名、一句話和按鈕。形狀是 CSS 剪出來的，改文字不會影響形狀 -->
+    <div class="paper">
       <!-- 【修改】店名（共 4 處，這是第 3 處）：6 個字以內最好看，可以在中間分成兩段 -->
       <h1><span>彩筆</span><span>兒童美術</span></h1>
       <!-- 【修改】賣什麼：一句話，25 個字以內 -->
       <p class="lead">畫畫、剪貼、捏土，每個孩子都有自己的顏色。</p>
-    </div>
-
-    <!-- 黃色色紙：主要按鈕 -->
-    <div class="paper yellow">
-      <p class="big">第一堂可以先來試試看</p>
       <!-- 【修改】電話（共 4 處，這是第 1 處）：改 tel: 後面的號碼 -->
       <a class="button" href="tel:070000000">打電話預約體驗</a>
     </div>
 
-    <!-- 【修改】教室照片：用同檔名覆蓋 images/class.jpg，建議 1200×800；alt 寫照片內容 -->
-    <img class="paper-photo" src="images/class.jpg" alt="孩子們圍著長桌一起畫畫的教室" width="1200" height="800">
-
-    <!-- 綠色色紙：地址與時間 -->
-    <div class="paper green">
-      <!-- 【修改】地址（共 2 處，這是第 1 處）和上課日 -->
-      <p>高雄市彩虹路 36 號 2 樓<br>週二到週六 15:30–19:30</p>
+    <!-- 【修改】教室照片：用同檔名覆蓋 images/class.jpg，建議 1200×800；alt 寫照片內容。
+         照片後面露出的黃色色紙是 CSS 畫的 -->
+    <div class="photo">
+      <img src="images/class.jpg" alt="孩子們圍著長桌一起畫畫的教室" width="1200" height="800">
     </div>
   </header>
 
@@ -59,27 +50,26 @@
     <section class="ages">
       <h2>照年齡分三班</h2>
 
-      <!-- 【修改】班別：一個 <li> 是一張色紙，顏色用 class 換成 yellow、blue 或 green；
-           複製一個 <li> 就能增加班別 -->
+      <!-- 【修改】班別：一個 <li> 是一個班，複製就能增加 -->
       <ul class="age-list">
-        <li class="yellow">
-          <h3>4–6 歲</h3>
-          <p class="what">認識顏色與形狀，用手指、海綿和蠟筆玩出第一張畫。</p>
-          <p>週三 15:30–16:45<br>最多 8 人</p>
-          <p class="price">每月 2,400 元</p>
-        </li>
-        <li class="blue">
-          <h3>7–9 歲</h3>
-          <p class="what">水彩、粉彩和簡單的版畫，學著觀察再畫出來。</p>
-          <p>週四、週六 16:00–17:30<br>最多 10 人</p>
-          <p class="price">每月 2,800 元</p>
-        </li>
-        <li class="green">
-          <h3>10–12 歲</h3>
-          <p class="what">素描、構圖和立體創作，完成一張自己的作品。</p>
-          <p>週二、週五 17:30–19:30<br>最多 10 人</p>
-          <p class="price">每月 3,200 元</p>
-        </li>
+          <li>
+            <h3>4–6 歲</h3>
+            <p>認識顏色與形狀，用手指、海綿和蠟筆玩出第一張畫。</p>
+            <p>週三 15:30–16:45<br>最多 8 人</p>
+            <p class="price">每月 2,400 元</p>
+          </li>
+          <li>
+            <h3>7–9 歲</h3>
+            <p>水彩、粉彩和簡單的版畫，學著觀察再畫出來。</p>
+            <p>週四、週六 16:00–17:30<br>最多 10 人</p>
+            <p class="price">每月 2,800 元</p>
+          </li>
+          <li>
+            <h3>10–12 歲</h3>
+            <p>素描、構圖和立體創作，完成一張自己的作品。</p>
+            <p>週二、週五 17:30–19:30<br>最多 10 人</p>
+            <p class="price">每月 3,200 元</p>
+          </li>
       </ul>
     </section>
 
@@ -88,17 +78,17 @@
       <h2>貼在牆上的作品</h2>
 
       <!-- 【修改】孩子作品：照片 images/art-1.jpg（800×600）、art-2.jpg（800×800）、
-           art-3.jpg（800×1000）；要換成孩子的作品請先取得家長同意 -->
+           art-3.jpg（800×1000）；三張會裁成同樣大小。要換成孩子的作品請先取得家長同意 -->
       <ul class="pins">
-        <li class="pin-red">
+        <li>
           <img src="images/art-1.jpg" alt="用水彩畫的海邊風景" width="800" height="600" loading="lazy">
           <p>水彩：夏天的海邊</p>
         </li>
-        <li class="pin-blue">
+        <li>
           <img src="images/art-2.jpg" alt="用色紙剪貼的動物拼貼" width="800" height="800" loading="lazy">
           <p>剪貼：森林裡的動物</p>
         </li>
-        <li class="pin-green">
+        <li>
           <img src="images/art-3.jpg" alt="用粉彩畫的高樓與夜空" width="800" height="1000" loading="lazy">
           <p>粉彩：晚上的城市</p>
         </li>
@@ -107,7 +97,7 @@
 
     <!-- ========== 材料費與請假補課 ========== -->
     <section class="rules">
-      <div class="paper red">
+      <div>
         <h2>材料費</h2>
         <!-- 【修改】材料費：一行 <li> 一項 -->
         <ul>
@@ -117,7 +107,7 @@
         </ul>
       </div>
 
-      <div class="paper blue">
+      <div>
         <h2>請假與補課</h2>
         <!-- 【修改】請假補課規則 -->
         <ul>
@@ -132,21 +122,28 @@
          只在手機出現：往下捲時貼在畫面底部，捲到地址就讓開。不需要就刪掉整段 <nav> -->
     <nav class="quick" aria-label="快速聯絡">
       <!-- 【修改】電話（共 4 處，這是第 2 處）：改 tel: 後面的號碼 -->
-      <a class="yellow" href="tel:070000000">打電話預約體驗</a>
+      <a href="tel:070000000">打電話預約體驗</a>
       <!-- 【修改】地圖連結（共 2 處，這是第 1 處）：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
-      <a class="green" href="https://www.google.com/maps" target="_blank" rel="noopener">看地圖</a>
+      <a href="https://www.google.com/maps" target="_blank" rel="noopener">看地圖</a>
     </nav>
 
     <!-- ========== 地址與電話 ========== -->
     <section class="contact">
-      <h2>來教室<br>看看</h2>
-      <div class="paper green">
-        <!-- 【修改】電話（共 4 處，這是第 3、4 處）：tel: 後面和顯示的號碼都要改 -->
-        <a class="phone" href="tel:070000000">07-000-0000</a>
-        <!-- 【修改】地址（共 2 處，這是第 2 處）和交通方式 -->
-        <p>高雄市彩虹路 36 號 2 樓<br>一樓是麵包店，從旁邊的樓梯上來就是。附近有路邊停車格，也可以搭公車到彩虹路站。</p>
-        <!-- 【修改】地圖連結（共 2 處，這是第 2 處） -->
-        <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
+      <h2>來教室看看</h2>
+      <div class="contact-body">
+        <div class="contact-text">
+          <p>第一堂可以先來試試看。</p>
+          <!-- 【修改】地址和上課日 -->
+          <p>高雄市彩虹路 36 號 2 樓<br>週二到週六 15:30–19:30</p>
+          <!-- 【修改】交通方式 -->
+          <p>一樓是麵包店，從旁邊的樓梯上來就是。附近有路邊停車格，也可以搭公車到彩虹路站。</p>
+        </div>
+        <div class="contact-links">
+          <!-- 【修改】電話（共 4 處，這是第 3、4 處）：tel: 後面和顯示的號碼都要改 -->
+          <a class="phone" href="tel:070000000">07-000-0000</a>
+          <!-- 【修改】地圖連結（共 2 處，這是第 2 處） -->
+          <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
+        </div>
       </div>
     </section>
   </main>

@@ -33,32 +33,23 @@
       <a href="#visit">地址</a>
     </nav>
 
-    <!-- 槓鈴：兩側的槓片只是裝飾，數字可以隨意改成你喜歡的重量，不影響版面 -->
+    <!-- 啞鈴：兩側的槓片只是裝飾，不需要修改 -->
     <div class="barbell">
-      <ol class="stack left" aria-hidden="true">
-        <li>20</li><li>15</li><li>10</li><li>5</li>
-      </ol>
+      <div class="stack left" aria-hidden="true"><span></span><span></span></div>
 
       <!-- 【修改】店名（共 4 處，這是第 3 處）：
            不是 5 個字的話，也要改 css/style.css 最上面的「店名字數」 -->
       <h1 class="bar">鐵磅健身房</h1>
 
-      <ol class="stack right" aria-hidden="true">
-        <li>5</li><li>10</li><li>15</li><li>20</li>
-      </ol>
+      <div class="stack right" aria-hidden="true"><span></span><span></span></div>
     </div>
 
     <div class="hero-info">
       <!-- 【修改】賣什麼：一句話，30 個字以內 -->
       <p class="lead">專注重量訓練的健身房。深蹲架、臥推架、自由重量區，加上兩位教練的一對一指導。</p>
 
-      <div class="buttons">
-        <!-- 【修改】電話（共 4 處，這是第 1 處）：改 tel: 後面的號碼 -->
-        <a class="button" href="tel:070000000">打電話預約參觀</a>
-
-        <!-- 【修改】LINE 連結（共 2 處，這是第 1 處）：到 LINE 官方帳號複製你的連結貼上 -->
-        <a class="button line" href="https://line.me/" target="_blank" rel="noopener">LINE 詢問會籍</a>
-      </div>
+      <!-- 【修改】電話（共 4 處，這是第 1 處）：改 tel: 後面的號碼 -->
+      <a class="button" href="tel:070000000">打電話預約參觀</a>
     </div>
   </header>
 
@@ -68,45 +59,47 @@
     <section class="plans" id="plans">
       <h2>會籍價格</h2>
 
-      <!-- 【修改】會籍：一個 <li> 是一種方案，大字是這個方案的期限（數字加單位），
-           可以加減方案，槓片高度會依順序由矮到高 -->
-      <ol class="plate-list">
+      <div class="plans-body">
+        <!-- 【修改】會籍：一個 <li> 是一種方案（名稱、期限、價格、說明），可以增減 -->
+        <ul class="plan-list">
         <li>
-          <b class="weight"><span>1</span> <small>天</small></b>
           <h3>單次入場</h3>
+          <p class="period">1 天</p>
           <p class="price">350 元</p>
-          <p>當天不限時間，第一次可免費參觀。</p>
+          <p class="desc">當天不限時間，第一次可免費參觀。</p>
         </li>
         <li>
-          <b class="weight"><span>1</span> <small>個月</small></b>
           <h3>月租</h3>
+          <p class="period">1 個月</p>
           <p class="price">1,500 元</p>
-          <p>一個月內不限次數，24 小時進出。</p>
+          <p class="desc">一個月內不限次數，24 小時進出。</p>
         </li>
         <li>
-          <b class="weight"><span>3</span> <small>個月</small></b>
           <h3>季租</h3>
+          <p class="period">3 個月</p>
           <p class="price">3,900 元</p>
-          <p>三個月，平均一個月 1,300 元。</p>
+          <p class="desc">三個月，平均一個月 1,300 元。</p>
         </li>
         <li>
-          <b class="weight"><span>12</span> <small>個月</small></b>
           <h3>年租</h3>
+          <p class="period">12 個月</p>
           <p class="price">12,800 元</p>
-          <p>十二個月，可暫停會籍一次，最長一個月。</p>
+          <p class="desc">十二個月，可暫停會籍一次，最長一個月。</p>
         </li>
-      </ol>
+        </ul>
 
-      <!-- 【修改】會籍備註：沒有就刪掉這一行 -->
-      <p class="plans-note">第一次入場請攜帶身分證件，並填寫運動前健康問卷。未滿十八歲需由家長陪同簽署。</p>
+        <!-- 【修改】會籍備註：沒有就刪掉這一行 -->
+        <p class="note">第一次入場請攜帶身分證件，並填寫運動前健康問卷。未滿十八歲需由家長陪同簽署。</p>
+      </div>
     </section>
 
     <!-- ========== 器材 ========== -->
     <section class="gear" id="gear">
       <h2>器材</h2>
 
-      <!-- 【修改】器材：一個 <li> 是一種器材，加減幾項都可以 -->
-      <ul class="gear-list">
+      <div class="gear-body">
+        <!-- 【修改】器材：一個 <li> 是一種器材，加減幾項都可以 -->
+        <ul class="gear-list">
         <li>深蹲架</li>
         <li>臥推椅</li>
         <li>硬舉平台</li>
@@ -117,10 +110,11 @@
         <li>壺鈴</li>
         <li>跑步機</li>
         <li>跳箱與繩索</li>
-      </ul>
+        </ul>
 
-      <!-- 【修改】場地照片：用同檔名覆蓋 images/floor.jpg，建議 1600×900 -->
-      <img src="images/floor.jpg" alt="重訓區" width="1600" height="900" loading="lazy">
+        <!-- 【修改】場地照片：用同檔名覆蓋 images/floor.jpg，建議 1600×900 -->
+        <img src="images/floor.jpg" alt="重訓區" width="1600" height="900" loading="lazy">
+      </div>
     </section>
 
     <!-- ========== 教練 ========== -->
@@ -132,20 +126,20 @@
       <ul class="coach-list">
         <li>
           <img src="images/coach-1.jpg" alt="陳教練" width="800" height="1000" loading="lazy">
-          <div>
+          <div class="coach-text">
             <h3>陳教練</h3>
             <p>專長是深蹲、硬舉和臥推的動作教學。第一次接觸重訓的人，從空槓開始練起。</p>
-            <p class="time">一對一課程　每堂 60 分鐘　1,200 元</p>
-            <p class="slots">可約時段：週一、三、五 10:00–21:00，週六 09:00–15:00</p>
+            <p><b>一對一課程　每堂 60 分鐘　1,200 元</b></p>
+            <p>可約時段：週一、三、五 10:00–21:00，週六 09:00–15:00</p>
           </div>
         </li>
         <li>
           <img src="images/coach-2.jpg" alt="林教練" width="800" height="1000" loading="lazy">
-          <div>
+          <div class="coach-text">
             <h3>林教練</h3>
             <p>擅長體態調整與飲食規劃，也帶兩人小班課。可以依你的作息安排訓練時間。</p>
-            <p class="time">兩人小班　每堂 60 分鐘　每人 800 元</p>
-            <p class="slots">可約時段：週二、四 12:00–22:00，週日 10:00–18:00</p>
+            <p><b>兩人小班　每堂 60 分鐘　每人 800 元</b></p>
+            <p>可約時段：週二、四 12:00–22:00，週日 10:00–18:00</p>
           </div>
         </li>
       </ul>
@@ -156,7 +150,7 @@
     <nav class="quick" aria-label="快速聯絡">
       <!-- 【修改】電話（共 4 處，這是第 2 處） -->
       <a href="tel:070000000">打電話預約參觀</a>
-      <!-- 【修改】LINE 連結（共 2 處，這是第 2 處） -->
+      <!-- 【修改】LINE 連結（共 2 處，這是第 1 處）：到 LINE 官方帳號複製你的連結貼上 -->
       <a href="https://line.me/" target="_blank" rel="noopener">LINE 詢問</a>
     </nav>
 
@@ -164,15 +158,21 @@
     <section class="visit" id="visit">
       <!-- 【修改】營業時間與地址 -->
       <h2>24 小時開放</h2>
-      <p class="address">高雄市鋼鐵路 66 號 B1</p>
-      <p>櫃檯有人的時間是每天 10:00–22:00，其他時間憑會員卡刷卡進出，場內有監視器。地下室有汽機車停車位，會員可免費停兩小時。</p>
 
-      <div class="buttons">
+      <div class="visit-body">
+        <p class="address">高雄市鋼鐵路 66 號 B1</p>
+        <p>櫃檯有人的時間是每天 10:00–22:00，其他時間憑會員卡刷卡進出，場內有監視器。地下室有汽機車停車位，會員可免費停兩小時。</p>
+
         <!-- 【修改】電話（共 4 處，這是第 3、4 處）：tel: 後面和顯示的號碼都要改 -->
-        <a class="button" href="tel:070000000">07-000-0000</a>
+        <a class="phone" href="tel:070000000">07-000-0000</a>
 
-        <!-- 【修改】Google 地圖連結：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
-        <a class="button line" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
+        <div class="buttons">
+          <!-- 【修改】Google 地圖連結：在 Google 地圖找到你的店，按「分享」複製連結貼上 -->
+          <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
+
+          <!-- 【修改】LINE 連結（共 2 處，這是第 2 處） -->
+          <a class="button" href="https://line.me/" target="_blank" rel="noopener">LINE 詢問會籍</a>
+        </div>
       </div>
     </section>
   </main>

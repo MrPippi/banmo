@@ -26,16 +26,11 @@
 
   <!-- ========== 店名與呼吸的圓 ========== -->
   <header class="hero">
-    <div class="hero-info">
-      <nav aria-label="主選單">
-        <a href="#classes">每週課表</a>
-        <a href="#prices">體驗與課卡</a>
-        <a href="#teacher">老師</a>
-      </nav>
-      <!-- 【修改】地址（共 2 處，這是第 1 處）、電話（共 3 處，這是第 1 處）：改 tel: 後面的號碼 -->
-      <p>高雄市呼吸路 66 號 3 樓<br>每週一到週日上課</p>
-      <a class="phone" href="tel:070000000">07-000-0000</a>
-    </div>
+    <nav aria-label="主選單">
+      <a href="#classes">每週課表</a>
+      <a href="#prices">體驗與課卡</a>
+      <a href="#teacher">老師</a>
+    </nav>
 
     <!-- 中間的橘色圓會慢慢放大縮小，像呼吸；訪客設定「減少動態效果」時會停住 -->
     <div class="sun">
@@ -46,9 +41,6 @@
       <!-- 【修改】LINE 連結（共 2 處，這是第 1 處）：換成你的 LINE 官方帳號網址 -->
       <a class="button" href="https://line.me/" target="_blank" rel="noopener">LINE 預約體驗課</a>
     </div>
-
-    <!-- 【修改】主圖：用同檔名覆蓋 images/class.jpg，建議 1600×900，會裁成圓形；alt 寫照片內容 -->
-    <img class="hero-photo" src="images/class.jpg" alt="學員在教室裡一起做瑜伽伸展" width="1600" height="900">
   </header>
 
   <main>
@@ -58,8 +50,12 @@
          強度：● 輕鬆、●● 中等、●●● 較強。沒有課的那天，把裡面換成 <li class="empty">休息</li> -->
     <section class="classes" id="classes">
       <h2>每週課表</h2>
-      <p class="intro">每班最多 12 人，第一次上課請提早 10 分鐘到，老師會先簡單說明。</p>
-      <ul class="week">
+      <p class="intro">每週一到週日上課，每班最多 12 人，第一次上課請提早 10 分鐘到，老師會先簡單說明。</p>
+
+      <!-- 【修改】教室照片：用同檔名覆蓋 images/class.jpg，建議 1600×900；alt 寫照片內容 -->
+      <img src="images/class.jpg" alt="學員在教室裡一起做瑜伽伸展" width="1600" height="900" loading="lazy">
+
+<ul class="week">
         <li>
           <h3>週一</h3>
           <ul>
@@ -115,38 +111,29 @@
     </section>
 
     <!-- ========== 體驗課與課卡 ==========
-         【修改】每個圓是一種方案：名稱、價格，圓下面是一句說明。可以增減 -->
+         【修改】一個 <li> 是一種方案：名稱、價格和一句說明。可以增減 -->
     <section class="prices" id="prices">
       <h2>體驗課與課卡</h2>
-      <ul class="coins">
-        <li>
-          <div><b>體驗課</b><strong>350 元</strong></div>
-          <p>新朋友限買一次，可以選任何一堂課，墊子免費借用。</p>
-        </li>
-        <li>
-          <div><b>單堂</b><strong>450 元</strong></div>
-          <p>每堂約 75 分鐘，不需要預先購買課卡。</p>
-        </li>
-        <li>
-          <div><b>10 堂卡</b><strong>3,800 元</strong></div>
-          <p>有效期限 4 個月，每堂平均 380 元。</p>
-        </li>
-        <li>
-          <div><b>月方案</b><strong>2,800 元</strong></div>
-          <p>購買當月不限堂數，月底到期，到期再自行購買。</p>
-        </li>
+      <ul class="plans">
+        <li><b>體驗課</b><strong>350 元</strong><p>新朋友限買一次，可以選任何一堂課，墊子免費借用。</p></li>
+        <li><b>單堂</b><strong>450 元</strong><p>每堂約 75 分鐘，不需要預先購買課卡。</p></li>
+        <li><b>10 堂卡</b><strong>3,800 元</strong><p>有效期限 4 個月，每堂平均 380 元。</p></li>
+        <li><b>月方案</b><strong>2,800 元</strong><p>購買當月不限堂數，月底到期，到期再自行購買。</p></li>
       </ul>
     </section>
 
     <!-- ========== 老師 ========== -->
     <section class="teacher" id="teacher">
-      <!-- 【修改】老師照片：用同檔名覆蓋 images/teacher.jpg，建議 800×1000，會裁成圓形 -->
-      <img src="images/teacher.jpg" alt="瑜伽老師陳雅婷" width="800" height="1000" loading="lazy">
-      <div class="teacher-text">
-        <!-- 【修改】老師姓名與介紹。不要寫真實的學校或機構名稱 -->
-        <h2>陳雅婷老師</h2>
-        <p>完成兩百小時瑜伽師資訓練，教學超過八年。上課會把動作拆得很細，每個姿勢都有輕鬆和進階兩種做法，身體僵硬的人也能跟上。</p>
-        <p>教室只收小班，老師叫得出每位學員的名字，也會在課前問大家今天身體的狀況。</p>
+      <!-- 【修改】老師姓名 -->
+      <h2>陳雅婷老師</h2>
+      <div class="teacher-row">
+        <!-- 【修改】老師照片：用同檔名覆蓋 images/teacher.jpg，建議 800×1000 -->
+        <img src="images/teacher.jpg" alt="瑜伽老師陳雅婷" width="800" height="1000" loading="lazy">
+        <div class="teacher-text">
+          <!-- 【修改】老師介紹。不要寫真實的學校或機構名稱 -->
+          <p>完成兩百小時瑜伽師資訓練，教學超過八年。上課會把動作拆得很細，每個姿勢都有輕鬆和進階兩種做法，身體僵硬的人也能跟上。</p>
+          <p>教室只收小班，老師叫得出每位學員的名字，也會在課前問大家今天身體的狀況。</p>
+        </div>
       </div>
     </section>
 
@@ -155,7 +142,7 @@
     <nav class="quick" aria-label="快速聯絡">
       <!-- 【修改】LINE 連結（共 2 處，這是第 2 處） -->
       <a href="https://line.me/" target="_blank" rel="noopener">LINE 預約體驗課</a>
-      <!-- 【修改】電話（共 3 處，這是第 2 處） -->
+      <!-- 【修改】電話（共 2 處，這是第 1 處） -->
       <a href="tel:070000000">打電話</a>
     </nav>
 
@@ -173,9 +160,10 @@
         </ul>
       </div>
       <div class="contact">
-        <!-- 【修改】電話（共 3 處，這是第 3 處）：tel: 後面和顯示的號碼都要改 -->
+        <h2>地點</h2>
+        <!-- 【修改】電話（共 2 處，這是第 2 處）：tel: 後面和顯示的號碼都要改 -->
         <a class="phone" href="tel:070000000">07-000-0000</a>
-        <!-- 【修改】地址（共 2 處，這是第 2 處）和交通方式 -->
+        <!-- 【修改】地址和交通方式 -->
         <p>高雄市呼吸路 66 號 3 樓。大樓有電梯，捷運站步行約 6 分鐘，機車可停騎樓。</p>
         <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">在 Google 地圖打開</a>
       </div>
