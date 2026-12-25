@@ -1,0 +1,84 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { templateLinks } from '../lib/template-info';
+import { site } from '../site.config';
+
+interface Props {
+  template: CollectionEntry<'templates'>;
+}
+
+const { template } = Astro.props;
+const { name, summary, industry } = template.data;
+const links = templateLinks(template.id, site.repoUrl);
+---
+
+<li>
+  <img src={links.cover} alt="" width="1200" height="750" />
+  <div>
+    <h3><a href={links.detail}>{name}</a></h3>
+    <p>{summary}</p>
+    <p>適合：{industry}</p>
+    <span class="button" aria-hidden="true">看模板</span>
+  </div>
+</li>
+
+<style>
+  li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 8fr 4fr;
+    background: var(--color-white);
+  }
+
+  img {
+    width: 100%;
+    height: auto;
+  }
+
+  div {
+    display: grid;
+    align-content: end;
+    justify-items: start;
+    gap: 1rem;
+    padding: var(--side);
+  }
+
+  h3 {
+    font-size: var(--text-title);
+  }
+
+  h3 a {
+    text-decoration: none;
+  }
+
+  /* 整張卡片都能點 */
+  h3 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  h3 a:focus-visible {
+    outline: none;
+  }
+
+  h3 a:focus-visible::after {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+
+  li:hover .button {
+    background: var(--color-safety);
+    color: var(--color-ink);
+  }
+
+  .button {
+    margin-top: 1rem;
+  }
+
+  @media (max-width: 900px) {
+    li {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

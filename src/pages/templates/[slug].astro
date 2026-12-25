@@ -1,0 +1,156 @@
+---
+import { getCollection } from 'astro:content';
+import LicenseTable from '../../components/LicenseTable.astro';
+import TemplatePreview from '../../components/TemplatePreview.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate, templateLinks } from '../../lib/template-info';
+import { site } from '../../site.config';
+
+export async function getStaticPaths() {
+  const templates = await getCollection('templates');
+  return templates.map((template) => ({ params: { slug: template.id }, props: { template } }));
+}
+
+const { template } = Astro.props;
+const { name, summary, industry, sections, publishedAt, updatedAt, assets } = template.data;
+const links = templateLinks(template.id, site.repoUrl);
+---
+
+<BaseLayout title={`${name}：${industry}網頁模板`} description={summary}>
+  <div class="intro">
+    <div>
+      <h1>{name}</h1>
+      <p class="summary">{summary}</p>
+    </div>
+    <div class="actions">
+      <a class="button" href={links.zip} download>下載 ZIP</a>
+      <p>下載後先解壓縮，再打開裡面的 index.html。直接在壓縮檔裡打開，會看不到圖片和樣式。</p>
+    </div>
+  </div>
+
+  <TemplatePreview name={name} url={links.preview} />
+
+  <section class="facts">
+    <div>
+      <h2>裡面有什麼</h2>
+      <ul>
+        {sections.map((section) => <li>{section}</li>)}
+      </ul>
+    </div>
+    <dl>
+      <div>
+        <dt>適合</dt>
+        <dd>{industry}</dd>
+      </div>
+      <div>
+        <dt>上架日期</dt>
+        <dd><time datetime={publishedAt}>{formatDate(publishedAt)}</time></dd>
+      </div>
+      {
+        updatedAt && (
+          <div>
+            <dt>更新日期</dt>
+            <dd>
+              <time datetime={updatedAt}>{formatDate(updatedAt)}</time>
+            </dd>
+          </div>
+        )
+      }
+      <div>
+        <dt>原始碼</dt>
+        <dd><a href={links.source}>在 GitHub 上看</a></dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="license">
+    <h2>來源與授權</h2>
+    <p>商業使用和修改都免費。分享或轉給別人時，請保留 ZIP 裡的 LICENSE.txt 和 CREDITS.txt。</p>
+    <LicenseTable assets={assets} />
+  </section>
+</BaseLayout>
+
+<style>
+  .intro {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    align-items: end;
+    gap: 2rem var(--side);
+    padding: clamp(2rem, 5vw, 4.5rem) var(--side) clamp(2rem, 4vw, 3.5rem);
+    background: var(--color-safety);
+  }
+
+  h1 {
+    font-size: clamp(3.25rem, 10vw, 9rem);
+    line-height: 1.1;
+  }
+
+  .summary {
+    max-width: 24em;
+    margin-top: 1rem;
+    font-size: var(--text-large);
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  .actions {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .actions .button {
+    padding-block: 1.25rem;
+    font-size: var(--text-large);
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: 3rem var(--side);
+    padding: var(--gap) var(--side) 0;
+  }
+
+  .facts ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 2rem;
+  }
+
+  .facts li {
+    padding: 0.75rem 1.25rem;
+    background: var(--color-ink);
+    color: var(--color-safety);
+    font-size: var(--text-large);
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  dl {
+    display: grid;
+    align-content: end;
+    gap: 0.75rem;
+  }
+
+  dl div {
+    display: grid;
+    grid-template-columns: 6em 1fr;
+  }
+
+  dt {
+    font-weight: 700;
+  }
+
+  .license {
+    display: grid;
+    gap: 1.5rem;
+    padding: var(--gap) var(--side);
+  }
+
+  @media (max-width: 900px) {
+    .intro,
+    .facts {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

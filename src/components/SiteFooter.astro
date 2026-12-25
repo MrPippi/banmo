@@ -1,0 +1,57 @@
+---
+import Wordmark from '../assets/wordmark.svg';
+import { site } from '../site.config';
+---
+
+<footer>
+  <Wordmark class="mark" aria-hidden="true" />
+  <div>
+    <p>模板的程式碼採 MIT 授權，自己用、幫客戶做都免費。圖片與字型的來源寫在每款模板的頁面。</p>
+    <p class="links">
+      <a href={site.repoUrl}>GitHub 原始碼</a>
+      <a href={`${site.repoUrl}/issues`}>回報問題</a>
+    </p>
+  </div>
+</footer>
+
+<style>
+  footer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+    gap: 2.5rem var(--side);
+    padding: 3.5rem var(--side);
+    background: var(--color-ink);
+    color: var(--color-safety);
+  }
+
+  .mark {
+    width: 100%;
+    max-width: 26rem;
+    height: auto;
+  }
+
+  div {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 32rem;
+    justify-self: end;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+    font-weight: 700;
+  }
+
+  @media (max-width: 700px) {
+    footer {
+      grid-template-columns: 1fr;
+    }
+
+    div {
+      justify-self: start;
+    }
+  }
+</style>

@@ -1,0 +1,116 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { LICENSES } from '../../scripts/lib/constants.mjs';
+
+interface Props {
+  assets: CollectionEntry<'templates'>['data']['assets'];
+}
+
+const TYPE_NAMES = { image: '圖片', font: '字型' };
+const { assets } = Astro.props;
+
+const rows = [
+  { label: '程式碼', detail: 'HTML、CSS', author: '版模', source: 'self', license: 'MIT' as const },
+  ...assets.map(({ type, files, author, source, license }) => ({
+    label: TYPE_NAMES[type],
+    detail: files.map((file) => file.split('/').at(-1)).join('、'),
+    author,
+    source,
+    license,
+  })),
+];
+---
+
+<table>
+  <thead>
+    <tr>
+      <th scope="col">項目</th>
+      <th scope="col">作者</th>
+      <th scope="col">來源</th>
+      <th scope="col">授權</th>
+    </tr>
+  </thead>
+  <tbody>
+    {
+      rows.map(({ label, detail, author, source, license }) => (
+        <tr>
+          <th scope="row">
+            {label}
+            <span>{detail}</span>
+          </th>
+          <td data-label="作者">{author}</td>
+          <td data-label="來源">{source === 'self' ? '自製' : <a href={source}>原始網頁</a>}</td>
+          <td data-label="授權">
+            <a href={LICENSES[license]}>{license}</a>
+          </td>
+        </tr>
+      ))
+    }
+  </tbody>
+</table>
+
+<style>
+  table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 0.5rem;
+    text-align: left;
+  }
+
+  th,
+  td {
+    padding: 1rem 1.25rem;
+    vertical-align: top;
+  }
+
+  thead th {
+    padding-block: 0;
+  }
+
+  tbody th,
+  tbody td {
+    background: var(--color-white);
+  }
+
+  tbody th span {
+    display: block;
+    font-weight: 400;
+    overflow-wrap: anywhere;
+  }
+
+  td {
+    white-space: nowrap;
+  }
+
+  @media (max-width: 700px) {
+    thead {
+      position: absolute;
+      clip-path: inset(50%);
+    }
+
+    tr,
+    tbody th,
+    tbody td {
+      display: block;
+    }
+
+    tr {
+      margin-bottom: 0.75rem;
+      padding-block: 0.75rem;
+      background: var(--color-white);
+    }
+
+    tbody th,
+    tbody td {
+      padding: 0.25rem 1.25rem;
+    }
+
+    td {
+      white-space: normal;
+    }
+
+    td::before {
+      content: attr(data-label) "：";
+    }
+  }
+</style>

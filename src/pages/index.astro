@@ -1,10 +1,116 @@
 ---
+import { getCollection } from 'astro:content';
+import Slogan from '../components/Slogan.astro';
+import Steps from '../components/Steps.astro';
+import TemplateCard from '../components/TemplateCard.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { site } from '../site.config';
+import { sortByNewest } from '../lib/template-info';
+
+const templates = sortByNewest(await getCollection('templates'));
 ---
 
 <BaseLayout>
-  <h1>{site.slogan}</h1>
-  <p>{site.description}</p>
-  <p>第一款模板施工中。<a href={site.repoUrl}>在 GitHub 看進度</a></p>
+  <Slogan />
+  <div class="intro">
+    <p>免費繁體中文網頁模板。下載後改掉文字，就是你店裡的網站。</p>
+    <a class="button" href="#templates">挑一款模板</a>
+  </div>
+
+  <section id="templates" class="templates">
+    <h2>挑一款模板</h2>
+    <ul>
+      {templates.map((template) => <TemplateCard template={template} />)}
+    </ul>
+  </section>
+
+  <section id="how" class="how">
+    <h2>跟蓋房子一樣，三個步驟</h2>
+    <Steps />
+  </section>
+
+  <section class="marks">
+    <div>
+      <h2>該改的地方，都標好了</h2>
+      <p>
+        模板只有 HTML 和 CSS，沒有看不懂的程式。每個該換的地方，上面都有一行中文說明，改下面那行字就好。
+      </p>
+    </div>
+    <pre><code>{`<!-- 【修改】店名 -->
+<h1>街角小館</h1>
+
+<!-- 【修改】賣什麼：一句話 -->
+<p>滷肉飯、湯麵和當日小菜</p>`}</code></pre>
+  </section>
 </BaseLayout>
+
+<style>
+  .intro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem 3rem;
+    padding: 1.75rem var(--side);
+    font-size: var(--text-large);
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  .intro .button {
+    font-size: 1.125rem;
+  }
+
+  .templates {
+    padding: calc(var(--gap) * 0.6) var(--side) var(--gap);
+  }
+
+  .templates ul {
+    display: grid;
+    gap: var(--side);
+    margin-top: 2.5rem;
+  }
+
+  .how {
+    display: grid;
+    gap: 3.5rem;
+    padding: calc(var(--gap) * 0.75) var(--side);
+    background: var(--color-safety);
+  }
+
+  .marks {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    align-items: center;
+    gap: 2.5rem var(--side);
+    padding: var(--gap) var(--side);
+  }
+
+  .marks > * {
+    min-width: 0;
+  }
+
+  .marks p {
+    max-width: 26em;
+    margin-top: 1.5rem;
+  }
+
+  pre {
+    padding: clamp(1.25rem, 3vw, 3rem);
+    background: var(--color-ink);
+    color: var(--color-white);
+    font-size: clamp(0.9375rem, 1.6vw, 1.375rem);
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  code {
+    font-family: Consolas, Menlo, var(--font-sans);
+  }
+
+  @media (max-width: 900px) {
+    .marks {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

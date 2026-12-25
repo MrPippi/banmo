@@ -1,0 +1,120 @@
+---
+interface Props {
+  name: string;
+  url: string;
+}
+
+const { name, url } = Astro.props;
+---
+
+<section data-preview aria-label="模板預覽">
+  <div class="bar">
+    <div class="modes" role="group" aria-label="預覽寬度" data-modes hidden>
+      <button type="button" value="mobile" aria-pressed="false">手機</button>
+      <button type="button" value="desktop" aria-pressed="false">桌面</button>
+    </div>
+    <a href={url} target="_blank" rel="noopener">開新分頁看完整預覽</a>
+  </div>
+  <div data-stage>
+    <div class="frame" data-frame>
+      <iframe
+        src={url}
+        title={`${name}預覽`}
+        sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { defaultMode, fitPreview, type PreviewMode } from '../lib/preview-fit';
+
+  function setUp(root: HTMLElement) {
+    const modes = root.querySelector<HTMLElement>('[data-modes]')!;
+    const stage = root.querySelector<HTMLElement>('[data-stage]')!;
+    const frame = root.querySelector<HTMLElement>('[data-frame]')!;
+    const iframe = root.querySelector('iframe')!;
+    const buttons = [...modes.querySelectorAll('button')];
+    let mode = defaultMode(document.documentElement.clientWidth);
+
+    const render = () => {
+      const { width, height, scale } = fitPreview(mode, stage.clientWidth);
+      Object.assign(frame.style, { width: `${width * scale}px`, height: `${height * scale}px` });
+      Object.assign(iframe.style, { width: `${width}px`, height: `${height}px`, transform: `scale(${scale})` });
+      buttons.forEach((button) => button.setAttribute('aria-pressed', String(button.value === mode)));
+    };
+
+    buttons.forEach((button) =>
+      button.addEventListener('click', () => {
+        mode = button.value as PreviewMode;
+        render();
+      }),
+    );
+    new ResizeObserver(render).observe(stage);
+    modes.hidden = false;
+    render();
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-preview]').forEach(setUp);
+</script>
+
+<style>
+  section {
+    padding: 1.5rem var(--side) var(--side);
+    background: var(--color-concrete-dark);
+  }
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .bar a {
+    padding-block: 0.5rem;
+    font-weight: 700;
+  }
+
+  .modes:not([hidden]) {
+    display: flex;
+  }
+
+  button {
+    padding: 0.625rem 1.5rem;
+    border: 0;
+    background: var(--color-concrete);
+    color: var(--color-ink);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: var(--color-white);
+  }
+
+  button[aria-pressed="true"] {
+    background: var(--color-ink);
+    color: var(--color-safety);
+  }
+
+  /* 沒有 JavaScript 時顯示手機寬度 */
+  .frame {
+    width: 390px;
+    max-width: 100%;
+    height: 844px;
+    margin-inline: auto;
+    overflow: hidden;
+    background: var(--color-white);
+  }
+
+  iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    transform-origin: 0 0;
+  }
+</style>

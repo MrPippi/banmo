@@ -1,0 +1,43 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { fitPreview, defaultMode } from '../../src/lib/preview-fit.ts';
+import { formatDate, sortByNewest, templateLinks } from '../../src/lib/template-info.ts';
+
+test('templateLinks 由代號推得所有網址', () => {
+  assert.deepEqual(templateLinks('corner-diner', 'https://github.com/MrPippi/banmo'), {
+    detail: '/templates/corner-diner/',
+    preview: '/preview/corner-diner/index.html',
+    zip: '/downloads/banmo-corner-diner.zip',
+    cover: '/covers/corner-diner.webp',
+    source: 'https://github.com/MrPippi/banmo/tree/main/templates/corner-diner',
+  });
+});
+
+test('sortByNewest 新的在前，同一天依代號排序，而且不改動原陣列', () => {
+  const entry = (id, publishedAt) => ({ id, data: { publishedAt } });
+  const entries = [entry('b', '2026-01-01'), entry('c', '2026-02-01'), entry('a', '2026-01-01')];
+  assert.deepEqual(sortByNewest(entries).map(({ id }) => id), ['c', 'a', 'b']);
+  assert.deepEqual(entries.map(({ id }) => id), ['b', 'c', 'a']);
+});
+
+test('formatDate 轉成中文日期，不受時區影響', () => {
+  assert.equal(formatDate('2026-12-05'), '2026 年 12 月 5 日');
+});
+
+test('fitPreview 手機模式空間足夠時維持原尺寸', () => {
+  assert.deepEqual(fitPreview('mobile', 1000), { width: 390, height: 844, scale: 1 });
+});
+
+test('fitPreview 桌面模式依容器寬度等比例縮小，不會放大', () => {
+  assert.deepEqual(fitPreview('desktop', 640), { width: 1280, height: 800, scale: 0.5 });
+  assert.equal(fitPreview('desktop', 2000).scale, 1);
+});
+
+test('fitPreview 手機模式空間不足時也會縮小', () => {
+  assert.equal(fitPreview('mobile', 195).scale, 0.5);
+});
+
+test('小螢幕預設手機模式，其他預設桌面模式', () => {
+  assert.equal(defaultMode(699), 'mobile');
+  assert.equal(defaultMode(700), 'desktop');
+});
