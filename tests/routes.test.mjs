@@ -125,4 +125,6 @@ test('套用安全標頭，且 _headers 不會公開', async () => {
   assert.equal(home.headers.get('x-content-type-options'), 'nosniff');
   assert.equal(home.headers.get('x-frame-options'), 'SAMEORIGIN');
   assert.equal((await fetch(`${baseUrl}/_headers`)).status, 404);
+  const preview = await fetch(`${baseUrl}/preview/${slugs[0]}/index.html`);
+  assert.equal(preview.headers.get('content-security-policy'), "script-src 'none'");
 });

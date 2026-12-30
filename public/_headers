@@ -6,9 +6,10 @@
 /_astro/*
   Cache-Control: public, max-age=31556952, immutable
 
-# 預覽是示範內容，不讓搜尋引擎收錄
+# 預覽是示範內容，不讓搜尋引擎收錄；模板只有 HTML 和 CSS，一律不執行腳本
 /preview/*
   X-Robots-Tag: noindex
+  Content-Security-Policy: script-src 'none'
 
 # workers.dev 只供開發與預覽，不讓搜尋引擎收錄
 https://:version.:subdomain.workers.dev/*

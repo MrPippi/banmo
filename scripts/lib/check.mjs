@@ -2,6 +2,7 @@ import { readFile, readdir, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { checkAssets, checkFileName } from './check-files.mjs';
 import { checkHtml } from './check-html.mjs';
+import { checkSvg } from './check-svg.mjs';
 import { COVER_FILE, COVER_MAX_BYTES, DATA_FILE, REQUIRED_SITE_FILES, SITE_DIR } from './constants.mjs';
 import { checkReference, findCssReferences } from './references.mjs';
 import { assetsSchema, describeSchemaIssue, templateSchema } from './schema.mjs';
@@ -52,6 +53,7 @@ async function checkCover(file) {
 async function checkContent(siteDir, file, siteFiles) {
   const context = { fromFile: file, siteFiles };
   if (file.endsWith('.html')) return checkHtml(await readFile(path.join(siteDir, file), 'utf8'), context);
+  if (file.toLowerCase().endsWith('.svg')) return checkSvg(await readFile(path.join(siteDir, file), 'utf8'));
   if (!file.endsWith('.css')) return [];
   return findCssReferences(await readFile(path.join(siteDir, file), 'utf8')).flatMap(({ value, line }) => {
     const message = checkReference(value, { ...context, kind: 'resource' });

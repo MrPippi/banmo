@@ -132,3 +132,36 @@ test('一次列出所有模板的全部問題', async (t) => {
   assert.equal(templates.length, 3);
   assert.equal(issues.length, 3);
 });
+
+const svg = (content, prolog = '') => ({
+  'site/images/icon.svg': `${prolog}<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1">${content}</svg>`,
+  ...withData({ assets: [...validData.assets, { ...validData.assets[0], files: ['images/icon.svg'] }] }),
+});
+
+const unsafeSvg = [
+  ['script', svg('<script>alert(1)</script>')],
+  ['大寫與命名空間前綴的 script', svg('<x:SCRIPT xmlns:x="http://www.w3.org/2000/svg">alert(1)</x:SCRIPT>')],
+  ['藏在 title／style 裡的 script', svg('<title><style><script>alert(1)</script></style></title>')],
+  ['事件屬性', svg('<rect width="1" height="1" onload="alert(1)"/>')],
+  ['屬性值含 > 之後的事件屬性', svg('<rect data-a="x>y" onclick="alert(1)"/>')],
+  ['foreignObject', svg('<foreignObject><p>x</p></foreignObject>')],
+  ['javascript: 連結', svg('<a href="&#106;ava\tscript:alert(1)"><rect/></a>')],
+  ['DOCTYPE 實體', svg('<g>&x;</g>', '<!DOCTYPE svg [<!ENTITY x "<script/>">]>')],
+  ['XSLT 樣式表', svg('<rect/>', '<?xml-stylesheet type="text/xsl" href="a.txt"?>')],
+  ['UTF-16 編碼', { ...svg(''), 'site/images/icon.svg': Buffer.from('<svg><script/></svg>', 'utf16le') }],
+  ['meta refresh', body('<meta http-equiv="Refresh" content="0; url=https://evil.example">')],
+];
+
+for (const [name, overrides] of unsafeSvg) {
+  test(`擋下可執行或跳轉的內容：${name}`, async (t) => {
+    assert.ok((await issuesFor(t, overrides)).length > 0);
+  });
+}
+
+test('一般的 SVG 圖示沒有問題', async (t) => {
+  const icon = svg(
+    '<!-- <script> 只是註解 --><style><![CDATA[rect{fill:red}]]></style><defs><g id="a"><rect x="0" y="0" width="1" height="1"/></g></defs><use href="#a"/><text font-family="serif">on = 1</text>',
+    '<?xml version="1.0" encoding="UTF-8"?>\n',
+  );
+  assert.deepEqual(await issuesFor(t, icon), []);
+});
