@@ -150,7 +150,8 @@ banmo/
 ### 離線限制
 
 - 只用相對路徑，不用 `/` 開頭的路徑。
-- 不放 `<script>`、行內事件（例如 `onclick`）、表單、`<iframe>`（包含地圖嵌入）、外部 CSS、外部字型或外部圖片。
+- 不放 `<script>`、行內事件（例如 `onclick`）、表單、`<iframe>`（包含地圖嵌入）、`<meta http-equiv="refresh">`、外部 CSS、外部字型或外部圖片。
+- SVG 只能是靜態圖形：不放 `<script>`、事件屬性、`<foreignObject>`、DOCTYPE，編碼用 UTF-8。
 - 只能放 `.html`、`.css`、`.txt`、圖片和 `.woff2` 字型檔。
 - 可以放外部連結，例如 Google 地圖、LINE 和 `tel:`。
 

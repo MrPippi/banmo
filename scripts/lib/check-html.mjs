@@ -55,6 +55,10 @@ const cssReferences = (css, startLine) =>
 function checkElement(node, context) {
   const line = node.sourceCodeLocation?.startLine;
   const forbidden = FORBIDDEN_TAGS.includes(node.tagName) ? [{ line, message: `不能使用 <${node.tagName}>` }] : [];
+  const refresh =
+    node.tagName === 'meta' && attributeOf(node, 'http-equiv')?.trim().toLowerCase() === 'refresh'
+      ? [{ line, message: '不能使用 <meta http-equiv="refresh"> 自動跳轉' }]
+      : [];
   const handlers = node.attrs
     .filter(({ name }) => name.startsWith('on'))
     .map(({ name }) => ({ line, message: `不能使用 ${name}，模板只能有 HTML 和 CSS` }));
@@ -66,7 +70,7 @@ function checkElement(node, context) {
     const message = checkReference(value, { ...context, kind });
     return message ? [{ line: at, message }] : [];
   });
-  return [...forbidden, ...handlers, ...references];
+  return [...forbidden, ...refresh, ...handlers, ...references];
 }
 
 function checkDocument(nodes, { isIndex }) {
